@@ -17,7 +17,7 @@ export interface User {
   fullName: string;
   email: string;
   phone: string;
-  role: 'user' | 'moderator' | 'admin';
+  role: 'user' | 'moderator' | 'admin' | 'guest';
   createdAt: string;
   status: 'active' | 'suspended_24h' | 'suspended_7d';
   suspensionExpiresAt?: string;
@@ -34,6 +34,9 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
+  guestExhausted: boolean;
+  guestResetInSeconds: number;
+  guestTrialMessage: string;
   login: (identifier: string, pass: string) => Promise<{ success: boolean; error?: string }>;
   register: (data: {
     username: string;
@@ -45,8 +48,9 @@ interface AuthContextType {
   }) => Promise<{ success: boolean; xpAwarded: number; error?: string }>;
   loginWithGoogle: () => Promise<void>;
   linkGoogleAccount: () => Promise<{ success: boolean; xpAwarded: number; message: string }>;
-  loginAnonymous: () => Promise<void>;
+  loginAnonymous: () => Promise<{ success: boolean; error?: string }>;
   logout: () => void;
+  checkGuestStatus: () => Promise<void>;
   updateProfile: (updated: Partial<User>) => void;
   verifyAndChangeEmail: (newEmail: string) => Promise<{ success: boolean; message: string }>;
   changePassword: (oldP: string, newP: string) => Promise<{ success: boolean; message?: string; error?: string }>;
@@ -62,6 +66,27 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [guestExhausted, setGuestExhausted] = useState(false);
+  const [guestResetInSeconds, setGuestResetInSeconds] = useState(0);
+  const [guestTrialMessage, setGuestTrialMessage] = useState('');
+
+  const checkGuestStatus = async () => {
+    try {
+      const res = await fetch('/api/v1/auth/guest/check-status', { credentials: 'include' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.isExhausted) {
+          setGuestExhausted(true);
+          setGuestResetInSeconds(data.resetInSeconds || 0);
+          setGuestTrialMessage(data.message || '24-hour guest demo completed.');
+        } else {
+          setGuestExhausted(false);
+        }
+      }
+    } catch {
+      // Backend offline or non-blocking
+    }
+  };
 
   useEffect(() => {
     // Check saved session
@@ -80,14 +105,41 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           parsed.status = 'active';
           delete parsed.suspensionExpiresAt;
         }
+
+        // If it's a guest user, verify IP demo status
+        if (parsed.role === 'guest') {
+          checkGuestStatus();
+        }
+
         setUser(parsed);
-        localStorage.setItem('signa_user_session', JSON.stringify(parsed));
+      } else {
+        checkGuestStatus();
       }
     } catch (e) {
       console.error('Error loading session:', e);
     } finally {
       setIsLoading(false);
     }
+
+    // Tab close / window exit tracking for guests to enforce one-time demo per IP
+    const handleBeforeUnload = () => {
+      const currentStored = localStorage.getItem('signa_user_session');
+      if (currentStored) {
+        try {
+          const u = JSON.parse(currentStored);
+          if (u.role === 'guest') {
+            // Send beacon to finalize session on tab close
+            navigator.sendBeacon('/api/v1/auth/guest/terminate-demo');
+            localStorage.removeItem('signa_user_session');
+          }
+        } catch {}
+      }
+    };
+
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
   }, []);
 
   const login = async (identifier: string, pass: string): Promise<{ success: boolean; error?: string }> => {
@@ -394,27 +446,75 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { success: true };
   };
 
-  const loginAnonymous = async () => {
-    const anonUser: User = {
-      id: 'usr_anon_' + Date.now().toString(36),
-      username: 'guest_collaborator',
-      fullName: 'Guest Collaborator',
-      email: 'guest@signa.local',
-      phone: '',
-      role: 'user',
-      createdAt: new Date().toISOString(),
-      status: 'active',
-      isAnonymous: true,
-      xp: 0,
-      googleLinked: false,
-      hudPaymentStatus: 'UNPAID',
-      communicationPaymentStatus: 'UNPAID',
-    };
-    setUser(anonUser);
-    localStorage.setItem('signa_user_session', JSON.stringify(anonUser));
+  const loginAnonymous = async (): Promise<{ success: boolean; error?: string }> => {
+    try {
+      const res = await fetch('/api/v1/auth/anonymous', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data.success) {
+        setGuestExhausted(true);
+        setGuestResetInSeconds(data.resetInSeconds || 0);
+        setGuestTrialMessage(data.message || 'One-time 24-hour guest demo has been completed.');
+        return {
+          success: false,
+          error: data.message || 'Your IP address has already used its one-time 24-hour guest demo. Please register to enter the dashboard.',
+        };
+      }
+
+      const anonUser: User = {
+        id: data.user?.id || 'usr_guest_' + Date.now().toString(36),
+        username: data.user?.username || 'guest_citizen',
+        fullName: 'Guest Citizen',
+        email: data.user?.email || 'guest@hastivo.isl',
+        phone: '',
+        role: 'guest',
+        createdAt: new Date().toISOString(),
+        status: 'active',
+        isAnonymous: true,
+        xp: 10,
+        googleLinked: false,
+        hudPaymentStatus: 'UNPAID',
+        communicationPaymentStatus: 'UNPAID',
+      };
+
+      setUser(anonUser);
+      localStorage.setItem('signa_user_session', JSON.stringify(anonUser));
+      setGuestExhausted(false);
+      return { success: true };
+    } catch {
+      // Offline fallback: single active session
+      const anonUser: User = {
+        id: 'usr_anon_' + Date.now().toString(36),
+        username: 'guest_collaborator',
+        fullName: 'Guest Collaborator',
+        email: 'guest@signa.local',
+        phone: '',
+        role: 'guest',
+        createdAt: new Date().toISOString(),
+        status: 'active',
+        isAnonymous: true,
+        xp: 10,
+        googleLinked: false,
+        hudPaymentStatus: 'UNPAID',
+        communicationPaymentStatus: 'UNPAID',
+      };
+      setUser(anonUser);
+      localStorage.setItem('signa_user_session', JSON.stringify(anonUser));
+      return { success: true };
+    }
   };
 
   const logout = () => {
+    if (user?.role === 'guest') {
+      try {
+        fetch('/api/v1/auth/guest/terminate-demo', { method: 'POST', credentials: 'include' });
+      } catch {}
+      setGuestExhausted(true);
+    }
     setUser(null);
     localStorage.removeItem('signa_user_session');
   };
@@ -451,12 +551,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         isAuthenticated: !!user,
         isLoading,
+        guestExhausted,
+        guestResetInSeconds,
+        guestTrialMessage,
         login,
         register,
         loginWithGoogle,
         linkGoogleAccount,
         loginAnonymous,
         logout,
+        checkGuestStatus,
         updateProfile,
         verifyAndChangeEmail,
         changePassword,

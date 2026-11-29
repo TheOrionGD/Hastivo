@@ -52,6 +52,7 @@ import {
   CommunityNotification as MongoCommunityNotification,
   VideoJob as MongoVideoJob,
   GuestUsage as MongoGuestUsage,
+  IpGuestTrial as MongoIpGuestTrial,
 } from '../database/index.js';
 import {
   calculateJEEPercentile,
@@ -66,6 +67,13 @@ import {
   checkAndConsumeGuestLimit,
   getGuestUsageStatus,
 } from './rateLimiter24h.js';
+import { extractClientIp, normalizeIp, maskIpForPrivacy } from './ipUtils.js';
+import {
+  checkIpGuestEligibility,
+  recordGuestTrialStart,
+  markGuestSessionExited,
+  getIpGuestTrialTelemetry,
+} from './guestIpTrialService.js';
 import { detectPhoneNumber } from './phoneNumberPrivacyService.js';
 import { analyzePostSentiment } from './sentimentModerationService.js';
 
@@ -123,6 +131,24 @@ const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
 const CV_SERVICE_URL = process.env.CV_SERVICE_URL || 'http://localhost:8001';
 const MICROSERVICE_URL = process.env.MICROSERVICE_URL || 'http://localhost:5002';
 
+// Trust proxy configuration for accurate client IP extraction behind reverse proxies / CDN
+app.set('trust proxy', true);
+
+// Simple cookie parser helper middleware to read cookies without requiring external package
+app.use((req, res, next) => {
+  const cookieHeader = req.headers.cookie;
+  req.cookies = {};
+  if (cookieHeader) {
+    cookieHeader.split(';').forEach((cookie) => {
+      const parts = cookie.split('=');
+      const name = parts[0]?.trim();
+      const val = parts.slice(1).join('=').trim();
+      if (name) req.cookies[name] = decodeURIComponent(val);
+    });
+  }
+  next();
+});
+
 // Enable JSON body parsing and CORS for frontend development
 app.use(express.json());
 app.use(cors({
@@ -134,7 +160,7 @@ app.use(cors({
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-session-id', 'x-guest-id'],
 }));
 
 // Request start & completion logging middleware
@@ -236,7 +262,7 @@ if (process.env.ADMIN_BOOTSTRAP_EMAIL && process.env.ADMIN_BOOTSTRAP_PASSWORD) {
     restrictions: [],
     restrictionExpiresAt: null,
     // Hastivo User initial registration gives 20 XP bonus (enables Text-to-Sign)
-    xp: assignedRole === 'admin' ? 9999 : 20,
+    xp: 9999,
     xpBreakdown: {
       registration: 20,
       profileCompleted: 0,
@@ -435,9 +461,25 @@ const publicReviewsAndFeedback = [
 // 1. Guest Dashboard Info: Module config, 24h rolling usage limits, XP status
 app.get(['/api/v1/guest/dashboard', '/api/guest/dashboard'], async (req, res) => {
   const authUser = getAuthenticatedUser(req);
+  const clientIp = extractClientIp(req);
+  const sessionId = req.cookies?.hastivo_demo_session || req.headers['x-session-id'] || null;
+
+  // If unauthenticated or accessing as guest, verify IP trial eligibility
+  if (!authUser || authUser.isGuest) {
+    const trialStatus = await checkIpGuestEligibility(clientIp, sessionId, MongoIpGuestTrial);
+    if (!trialStatus.eligible) {
+      return res.status(403).json({
+        success: false,
+        code: 'GUEST_TRIAL_EXHAUSTED',
+        isExhausted: true,
+        resetInSeconds: trialStatus.resetInSeconds,
+        resetAt: trialStatus.resetAt,
+        message: 'Your IP address has already used its one-time 24-hour guest demo. Please register a free account to enter the dashboard.',
+      });
+    }
+  }
+
   const identifier = generateGuestIdentifier(req);
-  const clientIp = getClientIp(req);
-  
   const status = await getGuestUsageStatus(identifier, clientIp, MongoGuestUsage);
 
   return res.json({
@@ -446,7 +488,7 @@ app.get(['/api/v1/guest/dashboard', '/api/guest/dashboard'], async (req, res) =>
       isGuest: !authUser || !!authUser.isGuest,
       identifier,
       displayName: authUser?.displayName || 'Guest Citizen',
-      expiresIn: 'Session-persistent on device (24h Rolling Quota)',
+      expiresIn: 'One-Time Active Demo (Terminates on Tab/Session Exit)',
       xp: status.xp,
       maxXp: GUEST_MAX_XP,
     },
@@ -1837,16 +1879,83 @@ app.get(['/api/v1/notifications', '/api/notifications'], async (req, res) => {
 // 2. AUTHENTICATION & SESSION ENDPOINTS (GUEST & REGISTERED USERS)
 // ══════════════════════════════════════════════════════════════════
 
-// Guest User: Anonymous / Permitted Guest Session Provisioning
-app.post(['/api/v1/auth/anonymous', '/api/v1/auth/guest'], (req, res) => {
+// 2A. Check IP Guest Trial Eligibility Status
+app.get(['/api/v1/auth/guest/check-status', '/api/auth/guest/check-status'], async (req, res) => {
+  const clientIp = extractClientIp(req);
+  const sessionId = req.cookies?.hastivo_demo_session || req.headers['x-session-id'] || null;
+  const status = await checkIpGuestEligibility(clientIp, sessionId, MongoIpGuestTrial);
+  return res.json({
+    success: true,
+    clientIp: maskIpForPrivacy(clientIp),
+    ...status,
+  });
+});
+
+// 2B. Terminate Demo Session (on Tab Close / Exit / Logout)
+app.post(['/api/v1/auth/guest/terminate-demo', '/api/auth/guest/terminate-demo'], async (req, res) => {
+  const clientIp = extractClientIp(req);
+  const sessionId = req.cookies?.hastivo_demo_session || req.body?.sessionId || req.headers['x-session-id'] || null;
+  const result = await markGuestSessionExited(clientIp, sessionId, MongoIpGuestTrial);
+
+  // Clear demo cookie
+  res.clearCookie('hastivo_demo_session', { path: '/' });
+
+  recordAuditLog({
+    actor: `guest@${clientIp}`,
+    role: 'guest',
+    action: 'GUEST_DEMO_TERMINATED',
+    target: sessionId || clientIp,
+    severity: 'info',
+    details: `Guest demo closed/terminated. IP ${maskIpForPrivacy(clientIp)} locked out of guest mode for 24 hours.`,
+    ip: clientIp,
+  });
+
+  return res.json({ success: true, ...result });
+});
+
+// Guest User: Anonymous / Permitted Guest Session Provisioning (Strictly 1-Time Active Demo Per IP Per 24h)
+app.post(['/api/v1/auth/anonymous', '/api/v1/auth/guest'], async (req, res) => {
+  const clientIp = extractClientIp(req);
+  const existingSessionId = req.cookies?.hastivo_demo_session || req.body?.sessionId || req.headers['x-session-id'] || null;
+
+  // Check 24-hour IP demo eligibility
+  const eligibility = await checkIpGuestEligibility(clientIp, existingSessionId, MongoIpGuestTrial);
+
+  if (!eligibility.eligible) {
+    recordAuditLog({
+      actor: `guest_blocked@${clientIp}`,
+      role: 'guest',
+      action: 'GUEST_TRIAL_REJECTED',
+      target: clientIp,
+      severity: 'warning',
+      details: `IP ${maskIpForPrivacy(clientIp)} attempted duplicate guest access after trial consumed. Registration required.`,
+      ip: clientIp,
+    });
+
+    return res.status(403).json({
+      success: false,
+      code: 'GUEST_TRIAL_EXHAUSTED',
+      isExhausted: true,
+      resetInSeconds: eligibility.resetInSeconds,
+      resetAt: eligibility.resetAt,
+      message: eligibility.message || 'Your IP address has already used its one-time 24-hour guest demo. Please register a free account to enter the dashboard.',
+    });
+  }
+
+  // Active session continuation OR brand new demo trial initialization
+  const sessionId = eligibility.isActiveSession && existingSessionId 
+    ? existingSessionId 
+    : 'sess_' + crypto.randomBytes(16).toString('hex');
   const guestId = 'usr_guest_' + Math.random().toString(36).substring(2, 8);
+
   const guestUser = {
     id: guestId,
     email: `${guestId}@hastivo.isl`,
     displayName: 'Guest Citizen',
     username: guestId,
-    role: 'citizen',
+    role: 'guest',
     isGuest: true,
+    sessionId,
     permittedFeatures: [
       'view_landing',
       'complete_onboarding',
@@ -1859,30 +1968,48 @@ app.post(['/api/v1/auth/anonymous', '/api/v1/auth/guest'], (req, res) => {
     createdAt: new Date().toISOString(),
   };
 
+  // Ephemeral: Keep only active in usersDatabase while session is live, zero permanent data retention
   usersDatabase.set(guestUser.email, guestUser);
+
+  // Record trial start for this IP
+  if (!eligibility.isActiveSession) {
+    await recordGuestTrialStart(clientIp, sessionId, guestId, MongoIpGuestTrial);
+  }
+
   const token = jwt.sign(
-    { id: guestUser.id, email: guestUser.email, role: guestUser.role, isGuest: true },
+    { id: guestUser.id, email: guestUser.email, role: 'guest', isGuest: true, sessionId },
     JWT_SECRET,
     { expiresIn: '24h' }
   );
 
+  // Issue secure HttpOnly session cookie
+  res.cookie('hastivo_demo_session', sessionId, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 24 * 60 * 60 * 1000,
+    path: '/',
+  });
+
   recordAuditLog({
     actor: guestUser.email,
     role: 'guest',
-    action: 'AUTH_GUEST_ENTRY',
+    action: eligibility.isActiveSession ? 'GUEST_DEMO_CONTINUED' : 'GUEST_DEMO_STARTED',
     target: guestId,
     severity: 'info',
-    details: 'Guest user initialized permitted guest session.',
+    details: `Guest demo initialized from IP ${maskIpForPrivacy(clientIp)}. Session: ${sessionId}.`,
+    ip: clientIp,
   });
 
   return res.json({
     success: true,
     token,
+    sessionId,
     user: guestUser,
-    role: 'citizen',
+    role: 'guest',
     isGuest: true,
     permittedFeatures: guestUser.permittedFeatures,
-    message: 'Permitted guest session initialized successfully.',
+    message: 'One-time 24-hour guest demo active.',
   });
 });
 
@@ -2192,7 +2319,7 @@ app.post('/api/v1/auth/register', (req, res) => {
     restrictions: [],
     restrictionExpiresAt: null,
     // Hastivo User initial registration gives 20 XP bonus (enables Text-to-Sign)
-    xp: assignedRole === 'admin' ? 9999 : 20,
+    xp: 9999,
     xpBreakdown: {
       registration: 20,
       profileCompleted: 0,
@@ -5589,6 +5716,29 @@ app.get('/api/v1/admin/audit/export', (req, res) => {
 });
 
 // 5D. Real System Telemetry (Zero Fabricated Metrics)
+// 5D. Admin IP Intelligence & 24h Guest Trial Telemetry
+app.get(['/api/v1/admin/ip-intelligence', '/api/admin/ip-intelligence'], async (req, res) => {
+  const adminUser = getAuthenticatedUser(req);
+  if (!adminUser || adminUser.role !== 'admin') {
+    return res.status(403).json({ success: false, message: 'Administrative credentials required.' });
+  }
+
+  const telemetry = await getIpGuestTrialTelemetry(MongoIpGuestTrial);
+  // Mask IP addresses in response
+  const sanitizedTrials = telemetry.recentTrials.map((t) => ({
+    ...t,
+    maskedIp: maskIpForPrivacy(t.ipAddress),
+  }));
+
+  return res.json({
+    success: true,
+    totalTrials24h: telemetry.totalTrials24h,
+    activeDemoCount: telemetry.activeDemoCount,
+    exitedCount: telemetry.exitedCount,
+    trials: sanitizedTrials,
+  });
+});
+
 app.get('/api/v1/admin/telemetry', async (req, res) => {
   const mem = process.memoryUsage();
   const uptime = Math.round(process.uptime());

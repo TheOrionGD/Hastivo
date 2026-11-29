@@ -32,4 +32,5 @@ export { VideoJob } from './models/VideoJob.js';
 
 // Guest Usage & 24h Rate Limiting Model
 export { GuestUsage } from './models/GuestUsage.js';
+export { IpGuestTrial } from './models/IpGuestTrial.js';
 

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import mongoose from 'mongoose';
+import { extractClientIp, normalizeIp } from './ipUtils.js';
 
 /**
  * 24-Hour Rolling Rate Limiter
@@ -8,29 +9,25 @@ import mongoose from 'mongoose';
  * - 2 requests allowed per 24 hours per feature.
  * - Rolling window: The 24-hour window starts at the EXACT timestamp of the first request
  *   (e.g., initialized at 12:45 AM -> resets at 12:45 AM of the next day).
- * - Identifies guest by hashed IP address + client guest token.
+ * - Identifies guest by hashed normalized IP address + client guest token.
  */
 
 // In-memory fallback tracker if MongoDB is disconnected
 const inMemoryGuestUsage = new Map();
 
 export function generateGuestIdentifier(req) {
-  const ip =
-    req.headers['x-forwarded-for']?.split(',')[0].trim() ||
-    req.socket.remoteAddress ||
-    req.ip ||
-    '127.0.0.1';
-  const clientGuestId = req.headers['x-guest-id'] || req.query.guestId || req.body?.guestId || '';
+  const ip = typeof req === 'string' ? normalizeIp(req).normalizedIp : extractClientIp(req);
+  const clientGuestId = (typeof req === 'object' && req) 
+    ? (req.headers?.['x-guest-id'] || req.query?.guestId || req.body?.guestId || '') 
+    : '';
   return crypto.createHash('sha256').update(`${ip}:${clientGuestId}`).digest('hex');
 }
 
 export function getClientIp(req) {
-  return (
-    req.headers['x-forwarded-for']?.split(',')[0].trim() ||
-    req.socket.remoteAddress ||
-    req.ip ||
-    '127.0.0.1'
-  );
+  if (typeof req === 'string') {
+    return normalizeIp(req).normalizedIp;
+  }
+  return extractClientIp(req);
 }
 
 /**

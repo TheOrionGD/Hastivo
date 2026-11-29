@@ -36,7 +36,7 @@ interface OnboardingStepData {
   illustrationTheme: {
     accent: string;
     badge: string;
-    visualVariant: 'swiss-grid' | 'neural-flow' | 'camera-vision' | 'kinematics' | 'duplex-chat' | 'vault-security' | 'launch-pad';
+    visualVariant: 'swiss-grid' | 'neural-flow' | 'camera-vision' | 'kinematics' | 'duplex-chat' | 'vault-security' | 'launch-pad' | 'pricing-matrix';
   };
 }
 
@@ -202,6 +202,30 @@ const FETCHED_ONBOARDING_CONTENT: OnboardingStepData[] = [
       accent: 'var(--brand-coral, #FF6F61)',
       badge: 'PREVIEW 07 / UNLEASH CONNECTION',
       visualVariant: 'launch-pad'
+    }
+  },
+  {
+    id: 8,
+    title: 'XP Milestones & Premium Features',
+    tagline: 'Transparent Access & One-Time Paid Unlocks',
+    category: 'Feature Access & Pricing',
+    description:
+      'Hastivo combines merit-based XP progression with affordable one-time UPI payment options for heavy desktop and live communication workflows. No hidden subscriptions.',
+    highlights: [
+      'Registration unlocks Text-to-Sign with +20 initial XP',
+      'Profile completion awards +20 XP to unlock Sign-to-Text Studio (40 XP threshold)',
+      'Spatial Translation Companion HUD available for ₹100 one-time UPI payment',
+      'Real-Time Two-Way Communication verified for ₹200 one-time UPI payment'
+    ],
+    features: [
+      { label: '₹100 Spatial HUD', detail: 'Cross-App Floating Companion for Google Meet, Zoom & Teams (One-time UPI)' },
+      { label: '₹200 2-Way Live Talk', detail: 'Unlimited bidirectional voice-to-sign and sign-to-voice stream (One-time UPI)' },
+      { label: 'XP Progression Tier', detail: 'Earn XP through learning & tutorials to unlock Video Studio (100 XP) and AI Orb (150 XP)' }
+    ],
+    illustrationTheme: {
+      accent: 'var(--brand-yellow, #FFC107)',
+      badge: 'PREVIEW 08 / ACCESS & PRICING',
+      visualVariant: 'pricing-matrix'
     }
   }
 ];
@@ -428,6 +452,42 @@ const OnboardingGraphicIllustration: React.FC<{
                 <div className="p-1 border border-[var(--border)]">7 LANGUAGES</div>
                 <div className="p-1 border border-[var(--border)]">FREE & EASY</div>
                 <div className="p-1 border border-[var(--border)]">ANY DEVICE</div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {variant === 'pricing-matrix' && (
+          <div className="w-full max-w-sm space-y-3 font-mono text-xs">
+            {/* XP Criteria Card */}
+            <div className="p-3 border border-[var(--border)] bg-[var(--surface)] shadow-xs space-y-2">
+              <div className="flex items-center justify-between pb-1 border-b border-[var(--border)]">
+                <span className="font-bold text-[var(--brand-coral,#FF6F61)] uppercase text-[10px]">XP CRITERIA</span>
+                <span className="text-[10px] text-emerald-600 font-bold">MERIT UNLOCKS</span>
+              </div>
+              <div className="grid grid-cols-2 gap-1 text-[10px] text-[var(--text-secondary)]">
+                <div>&bull; 20 XP: Text-to-Sign</div>
+                <div>&bull; 40 XP: Sign-to-Text</div>
+                <div>&bull; 100 XP: Video Studio</div>
+                <div>&bull; 150 XP: AI Orb</div>
+              </div>
+            </div>
+
+            {/* Paid Upgrades Card */}
+            <div className="p-3 border border-[var(--brand-yellow,#FFC107)] bg-[var(--surface)] shadow-xs space-y-2">
+              <div className="flex items-center justify-between pb-1 border-b border-[var(--border)]">
+                <span className="font-bold text-[var(--brand-yellow,#FFC107)] uppercase text-[10px]">PAID UNLOCKS (ONE-TIME UPI)</span>
+                <span className="text-[10px] text-[var(--text-muted)] font-semibold">ZERO SUBSCRIPTIONS</span>
+              </div>
+              <div className="space-y-1 text-[11px]">
+                <div className="flex items-center justify-between p-1.5 bg-[var(--surface-elevated)] border border-[var(--border)]">
+                  <span className="font-bold text-[var(--text-primary)]">₹100 Spatial HUD</span>
+                  <span className="text-[10px] text-emerald-500 font-bold">Floating Meet/Zoom HUD</span>
+                </div>
+                <div className="flex items-center justify-between p-1.5 bg-[var(--surface-elevated)] border border-[var(--border)]">
+                  <span className="font-bold text-[var(--text-primary)]">₹200 2-Way Comm</span>
+                  <span className="text-[10px] text-emerald-500 font-bold">Live Bidirectional Talk</span>
+                </div>
               </div>
             </div>
           </div>

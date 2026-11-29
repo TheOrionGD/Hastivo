@@ -48,10 +48,16 @@ interface AuditLogEntry {
 export const ModerationPage: React.FC = () => {
   const { user, verifyHudPaymentAdmin, verifyCommunicationPaymentAdmin } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'CONTENT_MODERATION' | 'HUD_PAYMENTS' | 'COMMUNICATION_PAYMENTS'>('CONTENT_MODERATION');
+  const [activeTab, setActiveTab] = useState<'CONTENT_MODERATION' | 'HUD_PAYMENTS' | 'COMMUNICATION_PAYMENTS' | 'IP_INTELLIGENCE'>('CONTENT_MODERATION');
 
   const [flaggedItems, setFlaggedItems] = useState<FlaggedItem[]>([]);
   const [auditLog, setAuditLog] = useState<AuditLogEntry[]>([]);
+  const [ipTelemetry, setIpTelemetry] = useState<{
+    totalTrials24h: number;
+    activeDemoCount: number;
+    exitedCount: number;
+    trials: any[];
+  } | null>(null);
 
   // HUD Payments Review Queue
   const [hudPayments, setHudPayments] = useState<any[]>(() => {
@@ -227,6 +233,27 @@ export const ModerationPage: React.FC = () => {
             {communicationPayments.filter((p: any) => p.status === 'PENDING_VERIFICATION').length}
           </span>
         </button>
+        <button
+          onClick={async () => {
+            setActiveTab('IP_INTELLIGENCE');
+            try {
+              const res = await fetch('/api/v1/admin/ip-intelligence', {
+                headers: { Authorization: `Bearer ${localStorage.getItem('signa_token') || ''}` },
+              });
+              if (res.ok) {
+                const data = await res.json();
+                setIpTelemetry(data);
+              }
+            } catch {}
+          }}
+          className={`px-4 py-2 uppercase font-bold cursor-pointer transition-colors flex items-center gap-2 ${
+            activeTab === 'IP_INTELLIGENCE'
+              ? 'bg-purple-600 text-white border border-purple-600'
+              : 'border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <span>IP & 24h Guest Telemetry</span>
+        </button>
       </div>
 
       {activeTab === 'HUD_PAYMENTS' ? (
@@ -364,6 +391,62 @@ export const ModerationPage: React.FC = () => {
                       </button>
                     </div>
                   )}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      ) : activeTab === 'IP_INTELLIGENCE' ? (
+        <div className="space-y-6">
+          <div className="p-4 bg-[var(--surface)] hairline-border space-y-2">
+            <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">
+              IP Address Telemetry & One-Time 24h Guest Demos
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)] font-mono">
+              Enforces strictly one active demo trial per client IP per 24 hours. Exited or closed guest sessions require registration.
+            </p>
+          </div>
+
+          {/* Metric cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 bg-[var(--surface)] hairline-border">
+              <div className="text-xs font-mono text-[var(--text-tertiary)] uppercase">24h IP Trials Attempted</div>
+              <div className="text-2xl font-bold font-mono text-[var(--brand-yellow)] mt-1">{ipTelemetry?.totalTrials24h || 0}</div>
+            </div>
+            <div className="p-4 bg-[var(--surface)] hairline-border">
+              <div className="text-xs font-mono text-[var(--text-tertiary)] uppercase">Active Live Demos</div>
+              <div className="text-2xl font-bold font-mono text-emerald-500 mt-1">{ipTelemetry?.activeDemoCount || 0}</div>
+            </div>
+            <div className="p-4 bg-[var(--surface)] hairline-border">
+              <div className="text-xs font-mono text-[var(--text-tertiary)] uppercase">Exited / Exhausted IPs</div>
+              <div className="text-2xl font-bold font-mono text-rose-500 mt-1">{ipTelemetry?.exitedCount || 0}</div>
+            </div>
+          </div>
+
+          <div className="divide-y divide-[var(--border)] bg-[var(--surface)] hairline-border">
+            {(!ipTelemetry?.trials || ipTelemetry.trials.length === 0) ? (
+              <div className="p-8 text-center text-[var(--text-secondary)] font-mono text-xs">
+                No IP guest trials recorded in the last 24 hours.
+              </div>
+            ) : (
+              ipTelemetry.trials.map((trial: any, idx: number) => (
+                <div key={idx} className="p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 font-mono text-xs">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-[var(--text-primary)]">{trial.maskedIp}</span>
+                      <span className="px-2 py-0.5 rounded text-[10px] bg-white/10 text-[var(--text-tertiary)]">{trial.ipVersion}</span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] ${trial.hasExited ? 'bg-rose-500/20 text-rose-400' : 'bg-emerald-500/20 text-emerald-400'}`}>
+                        {trial.hasExited ? 'EXHAUSTED (REGISTRATION REQUIRED)' : 'ACTIVE DEMO'}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-[var(--text-tertiary)] mt-1">
+                      Started: {new Date(trial.trialUsedAt).toLocaleString()}
+                      {trial.sessionExitedAt && ` • Exited: ${new Date(trial.sessionExitedAt).toLocaleString()}`}
+                    </div>
+                  </div>
+                  <div className="text-right text-[10px] text-[var(--text-tertiary)]">
+                    Resets in: {Math.max(0, Math.round((new Date(trial.expireAt).getTime() - Date.now()) / 60000))} mins
+                  </div>
                 </div>
               ))
             )}
