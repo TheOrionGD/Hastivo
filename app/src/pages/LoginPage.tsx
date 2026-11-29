@@ -93,7 +93,7 @@ export const validatePasswordRules = (pass: string) => {
 };
 
 export const LoginPage: React.FC = () => {
-  const { login, register, loginWithGoogle, loginAnonymous } = useAuth();
+  const { login, register, loginWithGoogle, loginAnonymous, linkGoogleAccount } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
@@ -118,6 +118,14 @@ export const LoginPage: React.FC = () => {
   const [gender, setGender] = useState<'not-specified' | 'female' | 'male' | 'non-binary'>('not-specified');
   const [referral, setReferral] = useState('Community / Social');
   const [userThemePref, setUserThemePref] = useState<'light' | 'dark'>(theme);
+
+  // Post-Registration XP Container Modal States
+  const [xpRewardModalOpen, setXpRewardModalOpen] = useState(false);
+  const [rewardDetails, setRewardDetails] = useState<{ xp: number; googleLinked: boolean; message: string }>({
+    xp: 10,
+    googleLinked: false,
+    message: '',
+  });
 
   // Google First-Time Account Password Prompt Modal
   const [googlePromptOpen, setGooglePromptOpen] = useState(false);
@@ -232,14 +240,17 @@ export const LoginPage: React.FC = () => {
         fullName: fullName.trim() || username.trim() || 'Hastivo Member',
         email: email.trim(),
         phone: phone.trim() || '+1 555-0100',
-        password
+        password,
+        linkGoogle: false, // Default registration without Google linking gives 10 XP
       });
 
       if (regRes.success) {
-        setSuccessMsg('Account registered successfully! Welcome to Hastivo.');
-        setTimeout(() => {
-          navigate('/dashboard');
-        }, 800);
+        setRewardDetails({
+          xp: 10,
+          googleLinked: false,
+          message: 'Profile registered! You received 10 Credit XP. Link your Google account to receive your full 20 XP and unlock 3D Kinematics Avatar Studio.',
+        });
+        setXpRewardModalOpen(true);
       } else {
         setErrorMsg(regRes.error || 'Registration failed. Please check your information.');
       }
@@ -304,7 +315,12 @@ export const LoginPage: React.FC = () => {
       });
       localStorage.setItem('signa_registered_users', JSON.stringify(registered));
       setGooglePromptOpen(false);
-      navigate('/dashboard');
+      setRewardDetails({
+        xp: 20,
+        googleLinked: true,
+        message: 'Google Account successfully linked! You have unlocked your full 20 XP bonus and activated 3D Kinematics Avatar Studio.',
+      });
+      setXpRewardModalOpen(true);
     } catch (err: any) {
       setErrorMsg(err.message || 'Failed to finalize Google account password.');
     } finally {
@@ -1093,6 +1109,125 @@ export const LoginPage: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* ========================================================================= */}
+      {/* POST-REGISTRATION TIERED XP REWARD CONTAINER MODAL                        */}
+      {/* ========================================================================= */}
+      {xpRewardModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="w-full max-w-lg bg-[var(--surface,#ffffff)] border-2 border-[var(--brand-coral,#FF6F61)] p-6 sm:p-8 space-y-6 shadow-2xl relative rounded-xl">
+            {/* Header Badge */}
+            <div className="flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-widest text-white bg-[var(--brand-coral,#FF6F61)] px-3 py-1 font-bold rounded-full flex items-center gap-1.5 shadow-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>EXPERIENCE POINTS REWARD CONTAINER</span>
+              </span>
+              <span className="font-mono text-xs font-bold text-[var(--text-muted,#4B5563)]">
+                TIER 01 INITIAL REWARD
+              </span>
+            </div>
+
+            {/* Main Milestone Visual */}
+            <div className="text-center space-y-2 py-2">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[var(--brand-coral,#FF6F61)]/10 border-2 border-[var(--brand-coral,#FF6F61)] mx-auto text-[var(--brand-coral,#FF6F61)]">
+                <span className="font-serif text-3xl font-extrabold">+{rewardDetails.xp}</span>
+                <span className="font-mono text-xs font-bold ml-0.5">XP</span>
+              </div>
+              <h3 className="font-serif text-2xl font-bold text-[var(--text-primary,#111827)]">
+                {rewardDetails.googleLinked ? 'Full Active Milestone Unlocked!' : 'Profile Registered: 10 Credit Stripes Earned!'}
+              </h3>
+              <p className="text-xs text-[var(--text-secondary,#374151)] max-w-md mx-auto leading-relaxed">
+                {rewardDetails.message}
+              </p>
+            </div>
+
+            {/* XP Comparison Strip Container */}
+            <div className="p-4 rounded-lg bg-[var(--surface-elevated,#f8f9fa)] border border-[var(--border,#D1CFCF)] space-y-3 font-mono text-xs">
+              <div className="flex items-center justify-between pb-2 border-b border-[var(--border,#D1CFCF)]">
+                <span className="text-[var(--text-muted,#4B5563)] uppercase tracking-wider text-[11px]">Registration Method</span>
+                <span className="font-bold text-[var(--text-primary,#111827)]">Credit Stripes</span>
+              </div>
+
+              {/* Row 1: Email + Password Only */}
+              <div className={`flex items-center justify-between p-2 rounded ${!rewardDetails.googleLinked ? 'bg-[var(--brand-coral,#FF6F61)]/10 border border-[var(--brand-coral,#FF6F61)]' : 'opacity-60'}`}>
+                <div className="flex items-center gap-2">
+                  <KeyRound className="w-4 h-4 text-[var(--brand-coral,#FF6F61)]" />
+                  <span>Email, Username & Password Only</span>
+                </div>
+                <span className="font-bold text-[var(--brand-coral,#FF6F61)]">10 XP</span>
+              </div>
+
+              {/* Row 2: Linked Google Account */}
+              <div className={`flex items-center justify-between p-2 rounded ${rewardDetails.googleLinked ? 'bg-emerald-500/10 border border-emerald-500' : 'bg-transparent'}`}>
+                <div className="flex items-center gap-2">
+                  <UserCheck className="w-4 h-4 text-emerald-600" />
+                  <span>Google Account Linked</span>
+                </div>
+                <span className="font-bold text-emerald-600">20 XP (Full Access)</span>
+              </div>
+            </div>
+
+            {/* Unlocking Roadmap Notice */}
+            <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 rounded-md text-[11px] text-blue-800 dark:text-blue-300 space-y-1">
+              <div className="flex items-center gap-1.5 font-bold">
+                <Info className="w-3.5 h-3.5" />
+                <span>Feature Availability Milestones</span>
+              </div>
+              <p>
+                • <strong>20 XP</strong> unlocks 3D Kinematics Avatar Studio.<br />
+                • <strong>40 XP</strong> unlocks Real-time Camera Sign-to-Text.<br />
+                • <strong>150 XP</strong> unlocks AI Orb Intelligent Assistant.
+              </p>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="space-y-2 pt-2">
+              {!rewardDetails.googleLinked && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const res = await linkGoogleAccount();
+                    if (res.success) {
+                      setRewardDetails({
+                        xp: 20,
+                        googleLinked: true,
+                        message: 'Google Account successfully linked! You have earned +10 XP (Total: 20 XP) and unlocked 3D Avatar Translation.',
+                      });
+                    }
+                  }}
+                  className="w-full py-3 bg-[var(--brand-blue,#6FA3EF)] hover:bg-[var(--brand-blue,#6FA3EF)]/90 text-white font-mono text-xs uppercase tracking-wider font-bold rounded-lg flex items-center justify-center gap-2 cursor-pointer shadow-md transition-all"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>Link Google Account Now (+10 XP)</span>
+                </button>
+              )}
+
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setXpRewardModalOpen(false);
+                    navigate('/xp-guide');
+                  }}
+                  className="flex-1 py-2.5 border border-[var(--border,#D1CFCF)] hover:border-[var(--brand-coral,#FF6F61)] text-[var(--text-primary,#111827)] font-mono text-xs uppercase tracking-wider font-semibold rounded-lg text-center transition-colors"
+                >
+                  How XP Works Guide
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setXpRewardModalOpen(false);
+                    navigate('/dashboard');
+                  }}
+                  className="flex-1 py-2.5 bg-[var(--text-primary,#111827)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-bold rounded-lg hover:opacity-90 transition-opacity"
+                >
+                  Enter Studio
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

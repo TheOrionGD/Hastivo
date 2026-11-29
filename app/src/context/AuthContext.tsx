@@ -1,5 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
+export interface HudPaymentRecord {
+  transactionId: string;
+  screenshotUrl?: string;
+  amount: number;
+  submittedAt: string;
+  status: 'PENDING_VERIFICATION' | 'APPROVED' | 'REJECTED';
+  adminNotes?: string;
+  verifiedAt?: string;
+}
+
 export interface User {
   id: string;
   username: string;
@@ -11,6 +21,10 @@ export interface User {
   status: 'active' | 'suspended_24h' | 'suspended_7d';
   suspensionExpiresAt?: string;
   isAnonymous?: boolean;
+  xp: number;
+  googleLinked: boolean;
+  hudPaymentStatus: 'UNPAID' | 'PENDING_VERIFICATION' | 'APPROVED';
+  hudTransaction?: HudPaymentRecord;
 }
 
 interface AuthContextType {
@@ -24,14 +38,18 @@ interface AuthContextType {
     email: string;
     phone: string;
     password: string;
-  }) => Promise<{ success: boolean; error?: string }>;
+    linkGoogle?: boolean;
+  }) => Promise<{ success: boolean; xpAwarded: number; error?: string }>;
   loginWithGoogle: () => Promise<void>;
+  linkGoogleAccount: () => Promise<{ success: boolean; xpAwarded: number; message: string }>;
   loginAnonymous: () => Promise<void>;
   logout: () => void;
   updateProfile: (updated: Partial<User>) => void;
   verifyAndChangeEmail: (newEmail: string) => Promise<{ success: boolean; message: string }>;
   changePassword: (oldP: string, newP: string) => Promise<{ success: boolean; message?: string; error?: string }>;
   deactivateAccount: () => Promise<void>;
+  submitHudPayment: (txId: string, screenshotUrl?: string) => Promise<{ success: boolean; message: string }>;
+  verifyHudPaymentAdmin: (userId: string, approve: boolean, notes?: string) => Promise<{ success: boolean }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -46,13 +64,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const stored = localStorage.getItem('signa_user_session');
       if (stored) {
         const parsed = JSON.parse(stored);
+        // Default safe values for legacy sessions
+        if (parsed.xp === undefined) parsed.xp = parsed.googleLinked ? 20 : 10;
+        if (parsed.googleLinked === undefined) parsed.googleLinked = parsed.id?.startsWith('usr_google_') || false;
+        if (parsed.hudPaymentStatus === undefined) parsed.hudPaymentStatus = 'UNPAID';
+
         // Check if suspension is expired
         if (parsed.suspensionExpiresAt && new Date(parsed.suspensionExpiresAt) < new Date()) {
           parsed.status = 'active';
           delete parsed.suspensionExpiresAt;
-          localStorage.setItem('signa_user_session', JSON.stringify(parsed));
         }
         setUser(parsed);
+        localStorage.setItem('signa_user_session', JSON.stringify(parsed));
       }
     } catch (e) {
       console.error('Error loading session:', e);
@@ -66,8 +89,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return { success: false, error: 'Please enter both your identifier and password.' };
     }
 
-    // In a production backend, this connects to the auth service.
-    // We check registered credentials stored locally or initialize the user account.
     try {
       const registeredUsers = JSON.parse(localStorage.getItem('signa_registered_users') || '[]');
       const matched = registeredUsers.find(
@@ -76,6 +97,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (matched) {
         const { password: _, ...safeUser } = matched;
+        if (safeUser.xp === undefined) safeUser.xp = safeUser.googleLinked ? 20 : 10;
+        if (safeUser.googleLinked === undefined) safeUser.googleLinked = false;
+        if (safeUser.hudPaymentStatus === undefined) safeUser.hudPaymentStatus = 'UNPAID';
+
         setUser(safeUser);
         localStorage.setItem('signa_user_session', JSON.stringify(safeUser));
         return { success: true };
@@ -93,9 +118,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     email: string;
     phone: string;
     password: string;
-  }): Promise<{ success: boolean; error?: string }> => {
+    linkGoogle?: boolean;
+  }): Promise<{ success: boolean; xpAwarded: number; error?: string }> => {
     if (!data.username || !data.email || !data.password) {
-      return { success: false, error: 'All required fields must be filled.' };
+      return { success: false, xpAwarded: 0, error: 'All required fields must be filled.' };
     }
 
     const registeredUsers = JSON.parse(localStorage.getItem('signa_registered_users') || '[]');
@@ -104,8 +130,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
 
     if (existing) {
-      return { success: false, error: 'A user with this email or username already exists.' };
+      return { success: false, xpAwarded: 0, error: 'A user with this email or username already exists.' };
     }
+
+    // Tiered initial XP:
+    // Email + Password + Profile data only = 10 XP
+    // Email + Password + Profile data + Linked Google account = 20 XP
+    const isGoogleLinked = Boolean(data.linkGoogle);
+    const initialXp = isGoogleLinked ? 20 : 10;
 
     const newUser: User = {
       id: 'usr_' + Date.now(),
@@ -116,6 +148,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: 'user',
       createdAt: new Date().toISOString(),
       status: 'active',
+      xp: initialXp,
+      googleLinked: isGoogleLinked,
+      hudPaymentStatus: 'UNPAID',
     };
 
     registeredUsers.push({ ...newUser, password: data.password });
@@ -123,11 +158,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setUser(newUser);
     localStorage.setItem('signa_user_session', JSON.stringify(newUser));
-    return { success: true };
+    return { success: true, xpAwarded: initialXp };
   };
 
   const loginWithGoogle = async () => {
-    // Verified Google OAuth session profile
+    // Verified Google OAuth session profile (automatically linked with full 20 XP)
     const googleUser: User = {
       id: 'usr_google_' + Date.now().toString(36),
       username: 'google_user',
@@ -137,9 +172,131 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       role: 'user',
       createdAt: new Date().toISOString(),
       status: 'active',
+      xp: 20,
+      googleLinked: true,
+      hudPaymentStatus: 'UNPAID',
     };
     setUser(googleUser);
     localStorage.setItem('signa_user_session', JSON.stringify(googleUser));
+  };
+
+  const linkGoogleAccount = async (): Promise<{ success: boolean; xpAwarded: number; message: string }> => {
+    if (!user) return { success: false, xpAwarded: 0, message: 'No active session.' };
+    if (user.googleLinked) {
+      return { success: true, xpAwarded: 0, message: 'Google account is already linked.' };
+    }
+
+    // Award +10 XP upgrade to reach the full 20 XP
+    const updatedXp = Math.max(20, (user.xp || 10) + 10);
+    const updatedUser: User = {
+      ...user,
+      googleLinked: true,
+      xp: updatedXp,
+    };
+
+    setUser(updatedUser);
+    localStorage.setItem('signa_user_session', JSON.stringify(updatedUser));
+
+    // Update in registered users list
+    const registeredUsers = JSON.parse(localStorage.getItem('signa_registered_users') || '[]');
+    const updatedList = registeredUsers.map((u: any) => (u.id === user.id ? { ...u, googleLinked: true, xp: updatedXp } : u));
+    localStorage.setItem('signa_registered_users', JSON.stringify(updatedList));
+
+    return {
+      success: true,
+      xpAwarded: 10,
+      message: 'Google account linked successfully! +10 XP awarded. 3D Avatar Kinematics Studio is now enabled!',
+    };
+  };
+
+  const submitHudPayment = async (txId: string, screenshotUrl?: string): Promise<{ success: boolean; message: string }> => {
+    if (!user) return { success: false, message: 'Authentication required.' };
+    if (user.isAnonymous) return { success: false, message: 'Guests cannot purchase desktop licenses. Please register an account.' };
+
+    const cleanTx = txId.trim().toUpperCase();
+    if (!cleanTx || cleanTx.length < 8) {
+      return { success: false, message: 'Please provide a valid UTR / Transaction ID (at least 8 characters).' };
+    }
+
+    const txRecord: HudPaymentRecord = {
+      transactionId: cleanTx,
+      screenshotUrl: screenshotUrl || 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=400&q=80',
+      amount: 100,
+      submittedAt: new Date().toISOString(),
+      status: 'PENDING_VERIFICATION',
+    };
+
+    const updatedUser: User = {
+      ...user,
+      hudPaymentStatus: 'PENDING_VERIFICATION',
+      hudTransaction: txRecord,
+    };
+
+    setUser(updatedUser);
+    localStorage.setItem('signa_user_session', JSON.stringify(updatedUser));
+
+    // Store in global pending payments queue for admin moderation
+    const pendingList = JSON.parse(localStorage.getItem('hastivo_hud_payments') || '[]');
+    pendingList.push({
+      userId: user.id,
+      userName: user.fullName || user.username,
+      userEmail: user.email,
+      ...txRecord,
+    });
+    localStorage.setItem('hastivo_hud_payments', JSON.stringify(pendingList));
+
+    return {
+      success: true,
+      message: 'Payment of ₹100 submitted successfully! The administration team will verify within 24 hours to enable your Spatial HUD.',
+    };
+  };
+
+  const verifyHudPaymentAdmin = async (userId: string, approve: boolean, notes?: string): Promise<{ success: boolean }> => {
+    const pendingList = JSON.parse(localStorage.getItem('hastivo_hud_payments') || '[]');
+    const targetIdx = pendingList.findIndex((p: any) => p.userId === userId && p.status === 'PENDING_VERIFICATION');
+
+    if (targetIdx !== -1) {
+      pendingList[targetIdx].status = approve ? 'APPROVED' : 'REJECTED';
+      pendingList[targetIdx].verifiedAt = new Date().toISOString();
+      pendingList[targetIdx].adminNotes = notes || (approve ? 'Verified via Bank Statement' : 'Invalid Transaction Reference');
+      localStorage.setItem('hastivo_hud_payments', JSON.stringify(pendingList));
+    }
+
+    // Update target user session if active
+    if (user && user.id === userId) {
+      const updatedUser: User = {
+        ...user,
+        hudPaymentStatus: approve ? 'APPROVED' : 'UNPAID',
+        hudTransaction: user.hudTransaction
+          ? {
+              ...user.hudTransaction,
+              status: approve ? 'APPROVED' : 'REJECTED',
+              verifiedAt: new Date().toISOString(),
+              adminNotes: notes,
+            }
+          : undefined,
+      };
+      setUser(updatedUser);
+      localStorage.setItem('signa_user_session', JSON.stringify(updatedUser));
+    }
+
+    // Update in registered database
+    const registeredUsers = JSON.parse(localStorage.getItem('signa_registered_users') || '[]');
+    const updatedUsers = registeredUsers.map((u: any) => {
+      if (u.id === userId) {
+        return {
+          ...u,
+          hudPaymentStatus: approve ? 'APPROVED' : 'UNPAID',
+          hudTransaction: u.hudTransaction
+            ? { ...u.hudTransaction, status: approve ? 'APPROVED' : 'REJECTED', verifiedAt: new Date().toISOString(), adminNotes: notes }
+            : undefined,
+        };
+      }
+      return u;
+    });
+    localStorage.setItem('signa_registered_users', JSON.stringify(updatedUsers));
+
+    return { success: true };
   };
 
   const loginAnonymous = async () => {
@@ -153,6 +310,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       createdAt: new Date().toISOString(),
       status: 'active',
       isAnonymous: true,
+      xp: 0,
+      googleLinked: false,
+      hudPaymentStatus: 'UNPAID',
     };
     setUser(anonUser);
     localStorage.setItem('signa_user_session', JSON.stringify(anonUser));
@@ -198,12 +358,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         login,
         register,
         loginWithGoogle,
+        linkGoogleAccount,
         loginAnonymous,
         logout,
         updateProfile,
         verifyAndChangeEmail,
         changePassword,
         deactivateAccount,
+        submitHudPayment,
+        verifyHudPaymentAdmin,
       }}
     >
       {children}

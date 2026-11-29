@@ -14,6 +14,14 @@ import {
   LogOut,
   Smartphone,
   Laptop,
+  Sparkles,
+  UserCheck,
+  QrCode,
+  Upload,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Layers,
 } from 'lucide-react';
 import {
   PerCharacterRise,
@@ -24,7 +32,7 @@ import {
 } from '../components/ui/smoothui';
 
 export const ProfilePage: React.FC = () => {
-  const { user, updateProfile, verifyAndChangeEmail, changePassword, deactivateAccount, logout } = useAuth();
+  const { user, updateProfile, verifyAndChangeEmail, changePassword, deactivateAccount, logout, linkGoogleAccount, submitHudPayment } = useAuth();
   const { theme, language, accent } = useTheme();
 
   // Email change state
@@ -43,8 +51,64 @@ export const ProfilePage: React.FC = () => {
   const [phone, setPhone] = useState(user?.phone || '');
   const [savedSuccess, setSavedSuccess] = useState(false);
 
+  // Google Linking Feedback
+  const [googleLinkMsg, setGoogleLinkMsg] = useState<string | null>(null);
+  const [isLinkingGoogle, setIsLinkingGoogle] = useState(false);
+
+  // ₹100 Spatial HUD Payment State
+  const [hudTxId, setHudTxId] = useState('');
+  const [hudFilePreview, setHudFilePreview] = useState<string | null>(null);
+  const [hudPaymentLoading, setHudPaymentLoading] = useState(false);
+  const [hudPaymentMsg, setHudPaymentMsg] = useState<string | null>(null);
+  const [hudPaymentError, setHudPaymentError] = useState<string | null>(null);
+
   // Deactivate modal
   const [deactivateModalOpen, setDeactivateModalOpen] = useState(false);
+
+  const handleLinkGoogle = async () => {
+    setIsLinkingGoogle(true);
+    setGoogleLinkMsg(null);
+    try {
+      const res = await linkGoogleAccount();
+      setGoogleLinkMsg(res.message);
+    } catch (e: any) {
+      setGoogleLinkMsg(e.message || 'Failed to link Google account.');
+    } finally {
+      setIsLinkingGoogle(false);
+    }
+  };
+
+  const handleHudScreenshotUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setHudFilePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleHudPaymentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHudPaymentError(null);
+    setHudPaymentMsg(null);
+    setHudPaymentLoading(true);
+
+    try {
+      const res = await submitHudPayment(hudTxId, hudFilePreview || undefined);
+      if (res.success) {
+        setHudPaymentMsg(res.message);
+        setHudTxId('');
+      } else {
+        setHudPaymentError(res.message);
+      }
+    } catch (err: any) {
+      setHudPaymentError(err.message || 'Payment submission failed.');
+    } finally {
+      setHudPaymentLoading(false);
+    }
+  };
 
   const handleSaveDetails = (e: React.FormEvent) => {
     e.preventDefault();
@@ -127,6 +191,22 @@ export const ProfilePage: React.FC = () => {
 
           <div className="pt-4 hairline-border-t space-y-2 text-xs font-mono text-left">
             <div className="flex justify-between">
+              <span className="text-[var(--text-tertiary)]">PLATFORM XP:</span>
+              <span className="text-[var(--brand-coral)] font-bold">{user?.xp || 0} XP</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[var(--text-tertiary)]">GOOGLE LINKED:</span>
+              <span className={user?.googleLinked ? 'text-emerald-500 font-bold' : 'text-amber-500 font-bold'}>
+                {user?.googleLinked ? 'VERIFIED (20 XP)' : 'NOT LINKED (10 XP)'}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-[var(--text-tertiary)]">SPATIAL HUD:</span>
+              <span className={user?.hudPaymentStatus === 'APPROVED' ? 'text-emerald-500 font-bold' : user?.hudPaymentStatus === 'PENDING_VERIFICATION' ? 'text-amber-500 font-bold' : 'text-[var(--text-muted,#4B5563)] font-bold'}>
+                {user?.hudPaymentStatus || 'UNPAID'}
+              </span>
+            </div>
+            <div className="flex justify-between">
               <span className="text-[var(--text-tertiary)]">ROLE:</span>
               <span className="text-[var(--brand-blue)] font-bold uppercase">{user?.role || 'USER'}</span>
             </div>
@@ -151,6 +231,245 @@ export const ProfilePage: React.FC = () => {
 
         {/* Right Col: Editable Details, Verified Email Flow & Security (8 cols) */}
         <div className="md:col-span-8 space-y-6">
+
+          {/* ================================================================= */}
+          {/* GOOGLE ACCOUNT LINKING UPGRADE BANNER (10 XP -> 20 XP)           */}
+          {/* ================================================================= */}
+          {!user?.isAnonymous && !user?.googleLinked && (
+            <div className="p-6 bg-gradient-to-r from-[var(--brand-coral,#FF6F61)]/10 via-[var(--brand-yellow,#FFC107)]/10 to-[var(--brand-blue,#6FA3EF)]/10 border-2 border-[var(--brand-coral,#FF6F61)] rounded-xl space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div className="space-y-1.5">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-coral,#FF6F61)] font-bold flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>MILESTONE UPGRADE &bull; +10 CREDIT STRIPES</span>
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                    Link Your Google Account to Reach Full 20 XP
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    You currently have <strong>10 XP</strong> from email registration. Linking your Google account completes your full authentication profile, awards the remaining <strong>+10 XP</strong>, and unlocks the <strong>3D Kinematics Avatar Studio</strong> immediately!
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <span className="font-serif text-3xl font-extrabold text-[var(--brand-coral)] block">+10</span>
+                  <span className="font-mono text-[10px] text-[var(--text-tertiary)] uppercase">XP BONUS</span>
+                </div>
+              </div>
+
+              {googleLinkMsg && (
+                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-700 dark:text-emerald-400 font-semibold rounded-md flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>{googleLinkMsg}</span>
+                </div>
+              )}
+
+              <div className="flex items-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onClick={handleLinkGoogle}
+                  disabled={isLinkingGoogle}
+                  className="px-5 py-2.5 bg-[var(--brand-blue,#6FA3EF)] hover:bg-[var(--brand-blue,#6FA3EF)]/90 text-white font-mono text-xs uppercase tracking-wider font-bold rounded-lg flex items-center gap-2 cursor-pointer shadow-md transition-all disabled:opacity-50"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  <span>{isLinkingGoogle ? 'Linking Google Account...' : 'Link Google Account for +10 XP'}</span>
+                </button>
+                <a
+                  href="/xp-guide"
+                  className="px-4 py-2.5 border border-[var(--border)] hover:border-[var(--brand-coral)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-wider font-semibold rounded-lg text-center transition-colors"
+                >
+                  View XP Roadmap
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* ================================================================= */}
+          {/* SPATIAL TRANSLATION HUD & ₹100 QR CODE PAYMENT SECTION            */}
+          {/* ================================================================= */}
+          {!user?.isAnonymous && (
+            <div className="p-6 bg-[var(--surface)] hairline-border rounded-xl space-y-5">
+              <div className="flex items-start justify-between gap-4 hairline-border-b pb-4">
+                <div className="space-y-1">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-coral)] font-bold flex items-center gap-1.5">
+                    <Laptop className="w-3.5 h-3.5" />
+                    <span>DESKTOP ACCESS &bull; SPATIAL TRANSLATION HUD</span>
+                  </span>
+                  <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
+                    Cross-Platform Floating Sign Translation HUD (Windows)
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Always-on-top detachable companion HUD hovering directly over Google Meet, Zoom, and Microsoft Teams with bilateral voice-to-sign and sign-to-voice transcription.
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <span className="font-serif text-2xl font-bold text-[var(--text-primary)] block">₹100</span>
+                  <span className="font-mono text-[10px] text-[var(--text-tertiary)] uppercase">ONE-TIME FEE</span>
+                </div>
+              </div>
+
+              {/* Status Badge */}
+              <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] font-mono text-xs">
+                <span>LICENSE VERIFICATION STATUS:</span>
+                <span className={`font-bold px-2.5 py-0.5 rounded text-[11px] ${
+                  user?.hudPaymentStatus === 'APPROVED'
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-400'
+                    : user?.hudPaymentStatus === 'PENDING_VERIFICATION'
+                    ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-400'
+                    : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                }`}>
+                  {user?.hudPaymentStatus === 'APPROVED' ? '✓ ACTIVE & VERIFIED' : user?.hudPaymentStatus === 'PENDING_VERIFICATION' ? '⏳ PENDING ADMIN VERIFICATION' : 'UNPAID'}
+                </span>
+              </div>
+
+              {/* Already Approved View */}
+              {user?.hudPaymentStatus === 'APPROVED' && (
+                <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-300 dark:border-emerald-800 rounded-lg space-y-2">
+                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold font-mono text-xs">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Cross-Platform Spatial HUD is Fully Activated!</span>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Your transaction (Ref: <code>{user?.hudTransaction?.transactionId || 'OFFICIAL-TX'}</code>) has been authoritative approved. You can launch the always-on-top floating HUD directly in your desktop workspace.
+                  </p>
+                </div>
+              )}
+
+              {/* Pending Review View */}
+              {user?.hudPaymentStatus === 'PENDING_VERIFICATION' && (
+                <div className="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 rounded-lg space-y-2 font-mono text-xs">
+                  <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold">
+                    <Clock className="w-4 h-4" />
+                    <span>Transaction Proof In Verification Queue</span>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)] font-sans">
+                    Submitted Reference ID: <strong>{user?.hudTransaction?.transactionId}</strong> on {user?.hudTransaction?.submittedAt ? new Date(user.hudTransaction.submittedAt).toLocaleDateString() : 'Today'}. Our administration team verifies payments within 24 hours.
+                  </p>
+                </div>
+              )}
+
+              {/* Payment Submission View (Unpaid) */}
+              {user?.hudPaymentStatus !== 'APPROVED' && user?.hudPaymentStatus !== 'PENDING_VERIFICATION' && (
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
+                  {/* Left Column: Direct QR Code (5 cols) */}
+                  <div className="md:col-span-5 flex flex-col items-center justify-center p-4 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-center space-y-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold">
+                      SCAN VIA ANY UPI APP (₹100)
+                    </span>
+
+                    {/* Compliant SVG / Canvas BharatQR Mock */}
+                    <div className="p-3 bg-white rounded-lg shadow-sm border border-zinc-200">
+                      <svg width="140" height="140" viewBox="0 0 100 100" className="w-36 h-36">
+                        {/* QR Matrix Pattern */}
+                        <rect x="0" y="0" width="100" height="100" fill="white" />
+                        {/* Top-Left Finder */}
+                        <rect x="5" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="9" y="9" width="20" height="20" fill="white" />
+                        <rect x="13" y="13" width="12" height="12" fill="#111827" />
+                        {/* Top-Right Finder */}
+                        <rect x="67" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="71" y="9" width="20" height="20" fill="white" />
+                        <rect x="75" y="13" width="12" height="12" fill="#111827" />
+                        {/* Bottom-Left Finder */}
+                        <rect x="5" y="67" width="28" height="28" fill="#111827" />
+                        <rect x="9" y="71" width="20" height="20" fill="white" />
+                        <rect x="13" y="75" width="12" height="12" fill="#111827" />
+                        {/* Data Modules */}
+                        <rect x="38" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="48" y="14" width="6" height="6" fill="#FF6F61" />
+                        <rect x="40" y="24" width="8" height="8" fill="#111827" />
+                        <rect x="10" y="38" width="8" height="8" fill="#111827" />
+                        <rect x="22" y="44" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="36" y="36" width="28" height="28" fill="#111827" />
+                        <rect x="42" y="42" width="16" height="16" fill="white" />
+                        <rect x="46" y="46" width="8" height="8" fill="#FF6F61" />
+                        <rect x="68" y="38" width="6" height="6" fill="#111827" />
+                        <rect x="78" y="46" width="8" height="8" fill="#111827" />
+                        <rect x="38" y="70" width="8" height="8" fill="#111827" />
+                        <rect x="50" y="78" width="6" height="6" fill="#111827" />
+                        <rect x="68" y="68" width="10" height="10" fill="#111827" />
+                        <rect x="82" y="80" width="10" height="10" fill="#6FA3EF" />
+                      </svg>
+                    </div>
+
+                    <div className="font-mono text-[10px] text-[var(--text-tertiary)] space-y-0.5">
+                      <div>UPI ID: <strong>hastivo@upi</strong></div>
+                      <div>Amount: <strong>₹100 INR</strong></div>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Transaction Proof Submission Form (7 cols) */}
+                  <form onSubmit={handleHudPaymentSubmit} className="md:col-span-7 space-y-4">
+                    <div>
+                      <h4 className="font-serif text-lg font-bold text-[var(--text-primary)]">
+                        Verify Your Transaction
+                      </h4>
+                      <p className="text-xs text-[var(--text-secondary)]">
+                        After scanning and sending ₹100, enter your 12-digit UPI UTR number and attach a screenshot.
+                      </p>
+                    </div>
+
+                    {hudPaymentError && (
+                      <div className="p-2.5 bg-red-50 dark:bg-red-950/30 border border-red-300 dark:border-red-800 text-xs text-red-600 dark:text-red-400 rounded">
+                        {hudPaymentError}
+                      </div>
+                    )}
+
+                    {hudPaymentMsg && (
+                      <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-600 dark:text-emerald-400 font-semibold rounded">
+                        {hudPaymentMsg}
+                      </div>
+                    )}
+
+                    <div className="space-y-1">
+                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                        Transaction UTR / Reference ID
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={hudTxId}
+                        onChange={e => setHudTxId(e.target.value)}
+                        placeholder="e.g. 432109876543 (12 Digits)"
+                        className="w-full bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)] px-3.5 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral)] rounded"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                        Upload Screenshot Proof
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleHudScreenshotUpload}
+                        className="w-full text-xs font-mono text-[var(--text-secondary)] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-mono file:bg-[var(--surface-secondary)] file:text-[var(--text-primary)] hover:file:bg-[var(--border)] cursor-pointer"
+                      />
+                      {hudFilePreview && (
+                        <div className="mt-2 p-2 border border-[var(--border)] bg-white rounded max-w-xs">
+                          <img src={hudFilePreview} alt="Screenshot Preview" className="h-20 object-contain mx-auto" />
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={hudPaymentLoading || !hudTxId.trim()}
+                      className="w-full py-2.5 bg-[var(--brand-coral)] hover:bg-[var(--brand-coral)]/90 text-white font-mono text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all disabled:opacity-40"
+                    >
+                      <Upload className="w-4 h-4" />
+                      <span>{hudPaymentLoading ? 'Submitting Verification...' : 'Submit Transaction for Verification'}</span>
+                    </button>
+
+                    <p className="text-[10px] text-[var(--text-muted,#4B5563)] font-mono text-center">
+                      Admin manual audit turnaround: within 24 business hours.
+                    </p>
+                  </form>
+                </div>
+              )}
+            </div>
+          )}
           {/* Personal Details Form */}
           <div className="p-6 bg-[var(--surface)] hairline-border space-y-4">
             <div className="flex items-center justify-between hairline-border-b pb-3">

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
+import { AuthProvider, useAuth } from './context/AuthContext';
 import { useSmoothScroll } from './animation/useSmoothScroll';
 import { GlobalBackgroundVideo } from './components/GlobalBackgroundVideo';
 import { FloatingThemeToggle } from './components/FloatingThemeToggle';
@@ -22,7 +24,22 @@ import { HCIFloatingNavigator } from './components/HCIFloatingNavigator';
 import { BreakthroughProject } from './data/hastivoData';
 import { GestureType } from './three/SignAvatarScene';
 
-function AppContent() {
+// Platform Pages
+import { LoginPage } from './pages/LoginPage';
+import { RegisterPage } from './pages/RegisterPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { ProfilePage } from './pages/ProfilePage';
+import { OnboardingPage } from './pages/OnboardingPage';
+import { XPTutorialPage } from './pages/XPTutorialPage';
+import { GuestXPGuidePage } from './pages/GuestXPGuidePage';
+import { ModerationPage } from './pages/ModerationPage';
+import { TextToSignPage } from './pages/TextToSignPage';
+import { SignToTextPage } from './pages/SignToTextPage';
+import { RealTimeConversationPage } from './pages/RealTimeConversationPage';
+import { HistoryPage } from './pages/HistoryPage';
+import { SettingsPage } from './pages/SettingsPage';
+
+function LandingPageWrapper() {
   useSmoothScroll();
   const [emailModalOpen, setEmailModalOpen] = useState(false);
   const [contactModalOpen, setContactModalOpen] = useState(false);
@@ -30,13 +47,6 @@ function AppContent() {
   const [discoveryModalOpen, setDiscoveryModalOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<BreakthroughProject | null>(null);
-
-  const handleTriggerAvatarDemo = () => {
-    const el = document.querySelector('#simulator');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   const handleSelectGestureFromPalette = (gesture: GestureType) => {
     const el = document.querySelector('#simulator');
@@ -47,53 +57,27 @@ function AppContent() {
 
   return (
     <div className="relative min-h-screen bg-[var(--background)] text-[var(--text-primary)] transition-colors">
-      {/* Ambient Atmospheric Cloudinary Background Video Layer */}
       <GlobalBackgroundVideo />
-
-      {/* Human Control Interface (HCI) Floating Navigator - Voice, Bottom-Left Sign Camera & Tutorial */}
       <HCIFloatingNavigator />
-
-      {/* Floating Theme Toggle (Light/Dark mode) */}
       <FloatingThemeToggle />
 
-      {/* Main Content Area */}
       <div className="site-wrapper flex flex-col min-h-screen relative z-10">
-
-        {/* 8-Section Showcase Structure with Scroll-Triggered Framer Motion Animations */}
         <main className="flex-1">
-          {/* Section 1: Hero Section with Coral Circular Disc & Telemetry Ticker */}
           <HeroSection onOpenDiscoveryCall={() => setDiscoveryModalOpen(true)} />
-
-          {/* Section 2: Architecture & Multi-Service Engine (WHAT WE DO.) */}
           <ServicesSection />
-
-          {/* Section 3: Interactive 3D WebGL Avatar Kinematics Simulator */}
           <LiveAvatarSimulatorSection />
-
-          {/* Section 4: 60 FPS Sensorless Vision Landmark Telemetry */}
           <VisionTelemetrySection />
-
-          {/* Section 5: Foundational Research Breakthroughs (Horizontal Scrolling for Section 4) */}
           <ProjectsSection
             onSelectProject={(project) => setSelectedProject(project)}
             onOpenAllProjects={() => setProjectsModalOpen(true)}
           />
-
-          {/* Section 6: Universal 7-Language Localization Matrix (with RTL) */}
           <LanguageGridSection />
-
-          {/* Section 7: Resources Collected from Authorities (Logo matrix matching PACT.MEDIA UI design) */}
           <BrandsSection />
-
-          {/* Section 8: Waitlist Section (Matching uploaded reference image image_b853596c.png) */}
           <WaitlistSection />
         </main>
-
-        {/* Editorial Footer with Rotating Reverse Stamp & Lab Hubs */}
         <Footer onOpenEmailModal={() => setEmailModalOpen(true)} />
       </div>
 
-      {/* Global Interactive Modals */}
       <CommandPalette
         isOpen={commandPaletteOpen}
         onClose={() => setCommandPaletteOpen(false)}
@@ -135,8 +119,39 @@ function AppContent() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <AppContent />
-    </ThemeProvider>
+    <BrowserRouter>
+      <ThemeProvider>
+        <AuthProvider>
+          <Routes>
+            {/* Main Showcase Landing */}
+            <Route path="/" element={<LandingPageWrapper />} />
+
+            {/* Authentication & Onboarding */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+
+            {/* XP Tutorials & User Guidance */}
+            <Route path="/xp-guide" element={<XPTutorialPage />} />
+            <Route path="/guest-xp-guide" element={<GuestXPGuidePage />} />
+
+            {/* Core Translation Workspaces */}
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/text-to-sign" element={<TextToSignPage />} />
+            <Route path="/sign-to-text" element={<SignToTextPage />} />
+            <Route path="/conversation" element={<RealTimeConversationPage />} />
+            <Route path="/history" element={<HistoryPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+
+            {/* Admin & Moderation Queue */}
+            <Route path="/admin/moderation" element={<ModerationPage />} />
+
+            {/* Fallback to Home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AuthProvider>
+      </ThemeProvider>
+    </BrowserRouter>
   );
 }
