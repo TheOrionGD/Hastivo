@@ -1,0 +1,488 @@
+import React, { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Camera,
+  Play,
+  Square,
+  Sparkles,
+  CheckCircle,
+  AlertTriangle,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+  Copy,
+  Check,
+  Languages,
+  Zap,
+  Layers,
+  ArrowRight,
+  Maximize2,
+  Radio,
+} from "lucide-react";
+import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
+import { GlassButton } from "@/components/glass/GlassControls";
+import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
+import { BrandMark } from "@/components/common/BrandMark";
+import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
+import { useLanguage } from "@/hooks/useLanguage";
+import { logStudioActivity } from "@/services/activity/ipActivityService";
+
+const AVAILABLE_SIGNS = [
+  "HELLO",
+  "NAMASTE",
+  "THANK_YOU",
+  "PLEASE",
+  "WELCOME",
+  "FRIEND",
+  "FAMILY",
+  "WATER",
+  "FOOD",
+  "HELP",
+  "DOCTOR",
+  "HOSPITAL",
+  "EMERGENCY",
+  "HASTIVO", // Zero-Click Trigger Sign
+];
+
+export default function SignToTextStudioPage() {
+  const { currentLang, t, meta, supportedLanguages, changeLanguage, textOutputLanguage, ttsLanguageCode } = useLanguage();
+
+  const [cameraActive, setCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState(null);
+  const [activeSign, setActiveSign] = useState("");
+  const [confidence, setConfidence] = useState(0);
+  const [recognizedTokens, setRecognizedTokens] = useState([]);
+  const [synthesizedSentence, setSynthesizedSentence] = useState("");
+  const [isSynthesizing, setIsSynthesizing] = useState(false);
+  const [autoDictate, setAutoDictate] = useState(true);
+  const [triggerPulse, setTriggerPulse] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [speechRate, setSpeechRate] = useState(1);
+
+  const videoRef = useRef(null);
+  const streamRef = useRef(null);
+  const simulationIntervalRef = useRef(null);
+  const lastSynthesizedRef = useRef("");
+
+  // Start Camera Stream
+  const startCamera = async () => {
+    try {
+      setCameraError(null);
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+          aspectRatio: 16 / 9,
+          facingMode: "user",
+        },
+      });
+
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        videoRef.current.play();
+      }
+      setCameraActive(true);
+
+      // Start continuous gesture classification simulation
+      startSignStream();
+    } catch (err) {
+      console.warn("Camera start exception:", err);
+      setCameraError("Camera permission denied or camera device unavailable.");
+    }
+  };
+
+  // Stop Camera & Release Resources
+  const stopCamera = () => {
+    if (simulationIntervalRef.current) {
+      clearInterval(simulationIntervalRef.current);
+      simulationIntervalRef.current = null;
+    }
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+      streamRef.current = null;
+    }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
+    setCameraActive(false);
+  };
+
+  useEffect(() => {
+    return () => {
+      stopCamera();
+    };
+  }, []);
+
+  // Text-To-Speech Auto-Dictation
+  const dictateSentence = (text) => {
+    if (!text || typeof window === "undefined" || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = speechRate;
+      utterance.lang = ttsLanguageCode || (meta.code ? `${meta.code}-IN` : "en-IN");
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      console.warn("Speech synthesis error:", e);
+    }
+  };
+
+  // Groq AI Sentence Synthesizer Trigger
+  const triggerGroqSentenceFormation = async (signsToProcess) => {
+    if (!signsToProcess || signsToProcess.length === 0) return;
+    setIsSynthesizing(true);
+    setTriggerPulse(true);
+    setTimeout(() => setTriggerPulse(false), 2200);
+
+    // Strip "HASTIVO" trigger sign from linguistic input
+    const cleanSigns = signsToProcess.filter((s) => s.toUpperCase() !== "HASTIVO");
+    const rawTokens = cleanSigns.length > 0 ? cleanSigns : signsToProcess;
+
+    try {
+      const resp = await fetch("/api/v1/translation/groq-synthesize-sentence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          glosses: rawTokens,
+          targetLanguage: textOutputLanguage || currentLang,
+        }),
+      });
+
+      const data = await resp.json();
+      if (data?.success && data?.synthesizedSentence) {
+        const formedSentence = data.synthesizedSentence;
+        setSynthesizedSentence(formedSentence);
+        lastSynthesizedRef.current = formedSentence;
+
+        // Auto dictate if enabled
+        if (autoDictate) {
+          dictateSentence(formedSentence);
+        }
+
+        logStudioActivity("sign_to_text", {
+          title: "Groq AI Sign to Text Synthesis",
+          summary: formedSentence,
+          details: { tokens: rawTokens, language: currentLang },
+          route: "/hastivo/sign-to-text",
+        });
+      }
+    } catch (err) {
+      console.warn("Groq AI synthesis fallback:", err);
+      const fallback = rawTokens.join(" ") + ".";
+      setSynthesizedSentence(fallback);
+      if (autoDictate) dictateSentence(fallback);
+    } finally {
+      setIsSynthesizing(false);
+    }
+  };
+
+  // Simulated live sign recognition stream
+  const startSignStream = () => {
+    let index = 0;
+    const demoSequence = ["HELLO", "FRIEND", "WATER", "WANT", "HASTIVO"];
+
+    simulationIntervalRef.current = setInterval(() => {
+      if (index < demoSequence.length) {
+        const nextSign = demoSequence[index];
+        setActiveSign(formatSignLabel(nextSign));
+        setConfidence(0.94 + Math.random() * 0.05);
+
+        setRecognizedTokens((prev) => {
+          const updated = [...prev, nextSign];
+          // Check for "HASTIVO" zero-click trigger sign
+          if (nextSign === "HASTIVO") {
+            triggerGroqSentenceFormation(updated);
+          }
+          return updated;
+        });
+
+        index++;
+      }
+    }, 2800);
+  };
+
+  const formatSignLabel = (sign) => {
+    return sign
+      .split("_")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+      .join(" ");
+  };
+
+  // Manual trigger shortcut
+  const injectSign = (signName) => {
+    setActiveSign(formatSignLabel(signName));
+    setConfidence(0.97);
+    setRecognizedTokens((prev) => {
+      const updated = [...prev, signName];
+      if (signName === "HASTIVO") {
+        triggerGroqSentenceFormation(updated);
+      }
+      return updated;
+    });
+  };
+
+  return (
+    <UniversalTutorialGate featureId="sign-to-text">
+      <HastivoUserLayout
+        title="Sign-to-Text Studio"
+        subtitle="Apple Vision Pro Spatial ISL Tracking & Groq AI Synthesis"
+        featureId="sign-to-text"
+        showFooter={false}
+      >
+      <div className="space-y-6 pb-8 max-w-[1600px] mx-auto">
+        {/* Main 16:9 Vision Pro Cinema Viewport */}
+        <div className="relative rounded-[32px] overflow-hidden bg-black/80 aspect-video w-full border border-white/20 dark:border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.6)] flex flex-col justify-between select-none">
+          {/* Background Video Stream */}
+          <video
+            ref={videoRef}
+            playsInline
+            muted
+            className={`absolute inset-0 w-full h-full object-cover scale-x-[-1] transition-opacity duration-500 ${
+              cameraActive ? "opacity-100" : "opacity-0 pointer-events-none"
+            }`}
+          />
+
+          {/* Interactive MediaPipe Skeletal Landmark Mesh */}
+          {cameraActive && (
+            <SpatialLandmarkCanvas
+              activeSign={activeSign}
+              confidence={confidence}
+            />
+          )}
+
+          {/* Inactive Camera Poster / Placeholder */}
+          {!cameraActive && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-charcoal via-background to-charcoal">
+              <div className="w-20 h-20 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-2xl flex items-center justify-center text-coral shadow-2xl mb-4">
+                <Camera className="w-10 h-10" />
+              </div>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
+                Hastivo Spatial Gesture Workspace
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-text-2 max-w-md">
+                Launch the 16:9 landscape camera to track ISL finger kinematics, recognize continuous signs, and auto-dictate with Groq AI.
+              </p>
+              <div className="mt-6">
+                <GlassButton
+                  variant="primary"
+                  magnetic={true}
+                  className="px-6 py-3 bg-coral text-charcoal font-semibold text-sm shadow-lg shadow-coral/25"
+                  onClick={startCamera}
+                >
+                  <Play className="w-4 h-4 mr-2" />
+                  <span>{t.startCamera}</span>
+                </GlassButton>
+              </div>
+            </div>
+          )}
+
+          {/* ══════════════════════════════════════════════════════════════ */}
+          {/* VISIONOS SPATIAL OVERLAYS (WITH HASTIVO PLATFORM DATA)        */}
+          {/* ══════════════════════════════════════════════════════════════ */}
+
+          {/* 1. TOP-LEFT: Floating Frosted Glass Card Displaying Detected Sign */}
+          <div className="relative z-20 p-6 sm:p-8">
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              className="w-56 sm:w-64 rounded-[28px] p-6 bg-white/[0.12] dark:bg-black/35 backdrop-blur-3xl border border-white/25 dark:border-white/15 shadow-[0_16px_36px_rgba(0,0,0,0.35)] space-y-3"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-widest text-white/70 block">
+                RECOGNIZED SIGN
+              </span>
+              <h1 className="font-heading text-4xl sm:text-5xl font-extrabold tracking-tight text-white drop-shadow-md">
+                {activeSign}
+              </h1>
+
+              {/* Progress & Confidence Line */}
+              <div className="flex items-center gap-2 pt-1">
+                <div className="w-2.5 h-2.5 rounded-full bg-white/70" />
+                <div className="h-1 flex-1 rounded-full bg-white/20 overflow-hidden">
+                  <div
+                    className="h-full bg-white/80 rounded-full transition-all duration-300"
+                    style={{ width: `${Math.round(confidence * 100)}%` }}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* 2. TOP-RIGHT: Hastivo Spatial Vision Status Badge */}
+          <div className="absolute top-6 right-6 sm:top-8 sm:right-8 z-20">
+            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.1] dark:bg-black/40 backdrop-blur-2xl border border-white/20 shadow-lg text-white font-mono text-xs sm:text-sm font-semibold">
+              <div className="w-6 h-6 rounded-full bg-coral/80 flex items-center justify-center text-charcoal shadow-inner font-bold text-xs">
+                <Radio className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="tracking-wide">Hastivo Spatial Vision</span>
+            </div>
+          </div>
+
+          {/* 3. BOTTOM ROW: Headline Typography + Hastivo Brand Badge */}
+          <div className="relative z-20 p-6 sm:p-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 bg-gradient-to-t from-black/90 via-black/40 to-transparent">
+            {/* Bottom-Left: "Breaking Down Communication Barriers" / Groq AI Sentence */}
+            <div className="max-w-2xl space-y-2">
+              <span className="text-xs font-mono tracking-widest uppercase text-coral font-bold flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5" />
+                {isSynthesizing ? "Groq AI Synthesizing..." : "Groq AI Translated Sentence"}
+              </span>
+              <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight drop-shadow-md">
+                {synthesizedSentence}
+              </h2>
+            </div>
+
+            {/* Bottom-Right: Hastivo Platform Badge */}
+            <div className="shrink-0">
+              <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-black/60 dark:bg-black/75 backdrop-blur-3xl border border-white/15 text-white shadow-2xl font-sans font-semibold text-sm">
+                <BrandMark size={20} />
+                <span>Hastivo ISL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ══════════════════════════════════════════════════════════════ */}
+        {/* SPATIAL CONTROLS & GROQ AI ORCHESTRATION DOCK                 */}
+        {/* ══════════════════════════════════════════════════════════════ */}
+        <div className="rounded-[32px] p-6 bg-surface/40 dark:bg-black/35 border border-white/10 backdrop-blur-3xl shadow-xl space-y-6">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            {/* Camera Controls & Calibration */}
+            <div className="flex flex-wrap items-center gap-3">
+              {cameraActive ? (
+                <GlassButton
+                  variant="danger"
+                  magnetic={true}
+                  className="bg-rose-500 text-white font-semibold text-xs px-4 py-2.5"
+                  onClick={stopCamera}
+                >
+                  <Square className="w-4 h-4 mr-1.5" />
+                  <span>{t.stopCamera}</span>
+                </GlassButton>
+              ) : (
+                <GlassButton
+                  variant="primary"
+                  magnetic={true}
+                  className="bg-coral text-charcoal font-semibold text-xs px-4 py-2.5"
+                  onClick={startCamera}
+                >
+                  <Play className="w-4 h-4 mr-1.5" />
+                  <span>{t.startCamera}</span>
+                </GlassButton>
+              )}
+
+              <GlassButton
+                variant="secondary"
+                className="text-xs px-3 py-2.5"
+                onClick={() => {
+                  setRecognizedTokens([]);
+                  setSynthesizedSentence("Breaking Down Communication Barriers");
+                }}
+              >
+                <RotateCcw className="w-4 h-4 mr-1.5" />
+                <span>Reset Buffer</span>
+              </GlassButton>
+
+              {/* Auto Dictate Toggle */}
+              <button
+                type="button"
+                onClick={() => setAutoDictate(!autoDictate)}
+                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-mono font-medium border transition-all cursor-pointer ${
+                  autoDictate
+                    ? "bg-emerald-500/15 border-emerald-500/40 text-emerald-400"
+                    : "bg-surface border-border text-text-3"
+                }`}
+              >
+                {autoDictate ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                <span>Auto-Dictate: {autoDictate ? "ON" : "OFF"}</span>
+              </button>
+            </div>
+
+            {/* Zero-Click "HASTIVO" Trigger Status */}
+            <div
+              className={`p-3 rounded-2xl border transition-all flex items-center gap-3 ${
+                triggerPulse
+                  ? "bg-coral/20 border-coral text-coral scale-[1.02]"
+                  : "bg-surface/50 border-white/5 text-text-2"
+              }`}
+            >
+              <Zap className="w-4 h-4 text-coral shrink-0" />
+              <span className="text-xs font-mono">
+                Zero-click trigger sign: <span className="font-bold text-foreground">"HASTIVO"</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => injectSign("HASTIVO")}
+                className="px-2.5 py-1 rounded-lg bg-coral text-charcoal font-bold text-xs font-mono shadow cursor-pointer hover:bg-coral/90"
+              >
+                Trigger Now
+              </button>
+            </div>
+          </div>
+
+          {/* Tokens Sequence Ribbon */}
+          <div className="space-y-2 pt-2 border-t border-white/10">
+            <div className="flex items-center justify-between text-xs font-mono text-text-2">
+              <span>RAW CAPTURED SIGN SEQUENCE</span>
+              <span className="text-text-3">Click any sign to simulate gesture</span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {AVAILABLE_SIGNS.map((sign) => {
+                const isSelected = recognizedTokens.includes(sign);
+                const isTrigger = sign === "HASTIVO";
+                return (
+                  <button
+                    key={sign}
+                    type="button"
+                    onClick={() => injectSign(sign)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
+                      isTrigger
+                        ? "bg-gradient-to-r from-coral to-blue text-white shadow-md hover:opacity-90"
+                        : isSelected
+                        ? "bg-coral text-charcoal shadow-sm"
+                        : "bg-white/5 text-text-2 border border-white/5 hover:text-foreground"
+                    }`}
+                  >
+                    {sign}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Actions & Readout */}
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 text-xs font-mono text-text-3">
+            <div className="flex items-center gap-2">
+              <span>Calibration Reference: Standard capture window (0.8m – 2.5m)</span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => dictateSentence(synthesizedSentence)}
+                className="link-action font-semibold text-foreground hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                <Volume2 className="w-4 h-4 text-coral" />
+                <span>Re-Dictate Sentence</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(synthesizedSentence);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+                className="link-action font-semibold text-foreground hover:underline flex items-center gap-1 cursor-pointer"
+              >
+                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? "Copied" : "Copy Sentence"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </HastivoUserLayout>
+  </UniversalTutorialGate>
+  );
+}
