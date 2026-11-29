@@ -1,0 +1,88 @@
+# ==============================================================================
+# HASTIVO FULL-STACK MONOREPO GITATTRIBUTES
+# Manages Line Endings (CRLF/LF), Text Normalization, Binary Formats & 3D Assets
+# ==============================================================================
+
+# Auto detect text files and perform LF normalization across git
+* text=auto
+
+# ------------------------------------------------------------------------------
+# Source Code (Enforce LF for Linux/Docker/Cloudflare Workers consistency)
+# ------------------------------------------------------------------------------
+*.js text eol=lf
+*.jsx text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.json text eol=lf
+*.css text eol=lf
+*.scss text eol=lf
+*.html text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.graphql text eol=lf
+*.toml text eol=lf
+
+# ------------------------------------------------------------------------------
+# Shell Scripts & Windows Batch Scripts
+# ------------------------------------------------------------------------------
+*.sh text eol=lf
+*.bash text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# ------------------------------------------------------------------------------
+# 3D Avatar Humanoid Models & Kinematic Rig Assets (Mixamo X-Bot/Y-Bot)
+# ------------------------------------------------------------------------------
+*.fbx binary
+*.gltf text eol=lf
+*.glb binary
+*.obj text eol=lf
+*.mtl text eol=lf
+*.dae text eol=lf
+*.blend binary
+
+# ------------------------------------------------------------------------------
+# Graphic, Video & Font Media Assets
+# ------------------------------------------------------------------------------
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.svg text eol=lf
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.mp3 binary
+*.wav binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.otf binary
+
+# ------------------------------------------------------------------------------
+# Structured Data & Spreadsheets (Agile Tracker & Lexicon)
+# ------------------------------------------------------------------------------
+*.xlsx binary
+*.xls binary
+*.csv text eol=lf
+*.tsv text eol=lf
+
+# ------------------------------------------------------------------------------
+# Machine Learning Weights & Pre-trained Vision Models
+# ------------------------------------------------------------------------------
+*.onnx binary
+*.tflite binary
+*.task binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.safetensors binary
+*.npy binary
+*.npz binary
