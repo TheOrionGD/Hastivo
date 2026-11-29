@@ -46,9 +46,9 @@ interface AuditLogEntry {
 }
 
 export const ModerationPage: React.FC = () => {
-  const { user, verifyHudPaymentAdmin } = useAuth();
+  const { user, verifyHudPaymentAdmin, verifyCommunicationPaymentAdmin } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'CONTENT_MODERATION' | 'HUD_PAYMENTS'>('CONTENT_MODERATION');
+  const [activeTab, setActiveTab] = useState<'CONTENT_MODERATION' | 'HUD_PAYMENTS' | 'COMMUNICATION_PAYMENTS'>('CONTENT_MODERATION');
 
   const [flaggedItems, setFlaggedItems] = useState<FlaggedItem[]>([]);
   const [auditLog, setAuditLog] = useState<AuditLogEntry[]>([]);
@@ -57,6 +57,15 @@ export const ModerationPage: React.FC = () => {
   const [hudPayments, setHudPayments] = useState<any[]>(() => {
     try {
       return JSON.parse(localStorage.getItem('hastivo_hud_payments') || '[]');
+    } catch {
+      return [];
+    }
+  });
+
+  // Communication Payments Review Queue
+  const [communicationPayments, setCommunicationPayments] = useState<any[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('hastivo_communication_payments') || '[]');
     } catch {
       return [];
     }
@@ -75,6 +84,17 @@ export const ModerationPage: React.FC = () => {
       approve
         ? `Payment approved successfully! User (${userId}) now has Spatial HUD activated.`
         : `Payment rejected for user (${userId}).`
+    );
+  };
+
+  const handleVerifyCommPayment = async (userId: string, approve: boolean) => {
+    await verifyCommunicationPaymentAdmin(userId, approve);
+    const updated = JSON.parse(localStorage.getItem('hastivo_communication_payments') || '[]');
+    setCommunicationPayments(updated);
+    setActionSuccessMsg(
+      approve
+        ? `₹200 Payment approved successfully! User (${userId}) now has Real-Time Communication unlocked.`
+        : `₹200 Payment rejected for user (${userId}).`
     );
   };
 
@@ -194,6 +214,19 @@ export const ModerationPage: React.FC = () => {
             {hudPayments.filter((p: any) => p.status === 'PENDING_VERIFICATION').length}
           </span>
         </button>
+        <button
+          onClick={() => setActiveTab('COMMUNICATION_PAYMENTS')}
+          className={`px-4 py-2 uppercase font-bold cursor-pointer transition-colors flex items-center gap-2 ${
+            activeTab === 'COMMUNICATION_PAYMENTS'
+              ? 'bg-[var(--brand-blue,#6FA3EF)] text-white border border-[var(--brand-blue,#6FA3EF)]'
+              : 'border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          <span>₹200 2-Way Comm Payments</span>
+          <span className="px-1.5 py-0.2 bg-white/20 text-white rounded text-[10px]">
+            {communicationPayments.filter((p: any) => p.status === 'PENDING_VERIFICATION').length}
+          </span>
+        </button>
       </div>
 
       {activeTab === 'HUD_PAYMENTS' ? (
@@ -255,6 +288,76 @@ export const ModerationPage: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleVerifyPayment(payment.userId, false)}
+                        className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-mono text-xs uppercase font-bold rounded shadow-xs cursor-pointer"
+                      >
+                        Reject
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
+        </div>
+      ) : activeTab === 'COMMUNICATION_PAYMENTS' ? (
+        <div className="space-y-6">
+          <div className="p-4 bg-[var(--surface)] hairline-border space-y-2">
+            <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">
+              Real-Time Two-Way Communication Verification Queue (₹200)
+            </h3>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Verify transactions submitted by users for permanent bidirectional sign-to-voice and voice-to-sign access.
+            </p>
+          </div>
+
+          <div className="divide-y divide-[var(--border)] bg-[var(--surface)] hairline-border">
+            {communicationPayments.length === 0 ? (
+              <div className="p-12 text-center text-xs font-mono text-[var(--text-tertiary)]">
+                NO ₹200 PAYMENT SUBMISSIONS RECORDED YET
+              </div>
+            ) : (
+              communicationPayments.map((payment: any, index: number) => (
+                <div key={index} className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                  <div className="space-y-1.5 font-mono text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm text-[var(--text-primary)]">{payment.userName}</span>
+                      <span className="text-[var(--text-tertiary)]">({payment.userEmail})</span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                        payment.status === 'APPROVED'
+                          ? 'bg-emerald-100 text-emerald-700'
+                          : payment.status === 'REJECTED'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-700'
+                      }`}>
+                        {payment.status}
+                      </span>
+                    </div>
+
+                    <div className="text-[var(--text-secondary)] text-[11px] space-y-0.5 font-sans">
+                      <div>UTR / Transaction ID: <strong className="font-mono text-cyan-600">{payment.transactionId}</strong></div>
+                      <div>Amount: <strong>₹{payment.amount} INR</strong> &bull; Submitted: {new Date(payment.submittedAt).toLocaleString()}</div>
+                    </div>
+                  </div>
+
+                  {payment.screenshotUrl && (
+                    <div className="shrink-0">
+                      <a href={payment.screenshotUrl} target="_blank" rel="noreferrer" className="block p-1 border border-[var(--border)] bg-white rounded max-w-[120px]">
+                        <img src={payment.screenshotUrl} alt="Transaction Screenshot" className="h-16 w-full object-contain" />
+                        <span className="block text-[9px] font-mono text-center text-zinc-600 mt-1">VIEW PROOF</span>
+                      </a>
+                    </div>
+                  )}
+
+                  {payment.status === 'PENDING_VERIFICATION' && (
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        onClick={() => handleVerifyCommPayment(payment.userId, true)}
+                        className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs uppercase font-bold rounded shadow-xs cursor-pointer"
+                      >
+                        Approve & Unlock 2-Way Comm
+                      </button>
+                      <button
+                        onClick={() => handleVerifyCommPayment(payment.userId, false)}
                         className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-mono text-xs uppercase font-bold rounded shadow-xs cursor-pointer"
                       >
                         Reject

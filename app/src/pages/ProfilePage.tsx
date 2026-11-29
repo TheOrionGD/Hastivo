@@ -32,7 +32,17 @@ import {
 } from '../components/ui/smoothui';
 
 export const ProfilePage: React.FC = () => {
-  const { user, updateProfile, verifyAndChangeEmail, changePassword, deactivateAccount, logout, linkGoogleAccount, submitHudPayment } = useAuth();
+  const {
+    user,
+    updateProfile,
+    verifyAndChangeEmail,
+    changePassword,
+    deactivateAccount,
+    logout,
+    linkGoogleAccount,
+    submitHudPayment,
+    submitCommunicationPayment,
+  } = useAuth();
   const { theme, language, accent } = useTheme();
 
   // Email change state
@@ -61,6 +71,13 @@ export const ProfilePage: React.FC = () => {
   const [hudPaymentLoading, setHudPaymentLoading] = useState(false);
   const [hudPaymentMsg, setHudPaymentMsg] = useState<string | null>(null);
   const [hudPaymentError, setHudPaymentError] = useState<string | null>(null);
+
+  // ₹200 Realtime 2-Way Communication Payment State
+  const [commTxId, setCommTxId] = useState('');
+  const [commFilePreview, setCommFilePreview] = useState<string | null>(null);
+  const [commPaymentLoading, setCommPaymentLoading] = useState(false);
+  const [commPaymentMsg, setCommPaymentMsg] = useState<string | null>(null);
+  const [commPaymentError, setCommPaymentError] = useState<string | null>(null);
 
   // Deactivate modal
   const [deactivateModalOpen, setDeactivateModalOpen] = useState(false);
@@ -107,6 +124,38 @@ export const ProfilePage: React.FC = () => {
       setHudPaymentError(err.message || 'Payment submission failed.');
     } finally {
       setHudPaymentLoading(false);
+    }
+  };
+
+  const handleCommScreenshotUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        setCommFilePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleCommPaymentSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCommPaymentError(null);
+    setCommPaymentMsg(null);
+    setCommPaymentLoading(true);
+
+    try {
+      const res = await submitCommunicationPayment(commTxId, commFilePreview || undefined);
+      if (res.success) {
+        setCommPaymentMsg(res.message);
+        setCommTxId('');
+      } else {
+        setCommPaymentError(res.message);
+      }
+    } catch (err: any) {
+      setCommPaymentError(err.message || 'Payment submission failed.');
+    } finally {
+      setCommPaymentLoading(false);
     }
   };
 
@@ -460,6 +509,188 @@ export const ProfilePage: React.FC = () => {
                     >
                       <Upload className="w-4 h-4" />
                       <span>{hudPaymentLoading ? 'Submitting Verification...' : 'Submit Transaction for Verification'}</span>
+                    </button>
+
+                    <p className="text-[10px] text-[var(--text-muted,#4B5563)] font-mono text-center">
+                      Admin manual audit turnaround: within 24 business hours.
+                    </p>
+                  </form>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* ======================================================== */}
+          {/* ₹200 REALTIME TWO-WAY COMMUNICATION PAYMENT CONTAINER    */}
+          {/* ======================================================== */}
+          {user?.role !== 'guest' && !user?.isAnonymous && (
+            <div className="p-6 bg-[var(--surface)] hairline-border space-y-5 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[var(--brand-blue)]/5 rounded-full blur-2xl pointer-events-none" />
+
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 hairline-border-b pb-4">
+                <div className="space-y-1">
+                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded text-[11px] font-mono uppercase tracking-wider bg-[var(--brand-blue)]/10 text-[var(--brand-blue)] font-bold">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>PREMIUM ACCESS TIER</span>
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                    Real-Time Two-Way Communication Studio Access
+                  </h3>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    Full bidirectional conversational studio enabling seamless real-time deaf-to-hearing and hearing-to-deaf voice and sign translation without delay.
+                  </p>
+                </div>
+
+                <div className="text-right shrink-0">
+                  <span className="font-serif text-2xl font-bold text-[var(--text-primary)] block">₹200</span>
+                  <span className="font-mono text-[10px] text-[var(--text-tertiary)] uppercase">LIFETIME ACCESS</span>
+                </div>
+              </div>
+
+              {/* Status Badge */}
+              <div className="flex items-center justify-between p-3 rounded-lg bg-[var(--surface-secondary)] border border-[var(--border)] font-mono text-xs">
+                <span>COMMUNICATION ACCESS STATUS:</span>
+                <span className={`font-bold px-2.5 py-0.5 rounded text-[11px] ${
+                  user?.communicationPaymentStatus === 'APPROVED'
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-400'
+                    : user?.communicationPaymentStatus === 'PENDING_VERIFICATION'
+                    ? 'bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-400'
+                    : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'
+                }`}>
+                  {user?.communicationPaymentStatus === 'APPROVED' ? '✓ ACTIVE & UNLOCKED' : user?.communicationPaymentStatus === 'PENDING_VERIFICATION' ? '⏳ PENDING ADMIN VERIFICATION' : 'UNPAID'}
+                </span>
+              </div>
+
+              {/* Already Approved View */}
+              {user?.communicationPaymentStatus === 'APPROVED' && (
+                <div className="p-4 bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-300 dark:border-emerald-800 rounded-lg space-y-2">
+                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold font-mono text-xs">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Real-Time Two-Way Communication is Fully Unlocked!</span>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    Your payment of ₹200 (Ref: <code>{user?.communicationTransaction?.transactionId || 'OFFICIAL-TX'}</code>) has been approved. You now enjoy unrestricted live back-and-forth speech & sign dialogue.
+                  </p>
+                </div>
+              )}
+
+              {/* Pending Review View */}
+              {user?.communicationPaymentStatus === 'PENDING_VERIFICATION' && (
+                <div className="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 rounded-lg space-y-2 font-mono text-xs">
+                  <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400 font-bold">
+                    <Clock className="w-4 h-4" />
+                    <span>Transaction Proof In Verification Queue</span>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)] font-sans">
+                    Submitted Reference ID: <strong>{user?.communicationTransaction?.transactionId}</strong> on {user?.communicationTransaction?.submittedAt ? new Date(user.communicationTransaction.submittedAt).toLocaleDateString() : 'Today'}. Our administration team verifies payments within 24 hours.
+                  </p>
+                </div>
+              )}
+
+              {/* Payment Submission View (Unpaid) */}
+              {user?.communicationPaymentStatus !== 'APPROVED' && user?.communicationPaymentStatus !== 'PENDING_VERIFICATION' && (
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
+                  {/* Left Column: Direct QR Code (5 cols) */}
+                  <div className="md:col-span-5 flex flex-col items-center justify-center p-4 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-center space-y-3">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold">
+                      SCAN VIA ANY UPI APP (₹200)
+                    </span>
+
+                    {/* Compliant SVG BharatQR Graphic */}
+                    <div className="p-3 bg-white rounded-lg shadow-sm border border-zinc-200">
+                      <svg width="140" height="140" viewBox="0 0 100 100" className="w-36 h-36">
+                        <rect x="0" y="0" width="100" height="100" fill="white" />
+                        <rect x="5" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="9" y="9" width="20" height="20" fill="white" />
+                        <rect x="13" y="13" width="12" height="12" fill="#111827" />
+                        <rect x="67" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="71" y="9" width="20" height="20" fill="white" />
+                        <rect x="75" y="13" width="12" height="12" fill="#111827" />
+                        <rect x="5" y="67" width="28" height="28" fill="#111827" />
+                        <rect x="9" y="71" width="20" height="20" fill="white" />
+                        <rect x="13" y="75" width="12" height="12" fill="#111827" />
+                        <rect x="38" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="48" y="14" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="58" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="38" y="22" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="48" y="28" width="6" height="6" fill="#111827" />
+                        <rect x="8" y="38" width="6" height="6" fill="#111827" />
+                        <rect x="18" y="44" width="6" height="6" fill="#111827" />
+                        <rect x="28" y="38" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="38" y="38" width="24" height="24" fill="#6FA3EF" rx="4" />
+                        <rect x="44" y="44" width="12" height="12" fill="white" />
+                        <rect x="68" y="38" width="6" height="6" fill="#111827" />
+                        <rect x="78" y="44" width="6" height="6" fill="#111827" />
+                        <rect x="88" y="38" width="6" height="6" fill="#111827" />
+                        <rect x="38" y="68" width="6" height="6" fill="#111827" />
+                        <rect x="48" y="74" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="58" y="68" width="6" height="6" fill="#111827" />
+                        <rect x="38" y="82" width="6" height="6" fill="#6FA3EF" />
+                        <rect x="48" y="88" width="6" height="6" fill="#111827" />
+                        <rect x="68" y="68" width="24" height="24" fill="#111827" />
+                        <rect x="74" y="74" width="12" height="12" fill="white" />
+                        <rect x="78" y="78" width="4" height="4" fill="#6FA3EF" />
+                      </svg>
+                    </div>
+
+                    <div className="font-mono text-[11px] text-[var(--text-secondary)] space-y-0.5">
+                      <div className="font-bold text-[var(--text-primary)]">UPI ID: hastivo.comm@upi</div>
+                      <div className="text-[10px] text-[var(--text-tertiary)]">Beneficiary: TheOrionGD Technologies</div>
+                    </div>
+                  </div>
+
+                  {/* Right Column: Transaction ID & Screenshot Form (7 cols) */}
+                  <form onSubmit={handleCommPaymentSubmit} className="md:col-span-7 flex flex-col justify-center space-y-4">
+                    {commPaymentError && (
+                      <div className="p-2.5 bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-xs text-rose-600 dark:text-rose-400 font-semibold rounded">
+                        {commPaymentError}
+                      </div>
+                    )}
+
+                    {commPaymentMsg && (
+                      <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-xs text-emerald-600 dark:text-emerald-400 font-semibold rounded">
+                        {commPaymentMsg}
+                      </div>
+                    )}
+
+                    <div className="space-y-1">
+                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                        Transaction UTR / Reference ID
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={commTxId}
+                        onChange={e => setCommTxId(e.target.value)}
+                        placeholder="e.g. 567890123456 (12 Digits)"
+                        className="w-full bg-[var(--surface-secondary)] text-[var(--text-primary)] border border-[var(--border)] px-3.5 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-blue)] rounded"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                        Upload Screenshot Proof
+                      </label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleCommScreenshotUpload}
+                        className="w-full text-xs font-mono text-[var(--text-secondary)] file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-mono file:bg-[var(--surface-secondary)] file:text-[var(--text-primary)] hover:file:bg-[var(--border)] cursor-pointer"
+                      />
+                      {commFilePreview && (
+                        <div className="mt-2 p-2 border border-[var(--border)] bg-white rounded max-w-xs">
+                          <img src={commFilePreview} alt="Screenshot Preview" className="h-20 object-contain mx-auto" />
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={commPaymentLoading || !commTxId.trim()}
+                      className="w-full py-2.5 bg-[var(--brand-blue)] hover:bg-[var(--brand-blue)]/90 text-white font-mono text-xs uppercase tracking-wider font-bold rounded flex items-center justify-center gap-2 cursor-pointer shadow-sm transition-all disabled:opacity-40"
+                    >
+                      <Upload className="w-4 h-4" />
+                      <span>{commPaymentLoading ? 'Submitting Verification...' : 'Submit ₹200 Payment for Verification'}</span>
                     </button>
 
                     <p className="text-[10px] text-[var(--text-muted,#4B5563)] font-mono text-center">
