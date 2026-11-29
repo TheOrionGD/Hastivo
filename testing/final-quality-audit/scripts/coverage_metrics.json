@@ -1,0 +1,137 @@
+[
+  {
+    "file": "server\\server.js",
+    "totalLines": 2797,
+    "sloc": 2375,
+    "comments": 147,
+    "functions": 8,
+    "branches": 169,
+    "endpointsCount": 67,
+    "branchBreakdown": {
+      "if": 142,
+      "else": 15,
+      "switch": 0,
+      "catch": 12
+    }
+  },
+  {
+    "file": "server\\sentimentModerationService.js",
+    "totalLines": 164,
+    "sloc": 129,
+    "comments": 16,
+    "functions": 3,
+    "branches": 6,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 5,
+      "else": 0,
+      "switch": 0,
+      "catch": 1
+    }
+  },
+  {
+    "file": "services\\server.js",
+    "totalLines": 359,
+    "sloc": 287,
+    "comments": 29,
+    "functions": 2,
+    "branches": 20,
+    "endpointsCount": 5,
+    "branchBreakdown": {
+      "if": 16,
+      "else": 1,
+      "switch": 1,
+      "catch": 2
+    }
+  },
+  {
+    "file": "services\\brevoService.js",
+    "totalLines": 64,
+    "sloc": 55,
+    "comments": 2,
+    "functions": 1,
+    "branches": 3,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 2,
+      "else": 0,
+      "switch": 0,
+      "catch": 1
+    }
+  },
+  {
+    "file": "services\\fcmService.js",
+    "totalLines": 104,
+    "sloc": 90,
+    "comments": 1,
+    "functions": 2,
+    "branches": 17,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 13,
+      "else": 2,
+      "switch": 0,
+      "catch": 2
+    }
+  },
+  {
+    "file": "models\\app\\modules\\text_to_sign.py",
+    "totalLines": 233,
+    "sloc": 197,
+    "comments": 13,
+    "functions": 3,
+    "branches": 9,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 7,
+      "else": 2,
+      "switch": 0,
+      "catch": 0
+    }
+  },
+  {
+    "file": "models\\app\\modules\\sign_to_text.py",
+    "totalLines": 142,
+    "sloc": 112,
+    "comments": 10,
+    "functions": 2,
+    "branches": 24,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 20,
+      "else": 4,
+      "switch": 0,
+      "catch": 0
+    }
+  },
+  {
+    "file": "images\\app\\modules\\hand_tracker.py",
+    "totalLines": 132,
+    "sloc": 112,
+    "comments": 4,
+    "functions": 4,
+    "branches": 8,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 6,
+      "else": 0,
+      "switch": 0,
+      "catch": 2
+    }
+  },
+  {
+    "file": "images\\app\\modules\\gesture_classifier.py",
+    "totalLines": 190,
+    "sloc": 148,
+    "comments": 19,
+    "functions": 2,
+    "branches": 20,
+    "endpointsCount": 0,
+    "branchBreakdown": {
+      "if": 19,
+      "else": 0,
+      "switch": 0,
+      "catch": 1
+    }
+  }
+]
