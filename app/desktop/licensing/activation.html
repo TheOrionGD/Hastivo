@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hastivo Desktop - Software Activation</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e293b, #0f172a);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 480px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      -webkit-app-region: no-drag;
+    }
+    .logo-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .logo-row svg {
+      width: 44px;
+      height: 44px;
+    }
+    .logo-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #fff 40%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .badge {
+      font-size: 11px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 3px 8px;
+      border-radius: 9999px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    p.desc {
+      font-size: 13px;
+      color: #94a3b8;
+      text-align: center;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    input {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s;
+    }
+    input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+    .key-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      letter-spacing: 1px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .device-info {
+      background: rgba(15, 23, 42, 0.4);
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #64748b;
+      margin-bottom: 20px;
+      word-break: break-all;
+    }
+    .btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0070F3, #2563EB);
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn:hover {
+      opacity: 0.95;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .error-msg {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #f87171;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .success-msg {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #4ade80;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .footer {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+    .footer a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo-row">
+      <svg viewBox="0 0 48 48" role="img">
+        <path d="M10 34 C10 18, 22 10, 30 14" fill="none" stroke="#FF5A5F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M38 14 C38 30, 26 38, 18 34" fill="none" stroke="#0070F3" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="3.2" fill="#FFB800"/>
+      </svg>
+      <div>
+        <span class="logo-title">Hastivo Desktop</span>
+        <span class="badge">v2.3.2</span>
+      </div>
+    </div>
+
+    <p class="desc">
+      Welcome to Hastivo Windows Desktop. Please enter your valid license key issued by TheOrionGD Technologies to activate this device.
+    </p>
+
+    <div id="errorBox" class="error-msg"></div>
+    <div id="successBox" class="success-msg"></div>
+
+    <form id="activateForm">
+      <div class="form-group">
+        <label for="licenseKey">License Key</label>
+        <input 
+          type="text" 
+          id="licenseKey" 
+          class="key-input" 
+          placeholder="HAST-XXXX-XXXX-XXXX-XXXX" 
+          required 
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="userName">Licensed User Name / Organization</label>
+        <input 
+          type="text" 
+          id="userName" 
+          placeholder="e.g. Orion Developer / Accessibility Team" 
+          required
+        />
+      </div>
+
+      <div class="device-info">
+        <strong>Hardware Binding ID:</strong><br/>
+        <span id="deviceFingerprint">Computing...</span>
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn">
+        Activate Software
+      </button>
+    </form>
+
+    <div class="footer">
+      Official TheOrionGD Desktop Distribution &bull; Windows 10 & 11
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('activateForm');
+    const licenseInput = document.getElementById('licenseKey');
+    const nameInput = document.getElementById('userName');
+    const errorBox = document.getElementById('errorBox');
+    const successBox = document.getElementById('successBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const deviceFingerprint = document.getElementById('deviceFingerprint');
+
+    // Auto format license key
+    licenseInput.addEventListener('input', (e) => {
+      let val = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (val.startsWith('HAST')) {
+        val = val.substring(4);
+      }
+      const parts = ['HAST'];
+      for (let i = 0; i < 4; i++) {
+        const seg = val.substr(i * 4, 4);
+        if (seg) parts.push(seg);
+      }
+      e.target.value = parts.join('-');
+    });
+
+    // Request Hardware ID from Preload
+    if (window.hastivoDesktop?.licensing?.getDeviceId) {
+      window.hastivoDesktop.licensing.getDeviceId().then(id => {
+        deviceFingerprint.innerText = id ? id.substring(0, 32) + '...' : 'Unknown Machine GUID';
+      }).catch(() => {
+        deviceFingerprint.innerText = 'Local Windows Hardware Device';
+      });
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.style.display = 'none';
+      successBox.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'Validating & Activating...';
+
+      try {
+        const key = licenseInput.value.trim();
+        const name = nameInput.value.trim();
+
+        if (!window.hastivoDesktop?.licensing?.activate) {
+          throw new Error('Desktop licensing bridge is unavailable.');
+        }
+
+        const res = await window.hastivoDesktop.licensing.activate(key, { name });
+        if (res.success) {
+          successBox.innerText = 'Software activated successfully! Launching Hastivo...';
+          successBox.style.display = 'block';
+          setTimeout(() => {
+            window.close();
+          }, 1200);
+        } else {
+          throw new Error(res.message || 'Activation failed.');
+        }
+      } catch (err) {
+        errorBox.innerText = err.message || 'Activation error. Please check your license key.';
+        errorBox.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'Activate Software';
+      }
+    });
+  </script>
+</body>
+</html>
