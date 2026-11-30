@@ -188,7 +188,7 @@ function StoryAvatar() {
       </div>
       <div data-avatar-frame className="relative mt-20 h-[80vh] w-full overflow-hidden bg-background-2">
         <div aria-hidden="true" className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 60%, color-mix(in oklab, var(--brand-blue) 18%, transparent), transparent 60%)" }} />
-        <SignAvatarVisual className="relative h-full w-full" label="Hastivo Intelligent Sign Language Synthesis" />
+        <SignAvatarVisual imageIndex={1} className="relative h-full w-full" label="Hastivo Intelligent Sign Language Synthesis" />
         <div className={`${wrap} pointer-events-none absolute inset-x-0 bottom-8 flex justify-between text-sm text-text-3`}>
           <span>Hands · Face · Space</span>
           <span>Move your pointer to look around</span>
@@ -241,8 +241,8 @@ function StoryHowItWorks() {
       subtitle: "Say what is on your mind",
       desc: "Speak into your microphone or type a sentence in English, Hindi, or regional languages. No special training is needed.",
       icon: MessageSquare,
-      color: "coral",
-      asset: "avatar",
+      color: "var(--brand-coral)",
+      accentName: "coral",
     },
     {
       number: "02",
@@ -250,8 +250,8 @@ function StoryHowItWorks() {
       subtitle: "Watch the friendly 3D avatar",
       desc: "Our friendly 3D avatar smoothly signs your words with accurate hand shapes, facial expressions, and natural Indian Sign Language grammar.",
       icon: Layers,
-      color: "blue",
-      asset: "spatial",
+      color: "var(--brand-blue)",
+      accentName: "blue",
     },
     {
       number: "03",
@@ -259,16 +259,16 @@ function StoryHowItWorks() {
       subtitle: "Camera reads your hands",
       desc: "Deaf participants sign in front of a standard webcam. Gestures are turned instantly into clear text and natural voice for hearing friends.",
       icon: Camera,
-      color: "yellow",
-      asset: "vision",
+      color: "var(--brand-yellow)",
+      accentName: "yellow",
     },
   ];
 
   return (
-    <section id="how-it-works" aria-labelledby="s-how" className="relative border-t py-28 md:py-40">
+    <section id="how-it-works" aria-labelledby="s-how" className="relative border-t py-32 md:py-48">
       <div className={wrap}>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <div>
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10 mb-20">
+          <div className="col-span-12 lg:col-span-7">
             <StoryHeading
               index="06"
               kicker="How it works"
@@ -277,42 +277,45 @@ function StoryHowItWorks() {
               lines={["Simple as 1, 2, 3.", "For Anyone, Anywhere."]}
             />
           </div>
-          <p className="max-w-md text-lead text-text-2">
+          <p data-reveal className="col-span-12 mt-4 text-lead text-text-2 lg:col-span-5 lg:mt-auto">
             No technical knowledge or complicated setup required. Hastivo works directly in your web browser with standard devices you already own.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Editorial 3-Step Sequence using Landing's Architectural Grid & Typography */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
           {steps.map((st) => {
             const Icon = st.icon;
             return (
               <div
                 key={st.number}
-                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-xl hover:border-cyan-400/40 hover:bg-white/[0.04] transition-all duration-300"
+                data-reveal
+                className="group relative flex flex-col justify-between border-t pt-8 pb-4"
               >
                 <div>
                   <div className="flex items-center justify-between mb-8">
-                    <span className="font-display text-4xl font-bold text-coral/80">
+                    <span className="font-display text-5xl md:text-6xl font-normal text-text-3 group-hover:text-foreground transition-colors">
                       {st.number}
                     </span>
-                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-cyan-400 group-hover:scale-110 transition-transform">
-                      <Icon size={22} />
-                    </div>
+                    <Icon size={26} style={{ color: st.color }} className="shrink-0" />
                   </div>
-                  <h3 className="font-heading text-2xl font-bold text-white mb-2">
+                  <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-foreground mb-3">
                     {st.title}
                   </h3>
-                  <p className="text-xs font-mono text-cyan-400 mb-4 font-semibold uppercase tracking-wider">
+                  <p className="eyebrow mb-4 text-xs font-mono tracking-widest uppercase" style={{ color: st.color }}>
                     {st.subtitle}
                   </p>
-                  <p className="text-base text-[#94a3b8] leading-relaxed">
+                  <p className="text-base text-text-2 leading-relaxed">
                     {st.desc}
                   </p>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-mono text-white/50">
-                  <CheckCircle2 size={14} className="text-emerald-400" />
-                  <span>Works in real-time</span>
+                <div className="mt-10 pt-4 border-t border-border flex items-center justify-between text-xs font-mono text-text-3">
+                  <span className="flex items-center gap-2">
+                    <CheckCircle2 size={14} className="text-coral" />
+                    <span>Instant Execution</span>
+                  </span>
+                  <span className="uppercase tracking-wider">Step {st.number}</span>
                 </div>
               </div>
             );
@@ -332,8 +335,7 @@ function StoryEverydayScenarios() {
       desc: "Patients and doctors can communicate symptoms and prescriptions clearly without waiting for human interpreters.",
       icon: Hospital,
       tag: "Healthcare",
-      asset: "prosody",
-      glow: "coral",
+      color: "var(--brand-coral)",
     },
     {
       title: "Classrooms & Colleges",
@@ -341,8 +343,7 @@ function StoryEverydayScenarios() {
       desc: "Students can follow live lectures through signing avatars, while Deaf teachers can deliver lessons translated directly to voice.",
       icon: GraduationCap,
       tag: "Learning",
-      asset: "dialect",
-      glow: "blue",
+      color: "var(--brand-blue)",
     },
     {
       title: "Job Interviews & Office Calls",
@@ -350,8 +351,7 @@ function StoryEverydayScenarios() {
       desc: "Join Google Meet or Microsoft Teams with an always-on-top companion window that translates discussions seamlessly.",
       icon: Briefcase,
       tag: "Workplace",
-      asset: "duplex",
-      glow: "yellow",
+      color: "var(--brand-yellow)",
     },
     {
       title: "Family & Daily Conversations",
@@ -359,42 +359,69 @@ function StoryEverydayScenarios() {
       desc: "Bridge generations at home so hearing family members and Deaf relatives can share everyday moments together effortlessly.",
       icon: Users2,
       tag: "Everyday Life",
-      asset: "spatial",
-      glow: "purple",
+      color: "var(--brand-coral)",
     },
   ];
 
   return (
-    <section id="scenarios" aria-labelledby="s-scenarios" className="relative border-t py-28 md:py-40 bg-foreground/[0.01]">
+    <section id="scenarios" aria-labelledby="s-scenarios" className="relative border-t py-32 md:py-48">
       <div className={wrap}>
-        <div className="max-w-2xl mb-16">
-          <StoryHeading
-            index="07"
-            kicker="Everyday Life"
-            id="s-scenarios"
-            accent="yellow"
-            lines={["Made for Moments", "That Truly Matter."]}
-          />
-          <p className="mt-6 text-lead text-text-2">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-10 mb-20">
+          <div className="col-span-12 lg:col-span-7">
+            <StoryHeading
+              index="07"
+              kicker="Everyday Life"
+              id="s-scenarios"
+              accent="yellow"
+              lines={["Made for Moments", "That Truly Matter."]}
+            />
+          </div>
+          <p data-reveal className="col-span-12 mt-4 text-lead text-text-2 lg:col-span-5 lg:mt-auto">
             Communication isn’t just software — it is healthcare, family dinner, education, and career growth. Here is how Hastivo empowers real lives every day.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {useCases.map((uc) => (
-            <ShowcaseCard
-              key={uc.title}
-              title={uc.title}
-              subtitle={uc.role}
-              description={uc.desc}
-              badge={uc.tag}
-              asset={uc.asset}
-              glow={uc.glow}
-              to="/get-started"
-              actionLabel="Explore Use Case"
-            />
-          ))}
-        </div>
+        {/* Editorial 4-Column Grid matching Landing Page Style */}
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {useCases.map((uc) => {
+            const Icon = uc.icon;
+            return (
+              <li
+                key={uc.title}
+                data-reveal
+                className="group relative flex flex-col justify-between border-t pt-8 pb-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="font-mono text-xs uppercase tracking-widest text-text-3">
+                      {uc.tag}
+                    </span>
+                    <Icon size={24} style={{ color: uc.color }} />
+                  </div>
+                  <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-foreground mb-2">
+                    {uc.title}
+                  </h3>
+                  <p className="eyebrow mb-3 text-xs" style={{ color: uc.color }}>
+                    {uc.role}
+                  </p>
+                  <p className="text-base text-text-2 leading-relaxed">
+                    {uc.desc}
+                  </p>
+                </div>
+
+                <div className="mt-8 pt-4 border-t border-border">
+                  <Link
+                    to="/get-started"
+                    className="link-action text-sm font-mono text-text-2 group-hover:text-foreground flex items-center gap-2"
+                  >
+                    <span>Explore Context</span>
+                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );
@@ -406,58 +433,66 @@ function StoryPeaceOfMind() {
     {
       title: "Your Camera Video Stays on Your Device",
       desc: "We do not store or transmit raw video footage to the cloud. Hand shapes are calculated directly on your device, preserving your visual privacy.",
+      icon: ShieldCheck,
     },
     {
       title: "No Account Needed to Try",
       desc: "Experience sign translation as a guest citizen with zero sign-ups or personal passwords required.",
+      icon: CheckCircle2,
     },
     {
       title: "Free & Accessible for Communities",
       desc: "Built as an open-access platform committed to accessibility standards (WCAG 2.2 AA) for all 18+ million non-verbal and Deaf citizens in India.",
+      icon: Hand,
     },
   ];
 
   return (
-    <section id="peace-of-mind" aria-labelledby="s-safe" className="relative border-t py-28 md:py-40">
-      <div className={`${wrap} grid grid-cols-12 gap-x-8 gap-y-12 items-center`}>
+    <section id="peace-of-mind" aria-labelledby="s-safe" className="relative border-t py-32 md:py-48">
+      <div className={`${wrap} grid grid-cols-12 gap-x-6 gap-y-16 items-start`}>
         <div className="col-span-12 lg:col-span-5">
-          <StoryHeading
-            index="08"
-            kicker="Trust & Security"
-            id="s-safe"
-            accent="coral"
-            lines={["Safe, Private,", "and Built With Care."]}
-          />
-          <p className="mt-6 text-lead text-text-2">
-            We believe accessibility software must respect your dignity and peace of mind. Here is our personal privacy promise to you and your family.
-          </p>
-          <div className="mt-10">
-            <Link to="/privacy" className="pill-action">
-              Read Our Privacy Promise <ArrowRight size={18} />
-            </Link>
+          <div className="lg:sticky lg:top-32">
+            <StoryHeading
+              index="08"
+              kicker="Trust & Security"
+              id="s-safe"
+              accent="coral"
+              lines={["Safe, Private,", "and Built With Care."]}
+            />
+            <p className="mt-8 text-lead text-text-2">
+              We believe accessibility software must respect your dignity and peace of mind. Here is our personal privacy promise to you and your family.
+            </p>
+            <div className="mt-10">
+              <Link to="/privacy" className="pill-action">
+                Read Our Privacy Promise <ArrowRight size={18} />
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="col-span-12 lg:col-span-7 space-y-6">
-          {highlights.map((h, i) => (
-            <div
-              key={h.title}
-              className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl flex items-start gap-4 hover:border-cyan-400/40 transition-colors"
-            >
-              <div className="p-2.5 rounded-xl bg-coral/10 text-coral border border-coral/20 shrink-0 mt-0.5">
-                <ShieldCheck size={22} />
-              </div>
-              <div>
-                <h3 className="font-heading text-xl font-bold text-white mb-1.5">
-                  {h.title}
-                </h3>
-                <p className="text-sm text-[#94a3b8] leading-relaxed">
-                  {h.desc}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        {/* Editorial Definition List matching StoryAccess UI design */}
+        <ul className="col-span-12 lg:col-span-6 lg:col-start-7">
+          {highlights.map((h) => {
+            const Icon = h.icon;
+            return (
+              <li
+                key={h.title}
+                data-reveal
+                className="grid grid-cols-[auto_1fr] gap-6 border-t py-10 last:border-b"
+              >
+                <Icon size={26} className="mt-1 text-coral" aria-hidden="true" />
+                <div>
+                  <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-foreground">
+                    {h.title}
+                  </h3>
+                  <p className="mt-3 text-lg text-text-2 leading-relaxed">
+                    {h.desc}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

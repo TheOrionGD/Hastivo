@@ -1,12 +1,14 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, Activity } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import BorderBeam from "@/components/ui/smoothui/border-beam";
 
 /**
  * Universal ShowcaseCard component:
- * Replaces plain/generic cards across the platform with rich, frosted glass,
- * neon-accented 3D showcase visuals from showcase-ai.
+ * Displays rich, frosted glass, neon-accented 3D showcase visuals
+ * from /assets/showcase-ai across all cards with distinct per-card imagery.
  */
 
 export const SHOWCASE_ASSETS = {
@@ -24,18 +26,21 @@ export function ShowcaseCard({
   description,
   badge = "AI Studio",
   asset = "avatar",
+  image,
   to,
   actionLabel = "Open Studio",
   className = "",
   glow = "coral", // "coral" | "blue" | "yellow" | "purple"
+  borderBeam = false,
 }) {
-  const imageSrc = SHOWCASE_ASSETS[asset] || SHOWCASE_ASSETS.avatar;
+  // Resolve image directly from custom prop, mapped asset key, or fallback
+  const resolvedSrc = image || SHOWCASE_ASSETS[asset] || (asset && asset.startsWith("/") ? asset : SHOWCASE_ASSETS.avatar);
 
   const glowColors = {
-    coral: "from-coral/20 via-coral/5 to-transparent border-coral/30 hover:border-coral/60",
-    blue: "from-blue/20 via-blue/5 to-transparent border-blue/30 hover:border-blue/60",
-    yellow: "from-yellow/20 via-yellow/5 to-transparent border-yellow/30 hover:border-yellow/60",
-    purple: "from-purple-500/20 via-purple-500/5 to-transparent border-purple-500/30 hover:border-purple-500/60",
+    coral: "from-coral/20 via-coral/5 to-transparent border-coral/30 hover:border-coral/60 hover:shadow-coral/10",
+    blue: "from-blue/20 via-blue/5 to-transparent border-blue/30 hover:border-blue/60 hover:shadow-blue/10",
+    yellow: "from-yellow/20 via-yellow/5 to-transparent border-yellow/30 hover:border-yellow/60 hover:shadow-yellow/10",
+    purple: "from-purple-500/20 via-purple-500/5 to-transparent border-purple-500/30 hover:border-purple-500/60 hover:shadow-purple-500/10",
   };
 
   const badgeColors = {
@@ -46,24 +51,37 @@ export function ShowcaseCard({
   };
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -6, scale: 1.015 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-[#0b101f]/80 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-cyan-500/10",
+        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-[#0b101f]/85 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
         glowColors[glow] || glowColors.coral,
         className
       )}
     >
+      {/* SmoothUI BorderBeam effect */}
+      {(borderBeam || glow === "coral") && (
+        <BorderBeam
+          size={140}
+          duration={8}
+          colorFrom={glow === "blue" ? "#6fa3ef" : glow === "yellow" ? "#ffc107" : glow === "purple" ? "#a855f7" : "#ff6f61"}
+          colorTo="transparent"
+        />
+      )}
+
       {/* Visual Header with Real Showcase Art */}
       <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#060913] mb-4">
         <img
-          src={imageSrc}
+          src={resolvedSrc}
           alt={title}
-          className="h-full w-full object-cover object-center brightness-[0.85] contrast-[1.1] transition-transform duration-700 ease-out group-hover:scale-108"
+          loading="lazy"
+          className="h-full w-full object-cover object-center brightness-[0.9] contrast-[1.08] transition-transform duration-700 ease-out group-hover:scale-108"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b101f] via-[#0b101f]/30 to-transparent" />
 
         {/* Top Badges */}
-        <div className="absolute top-3 inset-x-3 flex items-center justify-between">
+        <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border backdrop-blur-md",
@@ -110,7 +128,7 @@ export function ShowcaseCard({
           </div>
         )}
       </div>
-    </div>
+    </motion.div>
   );
 }
 

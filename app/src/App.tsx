@@ -12,6 +12,7 @@ import { VisionTelemetrySection } from './components/VisionTelemetrySection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { LanguageGridSection } from './components/LanguageGridSection';
 import { BrandsSection } from './components/BrandsSection';
+import { DownloadSection } from './components/DownloadSection';
 import { WaitlistSection } from './components/WaitlistSection';
 import { Footer } from './components/Footer';
 import { EmailModal } from './components/EmailModal';
@@ -73,6 +74,7 @@ function LandingPageWrapper() {
           />
           <LanguageGridSection />
           <BrandsSection />
+          <DownloadSection />
           <WaitlistSection />
         </main>
         <Footer onOpenEmailModal={() => setEmailModalOpen(true)} />

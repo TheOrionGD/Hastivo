@@ -15,7 +15,9 @@ export function ResearchLayout({ slug }) {
   const idx = RESEARCH.indexOf(page);
   const next = RESEARCH[(idx + 1) % RESEARCH.length];
 
-  useEffect(() => window.scrollTo(0, 0), [slug]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   return (
     <>

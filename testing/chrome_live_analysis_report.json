@@ -1,0 +1,164 @@
+{
+  "timestamp": "2026-11-30T08:30:54.092Z",
+  "environment": "production-live-chrome",
+  "browser": "Google Chrome",
+  "totalTests": 20,
+  "passed": 20,
+  "failed": 0,
+  "phases": {
+    "Admin": [
+      {
+        "name": "Admin Login Submission",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:01.559Z"
+      },
+      {
+        "name": "Admin Dashboard Access & Telemetry",
+        "status": "PASSED",
+        "details": {
+          "url": "http://localhost:8080/admin/dashboard"
+        },
+        "timestamp": "2026-11-30T08:31:04.169Z"
+      },
+      {
+        "name": "Create & Broadcast Platform Notice",
+        "status": "PASSED",
+        "details": {
+          "title": "Live Capstone Evaluation Release 6763"
+        },
+        "timestamp": "2026-11-30T08:31:10.794Z"
+      },
+      {
+        "name": "Admin Moderation Queue Access",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:12.094Z"
+      },
+      {
+        "name": "Admin Audit Logs Access",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:13.865Z"
+      }
+    ],
+    "Guest": [
+      {
+        "name": "Guest Dashboard Load & XP/Rate Limit Display",
+        "status": "PASSED",
+        "details": {
+          "hasUsageLimits": true
+        },
+        "timestamp": "2026-11-30T08:31:17.477Z"
+      },
+      {
+        "name": "Broadcasted Notice Displayed on Guest Page",
+        "status": "PASSED",
+        "details": {
+          "noticeVerified": true
+        },
+        "timestamp": "2026-11-30T08:31:17.477Z"
+      }
+    ],
+    "GuestProfile": [
+      {
+        "name": "Workspace Light Theme Toggled",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:22.522Z"
+      },
+      {
+        "name": "Workspace Dark Theme Restored",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:24.931Z"
+      },
+      {
+        "name": "Guest Account Upgrade Data Container Verified",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:24.941Z"
+      },
+      {
+        "name": "SAR Direct Asset Links Verified (APK, EXE & GitHub Assets)",
+        "status": "PASSED",
+        "details": {
+          "hasSar": true,
+          "hasApk": true,
+          "hasExe": true,
+          "hasGithub": true
+        },
+        "timestamp": "2026-11-30T08:31:24.941Z"
+      },
+      {
+        "name": "Copy Share Social Message Button Clicked",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:26.052Z"
+      }
+    ],
+    "GuestTranslation": [
+      {
+        "name": "Text-to-Sign: Sentence Converted to 3D Avatar Glosses",
+        "status": "PASSED",
+        "details": {
+          "input": "Hello friend, good morning and welcome to Hastivo"
+        },
+        "timestamp": "2026-11-30T08:31:35.590Z"
+      }
+    ],
+    "GuestSignToText": [
+      {
+        "name": "Sign-to-Text: Hand Landmark Tracking & Automated Sentence Formation",
+        "status": "PASSED",
+        "details": {
+          "hasTrackingCanvas": true
+        },
+        "timestamp": "2026-11-30T08:31:39.732Z"
+      }
+    ],
+    "GuestReviews": [
+      {
+        "name": "Community Reviews & Evaluation Access",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:42.123Z"
+      }
+    ],
+    "Citizen": [
+      {
+        "name": "Citizen Account Created via Unified Registration",
+        "status": "PASSED",
+        "details": {
+          "email": "user_live_55220@hastivo.org"
+        },
+        "timestamp": "2026-11-30T08:31:44.533Z"
+      },
+      {
+        "name": "Citizen Workspace Dashboard Access",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:47.607Z"
+      },
+      {
+        "name": "XP Progression Points & Milestone Activity View",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:50.272Z"
+      },
+      {
+        "name": "Citizen Community Hub & Discussions",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:53.001Z"
+      },
+      {
+        "name": "Video Processing Studio Access",
+        "status": "PASSED",
+        "details": {},
+        "timestamp": "2026-11-30T08:31:55.622Z"
+      }
+    ]
+  },
+  "errors": []
+}

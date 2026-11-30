@@ -81,9 +81,32 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 
-// Load environment variables from backend/.env or root .env
-dotenv.config({ path: path.join(__dirname, '.env') });
-dotenv.config();
+// Central Announcements Store for Admin & Guest broadcast
+const livePlatformAnnouncements = [
+  { id: 'ann_1', date: 'November 12, 2026', title: 'INCLUDE-50 ISL Vocabulary Live', message: 'Over 50 certified Indian Sign Language everyday communication glosses are now live for real-time translation.' },
+  { id: 'ann_2', date: 'November 10, 2026', title: 'Zero-Cloud Camera Privacy Verified', message: 'Client-side frame skeletal landmarks are isolated locally with zero video upload to remote servers.' }
+];
+
+app.get('/api/v1/admin/announcements', (req, res) => {
+  return res.json({ success: true, announcements: livePlatformAnnouncements });
+});
+
+app.post('/api/v1/admin/announcements', (req, res) => {
+  const { title, content, audience } = req.body || {};
+  if (!title || !title.trim()) {
+    return res.status(400).json({ success: false, message: 'Title is required' });
+  }
+  const newAnnouncement = {
+    id: `ann_${Date.now()}`,
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    title: title.trim(),
+    message: (content || '').trim() || title.trim(),
+    status: 'Published',
+    audience: audience || 'All Users'
+  };
+  livePlatformAnnouncements.unshift(newAnnouncement);
+  return res.json({ success: true, announcement: newAnnouncement, announcements: livePlatformAnnouncements });
+});
 
 // Resolve AI and Computer Vision service directories (primary: models / images, legacy fallback: ai-service / computer-vision)
 import fs from 'fs';
@@ -500,10 +523,7 @@ app.get(['/api/v1/guest/dashboard', '/api/guest/dashboard'], async (req, res) =>
       avatarKinematics: 'ONLINE',
       duplexWebSockets: 'ONLINE',
     },
-    announcements: [
-      { id: 'ann_1', date: 'November 12, 2026', title: 'INCLUDE-50 ISL Vocabulary Live', message: 'Over 50 certified Indian Sign Language everyday communication glosses are now live for real-time translation.' },
-      { id: 'ann_2', date: 'November 10, 2026', title: 'Zero-Cloud Camera Privacy Verified', message: 'Client-side frame skeletal landmarks are isolated locally with zero video upload to remote servers.' }
-    ],
+    announcements: livePlatformAnnouncements,
     // Strictly limited 4 permitted modules for Guest users
     availableModules: [
       { id: 'dashboard', title: 'Analytics Dashboard', path: '/guest/dashboard', description: 'Real-time telemetry and guest session status overview.' },

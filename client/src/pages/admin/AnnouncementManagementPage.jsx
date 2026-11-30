@@ -6,21 +6,52 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
 
 export default function AnnouncementManagementPage() {
-  const [announcements, setAnnouncements] = useState([
-    { id: 1, title: "Zero-Cloud Camera Privacy Verified", date: "Nov 10, 2026", status: "Published", audience: "All Users" },
-    { id: 2, title: "Tamil & Telugu Multilingual Sign Expansion", date: "Nov 12, 2026", status: "Published", audience: "All Users" },
-  ]);
+  const [announcements, setAnnouncements] = useState([]);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handlePublish = () => {
+  React.useEffect(() => {
+    fetch("/api/v1/admin/announcements")
+      .then(res => res.json())
+      .then(data => {
+        if (data.success && data.announcements) {
+          setAnnouncements(data.announcements);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handlePublish = async () => {
     if (!title.trim()) return;
-    setAnnouncements([
-      { id: Date.now(), title: title.trim(), date: "Today", status: "Published", audience: "All Users" },
-      ...announcements,
-    ]);
-    setTitle("");
-    setContent("");
+    setLoading(true);
+    try {
+      const res = await fetch("/api/v1/admin/announcements", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title: title.trim(), content: content.trim(), audience: "All Users" })
+      });
+      const data = await res.json();
+      if (data.success && data.announcements) {
+        setAnnouncements(data.announcements);
+      } else {
+        setAnnouncements([
+          { id: `ann_${Date.now()}`, title: title.trim(), message: content.trim() || title.trim(), date: "Today", status: "Published", audience: "All Users" },
+          ...announcements,
+        ]);
+      }
+      setTitle("");
+      setContent("");
+    } catch {
+      setAnnouncements([
+        { id: `ann_${Date.now()}`, title: title.trim(), message: content.trim() || title.trim(), date: "Today", status: "Published", audience: "All Users" },
+        ...announcements,
+      ]);
+      setTitle("");
+      setContent("");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

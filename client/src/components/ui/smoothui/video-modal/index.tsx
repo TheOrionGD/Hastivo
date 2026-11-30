@@ -212,7 +212,9 @@ const VideoModal = ({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const previousOverflowRef = useRef<string | null>(null);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const setOpen = useCallback(
     (next: boolean) => {

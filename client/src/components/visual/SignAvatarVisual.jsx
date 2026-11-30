@@ -40,6 +40,24 @@ export const SHOWCASE_IMAGES = [
     subtitle: "Simultaneous Sub-80ms Speech & Sign Relay",
     badge: "Duplex Microservice",
   },
+  {
+    src: "/assets/showcase-ai/dialect-matrix.png",
+    title: "Multilingual Dialect Matrix",
+    subtitle: "ISL Regional Dialects & Multimodal Synthesis",
+    badge: "Dialect Matrix",
+  },
+  {
+    src: "/assets/showcase-ai/prosodic-voice.png",
+    title: "Prosodic Voice & Audio Engine",
+    subtitle: "Emotionally Modulated Acoustic Articulation",
+    badge: "Acoustic Prosody",
+  },
+  {
+    src: "/assets/showcase-ai/guest-sign-reference.png",
+    title: "Neural Gesture Recognition Core",
+    subtitle: "High-Fidelity Real-time Spatial Hand Landmarks",
+    badge: "Sign Recognition",
+  },
 ];
 
 export function SignAvatarVisual({
@@ -53,6 +71,11 @@ export function SignAvatarVisual({
   const [activeIdx, setActiveIdx] = useState(imageIndex);
   const current = SHOWCASE_IMAGES[activeIdx % SHOWCASE_IMAGES.length];
 
+  // Keep activeIdx in sync if imageIndex prop changes
+  React.useEffect(() => {
+    setActiveIdx(imageIndex);
+  }, [imageIndex]);
+
   return (
     <div
       role="img"
@@ -62,20 +85,44 @@ export function SignAvatarVisual({
         className
       )}
     >
-      {/* 1. Rich Showcase Neural Image Background */}
+      {/* 1. Dynamic Floating Showcase Neural Image Background */}
       <div className="absolute inset-0 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.img
             key={current.src}
             src={current.src}
             alt={current.title}
-            className="w-full h-full object-cover object-center brightness-[0.78] contrast-[1.08] group-hover:scale-105 transition-transform duration-700 ease-out"
-            initial={{ opacity: 0, scale: 1.06 }}
-            animate={{ opacity: 1, scale: 1 }}
+            className="w-full h-full object-cover object-center brightness-[0.82] contrast-[1.08] pointer-events-none"
+            initial={{ opacity: 0, scale: 1.08 }}
+            animate={{
+              opacity: 1,
+              scale: [1.02, 1.08, 1.02],
+              y: [-6, 6, -6],
+              rotate: [-0.5, 0.5, -0.5],
+            }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{
+              opacity: { duration: 0.6 },
+              scale: { duration: 8, repeat: Infinity, ease: "easeInOut" },
+              y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+              rotate: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+            }}
           />
         </AnimatePresence>
+
+        {/* Ambient Floating Shimmer Ray */}
+        <motion.div
+          animate={{
+            x: ["-100%", "200%"],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "easeInOut",
+            repeatDelay: 2,
+          }}
+          className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent skew-x-12 pointer-events-none"
+        />
 
         {/* Cinematic Vignette & Radial Shadow */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/40 to-[#07090e]/20" />
@@ -112,8 +159,18 @@ export function SignAvatarVisual({
 
       {/* 4. Center Neural Focal Reticle */}
       <div className="relative z-10 flex flex-col items-center justify-center p-3 sm:p-6 text-center">
-        {/* Pulsing reticle ring */}
-        <div className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl">
+        {/* Pulsing reticle ring with gentle dynamic hover float */}
+        <motion.div
+          animate={{
+            y: [-3, 3, -3],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl"
+        >
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
@@ -141,7 +198,7 @@ export function SignAvatarVisual({
           >
             <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-coral shadow-[0_0_10px_#ff6f61]" />
           </motion.div>
-        </div>
+        </motion.div>
 
         {/* Title Badges */}
         <div className="mt-3 sm:mt-4 flex flex-col items-center gap-1">

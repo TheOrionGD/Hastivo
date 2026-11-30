@@ -16,6 +16,7 @@ import {
   Lock,
 } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
+import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { useSession } from "@/hooks/useSession";
 import { useFirebaseSession } from "@/hooks/useFirebaseSession";
 import { friendlyError, signOut, signOutFirebase } from "@/services/auth/authService";
@@ -216,6 +217,7 @@ export default function GetStartedPlaceholder() {
                 label="Hastivo Real-time Sign AI"
                 status="Active Neural Representation"
                 interactive={true}
+                imageIndex={0}
               />
             </div>
           </motion.div>

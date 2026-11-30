@@ -149,7 +149,15 @@ export function Onboarding({ onDone }) {
         </div>
         <div className="onboarding-visual">
           <span className="onboarding-folio font-display text-text-3" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-          {index !== 7 && <SignAvatarVisual className="onboarding-avatar min-h-[300px]" label="Hastivo Guided Onboarding" />}
+          {index !== 7 && (
+            <SignAvatarVisual
+              key={`onboarding-img-${index}`}
+              imageIndex={index % 7}
+              interactive={true}
+              className="onboarding-avatar min-h-[300px]"
+              label={`Hastivo Guided Onboarding — Screen ${index + 1}`}
+            />
+          )}
           <ChapterArtwork
             motif={current.motif}
             accent={current.accent}
