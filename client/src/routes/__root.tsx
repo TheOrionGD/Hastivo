@@ -21,6 +21,7 @@ import { BackgroundVideo } from "@/components/common/BackgroundVideo.jsx";
 import { ParticleField } from "@/components/visual/ParticleField.jsx";
 import { GlobalFooter } from "@/components/layout/GlobalFooter.jsx";
 import { SereneBackgroundAudio } from "@/components/common/SereneBackgroundAudio.jsx";
+import { mobilePermissions } from "@/services/mobile/mobilePermissions";
 
 import ErrorPage from "@/pages/ErrorPage";
 
@@ -104,6 +105,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootChild() {
   const { milestonePending, claimMilestone } = useXP();
+
+  useEffect(() => {
+    // Automatically initialize mobile bridge & request native hardware permissions
+    mobilePermissions.initMobileApp().catch(console.error);
+  }, []);
 
   return (
     <>

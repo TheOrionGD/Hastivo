@@ -1,7 +1,7 @@
 {
   "name": "hastivo-showcase-app",
   "private": true,
-  "version": "2.3.3",
+  "version": "2.3.4",
   "main": "desktop/main.js",
   "author": "TheOrionGD",
   "description": "Hastivo Assistive Indian Sign Language Platform — Production Windows Desktop Software",

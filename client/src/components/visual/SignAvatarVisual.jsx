@@ -93,27 +93,27 @@ export function SignAvatarVisual({
       />
 
       {/* 3. Top Header Bar: Telemetry & Live Status Badge */}
-      <div className="relative z-10 flex items-center justify-between p-5 border-b border-white/10 bg-black/30 backdrop-blur-md">
+      <div className="relative z-10 flex items-center justify-between p-3 sm:p-5 border-b border-white/10 bg-black/30 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75" />
             <span className="relative inline-flex rounded-full h-2 w-2 bg-coral" />
           </span>
-          <span className="text-[11px] font-mono tracking-wider text-white/90 uppercase font-semibold">
+          <span className="text-[10px] sm:text-[11px] font-mono tracking-wider text-white/90 uppercase font-semibold">
             {current.badge}
           </span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono text-white/80">
-          <Radio className="w-3 h-3 text-coral animate-pulse" />
+        <div className="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 rounded-full bg-white/10 border border-white/15 text-[9px] sm:text-[10px] font-mono text-white/80">
+          <Radio className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-coral animate-pulse" />
           <span>60 FPS</span>
         </div>
       </div>
 
       {/* 4. Center Neural Focal Reticle */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-6 text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center p-3 sm:p-6 text-center">
         {/* Pulsing reticle ring */}
-        <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl">
+        <div className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl">
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
@@ -122,11 +122,11 @@ export function SignAvatarVisual({
           <motion.div
             animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-3 rounded-full bg-gradient-to-tr from-coral/20 to-blue/20"
+            className="absolute inset-2 sm:inset-3 rounded-full bg-gradient-to-tr from-coral/20 to-blue/20"
           />
 
           {/* Center Avatar Glyph */}
-          <svg className="w-14 h-14 text-coral relative z-10" viewBox="0 0 64 64" fill="none">
+          <svg className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 text-coral relative z-10" viewBox="0 0 64 64" fill="none">
             <circle cx="32" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" />
             <line x1="26" y1="20" x2="38" y2="20" stroke="#6fa3ef" strokeWidth="2.5" strokeLinecap="round" />
             <path d="M18 52 C18 40, 24 34, 32 34 C40 34, 46 40, 46 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -139,26 +139,26 @@ export function SignAvatarVisual({
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
             className="absolute inset-0 rounded-full"
           >
-            <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-coral shadow-[0_0_10px_#ff6f61]" />
+            <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-coral shadow-[0_0_10px_#ff6f61]" />
           </motion.div>
         </div>
 
         {/* Title Badges */}
-        <div className="mt-4 flex flex-col items-center gap-1">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-semibold text-white shadow-md backdrop-blur-md">
-            <Sparkles className="w-3.5 h-3.5 text-coral" />
+        <div className="mt-3 sm:mt-4 flex flex-col items-center gap-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 rounded-full bg-black/60 border border-white/15 text-[11px] sm:text-xs font-semibold text-white shadow-md backdrop-blur-md">
+            <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-coral" />
             <span>{current.title}</span>
           </div>
-          <p className="text-[11px] font-mono text-blue/90 flex items-center gap-1.5 mt-0.5">
-            <Activity className="w-3 h-3 text-coral" />
+          <p className="text-[10px] sm:text-[11px] font-mono text-blue/90 flex items-center gap-1.5 mt-0.5">
+            <Activity className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-coral" />
             <span>{current.subtitle}</span>
           </p>
         </div>
       </div>
 
       {/* 5. Bottom Interactive Dial & Watermark */}
-      <div className="relative z-10 p-4 border-t border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-between">
-        <div className="text-[10px] font-mono text-white/40 tracking-[0.2em] uppercase">
+      <div className="relative z-10 p-3 sm:p-4 border-t border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-between">
+        <div className="text-[9px] sm:text-[10px] font-mono text-white/40 tracking-[0.15em] sm:tracking-[0.2em] uppercase">
           HASTIVO • NEURAL SIGN SYNTHESIS
         </div>
 

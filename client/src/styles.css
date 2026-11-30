@@ -101,12 +101,22 @@
   html {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
+    /* Responsive Fluid Root Typography Scale:
+       Mobile (<640px): 14px-15px
+       Tablet (640px - 1024px): 15px-16px
+       Laptop (1024px - 1536px): 16px-17px
+       Large PC / 4K (>1536px): 17px-18.5px
+    */
+    font-size: clamp(14px, 0.82rem + 0.38vw, 18.5px);
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
     overflow-x: hidden;
+    min-width: 320px;
     transition: background-color 0.5s var(--ease-liquid), color 0.5s var(--ease-liquid);
   }
   :focus-visible {
@@ -479,3 +489,66 @@
     opacity: 0.6;
   }
 }
+
+/* -------------------------------------------------------------
+ * Dynamic Fluid Responsive Scaling System across Devices:
+ * Mobile (<640px), Tablet (640px-1023px), Laptop (1024px-1535px), PC / Ultra-wide (>=1536px)
+ * ------------------------------------------------------------- */
+:root {
+  --container-pad-x: clamp(1rem, 3.5vw, 3rem);
+  --section-pad-y: clamp(2.5rem, 6vw, 6rem);
+  --card-pad: clamp(1rem, 2.5vw, 2rem);
+  --radius-adaptive: clamp(0.75rem, 1.2vw, 1.5rem);
+  --title-h1: clamp(1.85rem, 4.5vw, 4rem);
+  --title-h2: clamp(1.5rem, 3.2vw, 2.75rem);
+  --title-h3: clamp(1.2rem, 2.2vw, 1.85rem);
+  --body-fluid: clamp(0.9rem, 0.85rem + 0.35vw, 1.15rem);
+}
+
+.responsive-container {
+  width: 100%;
+  max-width: 1536px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-pad-x);
+  padding-right: var(--container-pad-x);
+}
+
+/* Fluid responsive grid helper for platform modules */
+.responsive-grid-cards {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+}
+@media (min-width: 640px) {
+  .responsive-grid-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .responsive-grid-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1536px) {
+  .responsive-grid-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Touch-optimized target size on mobile and tablets */
+@media (pointer: coarse) {
+  button, a, input, select, textarea {
+    min-height: 44px;
+  }
+}
+
+/* Ultra-wide PC dynamic scaling enhancement */
+@media (min-width: 1920px) {
+  :root {
+    --container-pad-x: 4rem;
+    --section-pad-y: 7.5rem;
+    --card-pad: 2.25rem;
+  }
+}
+

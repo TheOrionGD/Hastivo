@@ -212,7 +212,7 @@ export default function GetStartedPlaceholder() {
             {/* Showcase AI Visual */}
             <div className="relative shadow-2xl">
               <SignAvatarVisual
-                className="h-[520px] shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)]"
+                className="h-[360px] sm:h-[440px] md:h-[480px] lg:h-[520px] xl:h-[560px] w-full shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85)]"
                 label="Hastivo Real-time Sign AI"
                 status="Active Neural Representation"
                 interactive={true}

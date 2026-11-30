@@ -5,7 +5,7 @@
 export const footerConfig = {
   brand: {
     name: "Hastivo",
-    version: "v2.3.3",
+    version: "v2.3.4",
     tagline: "Vibrant Connections Through Language Colors",
     mission: "Bridging communities with cutting-edge AI and real-time accessibility solutions.",
   },
