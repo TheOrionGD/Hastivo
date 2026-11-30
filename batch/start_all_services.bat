@@ -7,11 +7,12 @@ echo                 HASTIVO - STAGGERED PLATFORM SERVICES LAUNCHER
 echo ==============================================================================
 echo.
 
-set ROOT_DIR=%~dp0
-if "%ROOT_DIR:~-1%"=="\" set ROOT_DIR=%ROOT_DIR:~0,-1%
+:: Resolve workspace root directory (parent of batch folder)
+set BATCH_DIR=%~dp0
+for %%I in ("%BATCH_DIR%..") do set "ROOT_DIR=%%~fI"
 
 :: Configurable delay between each service launch in seconds
-set STAGGER_INTERVAL=5
+set STAGGER_INTERVAL=3
 
 :: Detect Python executable (project venv -> custom drive I: -> system PATH)
 set PYTHON_BIN=python
@@ -36,7 +37,7 @@ echo.
 
 :: Check for conflicting ports before starting
 echo [Pre-Flight Check] Scanning for active port bindings...
-for %%P in (8000 8001 5000 5002 3000 5173) do (
+for %%P in (8000 8001 5000 5002 8080 3000) do (
     netstat -ano | findstr /R /C:":%%P .*LISTENING" >nul
     if !errorlevel! equ 0 (
         echo   [WARNING] Port :%%P is currently occupied.
@@ -44,60 +45,51 @@ for %%P in (8000 8001 5000 5002 3000 5173) do (
 )
 echo.
 
-echo Launching 6 platform subsystems sequentially with !STAGGER_INTERVAL!-second intervals...
+echo Launching platform subsystems sequentially with !STAGGER_INTERVAL!-second intervals...
 echo.
 
 :: 1. AI Language & Morphology Engine (Python / FastAPI :8000)
-echo [1/6] Launching AI Language Engine (FastAPI :8000)...
-start "Hastivo [1/6] - AI Language Service (:8000)" cmd /k "cd /d "%ROOT_DIR%\models" && title Hastivo AI Service (:8000) && color 0B && set "PYTHONPATH=%ROOT_DIR%\models" && "!PYTHON_BIN!" run_server.py"
+echo [1/5] Launching AI Language Engine (FastAPI :8000)...
+start "Hastivo [1/5] - AI Language Service (:8000)" cmd /k "cd /d "%ROOT_DIR%\models" && title Hastivo AI Service (:8000) && color 0B && set "PYTHONPATH=%ROOT_DIR%\models" && "!PYTHON_BIN!" -m uvicorn app.main:app --host 127.0.0.1 --port 8000"
 echo       Waiting !STAGGER_INTERVAL! seconds for AI Engine initialization...
 timeout /t %STAGGER_INTERVAL% /nobreak >nul
 echo.
 
 :: 2. Computer Vision & Landmark Engine (Python / MediaPipe :8001)
-echo [2/6] Launching Computer Vision Service (MediaPipe :8001)...
-start "Hastivo [2/6] - Computer Vision Service (:8001)" cmd /k "cd /d "%ROOT_DIR%\images" && title Hastivo CV Service (:8001) && color 0D && set "PYTHONPATH=%ROOT_DIR%\images" && "!PYTHON_BIN!" run_server.py"
+echo [2/5] Launching Computer Vision Service (MediaPipe :8001)...
+start "Hastivo [2/5] - Computer Vision Service (:8001)" cmd /k "cd /d "%ROOT_DIR%\images" && title Hastivo CV Service (:8001) && color 0D && set "PYTHONPATH=%ROOT_DIR%\images" && "!PYTHON_BIN!" -m uvicorn app.main:app --host 127.0.0.1 --port 8001"
 echo       Waiting !STAGGER_INTERVAL! seconds for Computer Vision initialization...
 timeout /t %STAGGER_INTERVAL% /nobreak >nul
 echo.
 
 :: 3. Core Backend Gateway (Node.js / Express :5000)
-echo [3/6] Launching Core Backend Gateway (Express :5000)...
-start "Hastivo [3/6] - Backend Gateway (:5000)" cmd /k "cd /d "%ROOT_DIR%\server" && title Hastivo Backend Gateway (:5000) && color 0A && npm start"
+echo [3/5] Launching Core Backend Gateway (Express :5000)...
+start "Hastivo [3/5] - Backend Gateway (:5000)" cmd /k "cd /d "%ROOT_DIR%\server" && title Hastivo Backend Gateway (:5000) && color 0A && npm start"
 echo       Waiting !STAGGER_INTERVAL! seconds for Backend Gateway initialization...
 timeout /t %STAGGER_INTERVAL% /nobreak >nul
 echo.
 
 :: 4. Real-Time Duplex Microservice (Node.js / WebSockets :5002)
-echo [4/6] Launching Duplex WebSocket Microservice (:5002)...
+echo [4/5] Launching Duplex WebSocket Microservice (:5002)...
 start "Hastivo [4/6] - Duplex Microservice (:5002)" cmd /k "cd /d "%ROOT_DIR%\services" && title Hastivo Duplex Service (:5002) && color 0E && npm start"
 echo       Waiting !STAGGER_INTERVAL! seconds for WebSocket Microservice initialization...
 timeout /t %STAGGER_INTERVAL% /nobreak >nul
 echo.
 
-:: 5. Client Web Application (TanStack Start / React 19 :5173 / :3000)
-echo [5/6] Launching Client Application Workspace (TanStack Start)...
-start "Hastivo [5/6] - Client Workspace" cmd /k "cd /d "%ROOT_DIR%\client" && title Hastivo Client Workspace && color 0C && npm run dev"
-echo       Waiting !STAGGER_INTERVAL! seconds for Frontend Dev Server initialization...
-timeout /t %STAGGER_INTERVAL% /nobreak >nul
-echo.
-
-:: 6. App Showcase & Kinematics Workspace (Vite + Express :3000)
-echo [6/6] Launching 3D Kinematics & Showcase Server (:3000)...
-start "Hastivo [6/6] - Showcase Server (:3000)" cmd /k "cd /d "%ROOT_DIR%\app" && title Hastivo Showcase Server (:3000) && color 09 && npm start"
+:: 5. Client Web Application (TanStack Start / React 19 / Vite :8080)
+echo [5/5] Launching Client Application Workspace (TanStack Start :8080)...
+start "Hastivo [5/5] - Client Workspace (:8080)" cmd /k "cd /d "%ROOT_DIR%\client" && title Hastivo Client Workspace (:8080) && color 0C && npm run dev"
 
 echo.
 echo ==============================================================================
 echo               ALL PLATFORM SERVICES LAUNCHED SUCCESSFULLY                    
 echo ==============================================================================
 echo.
-echo   * 1. AI Language Engine:       http://localhost:8000/docs
-echo   * 2. Computer Vision Service:   http://localhost:8001/docs
+echo   * 1. AI Language Engine:       http://localhost:8000/health (docs at /docs)
+echo   * 2. Computer Vision Service:   http://localhost:8001/health (docs at /docs)
 echo   * 3. Core Backend Gateway:      http://localhost:5000/api/v1/health
 echo   * 4. Duplex Real-Time Server:   http://localhost:5002/health (ws://)
-echo   * 5. Client Web Application:    http://localhost:5173 (or :3000)
-echo   * 6. 3D Showcase & Kinematics:  http://localhost:3000/api/health
+echo   * 5. Client Web Application:    http://localhost:8080/
 echo.
-echo Tip: Run stop_all_services.bat at any time to terminate all running instances.
-echo Press any key to exit this launcher window (services will stay running)...
+echo Press any key to exit launcher window (services keep running in background)...
 pause >nul

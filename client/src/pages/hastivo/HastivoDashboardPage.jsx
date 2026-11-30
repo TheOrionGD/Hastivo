@@ -28,6 +28,7 @@ import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGa
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { ShowcaseCard } from "@/components/visual/ShowcaseCard";
 import { sessionManager } from "@/services/auth/sessionManager";
 import { useLanguage } from "@/hooks/useLanguage";
 
@@ -157,144 +158,77 @@ export default function HastivoDashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Video Processing Studio (C18) */}
-          <GlassCard borderBeam={true}
-            accent="coral"
-            className="flex flex-col justify-between group hover:border-coral transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-coral/20 text-coral flex items-center justify-center border border-coral/30">
-                  <Video className="w-6 h-6" />
-                </div>
-                <span className="px-2 py-0.5 rounded-full bg-coral text-charcoal text-[11px] font-bold">
-                  Bi-Directional Video
-                </span>
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1 group-hover:text-coral transition-colors">
-                {t.videoStudioTitle}
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                {t.videoStudioDesc}
-              </p>
-            </div>
-            <Link to="/hastivo/video-studio" className="w-full">
-              <GlassButton magnetic={true} variant="primary" className="w-full">
-                {t.startVideoPipeline || "Open Studio"} <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Video Processing Studio */}
+          <ShowcaseCard
+            title={t.videoStudioTitle || "Video Processing Studio"}
+            subtitle="Cloudinary & Temporal Pipeline"
+            description={t.videoStudioDesc || "Bi-directional video parsing, speech extraction, and real-time gloss sequencing."}
+            asset="spatial"
+            badge="Bi-Directional Video"
+            glow="coral"
+            to="/hastivo/video-studio"
+            actionLabel={t.startVideoPipeline || "Open Studio"}
+          />
 
-          {/* Sign-to-Text Studio (C01) */}
-          <GlassCard borderBeam={true}
-            accent="blue"
-            className="flex flex-col justify-between group hover:border-blue transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-blue/20 text-blue flex items-center justify-center border border-blue/30">
-                  <Camera className="w-6 h-6" />
-                </div>
-                <span className="text-xs text-text-3">Real-Time Camera</span>
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1 group-hover:text-blue transition-colors">
-                {t.signToTextTitle}
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                {t.signToTextDesc}
-              </p>
-            </div>
-            <Link to="/hastivo/sign-to-text" className="w-full">
-              <GlassButton magnetic={true} variant="secondary" className="w-full">
-                {t.startCamera || "Launch Camera"} <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Sign-to-Text Studio */}
+          <ShowcaseCard
+            title={t.signToTextTitle || "Sign-to-Text Studio"}
+            subtitle="MediaPipe 21-Point Edge Tracking"
+            description={t.signToTextDesc || "Real-time webcam geometric hand vector recognition and continuous sentence synthesis."}
+            asset="vision"
+            badge="Computer Vision"
+            glow="blue"
+            to="/hastivo/sign-to-text"
+            actionLabel={t.startCamera || "Launch Camera"}
+          />
 
-          {/* Text-to-Sign Studio (C02) */}
-          <GlassCard borderBeam={true}
-            className="flex flex-col justify-between group hover:border-yellow/70 transition-all"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-12 h-12 rounded-2xl bg-yellow/20 text-yellow flex items-center justify-center border border-yellow/30">
-                  <Layers className="w-6 h-6" />
-                </div>
-                <span className="text-xs text-text-3">Three.js 3D Avatar</span>
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1 group-hover:text-yellow transition-colors">
-                {t.textToSignTitle}
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                {t.textToSignDesc}
-              </p>
-            </div>
-            <Link to="/hastivo/text-to-sign" className="w-full">
-              <GlassButton magnetic={true} variant="glass" className="w-full">
-                {t.synthesizeSequence || "Animate Avatar"} <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Text-to-Sign Studio */}
+          <ShowcaseCard
+            title={t.textToSignTitle || "Text-to-Sign 3D Studio"}
+            subtitle="Three.js Rigged Avatar Bones"
+            description={t.textToSignDesc || "Natural language translation into grammatically ordered ISL gloss sequences and 3D kinematics."}
+            asset="avatar"
+            badge="3D Kinematics"
+            glow="yellow"
+            to="/hastivo/text-to-sign"
+            actionLabel={t.synthesizeSequence || "Animate Avatar"}
+          />
 
-          {/* Real-Time Conversation (C03) */}
-          <GlassCard borderBeam={true} className="flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-surface text-foreground flex items-center justify-center border border-border/80 mb-4">
-                <Users className="w-6 h-6 text-coral" />
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1">
-                {t.conversationTitle || "Real-Time Conversation"}
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                {t.conversationSubtitle || "Two-way live communication bridging Deaf signing participants and hearing speech participants."}
-              </p>
-            </div>
-            <Link to="/hastivo/conversation" className="w-full">
-              <GlassButton magnetic={true} variant="glass" className="w-full">
-                {t.conversation || "Join Room"} <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Real-Time Conversation */}
+          <ShowcaseCard
+            title={t.conversationTitle || "Real-Time Conversation"}
+            subtitle="Duplex WebSocket Room Relay"
+            description={t.conversationSubtitle || "Two-way live synchronized rooms bridging Deaf signing participants and hearing speech participants."}
+            asset="duplex"
+            badge="Duplex Hub"
+            glow="coral"
+            to="/hastivo/conversation"
+            actionLabel={t.conversation || "Join Room"}
+          />
 
-          {/* Hastivo AI Chat (C10) */}
-          <GlassCard borderBeam={true} className="flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-coral/20 to-blue/20 text-coral flex items-center justify-center border border-border/80 mb-4">
-                <Bot className="w-6 h-6" />
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1">
-                Hastivo AI Assistant
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                Multimodal AI chat supporting Text, Live Sign, and Voice inputs through a unified conversation engine.
-              </p>
-            </div>
-            <Link to="/hastivo/ai" className="w-full">
-              <GlassButton magnetic={true} variant="glass" className="w-full">
-                Chat with AI <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Hastivo AI Chat */}
+          <ShowcaseCard
+            title="Hastivo AI Assistant"
+            subtitle="Multimodal Neural Engine"
+            description="Multimodal AI chat supporting Text, Live Sign, and Voice inputs through a unified conversation engine."
+            asset="prosody"
+            badge="LLM Support"
+            glow="purple"
+            to="/hastivo/ai"
+            actionLabel="Chat with AI"
+          />
 
-          {/* Speech Studio (C05) */}
-          <GlassCard borderBeam={true} className="flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-surface text-blue flex items-center justify-center border border-border/80 mb-4">
-                <Mic className="w-6 h-6" />
-              </div>
-              <h3 className="font-heading text-xl font-bold text-foreground mb-1">
-                {t.speechTitle || "Speech Studio"}
-              </h3>
-              <p className="font-sans text-sm text-text-2 mb-4">
-                {t.speechSubtitle || "Audio waveform visualization, speech-to-text recognition, and expressive text-to-speech voice playback."}
-              </p>
-            </div>
-            <Link to="/hastivo/speech" className="w-full">
-              <GlassButton magnetic={true} variant="glass" className="w-full">
-                {t.speech || "Open Studio"} <ArrowRight className="w-4 h-4 ml-1" />
-              </GlassButton>
-            </Link>
-          </GlassCard>
+          {/* Speech Studio */}
+          <ShowcaseCard
+            title={t.speechTitle || "Speech Studio"}
+            subtitle="Waveform Voice Synthesis"
+            description={t.speechSubtitle || "Audio waveform visualization, speech-to-text recognition, and expressive text-to-speech voice playback."}
+            asset="dialect"
+            badge="Voice Synthesis"
+            glow="blue"
+            to="/hastivo/speech"
+            actionLabel={t.speech || "Open Studio"}
+          />
         </div>
       </section>
 

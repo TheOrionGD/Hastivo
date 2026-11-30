@@ -14,8 +14,8 @@ export function Hero() {
 
       <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-12 items-center gap-x-6 px-5 pt-28 md:px-10">
         <div className="col-span-12 lg:col-span-7">
-          <p className="eyebrow mb-8 text-text-3">
-            <span className="mr-3 inline-block h-2 w-2 rounded-full bg-coral align-middle" />
+          <p className="eyebrow mb-8 text-text-3 font-semibold text-base md:text-lg tracking-wider">
+            <span className="mr-3 inline-block h-2.5 w-2.5 rounded-full bg-coral align-middle" />
             Sign language, understood
           </p>
           <AnimatedHeading as="h1" id="hero-title" className="font-display text-mega font-medium">
@@ -23,15 +23,15 @@ export function Hero() {
             <span className="block overflow-hidden"><span data-line className="block text-text-3">Without</span></span>
             <span className="block overflow-hidden"><span data-line className="block">Boundaries<span className="text-coral">.</span></span></span>
           </AnimatedHeading>
-          <p data-reveal className="mt-10 max-w-xl text-lead text-text-2">
+          <p data-reveal className="mt-10 max-w-2xl text-lead text-text-2 font-normal text-xl md:text-2xl leading-relaxed">
             Bringing spoken language and sign language closer through intelligent, expressive technology.
           </p>
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-8">
-            <a href="#product" className="pill-action">
-              Explore the Experience <ArrowDown size={18} />
+            <a href="#product" className="pill-action text-base md:text-lg px-8 py-3.5">
+              Explore the Experience <ArrowDown size={20} />
             </a>
-            <Link to="/get-started" className="link-action text-lg">
-              Get Started <ArrowRight size={18} />
+            <Link to="/get-started" className="link-action text-xl font-medium">
+              Get Started <ArrowRight size={20} />
             </Link>
           </div>
         </div>

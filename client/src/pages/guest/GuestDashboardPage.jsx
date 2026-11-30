@@ -20,6 +20,7 @@ import {
   RadioTower,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
+import { ShowcaseCard } from "@/components/visual/ShowcaseCard";
 
 export default function GuestDashboardPage() {
   const [data, setData] = useState(null);
@@ -150,88 +151,84 @@ export default function GuestDashboardPage() {
         </div>
       </div>
 
-      {/* Available Modules Grid */}
+      {/* Available Modules Grid Powered by Real 3D Showcase AI Visuals */}
       <div className="mb-10">
-        <h3 className="font-display text-xl font-semibold mb-4">Available Assistive Modules</h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {[
-            {
-              id: "sign-to-text",
-              title: "Sign-to-Text Studio",
-              path: "/guest/sign-to-text",
-              icon: Camera,
-              desc: "Continuous camera hand landmark extraction and live ISL sentence transcription.",
-              badge: "Computer Vision",
-            },
-            {
-              id: "text-to-sign",
-              title: "Text-to-Sign 3D Studio",
-              path: "/guest/text-to-sign",
-              icon: Layers,
-              desc: "Converts text and spoken tokens into 3D avatar bone kinematics in Apple Vision Pro visual aesthetic.",
-              badge: "3D Kinematics",
-            },
-            {
-              id: "translate",
-              title: "Universal Translation",
-              path: "/guest/translate",
-              icon: Languages,
-              desc: "Multi-lingual translation bridging English, Hindi, and regional speech with ISL topic-comment grammar.",
-              badge: "NLP Synthesis",
-            },
-            {
-              id: "explorer",
-              title: "ISL Vocabulary Explorer",
-              path: "/guest/explorer",
-              icon: BookOpen,
-              desc: "Explore INCLUDE-50 vocabulary glosses, hand shapes, and 3D demonstration loops.",
-              badge: "Lexicon",
-            },
-            {
-              id: "ai-assistant",
-              title: "Hastivo AI Assistant",
-              path: "/guest/ai-assistant",
-              icon: Bot,
-              desc: "Ask linguistic, grammatical, and camera telemetry questions with live AI feedback.",
-              badge: "LLM Support",
-            },
-            {
-              id: "community",
-              title: "Community & Experiences",
-              path: "/guest/community",
-              icon: Users,
-              desc: "Browse public educational posts, community feedback, and research milestones.",
-              badge: "Read Only",
-            },
-          ].map((mod) => {
-            const Icon = mod.icon;
-            return (
-              <Link
-                key={mod.id}
-                to={mod.path}
-                className="group p-6 rounded-2xl border border-border/80 bg-foreground/[0.01] hover:border-blue/50 hover:bg-foreground/[0.03] transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="p-3 rounded-xl bg-foreground/5 text-blue group-hover:scale-105 transition-transform">
-                      <Icon size={22} />
-                    </div>
-                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full border border-border bg-foreground/5 text-muted-foreground">
-                      {mod.badge}
-                    </span>
-                  </div>
-                  <h4 className="font-display text-lg font-semibold text-foreground group-hover:text-blue transition-colors">
-                    {mod.title}
-                  </h4>
-                  <p className="text-xs text-muted-foreground mt-2 leading-relaxed">{mod.desc}</p>
-                </div>
-                <div className="mt-6 flex items-center gap-1.5 text-xs font-mono text-coral font-medium group-hover:translate-x-1 transition-transform">
-                  <span>Open Studio</span>
-                  <ArrowRight size={14} />
-                </div>
-              </Link>
-            );
-          })}
+        <div className="flex items-center justify-between mb-5">
+          <div>
+            <h3 className="font-display text-2xl font-bold text-foreground">Available Assistive Studios</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">Explore real-time kinematics, camera tracking, and spatial translation engines</p>
+          </div>
+          <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
+            Showcase AI Engine
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <ShowcaseCard
+            title="Sign-to-Text Studio"
+            subtitle="MediaPipe 21-Point Hand Classifier"
+            description="Continuous camera hand landmark extraction and live ISL sentence transcription in volatile RAM."
+            asset="vision"
+            badge="Computer Vision"
+            glow="blue"
+            to="/guest/sign-to-text"
+            actionLabel="Launch Camera Studio"
+          />
+
+          <ShowcaseCard
+            title="Text-to-Sign 3D Studio"
+            subtitle="Kinematics Rigged Bone Joint Relay"
+            description="Converts text and spoken tokens into 3D humanoid avatar bone kinematics in spatial visual aesthetic."
+            asset="avatar"
+            badge="3D Kinematics"
+            glow="coral"
+            to="/guest/text-to-sign"
+            actionLabel="Open 3D Avatar"
+          />
+
+          <ShowcaseCard
+            title="Universal Translation"
+            subtitle="SOV Topic-Comment Parser"
+            description="Multi-lingual translation bridging English, Hindi, and regional speech with ISL topic-comment grammar."
+            asset="dialect"
+            badge="NLP Synthesis"
+            glow="yellow"
+            to="/guest/translate"
+            actionLabel="Open Translator"
+          />
+
+          <ShowcaseCard
+            title="ISL Vocabulary Explorer"
+            subtitle="INCLUDE-50 & ISL-CSLTR Corpus"
+            description="Explore standardized vocabulary glosses, hand geometric vectors, and 3D demonstration loops."
+            asset="prosody"
+            badge="Lexicon Studio"
+            glow="purple"
+            to="/guest/explorer"
+            actionLabel="Explore Lexicon"
+          />
+
+          <ShowcaseCard
+            title="Hastivo AI Assistant"
+            subtitle="Groq LLM Reasoning Engine"
+            description="Ask linguistic, grammatical, and camera telemetry questions with live AI feedback."
+            asset="duplex"
+            badge="LLM Support"
+            glow="blue"
+            to="/guest/ai-assistant"
+            actionLabel="Launch AI Chat"
+          />
+
+          <ShowcaseCard
+            title="Spatial Locus Companion"
+            subtitle="Document Picture-in-Picture HUD"
+            description="Detached always-on-top floating HUD window persistent over video conferencing calls."
+            asset="spatial"
+            badge="Spatial Companion"
+            glow="coral"
+            to="/guest/community"
+            actionLabel="View Experiences"
+          />
         </div>
       </div>
 

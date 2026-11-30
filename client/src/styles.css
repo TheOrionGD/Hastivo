@@ -154,25 +154,25 @@
 
 /* Oversized editorial display scale */
 @utility text-mega {
-  font-size: clamp(2.75rem, 8vw, 9.5rem);
-  line-height: 0.9;
+  font-size: clamp(3.75rem, 9.5vw, 11.5rem);
+  line-height: 0.92;
   letter-spacing: -0.045em;
 }
 @utility text-giant {
-  font-size: clamp(2.5rem, 7vw, 7.25rem);
+  font-size: clamp(3.25rem, 8vw, 8.5rem);
   line-height: 0.95;
   letter-spacing: -0.04em;
 }
 @utility text-lead {
-  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
-  line-height: 1.55;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.6;
   letter-spacing: -0.01em;
 }
 @utility eyebrow {
-  font-size: 0.875rem;
-  letter-spacing: 0.18em;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Selective frosted glass — utility controls only */
@@ -380,6 +380,15 @@
 }
 @media (prefers-reduced-motion: reduce) { .onboarding-copy { animation: none; } }
 
+/* VisionOS Glass Effect & Unified Scrollbar Architecture */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Auth inputs: fine bottom border, restrained coral focus */
 .auth-form-scroll {
   display: flex;
@@ -387,25 +396,26 @@
 }
 @media (min-width: 1024px) {
   .auth-contained {
-    height: 100svh;
-    min-height: 0;
-    overflow: hidden;
+    /* Full single-scroll page experience without separate nested scroll containers */
+    min-height: 100svh;
   }
   .auth-contained > section {
-    min-height: 0;
-    height: 100%;
+    min-height: 100svh;
   }
   .auth-contained .auth-form-panel {
-    padding-bottom: 0;
-    overflow: hidden;
+    padding-bottom: 2rem;
   }
   .auth-contained .auth-form-scroll {
-    min-height: 0;
     flex: 1;
     overflow-y: auto;
-    scrollbar-gutter: stable;
-    scroll-behavior: auto;
+    /* Invisible visionOS scrollbar for data entry panel while allowing smooth scroll */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
     scroll-padding-block: 1.5rem;
+  }
+  .auth-contained .auth-form-scroll::-webkit-scrollbar {
+    display: none;
   }
   .auth-contained .auth-form-content {
     flex: none;

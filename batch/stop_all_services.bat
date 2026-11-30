@@ -7,7 +7,7 @@ echo                    HASTIVO - TERMINATING RUNNING SERVICES
 echo ==============================================================================
 echo.
 
-set PORT_LIST=3000 3095 5000 5002 5095 5096 5173 8000 8001
+set PORT_LIST=3000 5000 5002 8000 8001 8080 5173
 set TERMINATED_COUNT=0
 
 echo Scanning and terminating listener processes on Hastivo ports:
@@ -37,5 +37,5 @@ echo ===========================================================================
 echo Shutdown complete: %TERMINATED_COUNT% active service socket(s) terminated.
 echo All Hastivo ports are now freed and ready for restart.
 echo ==============================================================================
-timeout /t 3 /nobreak >nul
+timeout /t 2 /nobreak >nul
 exit /b 0

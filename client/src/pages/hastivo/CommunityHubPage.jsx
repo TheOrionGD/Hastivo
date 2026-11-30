@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { TopDownLetters, TweetCard, PhotoStack, TimeMachineStack, AnimatedAvatarGroup } from "@/components/ui/smoothui";
+import { TopDownLetters, PhotoStack, TimeMachineStack, AnimatedAvatarGroup } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Users, MessageSquare, ThumbsUp, Send, ShieldCheck, EyeOff } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";

@@ -42,15 +42,22 @@ function VisualPanel({ headline, support }) {
   );
 }
 
-/** Split composition shared by sign in, registration and recovery. Cardless: form sits on the page. */
-export function AuthLayout({ headline, support, children, contained = false }) {
+/** Split composition shared by sign in, registration and recovery with VisionOS frosted glass aesthetic. */
+export function AuthLayout({ headline, support, children, contained = true }) {
   return (
-    <div className={`grid min-h-[100svh] lg:grid-cols-[55fr_45fr] ${contained ? "auth-contained" : ""}`}>
+    <div className="grid min-h-[100svh] lg:grid-cols-[55fr_45fr]">
       <VisualPanel headline={headline} support={support} />
-      <section className="auth-form-panel relative flex flex-col border-t px-5 pb-16 md:px-10 lg:border-l lg:border-t-0 lg:px-14" style={{ background: "color-mix(in oklab, var(--background) 72%, transparent)" }}>
+      
+      {/* Right data entry panel with visionOS frosted glass effect and invisible native scrollbar */}
+      <section
+        className="auth-form-panel relative flex flex-col border-t px-5 pb-16 md:px-10 lg:border-l lg:border-t-0 lg:px-14 border-white/10 backdrop-blur-2xl"
+        style={{
+          background: "radial-gradient(ellipse at 50% 20%, rgba(15, 23, 42, 0.75), rgba(7, 10, 19, 0.88))",
+        }}
+      >
         <div className="flex shrink-0 items-center justify-between py-6 lg:py-10">
           <Link to="/" className="flex items-center gap-3" aria-label="Hastivo home">
-            <BrandMark size={28} />
+            <BrandMark size={32} />
             <span className="font-display text-lg font-medium tracking-tight">Hastivo</span>
           </Link>
           <div className="flex items-center gap-4">
@@ -60,8 +67,12 @@ export function AuthLayout({ headline, support, children, contained = false }) {
             <ThemeSwitch />
           </div>
         </div>
-        <div className={contained ? "auth-form-scroll" : "contents"}>
-          <div className="auth-form-content mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-6">{children}</div>
+
+        {/* Form scroll wrapper: seamless scroll without visible scrollbar (visionOS feel) */}
+        <div className="no-scrollbar flex-1 flex flex-col justify-center overflow-y-auto">
+          <div className="auth-form-content mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-6">
+            {children}
+          </div>
         </div>
       </section>
     </div>

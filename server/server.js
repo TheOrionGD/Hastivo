@@ -274,9 +274,7 @@ if (process.env.ADMIN_BOOTSTRAP_EMAIL && process.env.ADMIN_BOOTSTRAP_PASSWORD) {
       reviews: 0,
       community: 0,
     },
-    unlockedFeatures: assignedRole === 'admin' 
-      ? ['text-to-sign', 'sign-to-text', 'conversation', 'learn-isl', 'video-studio', 'reviews-post', 'community', 'create-group', 'ai-orb']
-      : determineUnlockedFeatures(20, false),
+    unlockedFeatures: ['text-to-sign', 'sign-to-text', 'conversation', 'learn-isl', 'video-studio', 'reviews-post', 'community', 'create-group', 'ai-orb'],
     createdAt: new Date().toISOString(),
     lastActive: new Date().toISOString(),
   });

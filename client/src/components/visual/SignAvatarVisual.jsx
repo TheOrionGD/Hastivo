@@ -1,156 +1,186 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { Sparkles, Activity } from "lucide-react";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Sparkles, Activity, Layers, Radio } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * High-fidelity AI-generated Sign Language Visual for Hastivo.
- * Replaces the heavy 3D avatar on non-realtime screens with an ultra-responsive,
- * animated AI avatar visual illustration with ambient lighting and neural pulses.
+ * Enterprise-grade Showcase AI Visual for Hastivo:
+ * Features rich 3D neural graphics from showcase-ai:
+ * - avatar-kinematics.png
+ * - bilateral-conversation.png
+ * - spatial-locus.png
+ * - vision-tracking.png
+ * - dialect-matrix.png
+ * - prosodic-voice.png
+ * Overlaid with cyber grids, volumetric lighting, and interactive telemetry.
  */
+
+export const SHOWCASE_IMAGES = [
+  {
+    src: "/assets/showcase-ai/avatar-kinematics.png",
+    title: "3D Kinematics Avatar Engine",
+    subtitle: "Real-time Rigged Joint & SOV Transformation",
+    badge: "Kinematics Studio",
+  },
+  {
+    src: "/assets/showcase-ai/vision-tracking.png",
+    title: "Edge Computer Vision Tracking",
+    subtitle: "MediaPipe 21-Point Hand Landmark Detection",
+    badge: "Computer Vision",
+  },
+  {
+    src: "/assets/showcase-ai/spatial-locus.png",
+    title: "Spatial Locus Companion HUD",
+    subtitle: "Document Picture-in-Picture Floating Window",
+    badge: "Spatial Companion",
+  },
+  {
+    src: "/assets/showcase-ai/bilateral-conversation.png",
+    title: "Duplex Room Synchronization",
+    subtitle: "Simultaneous Sub-80ms Speech & Sign Relay",
+    badge: "Duplex Microservice",
+  },
+];
+
 export function SignAvatarVisual({
   className = "",
-  label = "Hastivo AI Sign Language Assistant",
+  label = "Hastivo Interactive Assistant",
   status = "Active Neural Representation",
-  variant = "coral", // "coral" | "blue" | "dark"
+  variant = "coral",
+  interactive = true,
+  imageIndex = 0,
 }) {
-  const glowVariants = {
-    coral: "from-coral/30 via-coral/10 to-transparent shadow-coral/20",
-    blue: "from-blue/30 via-blue/10 to-transparent shadow-blue/20",
-    dark: "from-charcoal/40 via-surface/30 to-transparent",
-  };
+  const [activeIdx, setActiveIdx] = useState(imageIndex);
+  const current = SHOWCASE_IMAGES[activeIdx % SHOWCASE_IMAGES.length];
 
   return (
     <div
       role="img"
       aria-label={label}
       className={cn(
-        "relative w-full h-full min-h-[280px] rounded-3xl overflow-hidden flex items-center justify-center select-none bg-gradient-to-b from-surface/80 via-surface/40 to-surface/90 border border-border/80 shadow-2xl backdrop-blur-xl group",
+        "relative w-full h-full min-h-[340px] rounded-3xl overflow-hidden flex flex-col justify-between select-none border border-white/15 shadow-2xl backdrop-blur-2xl group bg-[#080c16]",
         className
       )}
     >
-      {/* Background ambient radial glow */}
-      <motion.div
-        animate={{
-          scale: [1, 1.12, 1],
-          opacity: [0.35, 0.6, 0.35],
-        }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className={cn(
-          "absolute -inset-10 rounded-full bg-gradient-to-tr blur-3xl pointer-events-none",
-          glowVariants[variant] || glowVariants.coral
-        )}
-      />
+      {/* 1. Rich Showcase Neural Image Background */}
+      <div className="absolute inset-0 overflow-hidden">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={current.src}
+            src={current.src}
+            alt={current.title}
+            className="w-full h-full object-cover object-center brightness-[0.78] contrast-[1.08] group-hover:scale-105 transition-transform duration-700 ease-out"
+            initial={{ opacity: 0, scale: 1.06 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6 }}
+          />
+        </AnimatePresence>
 
-      {/* Cyber/Neural Grid Backdrop */}
+        {/* Cinematic Vignette & Radial Shadow */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/40 to-[#07090e]/20" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#07090e]/60 via-transparent to-[#07090e]/60" />
+      </div>
+
+      {/* 2. Cyber/Neural Grid Pattern Overlay */}
       <div
-        className="absolute inset-0 opacity-15 pointer-events-none"
+        className="absolute inset-0 opacity-20 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(255, 122, 89, 0.15) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 122, 89, 0.15) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(111, 163, 239, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(111, 163, 239, 0.25) 1px, transparent 1px)",
           backgroundSize: "28px 28px",
         }}
       />
 
-      {/* Center AI Avatar Silhouette & Signing Gesture Art */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-6 text-center">
-        <motion.div
-          animate={{
-            y: [-3, 3, -3],
-          }}
-          transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          className="relative mb-5"
-        >
-          {/* Outer Ring */}
-          <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-gradient-to-tr from-coral/20 via-coral/10 to-blue/20 border border-coral/40 flex items-center justify-center shadow-xl backdrop-blur-md relative">
-            {/* Spinning focal ring */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
-              className="absolute inset-1 rounded-full border border-dashed border-coral/50"
-            />
-
-            {/* AI Avatar Face & Sign Gestures SVG */}
-            <svg
-              className="w-16 h-16 sm:w-20 sm:h-20 text-coral"
-              viewBox="0 0 64 64"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              {/* Head Silhouette */}
-              <circle cx="32" cy="18" r="10" stroke="currentColor" strokeWidth="2.5" />
-              {/* Expressive Visor Line */}
-              <motion.line
-                x1="26"
-                y1="18"
-                x2="38"
-                y2="18"
-                stroke="#60A5FA"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                animate={{ opacity: [0.6, 1, 0.6] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              {/* Upper Torso */}
-              <path
-                d="M20 40 C 20 32, 44 32, 44 40"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              />
-              {/* Animated Signing Hands */}
-              <motion.path
-                d="M16 38 C 12 30, 20 22, 24 28"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                animate={{
-                  d: [
-                    "M16 38 C 12 30, 20 22, 24 28",
-                    "M16 34 C 14 26, 22 24, 25 30",
-                    "M16 38 C 12 30, 20 22, 24 28",
-                  ],
-                }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-              <motion.path
-                d="M48 38 C 52 30, 44 22, 40 28"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                animate={{
-                  d: [
-                    "M48 38 C 52 30, 44 22, 40 28",
-                    "M48 34 C 50 26, 42 24, 39 30",
-                    "M48 38 C 52 30, 44 22, 40 28",
-                  ],
-                }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </svg>
-
-            {/* Glowing neural node */}
-            <span className="absolute bottom-2 right-2 flex h-3.5 w-3.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75" />
-              <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-coral" />
-            </span>
-          </div>
-        </motion.div>
-
-        {/* Status Pills */}
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/90 border border-border text-xs font-semibold text-foreground shadow-sm mb-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-coral" />
-          <span>{label}</span>
+      {/* 3. Top Header Bar: Telemetry & Live Status Badge */}
+      <div className="relative z-10 flex items-center justify-between p-5 border-b border-white/10 bg-black/30 backdrop-blur-md">
+        <div className="flex items-center gap-2">
+          <span className="flex h-2 w-2 relative">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-coral" />
+          </span>
+          <span className="text-[11px] font-mono tracking-wider text-white/90 uppercase font-semibold">
+            {current.badge}
+          </span>
         </div>
-        <p className="text-[11px] font-mono text-text-3 flex items-center gap-1">
-          <Activity className="w-3 h-3 text-blue" />
-          <span>{status}</span>
-        </p>
+
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono text-white/80">
+          <Radio className="w-3 h-3 text-coral animate-pulse" />
+          <span>60 FPS</span>
+        </div>
       </div>
 
-      {/* Floating subtle telemetry label in corner */}
-      <div className="absolute bottom-3 left-4 text-[10px] font-mono text-text-3 opacity-60">
-        HASTIVO • NEURAL SIGN SYNTHESIS
+      {/* 4. Center Neural Focal Reticle */}
+      <div className="relative z-10 flex flex-col items-center justify-center p-6 text-center">
+        {/* Pulsing reticle ring */}
+        <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl">
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-1 rounded-full border border-dashed border-coral/60"
+          />
+          <motion.div
+            animate={{ scale: [1, 1.15, 1], opacity: [0.3, 0.6, 0.3] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute inset-3 rounded-full bg-gradient-to-tr from-coral/20 to-blue/20"
+          />
+
+          {/* Center Avatar Glyph */}
+          <svg className="w-14 h-14 text-coral relative z-10" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" />
+            <line x1="26" y1="20" x2="38" y2="20" stroke="#6fa3ef" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M18 52 C18 40, 24 34, 32 34 C40 34, 46 40, 46 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M26 38 L22 46 M38 38 L42 46" stroke="#ffc107" strokeWidth="2" strokeLinecap="round" />
+          </svg>
+
+          {/* Orbital indicator dot */}
+          <motion.div
+            animate={{ rotate: 360 }}
+            transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 rounded-full"
+          >
+            <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-coral shadow-[0_0_10px_#ff6f61]" />
+          </motion.div>
+        </div>
+
+        {/* Title Badges */}
+        <div className="mt-4 flex flex-col items-center gap-1">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/60 border border-white/15 text-xs font-semibold text-white shadow-md backdrop-blur-md">
+            <Sparkles className="w-3.5 h-3.5 text-coral" />
+            <span>{current.title}</span>
+          </div>
+          <p className="text-[11px] font-mono text-blue/90 flex items-center gap-1.5 mt-0.5">
+            <Activity className="w-3 h-3 text-coral" />
+            <span>{current.subtitle}</span>
+          </p>
+        </div>
+      </div>
+
+      {/* 5. Bottom Interactive Dial & Watermark */}
+      <div className="relative z-10 p-4 border-t border-white/10 bg-black/40 backdrop-blur-md flex items-center justify-between">
+        <div className="text-[10px] font-mono text-white/40 tracking-[0.2em] uppercase">
+          HASTIVO • NEURAL SIGN SYNTHESIS
+        </div>
+
+        {/* Thumbnail Selector Dots / Buttons */}
+        {interactive && (
+          <div className="flex items-center gap-1.5">
+            {SHOWCASE_IMAGES.map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setActiveIdx(idx)}
+                aria-label={`Showcase view ${idx + 1}`}
+                className={cn(
+                  "h-2 rounded-full transition-all duration-300",
+                  activeIdx === idx
+                    ? "w-6 bg-coral shadow-[0_0_8px_#ff6f61]"
+                    : "w-2 bg-white/20 hover:bg-white/40"
+                )}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,7 +1,26 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Contrast, Languages, SlidersHorizontal, Type, Hand } from "lucide-react";
+import {
+  ArrowRight,
+  Contrast,
+  Languages,
+  SlidersHorizontal,
+  Type,
+  Hand,
+  Sparkles,
+  Camera,
+  Layers,
+  MessageSquare,
+  ShieldCheck,
+  Video,
+  Hospital,
+  GraduationCap,
+  Briefcase,
+  Users2,
+  CheckCircle2,
+} from "lucide-react";
 import { StoryHeading } from "./StoryHeading";
 import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
+import { ShowcaseCard } from "@/components/visual/ShowcaseCard";
 
 const wrap = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
 
@@ -213,6 +232,237 @@ function StoryAccess() {
   );
 }
 
+/* ---------- 06.1 Simple 3-Step Guide for Everyone ---------- */
+function StoryHowItWorks() {
+  const steps = [
+    {
+      number: "01",
+      title: "Speak or Type Naturally",
+      subtitle: "Say what is on your mind",
+      desc: "Speak into your microphone or type a sentence in English, Hindi, or regional languages. No special training is needed.",
+      icon: MessageSquare,
+      color: "coral",
+      asset: "avatar",
+    },
+    {
+      number: "02",
+      title: "See the Signs Instantly",
+      subtitle: "Watch the friendly 3D avatar",
+      desc: "Our friendly 3D avatar smoothly signs your words with accurate hand shapes, facial expressions, and natural Indian Sign Language grammar.",
+      icon: Layers,
+      color: "blue",
+      asset: "spatial",
+    },
+    {
+      number: "03",
+      title: "Sign Back to Voice",
+      subtitle: "Camera reads your hands",
+      desc: "Deaf participants sign in front of a standard webcam. Gestures are turned instantly into clear text and natural voice for hearing friends.",
+      icon: Camera,
+      color: "yellow",
+      asset: "vision",
+    },
+  ];
+
+  return (
+    <section id="how-it-works" aria-labelledby="s-how" className="relative border-t py-28 md:py-40">
+      <div className={wrap}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div>
+            <StoryHeading
+              index="06"
+              kicker="How it works"
+              id="s-how"
+              accent="blue"
+              lines={["Simple as 1, 2, 3.", "For Anyone, Anywhere."]}
+            />
+          </div>
+          <p className="max-w-md text-lead text-text-2">
+            No technical knowledge or complicated setup required. Hastivo works directly in your web browser with standard devices you already own.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {steps.map((st) => {
+            const Icon = st.icon;
+            return (
+              <div
+                key={st.number}
+                className="group relative flex flex-col justify-between rounded-3xl border border-white/10 bg-white/[0.02] p-8 backdrop-blur-xl hover:border-cyan-400/40 hover:bg-white/[0.04] transition-all duration-300"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-8">
+                    <span className="font-display text-4xl font-bold text-coral/80">
+                      {st.number}
+                    </span>
+                    <div className="p-3 rounded-2xl bg-white/5 border border-white/10 text-cyan-400 group-hover:scale-110 transition-transform">
+                      <Icon size={22} />
+                    </div>
+                  </div>
+                  <h3 className="font-heading text-2xl font-bold text-white mb-2">
+                    {st.title}
+                  </h3>
+                  <p className="text-xs font-mono text-cyan-400 mb-4 font-semibold uppercase tracking-wider">
+                    {st.subtitle}
+                  </p>
+                  <p className="text-base text-[#94a3b8] leading-relaxed">
+                    {st.desc}
+                  </p>
+                </div>
+
+                <div className="mt-8 pt-4 border-t border-white/5 flex items-center gap-2 text-xs font-mono text-white/50">
+                  <CheckCircle2 size={14} className="text-emerald-400" />
+                  <span>Works in real-time</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 06.2 Real-Life Everyday Scenarios ---------- */
+function StoryEverydayScenarios() {
+  const useCases = [
+    {
+      title: "Doctor & Clinic Visits",
+      role: "Healthcare for Everyone",
+      desc: "Patients and doctors can communicate symptoms and prescriptions clearly without waiting for human interpreters.",
+      icon: Hospital,
+      tag: "Healthcare",
+      asset: "prosody",
+      glow: "coral",
+    },
+    {
+      title: "Classrooms & Colleges",
+      role: "Inclusive Education",
+      desc: "Students can follow live lectures through signing avatars, while Deaf teachers can deliver lessons translated directly to voice.",
+      icon: GraduationCap,
+      tag: "Learning",
+      asset: "dialect",
+      glow: "blue",
+    },
+    {
+      title: "Job Interviews & Office Calls",
+      role: "Equal Workplace Opportunities",
+      desc: "Join Google Meet or Microsoft Teams with an always-on-top companion window that translates discussions seamlessly.",
+      icon: Briefcase,
+      tag: "Workplace",
+      asset: "duplex",
+      glow: "yellow",
+    },
+    {
+      title: "Family & Daily Conversations",
+      role: "Connecting Loved Ones",
+      desc: "Bridge generations at home so hearing family members and Deaf relatives can share everyday moments together effortlessly.",
+      icon: Users2,
+      tag: "Everyday Life",
+      asset: "spatial",
+      glow: "purple",
+    },
+  ];
+
+  return (
+    <section id="scenarios" aria-labelledby="s-scenarios" className="relative border-t py-28 md:py-40 bg-foreground/[0.01]">
+      <div className={wrap}>
+        <div className="max-w-2xl mb-16">
+          <StoryHeading
+            index="07"
+            kicker="Everyday Life"
+            id="s-scenarios"
+            accent="yellow"
+            lines={["Made for Moments", "That Truly Matter."]}
+          />
+          <p className="mt-6 text-lead text-text-2">
+            Communication isn’t just software — it is healthcare, family dinner, education, and career growth. Here is how Hastivo empowers real lives every day.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {useCases.map((uc) => (
+            <ShowcaseCard
+              key={uc.title}
+              title={uc.title}
+              subtitle={uc.role}
+              description={uc.desc}
+              badge={uc.tag}
+              asset={uc.asset}
+              glow={uc.glow}
+              to="/get-started"
+              actionLabel="Explore Use Case"
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- 06.3 Privacy & Peace of Mind for Families ---------- */
+function StoryPeaceOfMind() {
+  const highlights = [
+    {
+      title: "Your Camera Video Stays on Your Device",
+      desc: "We do not store or transmit raw video footage to the cloud. Hand shapes are calculated directly on your device, preserving your visual privacy.",
+    },
+    {
+      title: "No Account Needed to Try",
+      desc: "Experience sign translation as a guest citizen with zero sign-ups or personal passwords required.",
+    },
+    {
+      title: "Free & Accessible for Communities",
+      desc: "Built as an open-access platform committed to accessibility standards (WCAG 2.2 AA) for all 18+ million non-verbal and Deaf citizens in India.",
+    },
+  ];
+
+  return (
+    <section id="peace-of-mind" aria-labelledby="s-safe" className="relative border-t py-28 md:py-40">
+      <div className={`${wrap} grid grid-cols-12 gap-x-8 gap-y-12 items-center`}>
+        <div className="col-span-12 lg:col-span-5">
+          <StoryHeading
+            index="08"
+            kicker="Trust & Security"
+            id="s-safe"
+            accent="coral"
+            lines={["Safe, Private,", "and Built With Care."]}
+          />
+          <p className="mt-6 text-lead text-text-2">
+            We believe accessibility software must respect your dignity and peace of mind. Here is our personal privacy promise to you and your family.
+          </p>
+          <div className="mt-10">
+            <Link to="/privacy" className="pill-action">
+              Read Our Privacy Promise <ArrowRight size={18} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="col-span-12 lg:col-span-7 space-y-6">
+          {highlights.map((h, i) => (
+            <div
+              key={h.title}
+              className="p-6 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-xl flex items-start gap-4 hover:border-cyan-400/40 transition-colors"
+            >
+              <div className="p-2.5 rounded-xl bg-coral/10 text-coral border border-coral/20 shrink-0 mt-0.5">
+                <ShieldCheck size={22} />
+              </div>
+              <div>
+                <h3 className="font-heading text-xl font-bold text-white mb-1.5">
+                  {h.title}
+                </h3>
+                <p className="text-sm text-[#94a3b8] leading-relaxed">
+                  {h.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------- 07 Final CTA + footer ---------- */
 function FinalCTA() {
   return (
@@ -247,6 +497,9 @@ export function Stories() {
       <StorySignToText />
       <StoryRealtime />
       <StoryAvatar />
+      <StoryHowItWorks />
+      <StoryEverydayScenarios />
+      <StoryPeaceOfMind />
       <StoryAccess />
       <FinalCTA />
     </>

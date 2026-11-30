@@ -57,7 +57,7 @@ export function AnonymousSignInForm() {
         <UserRound size={23} />
       </motion.div>
       <motion.h2 variants={rise} className="font-display mt-8 text-5xl font-medium tracking-tight md:text-6xl">
-        Continue Anonymously.
+        Continue as Guest.
       </motion.h2>
       <motion.p variants={rise} className="mt-4 text-lg text-text-2">
         Start a guest session without an email address or password.

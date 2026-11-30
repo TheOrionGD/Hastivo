@@ -237,7 +237,7 @@ export { default as ToggleGroup } from "./toggle-group";
 export { default as Toolbar } from "./toolbar";
 export { default as Tooltip } from "./tooltip";
 export { default as TopDownLetters } from "./top-down-letters";
-export { default as TweetCard } from "./tweet-card";
+// export { default as TweetCard } from "./tweet-card";
 export { default as TypewriterText } from "./typewriter-text";
 export { default as UnlockFaceId } from "./unlock-face-id";
 export { default as UserAccountAvatar } from "./user-account-avatar";
