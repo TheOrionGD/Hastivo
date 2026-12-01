@@ -1,5 +1,10 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { TopDownLetters, PhotoStack, TimeMachineStack, AnimatedAvatarGroup } from "@/components/ui/smoothui";
+import {
+  TopDownLetters,
+  PhotoStack,
+  TimeMachineStack,
+  AnimatedAvatarGroup,
+} from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Users, MessageSquare, ThumbsUp, Send, ShieldCheck, EyeOff } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
@@ -46,7 +51,8 @@ export default function CommunityHubPage() {
           Community Hub
         </AnimatedHeading>
         <p className="font-sans text-sm text-text-2 mt-1">
-          Share experiences, suggest sign vocabulary additions, and engage with the community. Anonymous posting strictly protects your identity from public payloads.
+          Share experiences, suggest sign vocabulary additions, and engage with the community.
+          Anonymous posting strictly protects your identity from public payloads.
         </p>
       </div>
 
@@ -79,11 +85,7 @@ export default function CommunityHubPage() {
                 <span>Publish as Anonymous</span>
               </label>
 
-              <GlassButton magnetic={true}
-                variant="primary"
-                icon={Send}
-                onClick={handleCreatePost}
-              >
+              <GlassButton magnetic={true} variant="primary" icon={Send} onClick={handleCreatePost}>
                 Publish Post
               </GlassButton>
             </div>
@@ -115,9 +117,7 @@ export default function CommunityHubPage() {
                   )}
                 </div>
 
-                <p className="font-sans text-sm text-foreground mb-4">
-                  {post.content}
-                </p>
+                <p className="font-sans text-sm text-foreground mb-4">{post.content}</p>
 
                 <div className="flex items-center gap-4 pt-3 border-t border-border/60 text-xs text-text-3">
                   <button className="flex items-center gap-1.5 hover:text-coral transition-colors">
@@ -139,7 +139,8 @@ export default function CommunityHubPage() {
               <ShieldCheck className="w-5 h-5 text-coral" /> Privacy & Moderation
             </h3>
             <p className="font-sans text-xs text-text-2 leading-relaxed mb-3">
-              When publishing anonymously, public responses only contain the presentation identity. Private author links are retained securely strictly for moderation and compliance.
+              When publishing anonymously, public responses only contain the presentation identity.
+              Private author links are retained securely strictly for moderation and compliance.
             </p>
           </GlassPanel>
         </div>
@@ -147,4 +148,3 @@ export default function CommunityHubPage() {
     </HastivoUserLayout>
   );
 }
-

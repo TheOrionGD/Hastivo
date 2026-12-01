@@ -65,7 +65,9 @@ export default function GuestCommunityPage() {
         <div className="p-4 rounded-2xl border border-blue/30 bg-blue/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-blue">
             <Lock size={15} />
-            <span>Guest Mode: Read-Only Browsing. Posting and commenting require a Citizen account.</span>
+            <span>
+              Guest Mode: Read-Only Browsing. Posting and commenting require a Citizen account.
+            </span>
           </div>
           <Link
             to="/upgrade-account"
@@ -132,7 +134,9 @@ export default function GuestCommunityPage() {
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-foreground mb-1.5">{post.title}</h3>
+                <h3 className="font-display text-xl font-bold text-foreground mb-1.5">
+                  {post.title}
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{post.content}</p>
               </div>
 
@@ -166,4 +170,3 @@ export default function GuestCommunityPage() {
     </GuestLayout>
   );
 }
-

@@ -36,24 +36,53 @@ export function SignInForm() {
 
   return (
     <motion.div variants={stagger} initial="hidden" animate="show">
-      <motion.h2 variants={rise} className="font-display text-5xl font-medium tracking-tight md:text-6xl">Welcome Back.</motion.h2>
-      <motion.p variants={rise} className="mt-4 text-lg text-text-2">Sign in to continue your communication experience.</motion.p>
+      <motion.h2
+        variants={rise}
+        className="font-display text-5xl font-medium tracking-tight md:text-6xl"
+      >
+        Welcome Back.
+      </motion.h2>
+      <motion.p variants={rise} className="mt-4 text-lg text-text-2">
+        Sign in to continue your communication experience.
+      </motion.p>
 
-      <form onSubmit={submit} noValidate className="mt-10 space-y-7" aria-describedby={formError ? "form-alert" : undefined}>
+      <form
+        onSubmit={submit}
+        noValidate
+        className="mt-10 space-y-7"
+        aria-describedby={formError ? "form-alert" : undefined}
+      >
         <motion.div variants={rise}>
-          <TextField label="Email Address" type="email" autoComplete="email" inputMode="email" placeholder="Enter your email address"
-            value={email} onChange={(e) => setEmail(e.target.value)} error={errors.email} />
+          <TextField
+            label="Email Address"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            placeholder="Enter your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={errors.email}
+          />
         </motion.div>
         <motion.div variants={rise}>
-          <PasswordField label="Password" placeholder="Enter your password" value={password}
-            onChange={(e) => setPassword(e.target.value)} error={errors.password} />
+          <PasswordField
+            label="Password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={errors.password}
+          />
           <div className="mt-2 flex justify-end">
-            <Link to="/forgot-password" className="link-action text-sm text-text-2">Forgot password?</Link>
+            <Link to="/forgot-password" className="link-action text-sm text-text-2">
+              Forgot password?
+            </Link>
           </div>
         </motion.div>
         <motion.div variants={rise} className="space-y-4">
           <FormAlert error={formError} />
-          <SubmitButton loading={loading} loadingText="Signing in…">Sign In</SubmitButton>
+          <SubmitButton loading={loading} loadingText="Signing in…">
+            Sign In
+          </SubmitButton>
         </motion.div>
       </form>
 
@@ -63,7 +92,9 @@ export function SignInForm() {
         <AnonymousAuthLink />
         <p className="mt-10 text-text-2">
           Don't have an account?{" "}
-          <Link to="/register" className="link-action font-medium text-foreground">Create Account</Link>
+          <Link to="/register" className="link-action font-medium text-foreground">
+            Create Account
+          </Link>
         </p>
       </motion.div>
     </motion.div>

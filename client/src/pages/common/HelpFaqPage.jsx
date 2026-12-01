@@ -91,11 +91,15 @@ export default function HelpFaqPage() {
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Frequently Asked Questions</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Frequently Asked Questions
           </AnimatedHeading>
           <p className="text-text-2 text-base max-w-xl mx-auto">
-            Everything you need to know about Indian Sign Language synthesis, camera kinematics, and account options.
+            Everything you need to know about Indian Sign Language synthesis, camera kinematics, and
+            account options.
           </p>
 
           <div className="max-w-md mx-auto pt-2">
@@ -114,7 +118,7 @@ export default function HelpFaqPage() {
             const items = section.items.filter(
               (i) =>
                 i.q.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                i.a.toLowerCase().includes(searchQuery.toLowerCase())
+                i.a.toLowerCase().includes(searchQuery.toLowerCase()),
             );
 
             if (items.length === 0) return null;
@@ -131,10 +135,7 @@ export default function HelpFaqPage() {
                     const key = `${sIdx}-${iIdx}`;
                     const isOpen = Boolean(openItems[key]);
                     return (
-                      <GlassCard
-                        key={iIdx}
-                        className="overflow-hidden transition-all duration-200"
-                      >
+                      <GlassCard key={iIdx} className="overflow-hidden transition-all duration-200">
                         <button
                           type="button"
                           onClick={() => toggleItem(key)}
@@ -170,7 +171,10 @@ export default function HelpFaqPage() {
       </main>
 
       <footer className="border-t border-border/80 px-5 py-6 text-center text-xs text-text-3 font-mono">
-        Still have questions? <Link to="/contact" className="text-coral hover:underline">Contact our support team &rarr;</Link>
+        Still have questions?{" "}
+        <Link to="/contact" className="text-coral hover:underline">
+          Contact our support team &rarr;
+        </Link>
       </footer>
     </div>
   );

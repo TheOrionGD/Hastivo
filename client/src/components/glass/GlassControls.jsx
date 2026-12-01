@@ -16,7 +16,7 @@ export const GlassButton = forwardRef(function GlassButton(
     onClick,
     ...props
   },
-  ref
+  ref,
 ) {
   const btnRef = useRef(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -48,14 +48,12 @@ export const GlassButton = forwardRef(function GlassButton(
   const variantStyles = {
     primary:
       "bg-coral text-charcoal font-semibold shadow-md hover:bg-coral/95 shadow-coral/20 border border-coral/30",
-    secondary:
-      "bg-blue/15 text-blue border border-blue/30 hover:bg-blue/25 hover:border-blue/50",
+    secondary: "bg-blue/15 text-blue border border-blue/30 hover:bg-blue/25 hover:border-blue/50",
     glass:
       "bg-surface/60 backdrop-blur-md text-foreground border border-border/80 hover:bg-surface/90 hover:border-border shadow-sm",
     ghost:
       "bg-transparent text-foreground hover:bg-surface/40 hover:text-coral border border-transparent",
-    danger:
-      "bg-red-500/15 text-red-500 border border-red-500/30 hover:bg-red-500/25",
+    danger: "bg-red-500/15 text-red-500 border border-red-500/30 hover:bg-red-500/25",
   };
 
   return (
@@ -106,7 +104,7 @@ export const GlassButton = forwardRef(function GlassButton(
 
 export const GlassInput = forwardRef(function GlassInput(
   { className = "", icon: Icon, error = false, ...props },
-  ref
+  ref,
 ) {
   return (
     <div className="relative w-full">
@@ -125,7 +123,7 @@ export const GlassInput = forwardRef(function GlassInput(
           error
             ? "border-red-500/80 focus:ring-2 focus:ring-red-500/20"
             : "border-border/80 focus:border-coral focus:ring-2 focus:ring-coral/20",
-          className
+          className,
         )}
         {...props}
       />
@@ -161,7 +159,7 @@ export const GlassBadge = function GlassBadge({
         "inline-flex items-center font-medium border select-none transition-transform",
         sizeStyles[size],
         variantStyles[variant],
-        className
+        className,
       )}
     >
       {children}

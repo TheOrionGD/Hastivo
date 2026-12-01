@@ -61,11 +61,15 @@ export default function SecurityPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Platform Trust & Security Architecture</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Security, Privacy & Spatial Safety
           </AnimatedHeading>
           <p className="text-text-2 text-base">
-            How Hastivo safeguards your biometric gesture data, camera streams, and personal accounts.
+            How Hastivo safeguards your biometric gesture data, camera streams, and personal
+            accounts.
           </p>
         </div>
 
@@ -90,7 +94,11 @@ export default function SecurityPage() {
             Vulnerability Disclosure & Bug Bounty
           </h2>
           <p className="text-sm text-text-2 leading-relaxed">
-            Hastivo welcomes security researchers to responsibly report vulnerabilities in our web clients, AI APIs, or authentication infrastructure. If you discover a potential vulnerability, please email us directly at <span className="font-mono text-coral font-semibold">security@hastivo.org</span> with reproducible steps.
+            Hastivo welcomes security researchers to responsibly report vulnerabilities in our web
+            clients, AI APIs, or authentication infrastructure. If you discover a potential
+            vulnerability, please email us directly at{" "}
+            <span className="font-mono text-coral font-semibold">security@hastivo.org</span> with
+            reproducible steps.
           </p>
         </GlassCard>
       </main>

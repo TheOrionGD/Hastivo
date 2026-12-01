@@ -21,7 +21,11 @@ export default function SavedContentPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {savedItems.map((item) => (
-            <GlassCard borderBeam={true} key={item.id} className="p-5 flex items-center justify-between">
+            <GlassCard
+              borderBeam={true}
+              key={item.id}
+              className="p-5 flex items-center justify-between"
+            >
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-coral block mb-1">
                   {item.type}
@@ -43,4 +47,3 @@ export default function SavedContentPage() {
     </HastivoUserLayout>
   );
 }
-

@@ -40,10 +40,13 @@ export default function GuestProfilePage() {
 
   const guestId = session?.id || session?.uid || "guest_sess_anon";
 
-  const shareText = "Here is the Hastivo Assistive Platform I have gone through, it could be useful for you!";
+  const shareText =
+    "Here is the Hastivo Assistive Platform I have gone through, it could be useful for you!";
   const githubReleaseUrl = "https://github.com/theoriongd/Hastivo/releases";
-  const androidDownloadUrl = "https://github.com/theoriongd/Hastivo/releases/download/v2.3.4/Hastivo-v2.3.4.apk";
-  const windowsDownloadUrl = "https://github.com/theoriongd/Hastivo/releases/download/v2.3.4/Hastivo-Setup-2.3.4.exe";
+  const androidDownloadUrl =
+    "https://github.com/theoriongd/Hastivo/releases/download/v2.3.4/Hastivo-v2.3.4.apk";
+  const windowsDownloadUrl =
+    "https://github.com/theoriongd/Hastivo/releases/download/v2.3.4/Hastivo-Setup-2.3.4.exe";
 
   const handleCopyShareLink = () => {
     const fullShare = `${shareText}\n• Web Platform: ${window.location.origin}\n• Android App: ${androidDownloadUrl}\n• Windows Software: ${windowsDownloadUrl}\n• GitHub Assets: ${githubReleaseUrl}`;
@@ -63,7 +66,10 @@ export default function GuestProfilePage() {
         {/* Header Intro */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/60 pb-6">
           <div>
-            <AnimatedHeading as="h1" className="font-heading text-3xl sm:text-4xl font-bold text-foreground">
+            <AnimatedHeading
+              as="h1"
+              className="font-heading text-3xl sm:text-4xl font-bold text-foreground"
+            >
               Guest Profile & Preferences
             </AnimatedHeading>
             <p className="mt-2 text-sm sm:text-base text-text-2">
@@ -120,7 +126,9 @@ export default function GuestProfilePage() {
                 <Moon className="w-5 h-5 text-coral" />
                 <div>
                   <span className="text-sm font-bold block">Dark Theme</span>
-                  <span className="text-xs text-text-3">Deep OLED black & frosted spatial glow</span>
+                  <span className="text-xs text-text-3">
+                    Deep OLED black & frosted spatial glow
+                  </span>
                 </div>
               </div>
               {theme === "dark" && <CheckCircle2 className="w-4 h-4 text-coral" />}
@@ -141,7 +149,9 @@ export default function GuestProfilePage() {
                 <Sun className="w-5 h-5 text-blue" />
                 <div>
                   <span className="text-sm font-bold block">Light Theme</span>
-                  <span className="text-xs text-text-3">Clear daylight editorial paper contrast</span>
+                  <span className="text-xs text-text-3">
+                    Clear daylight editorial paper contrast
+                  </span>
                 </div>
               </div>
               {theme === "light" && <CheckCircle2 className="w-4 h-4 text-blue" />}
@@ -166,7 +176,10 @@ export default function GuestProfilePage() {
                 Preserve All Guest Signs, Transcripts & Vocabulary
               </h2>
               <p className="text-sm text-text-2 max-w-xl leading-relaxed">
-                Upgrading transfers your session identity (<code className="text-xs font-mono text-coral">{guestId}</code>) into a full registered profile. Unlocks unlimited sign-to-text recognition, permanent avatar settings, and XP milestone progression without losing any progress.
+                Upgrading transfers your session identity (
+                <code className="text-xs font-mono text-coral">{guestId}</code>) into a full
+                registered profile. Unlocks unlimited sign-to-text recognition, permanent avatar
+                settings, and XP milestone progression without losing any progress.
               </p>
             </div>
             <Link to="/upgrade-account" className="w-full md:w-auto shrink-0">
@@ -214,7 +227,11 @@ export default function GuestProfilePage() {
               onClick={handleCopyShareLink}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-blue/40 bg-blue/15 hover:bg-blue/25 text-blue text-xs font-mono font-bold transition-all cursor-pointer shadow-sm"
             >
-              {copiedLink ? <CheckCircle2 className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+              {copiedLink ? (
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              ) : (
+                <Copy className="w-4 h-4" />
+              )}
               <span>{copiedLink ? "Full Share Link Copied!" : "Copy Share Link"}</span>
             </button>
           </div>
@@ -261,7 +278,9 @@ export default function GuestProfilePage() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Monitor className="w-4 h-4 text-blue" />
-                  <span className="font-bold text-sm text-foreground">Windows Desktop Software</span>
+                  <span className="font-bold text-sm text-foreground">
+                    Windows Desktop Software
+                  </span>
                 </div>
                 <p className="text-xs text-text-2">
                   Offline Electron installer with Picture-in-Picture Companion HUD

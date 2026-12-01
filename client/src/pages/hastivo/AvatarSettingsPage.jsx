@@ -15,19 +15,22 @@ export default function AvatarSettingsPage() {
     {
       id: "x-bot",
       name: "X-Bot (Mixamo Female Rig)",
-      description: "Optimized 21-joint female humanoid rig with fluid fingers and expressive signing arcs.",
+      description:
+        "Optimized 21-joint female humanoid rig with fluid fingers and expressive signing arcs.",
       badge: "Mixamo FBX (Active)",
     },
     {
       id: "y-bot",
       name: "Y-Bot (Mixamo Male Rig)",
-      description: "High-precision athletic male rig calibrated for spatial Indian Sign Language gesturing.",
+      description:
+        "High-precision athletic male rig calibrated for spatial Indian Sign Language gesturing.",
       badge: "Mixamo FBX",
     },
     {
       id: "default",
       name: "Standard Procedural Rig",
-      description: "Ultra-lightweight procedural GLTF rig with stylized ceramic shell and cyber visor.",
+      description:
+        "Ultra-lightweight procedural GLTF rig with stylized ceramic shell and cyber visor.",
       badge: "Procedural GLTF",
     },
   ];
@@ -41,7 +44,8 @@ export default function AvatarSettingsPage() {
               3D Avatar Rig Settings
             </AnimatedHeading>
             <p className="text-sm text-muted-foreground mt-1">
-              Select and configure the 3D humanoid avatar used for real-time text-to-sign generation and gesture feedback.
+              Select and configure the 3D humanoid avatar used for real-time text-to-sign generation
+              and gesture feedback.
             </p>
           </div>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-coral/15 text-coral border border-coral/30">
@@ -67,7 +71,9 @@ export default function AvatarSettingsPage() {
               Humanoid Rig Selection
             </h3>
             <p className="font-sans text-xs text-text-2 leading-relaxed">
-              Hastivo supports authentic 3D signing avatars equipped with 21 articulation joints per hand, anatomical wrist mobility, and facial expression tracks for authentic ISL communication.
+              Hastivo supports authentic 3D signing avatars equipped with 21 articulation joints per
+              hand, anatomical wrist mobility, and facial expression tracks for authentic ISL
+              communication.
             </p>
 
             <div className="space-y-3 pt-1">
@@ -92,9 +98,7 @@ export default function AvatarSettingsPage() {
                       </div>
                       {isSelected && <Check className="w-4 h-4 text-coral shrink-0" />}
                     </div>
-                    <p className="text-xs text-muted-foreground line-clamp-2">
-                      {opt.description}
-                    </p>
+                    <p className="text-xs text-muted-foreground line-clamp-2">{opt.description}</p>
                   </div>
                 );
               })}

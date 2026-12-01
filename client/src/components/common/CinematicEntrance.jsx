@@ -83,7 +83,10 @@ export function CinematicEntrance({ onComplete }) {
             transition={{ delay: 0.2 }}
             className="mt-6 text-center"
           >
-            <AnimatedHeading as="h1" className="font-heading text-2xl tracking-wide text-foreground">
+            <AnimatedHeading
+              as="h1"
+              className="font-heading text-2xl tracking-wide text-foreground"
+            >
               Hastivo
             </AnimatedHeading>
             <p className="font-sans text-xs tracking-widest uppercase text-text-3 mt-1">
@@ -97,4 +100,3 @@ export function CinematicEntrance({ onComplete }) {
 }
 
 export default CinematicEntrance;
-

@@ -50,14 +50,26 @@ export function Nav() {
         aria-label="Primary"
         className={`mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 transition-all duration-500 md:px-10 ${scrolled ? "md:py-3" : "md:py-6"}`}
       >
-        <a href="#top" onClick={go("top")} className="flex items-center gap-3" aria-label="Hastivo home">
+        <a
+          href="#top"
+          onClick={go("top")}
+          className="flex items-center gap-3"
+          aria-label="Hastivo home"
+        >
           <BrandMark size={30} />
           <span className="font-display text-xl font-medium tracking-tight">Hastivo</span>
         </a>
 
-        <div className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "glass" : ""}`}>
+        <div
+          className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "glass" : ""}`}
+        >
           {LINKS.map((l) => (
-            <a key={l.id} href={`#${l.id}`} onClick={go(l.id)} className="rounded-full px-4 py-3 text-[0.95rem] text-text-2 transition-colors hover:text-foreground">
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              onClick={go(l.id)}
+              className="rounded-full px-4 py-3 text-[0.95rem] text-text-2 transition-colors hover:text-foreground"
+            >
               {l.label}
             </a>
           ))}
@@ -90,7 +102,12 @@ export function Nav() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             {LINKS.map((l) => (
-              <a key={l.id} href={`#${l.id}`} onClick={go(l.id)} className="font-display border-b py-4 text-4xl">
+              <a
+                key={l.id}
+                href={`#${l.id}`}
+                onClick={go(l.id)}
+                className="font-display border-b py-4 text-4xl"
+              >
                 {l.label}
               </a>
             ))}

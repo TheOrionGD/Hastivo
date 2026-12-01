@@ -13,8 +13,8 @@ export default function AnnouncementManagementPage() {
 
   React.useEffect(() => {
     fetch("/api/v1/admin/announcements")
-      .then(res => res.json())
-      .then(data => {
+      .then((res) => res.json())
+      .then((data) => {
         if (data.success && data.announcements) {
           setAnnouncements(data.announcements);
         }
@@ -29,14 +29,25 @@ export default function AnnouncementManagementPage() {
       const res = await fetch("/api/v1/admin/announcements", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title: title.trim(), content: content.trim(), audience: "All Users" })
+        body: JSON.stringify({
+          title: title.trim(),
+          content: content.trim(),
+          audience: "All Users",
+        }),
       });
       const data = await res.json();
       if (data.success && data.announcements) {
         setAnnouncements(data.announcements);
       } else {
         setAnnouncements([
-          { id: `ann_${Date.now()}`, title: title.trim(), message: content.trim() || title.trim(), date: "Today", status: "Published", audience: "All Users" },
+          {
+            id: `ann_${Date.now()}`,
+            title: title.trim(),
+            message: content.trim() || title.trim(),
+            date: "Today",
+            status: "Published",
+            audience: "All Users",
+          },
           ...announcements,
         ]);
       }
@@ -44,7 +55,14 @@ export default function AnnouncementManagementPage() {
       setContent("");
     } catch {
       setAnnouncements([
-        { id: `ann_${Date.now()}`, title: title.trim(), message: content.trim() || title.trim(), date: "Today", status: "Published", audience: "All Users" },
+        {
+          id: `ann_${Date.now()}`,
+          title: title.trim(),
+          message: content.trim() || title.trim(),
+          date: "Today",
+          status: "Published",
+          audience: "All Users",
+        },
         ...announcements,
       ]);
       setTitle("");
@@ -88,7 +106,11 @@ export default function AnnouncementManagementPage() {
 
         <div className="space-y-3">
           {announcements.map((ann) => (
-            <GlassPanel key={ann.id} elevation="z1" className="p-4 flex items-center justify-between">
+            <GlassPanel
+              key={ann.id}
+              elevation="z1"
+              className="p-4 flex items-center justify-between"
+            >
               <div>
                 <h4 className="font-bold text-sm text-foreground">{ann.title}</h4>
                 <span className="text-xs text-text-3 font-sans">
@@ -105,4 +127,3 @@ export default function AnnouncementManagementPage() {
     </AdminLayout>
   );
 }
-

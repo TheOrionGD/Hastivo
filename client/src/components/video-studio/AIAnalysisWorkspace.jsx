@@ -16,11 +16,7 @@ import {
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 
-export function AIAnalysisWorkspace({
-  activeJob,
-  onSeekTime,
-  onUpdateGlosses,
-}) {
+export function AIAnalysisWorkspace({ activeJob, onSeekTime, onUpdateGlosses }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState(1);
@@ -37,7 +33,7 @@ export function AIAnalysisWorkspace({
   useEffect(() => {
     if (glosses.length === 0) return;
     const foundIdx = glosses.findIndex(
-      (g) => currentTime >= (g.startTime || 0) && currentTime <= (g.endTime || (g.startTime + 1.5))
+      (g) => currentTime >= (g.startTime || 0) && currentTime <= (g.endTime || g.startTime + 1.5),
     );
     if (foundIdx !== -1) {
       setActiveGlossIndex(foundIdx);
@@ -60,7 +56,10 @@ export function AIAnalysisWorkspace({
   const stepFrame = (forward = true) => {
     if (!videoRef.current) return;
     const step = 1 / (activeJob?.fps || 15);
-    videoRef.current.currentTime = Math.max(0, videoRef.current.currentTime + (forward ? step : -step));
+    videoRef.current.currentTime = Math.max(
+      0,
+      videoRef.current.currentTime + (forward ? step : -step),
+    );
   };
 
   // Seek to specific gloss timestamp
@@ -77,7 +76,10 @@ export function AIAnalysisWorkspace({
       {/* Top Split: Video Player with Landmark Canvas + Live Telemetry */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left 8 cols: Video Viewport & Landmark Visualizer */}
-        <GlassPanel elevation="z2" className="lg:col-span-8 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+        <GlassPanel
+          elevation="z2"
+          className="lg:col-span-8 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+        >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Cpu className="w-5 h-5 text-coral" />
@@ -118,7 +120,9 @@ export function AIAnalysisWorkspace({
             ) : (
               <div className="text-center p-8 text-text-3">
                 <p className="text-sm font-medium">No video loaded for active job.</p>
-                <span className="text-xs opacity-75">Upload a video to initiate frame analysis</span>
+                <span className="text-xs opacity-75">
+                  Upload a video to initiate frame analysis
+                </span>
               </div>
             )}
 
@@ -188,13 +192,14 @@ export function AIAnalysisWorkspace({
         </GlassPanel>
 
         {/* Right 4 cols: Active Detection & Reconstructed Speech Card */}
-        <GlassPanel elevation="z2" className="lg:col-span-4 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between">
+        <GlassPanel
+          elevation="z2"
+          className="lg:col-span-4 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between"
+        >
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-coral" />
-              <h3 className="font-heading text-lg font-bold text-foreground">
-                Active Detection
-              </h3>
+              <h3 className="font-heading text-lg font-bold text-foreground">Active Detection</h3>
             </div>
 
             {/* Current Active Sign Card */}
@@ -206,7 +211,10 @@ export function AIAnalysisWorkspace({
                 {glosses[activeGlossIndex]?.gloss || "NO SIGN DETECTED"}
               </h4>
               <div className="flex items-center justify-between text-xs text-text-3 pt-1">
-                <span>Timestamp: {glosses[activeGlossIndex]?.startTime || 0}s – {glosses[activeGlossIndex]?.endTime || 0}s</span>
+                <span>
+                  Timestamp: {glosses[activeGlossIndex]?.startTime || 0}s –{" "}
+                  {glosses[activeGlossIndex]?.endTime || 0}s
+                </span>
                 <span className="font-mono text-emerald-400 font-bold">
                   {Math.round((glosses[activeGlossIndex]?.confidence || 0.95) * 100)}% Conf
                 </span>
@@ -219,7 +227,11 @@ export function AIAnalysisWorkspace({
                 Synthesized Natural Sentence
               </span>
               <p className="font-sans text-sm font-medium text-foreground leading-relaxed">
-                "{activeJob?.synthesizedSentence || activeJob?.audioTranscript || "Awaiting pipeline completion..."}"
+                "
+                {activeJob?.synthesizedSentence ||
+                  activeJob?.audioTranscript ||
+                  "Awaiting pipeline completion..."}
+                "
               </p>
             </div>
           </div>
@@ -239,7 +251,10 @@ export function AIAnalysisWorkspace({
       </div>
 
       {/* Bottom Full-Width: Gesture Segmentation Timeline Track */}
-      <GlassPanel elevation="z2" className="rounded-[32px] p-6 space-y-3 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+      <GlassPanel
+        elevation="z2"
+        className="rounded-[32px] p-6 space-y-3 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-coral" />
@@ -269,16 +284,12 @@ export function AIAnalysisWorkspace({
                     <span className="font-mono">{g.startTime}s</span>
                     <span className="font-mono">{Math.round((g.confidence || 0.95) * 100)}%</span>
                   </div>
-                  <span className="block font-heading font-bold text-xs truncate">
-                    {g.gloss}
-                  </span>
+                  <span className="block font-heading font-bold text-xs truncate">{g.gloss}</span>
                 </button>
               );
             })
           ) : (
-            <div className="p-4 text-xs text-text-3 italic">
-              No gesture segments extracted yet.
-            </div>
+            <div className="p-4 text-xs text-text-3 italic">No gesture segments extracted yet.</div>
           )}
         </div>
       </GlassPanel>

@@ -82,7 +82,7 @@ export function SignAvatarVisual({
       aria-label={label}
       className={cn(
         "relative w-full h-full min-h-[340px] rounded-3xl overflow-hidden flex flex-col justify-between select-none border border-white/15 shadow-2xl backdrop-blur-2xl group bg-[#080c16]",
-        className
+        className,
       )}
     >
       {/* 1. Dynamic Floating Showcase Neural Image Background */}
@@ -183,11 +183,33 @@ export function SignAvatarVisual({
           />
 
           {/* Center Avatar Glyph */}
-          <svg className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 text-coral relative z-10" viewBox="0 0 64 64" fill="none">
+          <svg
+            className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 text-coral relative z-10"
+            viewBox="0 0 64 64"
+            fill="none"
+          >
             <circle cx="32" cy="20" r="10" stroke="currentColor" strokeWidth="2.5" />
-            <line x1="26" y1="20" x2="38" y2="20" stroke="#6fa3ef" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M18 52 C18 40, 24 34, 32 34 C40 34, 46 40, 46 52" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M26 38 L22 46 M38 38 L42 46" stroke="#ffc107" strokeWidth="2" strokeLinecap="round" />
+            <line
+              x1="26"
+              y1="20"
+              x2="38"
+              y2="20"
+              stroke="#6fa3ef"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M18 52 C18 40, 24 34, 32 34 C40 34, 46 40, 46 52"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <path
+              d="M26 38 L22 46 M38 38 L42 46"
+              stroke="#ffc107"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
           </svg>
 
           {/* Orbital indicator dot */}
@@ -232,7 +254,7 @@ export function SignAvatarVisual({
                   "h-2 rounded-full transition-all duration-300",
                   activeIdx === idx
                     ? "w-6 bg-coral shadow-[0_0_8px_#ff6f61]"
-                    : "w-2 bg-white/20 hover:bg-white/40"
+                    : "w-2 bg-white/20 hover:bg-white/40",
                 )}
               />
             ))}

@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const SERENE_AUDIO_SOURCES = [
   "/ambient-background.mp3",
   "https://cdn.pixabay.com/audio/2022/05/27/audio_1808fbf07a.mp3",
-  "https://commondatastorage.googleapis.com/codeskulptor-demos/riceracer_assets/music/race1.ogg"
+  "https://commondatastorage.googleapis.com/codeskulptor-demos/riceracer_assets/music/race1.ogg",
 ];
 
 export function SereneBackgroundAudio() {
@@ -20,11 +20,11 @@ export function SereneBackgroundAudio() {
   const [showControl, setShowControl] = useState(false);
 
   useEffect(() => {
-    // Persistent audio element that loops continuously
-    const audio = new Audio(SERENE_AUDIO_SOURCES[0]);
+    // Persistent audio element initialized lazily on user interaction or idle
+    const audio = new Audio();
     audio.loop = true;
     audio.volume = 0.45; // Clearly audible ambient volume
-    audio.preload = "auto";
+    audio.preload = "none";
     audioRef.current = audio;
 
     let sourceIndex = 0;
@@ -33,12 +33,18 @@ export function SereneBackgroundAudio() {
       if (sourceIndex < SERENE_AUDIO_SOURCES.length) {
         audio.src = SERENE_AUDIO_SOURCES[sourceIndex];
         audio.load();
-        audio.play().then(() => setIsPlaying(true)).catch(() => {});
+        audio
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => {});
       }
     };
 
-    // Attempt autoplay immediately or latch on any user gesture
+    // Attempt audio playback after user interaction or window focus to prevent network blocking during initial render
     const startAudio = () => {
+      if (!audio.src) {
+        audio.src = SERENE_AUDIO_SOURCES[0];
+      }
       audio
         .play()
         .then(() => {
@@ -47,7 +53,10 @@ export function SereneBackgroundAudio() {
         .catch(() => {});
     };
 
-    startAudio();
+    // Start on first user interaction without blocking page load
+    const timer = setTimeout(() => {
+      startAudio();
+    }, 2000);
 
     const onUserInteraction = () => {
       if (audio.paused) {
@@ -156,7 +165,11 @@ export function SereneBackgroundAudio() {
           className="p-1 rounded-full text-white/60 hover:text-white transition-colors"
           title={isMuted ? "Unmute Audio" : "Mute Audio"}
         >
-          {isMuted ? <VolumeX className="w-3.5 h-3.5 text-rose-400" /> : <Volume2 className="w-3.5 h-3.5" />}
+          {isMuted ? (
+            <VolumeX className="w-3.5 h-3.5 text-rose-400" />
+          ) : (
+            <Volume2 className="w-3.5 h-3.5" />
+          )}
         </button>
 
         {/* Expandable Volume Slider on Hover */}

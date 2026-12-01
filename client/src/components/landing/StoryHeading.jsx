@@ -15,10 +15,14 @@ export function StoryHeading({ index, kicker, lines, id, size = "text-giant", ac
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="mb-10 flex items-center gap-4 text-text-3">
-        <span className="font-display text-lg tabular-nums text-white/90 font-semibold">{index}</span>
+        <span className="font-display text-lg tabular-nums text-white/90 font-semibold">
+          {index}
+        </span>
         <span className="hairline w-16 bg-white/20" />
         <span className="eyebrow flex items-center gap-2">
-          <span className={`h-2 w-2 rounded-full ${dot} shadow-[0_0_8px_${accentHex}] animate-pulse`} />
+          <span
+            className={`h-2 w-2 rounded-full ${dot} shadow-[0_0_8px_${accentHex}] animate-pulse`}
+          />
           <span className="tracking-widest uppercase font-mono text-xs">{kicker}</span>
         </span>
       </div>
@@ -38,10 +42,7 @@ export function StoryHeading({ index, kicker, lines, id, size = "text-giant", ac
                 </ShineText>
               </span>
             ) : (
-              <span
-                data-line
-                className={`block ${i % 2 ? "text-text-3" : "text-white/90"}`}
-              >
+              <span data-line className={`block ${i % 2 ? "text-text-3" : "text-white/90"}`}>
                 {l}
               </span>
             )}

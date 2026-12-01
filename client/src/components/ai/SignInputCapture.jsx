@@ -87,7 +87,9 @@ export function SignInputCapture({
     setCameraError(null);
     try {
       const constraints = {
-        video: selectedDeviceId ? { deviceId: { exact: selectedDeviceId } } : { facingMode: "user" },
+        video: selectedDeviceId
+          ? { deviceId: { exact: selectedDeviceId } }
+          : { facingMode: "user" },
       };
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       streamRef.current = stream;
@@ -184,7 +186,9 @@ export function SignInputCapture({
   };
 
   return (
-    <div className={`p-4 rounded-3xl bg-surface/80 border border-white/10 backdrop-blur-xl space-y-4 ${className}`}>
+    <div
+      className={`p-4 rounded-3xl bg-surface/80 border border-white/10 backdrop-blur-xl space-y-4 ${className}`}
+    >
       {/* Top Header & Device Selection */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div className="flex items-center gap-2.5">
@@ -223,7 +227,11 @@ export function SignInputCapture({
               className="p-1.5 rounded-xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs flex items-center gap-1.5 transition-colors"
               title="Toggle Spatial Landmarks"
             >
-              {showLandmarks ? <Eye className="w-3.5 h-3.5 text-teal-400" /> : <EyeOff className="w-3.5 h-3.5" />}
+              {showLandmarks ? (
+                <Eye className="w-3.5 h-3.5 text-teal-400" />
+              ) : (
+                <EyeOff className="w-3.5 h-3.5" />
+              )}
               <span className="hidden sm:inline text-[11px]">Landmarks</span>
             </button>
           )}
@@ -280,7 +288,9 @@ export function SignInputCapture({
       {capturedGlosses.length > 0 && (
         <div className="space-y-1.5">
           <div className="flex items-center justify-between text-xs text-text-3">
-            <span className="uppercase tracking-wider font-semibold text-[10px]">Recognized ISL Glosses:</span>
+            <span className="uppercase tracking-wider font-semibold text-[10px]">
+              Recognized ISL Glosses:
+            </span>
             <button
               onClick={() => {
                 setCapturedGlosses([]);
@@ -318,22 +328,12 @@ export function SignInputCapture({
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10">
         <div className="flex items-center gap-2">
           {!cameraActive ? (
-            <GlassButton
-              variant="primary"
-              size="sm"
-              icon={Play}
-              onClick={startCamera}
-            >
+            <GlassButton variant="primary" size="sm" icon={Play} onClick={startCamera}>
               Start Camera
             </GlassButton>
           ) : (
             <>
-              <GlassButton
-                variant="danger"
-                size="sm"
-                icon={Square}
-                onClick={stopCamera}
-              >
+              <GlassButton variant="danger" size="sm" icon={Square} onClick={stopCamera}>
                 Stop Camera
               </GlassButton>
               <GlassButton

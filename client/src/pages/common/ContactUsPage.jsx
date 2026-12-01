@@ -1,16 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  MapPin,
-  Phone,
-  MessageSquare,
-  Send,
-  CheckCircle2,
-  Globe,
-  Clock,
-} from "lucide-react";
+import { Mail, MapPin, Phone, MessageSquare, Send, CheckCircle2, Globe, Clock } from "lucide-react";
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
@@ -55,7 +46,10 @@ export default function ContactUsPage() {
             <Mail className="w-3.5 h-3.5" />
             <span>Direct Communication Line</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Get in touch with Hastivo
           </AnimatedHeading>
           <p className="text-text-2 text-base">
@@ -67,12 +61,16 @@ export default function ContactUsPage() {
           {/* Contact Details */}
           <div className="space-y-6">
             <GlassCard className="p-6 space-y-4">
-              <h2 className="font-heading text-xl font-bold text-foreground">Outreach Headquarters</h2>
+              <h2 className="font-heading text-xl font-bold text-foreground">
+                Outreach Headquarters
+              </h2>
               <div className="space-y-4 text-sm text-text-2">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 text-coral shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold text-foreground block">Hastivo Assistive Technologies</span>
+                    <span className="font-semibold text-foreground block">
+                      Hastivo Assistive Technologies
+                    </span>
                     <span>Technology Innovation Hub, IIIT Hyderabad Campus</span>
                     <br />
                     <span>Gachibowli, Hyderabad, Telangana 500032, India</span>
@@ -101,12 +99,17 @@ export default function ContactUsPage() {
                 <Globe className="w-4 h-4" />
                 <span>GLOBAL RESEARCH CONSORTIUM</span>
               </div>
-              <h3 className="font-heading text-base font-bold text-foreground">Academic & Clinical Collaborations</h3>
+              <h3 className="font-heading text-base font-bold text-foreground">
+                Academic & Clinical Collaborations
+              </h3>
               <p className="text-xs text-text-2 leading-relaxed">
-                We partner with university accessibility labs, special education schools, and hospital networks. For research access, request institutional credentials.
+                We partner with university accessibility labs, special education schools, and
+                hospital networks. For research access, request institutional credentials.
               </p>
               <Link to="/research/corpus">
-                <span className="text-xs text-coral font-semibold hover:underline">Explore ISL Corpus Documentation &rarr;</span>
+                <span className="text-xs text-coral font-semibold hover:underline">
+                  Explore ISL Corpus Documentation &rarr;
+                </span>
               </Link>
             </GlassCard>
           </div>
@@ -118,9 +121,12 @@ export default function ContactUsPage() {
                 <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-heading text-2xl font-bold text-foreground">Message Dispatched</h3>
+                <h3 className="font-heading text-2xl font-bold text-foreground">
+                  Message Dispatched
+                </h3>
                 <p className="text-sm text-text-2">
-                  We have received your note and will reply to <span className="font-semibold text-foreground">{email}</span> shortly.
+                  We have received your note and will reply to{" "}
+                  <span className="font-semibold text-foreground">{email}</span> shortly.
                 </p>
                 <GlassButton variant="secondary" onClick={() => setSent(false)} className="mt-4">
                   Send Another Message
@@ -128,7 +134,9 @@ export default function ContactUsPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <h3 className="font-heading text-xl font-bold text-foreground">Send us a message</h3>
+                <h3 className="font-heading text-xl font-bold text-foreground">
+                  Send us a message
+                </h3>
                 <div>
                   <label className="text-xs font-semibold text-text-2 uppercase tracking-wider block mb-1 font-mono">
                     Your Name

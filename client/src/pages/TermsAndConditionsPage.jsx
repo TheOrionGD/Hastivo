@@ -13,8 +13,16 @@ const FALLBACK_TERMS = {
   revisionDate: "October 28, 2026",
   acceptanceRequired: true,
   history: [
-    { version: "2026.2.1", date: "Oct 28, 2026", summary: "Added Indian Sign Language (ISL) dialect specifications." },
-    { version: "2026.1.0", date: "Jan 01, 2026", summary: "Initial platform charter and assistive scope definitions." },
+    {
+      version: "2026.2.1",
+      date: "Oct 28, 2026",
+      summary: "Added Indian Sign Language (ISL) dialect specifications.",
+    },
+    {
+      version: "2026.1.0",
+      date: "Jan 01, 2026",
+      summary: "Initial platform charter and assistive scope definitions.",
+    },
   ],
   sections: [
     {
@@ -105,7 +113,10 @@ export default function TermsAndConditionsPage() {
               <span>{showHistory ? "Hide Revision History" : "View Revision History"}</span>
             </button>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Terms & Conditions
           </AnimatedHeading>
           <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-text-3 pt-1">
@@ -121,10 +132,14 @@ export default function TermsAndConditionsPage() {
         {/* DISPLAY: Revision History Drawer */}
         {showHistory && termsData.history && (
           <div className="mt-4 p-4 border border-border bg-surface-elevated text-xs font-mono space-y-2">
-            <span className="font-bold text-foreground uppercase tracking-wider">Revision Archive:</span>
+            <span className="font-bold text-foreground uppercase tracking-wider">
+              Revision Archive:
+            </span>
             {termsData.history.map((h, i) => (
               <div key={i} className="flex justify-between border-b border-border/50 pb-1">
-                <span className="text-foreground">v{h.version} ({h.date}):</span>
+                <span className="text-foreground">
+                  v{h.version} ({h.date}):
+                </span>
                 <span className="text-text-2">{h.summary}</span>
               </div>
             ))}
@@ -181,4 +196,3 @@ export default function TermsAndConditionsPage() {
     </div>
   );
 }
-

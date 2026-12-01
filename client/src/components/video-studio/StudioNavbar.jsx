@@ -43,7 +43,9 @@ export function StudioNavbar({ activeTab, onSelectTab, counts = {} }) {
               {typeof tab.count === "number" && tab.count > 0 && (
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    isActive ? "bg-black/20 text-charcoal font-bold" : "bg-surface text-text-3 border border-white/10"
+                    isActive
+                      ? "bg-black/20 text-charcoal font-bold"
+                      : "bg-surface text-text-3 border border-white/10"
                   }`}
                 >
                   {tab.count}

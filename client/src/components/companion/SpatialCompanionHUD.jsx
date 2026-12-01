@@ -46,7 +46,9 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
 
   // Incoming Voice to Sign State
   const [isListening, setIsListening] = useState(false);
-  const [speechTranscript, setSpeechTranscript] = useState("Listening for incoming meeting speech...");
+  const [speechTranscript, setSpeechTranscript] = useState(
+    "Listening for incoming meeting speech...",
+  );
   const [parsedGlosses, setParsedGlosses] = useState(["WELCOME", "MEETING"]);
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [currentGlossIndex, setCurrentGlossIndex] = useState(0);
@@ -80,7 +82,12 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
         setSpeechTranscript(transcript);
 
         // Convert SVO string to SOV gloss sequence
-        const words = transcript.toUpperCase().replace(/[^A-Z\s]/g, "").trim().split(/\s+/).slice(-6);
+        const words = transcript
+          .toUpperCase()
+          .replace(/[^A-Z\s]/g, "")
+          .trim()
+          .split(/\s+/)
+          .slice(-6);
         if (words.length > 0 && words[0]) {
           setParsedGlosses(words);
           setIsAvatarPlaying(true);
@@ -201,9 +208,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
       <div className="flex items-center justify-between px-3 py-2 border-b border-border/80 shrink-0 bg-surface/40 rounded-2xl mb-2">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-coral animate-pulse" />
-          <span className="font-display font-bold text-xs tracking-tight">
-            Hastivo Spatial HUD
-          </span>
+          <span className="font-display font-bold text-xs tracking-tight">Hastivo Spatial HUD</span>
           <span className="px-2 py-0.2 rounded-full bg-coral/10 border border-coral/30 text-coral text-[9px] font-mono font-bold">
             Live Overlay
           </span>
@@ -238,7 +243,10 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
       {hudMode === "mini" ? (
         <div className="flex-1 flex items-center gap-3 px-2">
           <div className="relative w-24 h-24 rounded-2xl overflow-hidden border border-border/80 bg-black/60 shrink-0">
-            <AvatarScene isPlaying={isAvatarPlaying} currentGloss={parsedGlosses[currentGlossIndex] || ""} />
+            <AvatarScene
+              isPlaying={isAvatarPlaying}
+              currentGloss={parsedGlosses[currentGlossIndex] || ""}
+            />
           </div>
           <div className="flex-1 space-y-1 min-w-0">
             <span className="text-[10px] font-mono uppercase text-coral font-bold block truncate">
@@ -309,7 +317,10 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-mono uppercase text-muted-foreground flex items-center gap-1">
-                    <Mic size={11} className={isListening ? "text-coral" : "text-muted-foreground"} />
+                    <Mic
+                      size={11}
+                      className={isListening ? "text-coral" : "text-muted-foreground"}
+                    />
                     Meeting Audio Feed
                   </span>
                   <button
@@ -334,8 +345,16 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               <div className="pt-2 border-t border-border/50 flex flex-wrap gap-1 text-[9px] font-mono">
                 <span className="text-muted-foreground self-center mr-1">Presets:</span>
                 {[
-                  { label: "Greetings", text: "Good morning team, let's start the call.", gloss: ["GOOD", "MORNING", "TEAM", "START"] },
-                  { label: "Question", text: "Do you have any questions for me?", gloss: ["QUESTION", "YOU", "HAVE", "WHAT"] },
+                  {
+                    label: "Greetings",
+                    text: "Good morning team, let's start the call.",
+                    gloss: ["GOOD", "MORNING", "TEAM", "START"],
+                  },
+                  {
+                    label: "Question",
+                    text: "Do you have any questions for me?",
+                    gloss: ["QUESTION", "YOU", "HAVE", "WHAT"],
+                  },
                 ].map((preset, idx) => (
                   <button
                     key={idx}
@@ -368,7 +387,9 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                   type="button"
                   onClick={toggleCamera}
                   className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold flex items-center gap-1 ${
-                    isCameraActive ? "bg-emerald-500/20 text-emerald-400" : "bg-foreground/10 text-muted-foreground"
+                    isCameraActive
+                      ? "bg-emerald-500/20 text-emerald-400"
+                      : "bg-foreground/10 text-muted-foreground"
                   }`}
                 >
                   {isCameraActive ? "Camera Live" : "Enable Camera"}
@@ -380,7 +401,11 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                   className="p-1 rounded-lg text-muted-foreground hover:text-foreground"
                   title={isTtsActive ? "Voice Dictation Enabled" : "Voice Dictation Muted"}
                 >
-                  {isTtsActive ? <Volume2 size={13} className="text-coral" /> : <VolumeX size={13} />}
+                  {isTtsActive ? (
+                    <Volume2 size={13} className="text-coral" />
+                  ) : (
+                    <VolumeX size={13} />
+                  )}
                 </button>
               </div>
             </div>
@@ -388,7 +413,13 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
             {/* Video preview or simulation bar */}
             {isCameraActive && (
               <div className="relative aspect-video max-h-[90px] w-full rounded-xl overflow-hidden bg-black border border-border">
-                <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover scale-x-[-1]" />
+                <video
+                  ref={videoRef}
+                  autoPlay
+                  playsInline
+                  muted
+                  className="w-full h-full object-cover scale-x-[-1]"
+                />
                 <SpatialLandmarkCanvas activeSign={activeSign} confidence={signConfidence} />
               </div>
             )}

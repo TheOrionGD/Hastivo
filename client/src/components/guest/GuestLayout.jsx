@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { PerspectiveText3D, GlowHoverCard, BorderBeam } from '@/components/ui/smoothui';
+import { PerspectiveText3D, GlowHoverCard, BorderBeam } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
@@ -50,7 +50,15 @@ export function GuestLayout({
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [session, setSession] = useState(() => sessionManager.getUser());
-  const { registry, activeTutorialId, activeDocsId, closeTutorial, closeDocs, openDocs, openTutorial } = useTutorial();
+  const {
+    registry,
+    activeTutorialId,
+    activeDocsId,
+    closeTutorial,
+    closeDocs,
+    openDocs,
+    openTutorial,
+  } = useTutorial();
 
   useEffect(() => {
     return sessionManager.subscribe((user) => setSession(user));
@@ -100,7 +108,8 @@ export function GuestLayout({
             </span>
           </div>
           <p className="text-[11px] text-muted-foreground leading-snug">
-            Your guest work is stored on this device. Upgrade to retain all data permanently with Google.
+            Your guest work is stored on this device. Upgrade to retain all data permanently with
+            Google.
           </p>
           <Link
             to="/upgrade-account"
@@ -184,7 +193,9 @@ export function GuestLayout({
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-3 py-2 rounded-lg text-sm ${
-                    activeId === item.id ? "bg-foreground text-background font-semibold" : "text-muted-foreground"
+                    activeId === item.id
+                      ? "bg-foreground text-background font-semibold"
+                      : "text-muted-foreground"
                   }`}
                 >
                   <Icon size={16} />
@@ -209,7 +220,10 @@ export function GuestLayout({
         {/* Top Breadcrumb Bar */}
         <div className="border-b border-border/60 px-6 py-4 flex flex-wrap items-center justify-between gap-4 bg-background/50 backdrop-blur-xs">
           <div>
-            <AnimatedHeading as="h1" className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+            <AnimatedHeading
+              as="h1"
+              className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-foreground"
+            >
               {title}
             </AnimatedHeading>
             <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">{subtitle}</p>
@@ -260,4 +274,3 @@ export function GuestLayout({
     </div>
   );
 }
-

@@ -90,7 +90,10 @@ export default function SystemStatusPage() {
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>All Systems Operational</span>
             </div>
-            <AnimatedHeading as="h1" className="font-display text-3xl sm:text-4xl font-medium tracking-tight">
+            <AnimatedHeading
+              as="h1"
+              className="font-display text-3xl sm:text-4xl font-medium tracking-tight"
+            >
               Hastivo Infrastructure Status
             </AnimatedHeading>
             <p className="text-text-2 text-sm">
@@ -116,7 +119,9 @@ export default function SystemStatusPage() {
         {/* Global Health Card */}
         <GlassCard borderBeam={true} className="p-6 bg-surface/50 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="font-heading text-lg font-bold text-foreground">Global Availability</span>
+            <span className="font-heading text-lg font-bold text-foreground">
+              Global Availability
+            </span>
             <span className="font-mono text-xs text-emerald-400 font-bold bg-emerald-500/15 px-2.5 py-1 rounded-full">
               99.98% Uptime Over 90 Days
             </span>

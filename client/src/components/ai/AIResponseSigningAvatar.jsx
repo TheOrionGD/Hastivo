@@ -140,10 +140,18 @@ export function AIResponseSigningAvatar({
               onChange={(e) => setSpeed(parseFloat(e.target.value))}
               className="bg-transparent text-foreground outline-none cursor-pointer"
             >
-              <option value="0.75" className="bg-surface text-foreground">0.75x</option>
-              <option value="1.0" className="bg-surface text-foreground">1.0x</option>
-              <option value="1.25" className="bg-surface text-foreground">1.25x</option>
-              <option value="1.5" className="bg-surface text-foreground">1.5x</option>
+              <option value="0.75" className="bg-surface text-foreground">
+                0.75x
+              </option>
+              <option value="1.0" className="bg-surface text-foreground">
+                1.0x
+              </option>
+              <option value="1.25" className="bg-surface text-foreground">
+                1.25x
+              </option>
+              <option value="1.5" className="bg-surface text-foreground">
+                1.5x
+              </option>
             </select>
           </div>
 
@@ -152,7 +160,11 @@ export function AIResponseSigningAvatar({
             className="p-1.5 rounded-xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs"
             title={isFullscreen ? "Exit Fullscreen" : "Fullscreen View"}
           >
-            {isFullscreen ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            {isFullscreen ? (
+              <Minimize2 className="w-3.5 h-3.5" />
+            ) : (
+              <Maximize2 className="w-3.5 h-3.5" />
+            )}
           </button>
         </div>
       </div>
@@ -185,8 +197,8 @@ export function AIResponseSigningAvatar({
                 idx === currentIndex
                   ? "bg-coral text-charcoal font-bold shadow-md shadow-coral/30"
                   : idx < currentIndex
-                  ? "text-text-3 line-through opacity-60"
-                  : "text-text-2 bg-surface/50 border border-white/5"
+                    ? "text-text-3 line-through opacity-60"
+                    : "text-text-2 bg-surface/50 border border-white/5"
               }`}
             >
               {token}
@@ -227,9 +239,7 @@ export function AIResponseSigningAvatar({
           </GlassButton>
         </div>
 
-        <span className="text-[11px] text-text-3 font-mono">
-          Rig: {modelType}
-        </span>
+        <span className="text-[11px] text-text-3 font-mono">Rig: {modelType}</span>
       </div>
     </div>
   );

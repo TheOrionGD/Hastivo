@@ -10,15 +10,13 @@ import { GlassButton } from "@/components/glass/GlassControls";
  * - Enforces mandatory Invitation Reason
  * - Displays verifiable interest-match recommendation evidence
  */
-export function GroupInviteModal({
-  group,
-  onClose,
-  onInviteSent,
-}) {
+export function GroupInviteModal({ group, onClose, onInviteSent }) {
   const [responderEmail, setResponderEmail] = useState("");
   const [responderName, setResponderName] = useState("");
   const [invitationReason, setInvitationReason] = useState("");
-  const [evidenceTag, setEvidenceTag] = useState("Shared interest: Indian Sign Language & practice");
+  const [evidenceTag, setEvidenceTag] = useState(
+    "Shared interest: Indian Sign Language & practice",
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
@@ -141,10 +139,18 @@ export function GroupInviteModal({
               onChange={(e) => setEvidenceTag(e.target.value)}
               className="w-full p-2.5 rounded-xl bg-surface/60 border border-white/10 text-xs text-foreground outline-none cursor-pointer"
             >
-              <option value="Shared interest: Indian Sign Language & practice">Shared interest: Indian Sign Language & practice</option>
-              <option value="Shared interest: Accessibility technology & Deaf advocacy">Shared interest: Accessibility technology & Deaf advocacy</option>
-              <option value="Shared level: Beginner conversational practice">Shared level: Beginner conversational practice</option>
-              <option value="Shared role: Sign Language Interpreter & Educator">Shared role: Sign Language Interpreter & Educator</option>
+              <option value="Shared interest: Indian Sign Language & practice">
+                Shared interest: Indian Sign Language & practice
+              </option>
+              <option value="Shared interest: Accessibility technology & Deaf advocacy">
+                Shared interest: Accessibility technology & Deaf advocacy
+              </option>
+              <option value="Shared level: Beginner conversational practice">
+                Shared level: Beginner conversational practice
+              </option>
+              <option value="Shared role: Sign Language Interpreter & Educator">
+                Shared role: Sign Language Interpreter & Educator
+              </option>
             </select>
           </div>
 

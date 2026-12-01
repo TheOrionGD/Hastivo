@@ -106,11 +106,15 @@ export default function ReleaseNotesPage() {
             <Rocket className="w-3.5 h-3.5" />
             <span>Product Changelog & Updates</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Release Notes & Changelog
           </AnimatedHeading>
           <p className="text-text-2 text-base">
-            Track new features, computer vision enhancements, and security fixes rolled out to Hastivo.
+            Track new features, computer vision enhancements, and security fixes rolled out to
+            Hastivo.
           </p>
         </div>
 
@@ -123,7 +127,9 @@ export default function ReleaseNotesPage() {
               <GlassCard borderBeam={idx === 0} className="p-6 sm:p-8 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xl font-bold text-foreground">{rel.version}</span>
+                    <span className="font-mono text-xl font-bold text-foreground">
+                      {rel.version}
+                    </span>
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold bg-coral/15 text-coral border border-coral/30">
                       {rel.badge}
                     </span>

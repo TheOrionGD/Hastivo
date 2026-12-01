@@ -14,10 +14,7 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 import AvatarScene from "@/components/three/AvatarScene";
 
-export function AvatarMotionStudio({
-  activeJob,
-  onSeekTime,
-}) {
+export function AvatarMotionStudio({ activeJob, onSeekTime }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentSignIndex, setCurrentSignIndex] = useState(0);
   const [activeToken, setActiveToken] = useState("");
@@ -87,7 +84,10 @@ export function AvatarMotionStudio({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Side (Original Video or Hidden if Full Avatar View) */}
         {splitView && (
-          <GlassPanel elevation="z2" className="lg:col-span-6 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+          <GlassPanel
+            elevation="z2"
+            className="lg:col-span-6 rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+          >
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-lg font-bold text-foreground">
                 Original Sign Video
@@ -110,13 +110,17 @@ export function AvatarMotionStudio({
             </div>
 
             <div className="text-center text-xs text-text-3">
-              Original gesture timing: {glosses[currentSignIndex]?.startTime || 0}s – {glosses[currentSignIndex]?.endTime || 0}s
+              Original gesture timing: {glosses[currentSignIndex]?.startTime || 0}s –{" "}
+              {glosses[currentSignIndex]?.endTime || 0}s
             </div>
           </GlassPanel>
         )}
 
         {/* Right Side: 3D Kinematic ISL Avatar Viewport */}
-        <GlassPanel elevation="z2" className={`${splitView ? "lg:col-span-6" : "lg:col-span-12"} rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between`}>
+        <GlassPanel
+          elevation="z2"
+          className={`${splitView ? "lg:col-span-6" : "lg:col-span-12"} rounded-[32px] p-6 space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between`}
+        >
           <div>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -140,7 +144,9 @@ export function AvatarMotionStudio({
                 <button
                   onClick={() => setSplitView(!splitView)}
                   className={`p-1.5 rounded-xl border text-xs transition-colors ${
-                    splitView ? "bg-surface border-white/10 text-text-2" : "bg-coral text-charcoal border-coral font-bold"
+                    splitView
+                      ? "bg-surface border-white/10 text-text-2"
+                      : "bg-coral text-charcoal border-coral font-bold"
                   }`}
                   title="Toggle Split Comparison View"
                 >

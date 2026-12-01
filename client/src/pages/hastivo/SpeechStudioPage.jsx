@@ -77,21 +77,19 @@ export default function SpeechStudioPage() {
       title: "Text to Speech Synthesis",
       summary: synthText.length > 60 ? `${synthText.substring(0, 60)}...` : synthText,
       details: { text: synthText, language: currentLang, mode: "text_to_speech" },
-      route: "/hastivo/speech"
+      route: "/hastivo/speech",
     });
   };
 
   return (
-    <HastivoUserLayout
-      title={t.speechTitle}
-      subtitle={t.speechSubtitle}
-    >
+    <HastivoUserLayout title={t.speechTitle} subtitle={t.speechSubtitle}>
       <div className="mb-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           {t.speechTitle}
         </AnimatedHeading>
         <p className="font-sans text-sm text-text-2 mt-1">
-          Convert speech audio into accessible text transcripts, or synthesize written sentences into expressive natural speech voices in {meta.name}.
+          Convert speech audio into accessible text transcripts, or synthesize written sentences
+          into expressive natural speech voices in {meta.name}.
         </p>
       </div>
 
@@ -106,10 +104,15 @@ export default function SpeechStudioPage() {
             dir={meta.dir}
             className="min-h-[140px] p-4 rounded-2xl bg-surface/50 border border-border/70 text-sm font-sans text-foreground mb-4"
           >
-            {transcript || <span className="text-text-3 italic">Click record and speak into your microphone in {meta.name}...</span>}
+            {transcript || (
+              <span className="text-text-3 italic">
+                Click record and speak into your microphone in {meta.name}...
+              </span>
+            )}
           </div>
 
-          <GlassButton magnetic={true}
+          <GlassButton
+            magnetic={true}
             variant={recording ? "danger" : "primary"}
             icon={recording ? Square : Mic}
             onClick={toggleRecording}
@@ -132,11 +135,7 @@ export default function SpeechStudioPage() {
             className="w-full rounded-2xl bg-surface/50 border border-border/70 p-4 text-sm font-sans text-foreground outline-none focus:border-blue mb-4"
           />
 
-          <GlassButton magnetic={true}
-            variant="secondary"
-            icon={Volume2}
-            onClick={speakText}
-          >
+          <GlassButton magnetic={true} variant="secondary" icon={Volume2} onClick={speakText}>
             {t.synthesizeVoice}
           </GlassButton>
         </GlassPanel>

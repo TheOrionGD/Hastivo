@@ -1,14 +1,6 @@
 import { UserAccountAvatar, CountBadge, FloatingNavbar } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
-import {
-  Users,
-  Search,
-  Shield,
-  Ban,
-  CheckCircle2,
-  AlertTriangle,
-  UserCheck,
-} from "lucide-react";
+import { Users, Search, Shield, Ban, CheckCircle2, AlertTriangle, UserCheck } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
@@ -29,9 +21,30 @@ export default function UserManagementPage() {
           setUsers(data.users);
         } else {
           setUsers([
-            { id: "usr_admin_root", displayName: "System Administrator", email: "admin@hastivo.org", role: "admin", status: "active", createdAt: "2026-10-01" },
-            { id: "usr_citizen_1", displayName: "Aarav Sharma", email: "aarav@example.com", role: "citizen", status: "active", createdAt: "2026-11-04" },
-            { id: "usr_citizen_2", displayName: "Priya Patel", email: "priya@example.com", role: "citizen", status: "active", createdAt: "2026-11-08" },
+            {
+              id: "usr_admin_root",
+              displayName: "System Administrator",
+              email: "admin@hastivo.org",
+              role: "admin",
+              status: "active",
+              createdAt: "2026-10-01",
+            },
+            {
+              id: "usr_citizen_1",
+              displayName: "Aarav Sharma",
+              email: "aarav@example.com",
+              role: "citizen",
+              status: "active",
+              createdAt: "2026-11-04",
+            },
+            {
+              id: "usr_citizen_2",
+              displayName: "Priya Patel",
+              email: "priya@example.com",
+              role: "citizen",
+              status: "active",
+              createdAt: "2026-11-08",
+            },
           ]);
         }
       })
@@ -60,14 +73,11 @@ export default function UserManagementPage() {
   };
 
   const filteredUsers = users.filter((u) =>
-    (u.displayName || u.email || "").toLowerCase().includes(search.toLowerCase())
+    (u.displayName || u.email || "").toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
-    <AdminLayout
-      title="User Management"
-      subtitle="Account Records, Security Roles & Restrictions"
-    >
+    <AdminLayout title="User Management" subtitle="Account Records, Security Roles & Restrictions">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
         <GlassInput
           placeholder="Search users by name or email..."
@@ -119,9 +129,7 @@ export default function UserManagementPage() {
                       {user.status || "Active"}
                     </span>
                   </td>
-                  <td className="p-4 text-text-3">
-                    {user.createdAt || "Recent"}
-                  </td>
+                  <td className="p-4 text-text-3">{user.createdAt || "Recent"}</td>
                   <td className="p-4 text-right">
                     {user.role !== "admin" && (
                       <button
@@ -151,9 +159,7 @@ export default function UserManagementPage() {
       >
         <div className="space-y-4 my-4 font-sans text-xs">
           <div>
-            <label className="text-text-2 font-bold block mb-1.5">
-              Enforcement Reason
-            </label>
+            <label className="text-text-2 font-bold block mb-1.5">Enforcement Reason</label>
             <textarea
               rows={3}
               value={restrictionReason}
@@ -164,7 +170,11 @@ export default function UserManagementPage() {
           </div>
 
           <div className="flex justify-end gap-2 pt-2">
-            <GlassButton magnetic={true} variant="glass" onClick={() => setRestrictModalOpen(false)}>
+            <GlassButton
+              magnetic={true}
+              variant="glass"
+              onClick={() => setRestrictModalOpen(false)}
+            >
               Cancel
             </GlassButton>
             <GlassButton magnetic={true} variant="danger" onClick={handleApplyRestriction}>
@@ -176,4 +186,3 @@ export default function UserManagementPage() {
     </AdminLayout>
   );
 }
-

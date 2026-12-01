@@ -16,7 +16,11 @@ export function FieldMessage({ id, error, success }) {
           exit={{ opacity: 0 }}
           className={`mt-2 flex items-start gap-2 text-sm ${error ? "text-coral" : "text-text-2"}`}
         >
-          {error ? <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" /> : <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-blue" aria-hidden="true" />}
+          {error ? (
+            <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+          ) : (
+            <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-blue" aria-hidden="true" />
+          )}
           {error || success}
         </motion.p>
       )}
@@ -29,7 +33,9 @@ export function TextField({ label, error, success, hint, className = "", ...prop
   const msgId = `${id}-msg`;
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-sm font-medium text-text-2">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-text-2">
+        {label}
+      </label>
       <input
         id={id}
         className="auth-input"
@@ -43,7 +49,17 @@ export function TextField({ label, error, success, hint, className = "", ...prop
   );
 }
 
-export function PasswordField({ label, error, success, locked, onToggleLock, showStrength, value, autoComplete = "current-password", ...props }) {
+export function PasswordField({
+  label,
+  error,
+  success,
+  locked,
+  onToggleLock,
+  showStrength,
+  value,
+  autoComplete = "current-password",
+  ...props
+}) {
   const id = useId();
   const msgId = `${id}-msg`;
   const [visible, setVisible] = useState(false);
@@ -53,7 +69,9 @@ export function PasswordField({ label, error, success, locked, onToggleLock, sho
   return (
     <div>
       <div className="flex items-baseline justify-between">
-        <label htmlFor={id} className="block text-sm font-medium text-text-2">{label}</label>
+        <label htmlFor={id} className="block text-sm font-medium text-text-2">
+          {label}
+        </label>
         {locked && (
           <span className="flex items-center gap-1 text-sm text-blue">
             <Lock size={13} aria-hidden="true" /> Locked
@@ -92,7 +110,11 @@ export function PasswordField({ label, error, success, locked, onToggleLock, sho
               aria-label={locked ? "Unlock password to edit" : "Lock password"}
               aria-pressed={locked}
             >
-              <motion.span key={locked ? "l" : "u"} initial={{ rotate: -20, scale: 0.7 }} animate={{ rotate: 0, scale: 1 }}>
+              <motion.span
+                key={locked ? "l" : "u"}
+                initial={{ rotate: -20, scale: 0.7 }}
+                animate={{ rotate: 0, scale: 1 }}
+              >
                 {locked ? <Lock size={18} /> : <LockOpen size={18} />}
               </motion.span>
             </button>
@@ -104,7 +126,10 @@ export function PasswordField({ label, error, success, locked, onToggleLock, sho
         <div className="mt-3" aria-live="polite">
           <div className="flex gap-1.5" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} className={`h-1 flex-1 rounded-full transition-colors ${i < score ? (score >= 4 ? "bg-blue" : score >= 3 ? "bg-yellow" : "bg-coral") : "bg-border"}`} />
+              <span
+                key={i}
+                className={`h-1 flex-1 rounded-full transition-colors ${i < score ? (score >= 4 ? "bg-blue" : score >= 3 ? "bg-yellow" : "bg-coral") : "bg-border"}`}
+              />
             ))}
           </div>
           <p className="mt-2 text-sm text-text-2">Strength: {strength}</p>
@@ -112,8 +137,18 @@ export function PasswordField({ label, error, success, locked, onToggleLock, sho
             {PASSWORD_RULES.map((r) => {
               const ok = r.test(value);
               return (
-                <li key={r.id} className={`flex items-center gap-2 ${ok ? "text-text-2" : "text-text-3"}`}>
-                  {ok ? <CheckCircle2 size={14} className="text-blue" aria-hidden="true" /> : <span className="inline-block h-3.5 w-3.5 rounded-full border" aria-hidden="true" />}
+                <li
+                  key={r.id}
+                  className={`flex items-center gap-2 ${ok ? "text-text-2" : "text-text-3"}`}
+                >
+                  {ok ? (
+                    <CheckCircle2 size={14} className="text-blue" aria-hidden="true" />
+                  ) : (
+                    <span
+                      className="inline-block h-3.5 w-3.5 rounded-full border"
+                      aria-hidden="true"
+                    />
+                  )}
                   {r.label}
                   <span className="sr-only">{ok ? "(met)" : "(not met)"}</span>
                 </li>
@@ -129,8 +164,19 @@ export function PasswordField({ label, error, success, locked, onToggleLock, sho
 
 export function SubmitButton({ loading, children, loadingText }) {
   return (
-    <button type="submit" disabled={loading} aria-busy={loading} className="pill-action w-full justify-center disabled:cursor-wait disabled:opacity-70">
-      {loading ? (<><Loader2 size={18} className="animate-spin" aria-hidden="true" /> {loadingText}</>) : children}
+    <button
+      type="submit"
+      disabled={loading}
+      aria-busy={loading}
+      className="pill-action w-full justify-center disabled:cursor-wait disabled:opacity-70"
+    >
+      {loading ? (
+        <>
+          <Loader2 size={18} className="animate-spin" aria-hidden="true" /> {loadingText}
+        </>
+      ) : (
+        children
+      )}
     </button>
   );
 }

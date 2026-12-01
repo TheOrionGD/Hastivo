@@ -53,10 +53,17 @@ export function AnonymousSignInForm() {
 
   return (
     <motion.div variants={stagger} initial="hidden" animate="show">
-      <motion.div variants={rise} className="flex h-12 w-12 items-center justify-center rounded-full border text-blue" aria-hidden="true">
+      <motion.div
+        variants={rise}
+        className="flex h-12 w-12 items-center justify-center rounded-full border text-blue"
+        aria-hidden="true"
+      >
         <UserRound size={23} />
       </motion.div>
-      <motion.h2 variants={rise} className="font-display mt-8 text-5xl font-medium tracking-tight md:text-6xl">
+      <motion.h2
+        variants={rise}
+        className="font-display mt-8 text-5xl font-medium tracking-tight md:text-6xl"
+      >
         Continue as Guest.
       </motion.h2>
       <motion.p variants={rise} className="mt-4 text-lg text-text-2">
@@ -72,9 +79,16 @@ export function AnonymousSignInForm() {
       </motion.div>
 
       {!configured && (
-        <motion.div variants={rise} className="mt-8 flex items-start gap-3 border-l-2 border-yellow py-1 pl-4 text-text-2" role="note">
+        <motion.div
+          variants={rise}
+          className="mt-8 flex items-start gap-3 border-l-2 border-yellow py-1 pl-4 text-text-2"
+          role="note"
+        >
           <Info size={19} className="mt-0.5 shrink-0 text-yellow" aria-hidden="true" />
-          <p>Firebase setup is required. Add the web configuration and enable Anonymous sign-in in Firebase to activate guest access.</p>
+          <p>
+            Firebase setup is required. Add the web configuration and enable Anonymous sign-in in
+            Firebase to activate guest access.
+          </p>
         </motion.div>
       )}
 
@@ -87,13 +101,24 @@ export function AnonymousSignInForm() {
           aria-busy={loading}
           onClick={continueAsGuest}
         >
-          {loading ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}
-          {loading ? "Starting guest session…" : configured ? "Continue as Guest" : "Firebase Setup Required"}
+          {loading ? (
+            <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+          ) : (
+            <ArrowRight size={18} aria-hidden="true" />
+          )}
+          {loading
+            ? "Starting guest session…"
+            : configured
+              ? "Continue as Guest"
+              : "Firebase Setup Required"}
         </button>
       </motion.div>
 
       <motion.p variants={rise} className="mt-10 text-text-2">
-        Prefer an account? <Link to="/auth" className="link-action font-medium text-foreground">Sign In</Link>
+        Prefer an account?{" "}
+        <Link to="/auth" className="link-action font-medium text-foreground">
+          Sign In
+        </Link>
       </motion.p>
     </motion.div>
   );

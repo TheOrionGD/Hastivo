@@ -103,18 +103,14 @@ export function FeatureTutorialModal({ feature, isReplay = false, onClose, onOpe
               <div className="flex items-center gap-1.5 font-semibold text-coral">
                 <Info className="w-4 h-4" /> What It Does
               </div>
-              <p className="text-muted-foreground leading-relaxed">
-                {feature.whatItDoes}
-              </p>
+              <p className="text-muted-foreground leading-relaxed">{feature.whatItDoes}</p>
             </div>
 
             <div className="p-4 rounded-xl bg-foreground/[0.02] border border-border/60 space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-blue">
                 <Sparkles className="w-4 h-4" /> Why It Matters
               </div>
-              <p className="text-muted-foreground leading-relaxed">
-                {feature.whyItIsUseful}
-              </p>
+              <p className="text-muted-foreground leading-relaxed">{feature.whyItIsUseful}</p>
             </div>
           </div>
 
@@ -135,9 +131,7 @@ export function FeatureTutorialModal({ feature, isReplay = false, onClose, onOpe
                     </span>
                     <span>{step.title}</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
-                    {step.desc}
-                  </p>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">{step.desc}</p>
                 </div>
               ))}
             </div>

@@ -23,11 +23,7 @@ import { detectPhoneNumber } from "@/utils/phoneNumberDetector";
  * - Live Phone Number Detection: blocks personal contact sharing on client & disables Send/Enter
  * - Member directory hiding emails and phone numbers
  */
-export function GroupWorkspace({
-  group,
-  onInviteClick,
-  className = "",
-}) {
+export function GroupWorkspace({ group, onInviteClick, className = "" }) {
   const [messages, setMessages] = useState([]);
   const [members, setMembers] = useState([]);
   const [newMessage, setNewMessage] = useState("");
@@ -110,7 +106,9 @@ export function GroupWorkspace({
   };
 
   return (
-    <div className={`flex flex-col h-full rounded-3xl bg-surface/70 border border-white/10 backdrop-blur-xl overflow-hidden ${className}`}>
+    <div
+      className={`flex flex-col h-full rounded-3xl bg-surface/70 border border-white/10 backdrop-blur-xl overflow-hidden ${className}`}
+    >
       {/* Group Header */}
       <div className="p-4 border-b border-white/10 flex items-center justify-between bg-surface/40">
         <div className="flex items-center gap-3">
@@ -119,9 +117,7 @@ export function GroupWorkspace({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="font-heading text-base font-bold text-foreground">
-                {group.name}
-              </h3>
+              <h3 className="font-heading text-base font-bold text-foreground">{group.name}</h3>
               {group.visibility === "private" ? (
                 <span className="px-2 py-0.2 rounded-full bg-yellow/20 text-yellow text-[10px] font-mono flex items-center gap-1 font-bold">
                   <Lock className="w-3 h-3" /> Private Group
@@ -140,12 +136,7 @@ export function GroupWorkspace({
 
         <div className="flex items-center gap-2">
           {onInviteClick && (
-            <GlassButton
-              variant="primary"
-              size="sm"
-              icon={UserPlus}
-              onClick={onInviteClick}
-            >
+            <GlassButton variant="primary" size="sm" icon={UserPlus} onClick={onInviteClick}>
               Invite Member
             </GlassButton>
           )}
@@ -170,10 +161,15 @@ export function GroupWorkspace({
               <div className="flex items-baseline gap-2">
                 <span className="text-xs font-bold text-foreground">{m.senderName}</span>
                 <span className="text-[10px] text-text-3 font-mono">
-                  {new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                  {new Date(m.createdAt).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </span>
                 {m.senderRole === "owner" && (
-                  <span className="text-[9px] bg-coral/20 text-coral px-1.5 rounded font-mono font-bold">Founder</span>
+                  <span className="text-[9px] bg-coral/20 text-coral px-1.5 rounded font-mono font-bold">
+                    Founder
+                  </span>
                 )}
               </div>
               <div className="p-3 rounded-2xl bg-surface/80 border border-white/5 text-sm font-sans text-foreground max-w-xl">
@@ -197,20 +193,28 @@ export function GroupWorkspace({
                 <span className="text-xs font-bold font-heading text-foreground uppercase tracking-wider">
                   Group Members ({members.length})
                 </span>
-                <button onClick={() => setShowMembersDrawer(false)} className="text-text-3 hover:text-foreground">
+                <button
+                  onClick={() => setShowMembersDrawer(false)}
+                  className="text-text-3 hover:text-foreground"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
               <div className="flex-1 overflow-y-auto space-y-2 py-3">
                 {members.map((mem) => (
-                  <div key={mem.userId} className="p-2 rounded-xl bg-surface/40 border border-white/5 flex items-center justify-between">
+                  <div
+                    key={mem.userId}
+                    className="p-2 rounded-xl bg-surface/40 border border-white/5 flex items-center justify-between"
+                  >
                     <div className="flex items-center gap-2">
                       <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-coral to-blue flex items-center justify-center font-bold text-xs text-charcoal">
                         {mem.displayName?.charAt(0) || "U"}
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-foreground block leading-tight">{mem.displayName}</span>
+                        <span className="text-xs font-bold text-foreground block leading-tight">
+                          {mem.displayName}
+                        </span>
                         <span className="text-[10px] text-text-3 font-mono">@{mem.username}</span>
                       </div>
                     </div>
@@ -244,7 +248,9 @@ export function GroupWorkspace({
             onKeyDown={handleKeyDown}
             placeholder={`Message ${group.name}...`}
             className={`flex-1 p-3 rounded-2xl bg-surface/50 border text-sm font-sans text-foreground outline-none transition-colors ${
-              phoneWarning ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-coral"
+              phoneWarning
+                ? "border-red-500/80 focus:border-red-500"
+                : "border-white/10 focus:border-coral"
             }`}
           />
           <GlassButton

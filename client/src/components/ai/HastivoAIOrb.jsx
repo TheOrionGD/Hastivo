@@ -94,7 +94,7 @@ export function HastivoAIOrb({
       className={cn(
         "relative flex flex-col items-center justify-center cursor-pointer select-none group",
         sizeMap[size] || sizeMap.md,
-        className
+        className,
       )}
     >
       {/* Outer ambient blur */}
@@ -109,7 +109,7 @@ export function HastivoAIOrb({
         transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
         className={cn(
           "absolute -inset-4 rounded-full bg-gradient-to-tr blur-xl opacity-60 transition-all",
-          colorStyles[state] || colorStyles.idle
+          colorStyles[state] || colorStyles.idle,
         )}
       />
 
@@ -119,7 +119,7 @@ export function HastivoAIOrb({
         animate={state}
         className={cn(
           "relative w-full h-full rounded-full bg-gradient-to-tr border border-white/40 shadow-2xl backdrop-blur-md overflow-hidden flex items-center justify-center",
-          colorStyles[state] || colorStyles.idle
+          colorStyles[state] || colorStyles.idle,
         )}
       >
         {/* Core highlight reflection */}

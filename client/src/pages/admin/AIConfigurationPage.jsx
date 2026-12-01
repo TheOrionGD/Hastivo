@@ -25,7 +25,8 @@ export default function AIConfigurationPage() {
         <div className="p-4 rounded-2xl bg-blue/10 border border-blue/30 text-blue text-xs flex items-center gap-3">
           <ShieldCheck className="w-5 h-5 shrink-0" />
           <span>
-            API secret tokens are managed exclusively through secure backend environment variables (`GROQ_API_KEY`) and are never dispatched to client state.
+            API secret tokens are managed exclusively through secure backend environment variables
+            (`GROQ_API_KEY`) and are never dispatched to client state.
           </span>
         </div>
 
@@ -82,7 +83,8 @@ export default function AIConfigurationPage() {
                 Inference parameters updated successfully.
               </span>
             )}
-            <GlassButton magnetic={true}
+            <GlassButton
+              magnetic={true}
               variant="primary"
               icon={Save}
               onClick={handleSave}
@@ -96,4 +98,3 @@ export default function AIConfigurationPage() {
     </AdminLayout>
   );
 }
-

@@ -17,7 +17,10 @@ export function BackgroundVideo() {
   }, [reduced]);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background-2">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-background-2"
+    >
       {!failed && (
         <video
           ref={ref}
@@ -27,7 +30,7 @@ export function BackgroundVideo() {
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           onError={() => setFailed(true)}
         />
       )}

@@ -111,7 +111,12 @@ const FALLBACK_ACCESSIBILITY = {
     { code: "gu", name: "Gujarati", native: "ગુજરાતી", region: "Gujarat" },
     { code: "kn", name: "Kannada", native: "ಕನ್ನಡ", region: "Karnataka" },
     { code: "ml", name: "Malayalam", native: "മലയാളം", region: "Kerala" },
-    { code: "isl", name: "Indian Sign Language Gloss", native: "भारतीय सांकेतिक भाषा", region: "India (Spatial)" },
+    {
+      code: "isl",
+      name: "Indian Sign Language Gloss",
+      native: "भारतीय सांकेतिक भाषा",
+      region: "India (Spatial)",
+    },
   ],
   privacyExplanations: [
     {
@@ -314,14 +319,20 @@ export default function AccessibilityPage() {
                 <span className="px-2.5 py-0.5 text-xs font-mono bg-coral/15 text-coral rounded-full border border-coral/30">
                   {data.complianceLevel}
                 </span>
-                <span className="text-xs font-mono text-muted-foreground">Version {data.version}</span>
+                <span className="text-xs font-mono text-muted-foreground">
+                  Version {data.version}
+                </span>
               </div>
-              <AnimatedHeading as="h1" className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight">
+              <AnimatedHeading
+                as="h1"
+                className="font-display text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight"
+              >
                 Accessibility, Controls & Privacy
               </AnimatedHeading>
               <p className="mt-2 text-text-2 max-w-2xl text-sm sm:text-base leading-relaxed">
-                Hastivo is dedicated to barrier-free communication between Deaf, hard-of-hearing, and hearing
-                communities through WCAG 2.2 AAA adherence, granular sensory controls, and robust privacy safeguards.
+                Hastivo is dedicated to barrier-free communication between Deaf, hard-of-hearing,
+                and hearing communities through WCAG 2.2 AAA adherence, granular sensory controls,
+                and robust privacy safeguards.
               </p>
             </div>
 
@@ -388,7 +399,9 @@ export default function AccessibilityPage() {
                 <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-foreground/5">
                   <div className="text-xs">
                     <span className="font-semibold block">High Contrast</span>
-                    <span className="text-muted-foreground text-[11px]">Boost edges & contrast</span>
+                    <span className="text-muted-foreground text-[11px]">
+                      Boost edges & contrast
+                    </span>
                   </div>
                   <input
                     type="checkbox"
@@ -440,7 +453,9 @@ export default function AccessibilityPage() {
                 <div className="flex items-center justify-between p-3 rounded-lg border border-border bg-foreground/5">
                   <div className="text-xs">
                     <span className="font-semibold block">Live Subtitles</span>
-                    <span className="text-muted-foreground text-[11px]">Auto-caption translation</span>
+                    <span className="text-muted-foreground text-[11px]">
+                      Auto-caption translation
+                    </span>
                   </div>
                   <input
                     type="checkbox"
@@ -464,8 +479,9 @@ export default function AccessibilityPage() {
                 <h2 className="font-display text-2xl font-medium">1. WCAG 2.2 AAA Guidelines</h2>
               </div>
               <p className="text-sm text-text-2 mb-6">
-                Our interface is built in accordance with the World Wide Web Consortium (W3C) Web Content Accessibility
-                Guidelines 2.2, targeting full compliance across all four core pillars:
+                Our interface is built in accordance with the World Wide Web Consortium (W3C) Web
+                Content Accessibility Guidelines 2.2, targeting full compliance across all four core
+                pillars:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -478,7 +494,9 @@ export default function AccessibilityPage() {
                       <span className="h-2 w-2 rounded-full bg-blue" />
                       {item.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -491,8 +509,8 @@ export default function AccessibilityPage() {
                 <h2 className="font-display text-2xl font-medium">2. Assistive Features</h2>
               </div>
               <p className="text-sm text-text-2 mb-6">
-                Specialized assistive capabilities built into every Hastivo screen, conversation room, and 3D signing
-                canvas:
+                Specialized assistive capabilities built into every Hastivo screen, conversation
+                room, and 3D signing canvas:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -505,7 +523,9 @@ export default function AccessibilityPage() {
                       <Sparkles size={16} className="text-yellow" />
                       {feat.title}
                     </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{feat.description}</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {feat.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -515,10 +535,13 @@ export default function AccessibilityPage() {
             <section id="keyboard" className="scroll-mt-28">
               <div className="flex items-center gap-3 mb-4">
                 <Keyboard className="text-coral" size={24} />
-                <h2 className="font-display text-2xl font-medium">3. Full Keyboard Controls & Shortcuts</h2>
+                <h2 className="font-display text-2xl font-medium">
+                  3. Full Keyboard Controls & Shortcuts
+                </h2>
               </div>
               <p className="text-sm text-text-2 mb-6">
-                You can operate Hastivo completely without a mouse or pointer device. Use these standard keystrokes:
+                You can operate Hastivo completely without a mouse or pointer device. Use these
+                standard keystrokes:
               </p>
 
               <div className="overflow-x-auto rounded-xl border border-border">
@@ -553,11 +576,13 @@ export default function AccessibilityPage() {
             <section id="languages" className="scroll-mt-28">
               <div className="flex items-center gap-3 mb-4">
                 <Globe className="text-blue" size={24} />
-                <h2 className="font-display text-2xl font-medium">4. Supported Languages & Dialects</h2>
+                <h2 className="font-display text-2xl font-medium">
+                  4. Supported Languages & Dialects
+                </h2>
               </div>
               <p className="text-sm text-text-2 mb-6">
-                Hastivo supports bi-directional multi-lingual synthesis between Indian Sign Language (ISL) gloss and 10+
-                regional and global spoken languages:
+                Hastivo supports bi-directional multi-lingual synthesis between Indian Sign Language
+                (ISL) gloss and 10+ regional and global spoken languages:
               </p>
 
               {/* INPUT: Language Selection Table */}
@@ -594,16 +619,21 @@ export default function AccessibilityPage() {
             <section id="privacy" className="scroll-mt-28">
               <div className="flex items-center gap-3 mb-4">
                 <ShieldCheck className="text-coral" size={24} />
-                <h2 className="font-display text-2xl font-medium">5. Privacy Explanations & Camera Safety</h2>
+                <h2 className="font-display text-2xl font-medium">
+                  5. Privacy Explanations & Camera Safety
+                </h2>
               </div>
               <p className="text-sm text-text-2 mb-6">
-                Assistive technologies must honor personal privacy. Hastivo employs zero-cloud camera retention and
-                client-side skeletal isolation:
+                Assistive technologies must honor personal privacy. Hastivo employs zero-cloud
+                camera retention and client-side skeletal isolation:
               </p>
 
               <div className="space-y-4">
                 {data.privacyExplanations?.map((item, idx) => (
-                  <div key={idx} className="p-5 rounded-xl border border-border bg-foreground/[0.02]">
+                  <div
+                    key={idx}
+                    className="p-5 rounded-xl border border-border bg-foreground/[0.02]"
+                  >
                     <h3 className="text-base font-semibold text-foreground mb-2 flex items-center gap-2">
                       <ShieldCheck size={18} className="text-coral" />
                       {item.title}
@@ -633,4 +663,3 @@ export default function AccessibilityPage() {
     </div>
   );
 }
-

@@ -6,11 +6,7 @@ import { BrandMark } from "@/components/common/BrandMark";
 import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { useTheme } from "@/context/ThemeContext";
 import { onboardingChapters, nextChapter } from "./onboardingContent";
-import {
-  SUPPORTED_LANGUAGES,
-  getStoredLanguage,
-  setStoredLanguage,
-} from "@/lib/multilingual";
+import { SUPPORTED_LANGUAGES, getStoredLanguage, setStoredLanguage } from "@/lib/multilingual";
 
 const accents = { coral: "text-coral", blue: "text-blue", yellow: "text-yellow" };
 const progressColors = { coral: "bg-coral", blue: "bg-blue", yellow: "bg-yellow" };
@@ -62,13 +58,37 @@ function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage }) {
 
   return (
     <div className={`onboarding-art ${accents[accent]}`} aria-hidden="true">
-      {motif === "connection" && <div className="onboarding-equation">You <span>↔</span> Me</div>}
-      {motif === "words" && <div className="onboarding-equation">Hello<span className="text-foreground">.</span></div>}
-      {motif === "meaning" && <div className="onboarding-equation">movement <span>→</span> meaning</div>}
-      {motif === "conversation" && <div className="onboarding-equation">Speak <span>↔</span> Sign</div>}
+      {motif === "connection" && (
+        <div className="onboarding-equation">
+          You <span>↔</span> Me
+        </div>
+      )}
+      {motif === "words" && (
+        <div className="onboarding-equation">
+          Hello<span className="text-foreground">.</span>
+        </div>
+      )}
+      {motif === "meaning" && (
+        <div className="onboarding-equation">
+          movement <span>→</span> meaning
+        </div>
+      )}
+      {motif === "conversation" && (
+        <div className="onboarding-equation">
+          Speak <span>↔</span> Sign
+        </div>
+      )}
       {motif === "expression" && <div className="onboarding-equation">Hands / Face / Space</div>}
-      {motif === "accessibility" && <div className="onboarding-equation">For you. <span>For everyone.</span></div>}
-      {motif === "welcome" && <div className="onboarding-equation">Hastivo<span className="text-foreground">.</span></div>}
+      {motif === "accessibility" && (
+        <div className="onboarding-equation">
+          For you. <span>For everyone.</span>
+        </div>
+      )}
+      {motif === "welcome" && (
+        <div className="onboarding-equation">
+          Hastivo<span className="text-foreground">.</span>
+        </div>
+      )}
     </div>
   );
 }
@@ -116,11 +136,16 @@ export function Onboarding({ onDone }) {
 
   function handleKeys(event) {
     if (event.key !== "Tab") return;
-    const controls = dialog.current?.querySelectorAll('button:not([disabled]), [href], [tabindex="0"]');
+    const controls = dialog.current?.querySelectorAll(
+      'button:not([disabled]), [href], [tabindex="0"]',
+    );
     if (!controls?.length) return;
     const first = controls[0];
     const last = controls[controls.length - 1];
-    if (event.shiftKey && (document.activeElement === first || document.activeElement === heading.current)) {
+    if (
+      event.shiftKey &&
+      (document.activeElement === first || document.activeElement === heading.current)
+    ) {
       event.preventDefault();
       last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {
@@ -130,25 +155,71 @@ export function Onboarding({ onDone }) {
   }
 
   return (
-    <section ref={dialog} role="dialog" aria-modal="true" aria-labelledby="onboarding-heading" aria-describedby="onboarding-description" onKeyDown={handleKeys} className="onboarding-shell" data-onboarding-step={index + 1}>
+    <section
+      ref={dialog}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="onboarding-heading"
+      aria-describedby="onboarding-description"
+      onKeyDown={handleKeys}
+      className="onboarding-shell"
+      data-onboarding-step={index + 1}
+    >
       <header className="onboarding-header">
-        <div className="flex items-center gap-3"><BrandMark size={32} /><span className="font-display text-xl font-medium">Hastivo</span></div>
+        <div className="flex items-center gap-3">
+          <BrandMark size={32} />
+          <span className="font-display text-xl font-medium">Hastivo</span>
+        </div>
         <div className="flex items-center gap-2 sm:gap-6">
-          <Button variant="ghost" size="icon" className="h-11 w-11" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`} title="Change theme">{theme === "dark" ? <Sun /> : <Moon />}</Button>
-          <Button variant="ghost" className="h-11 text-text-2" onClick={onDone}>Skip introduction <ArrowRight /></Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-11 w-11"
+            onClick={toggle}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title="Change theme"
+          >
+            {theme === "dark" ? <Sun /> : <Moon />}
+          </Button>
+          <Button variant="ghost" className="h-11 text-text-2" onClick={onDone}>
+            Skip introduction <ArrowRight />
+          </Button>
         </div>
       </header>
 
       <div className="onboarding-body">
         <div className="onboarding-copy" key={index}>
-          <p className="mb-6 flex items-center gap-3 text-sm text-text-2 md:mb-10"><span className={`h-2 w-2 rounded-full ${progressColors[current.accent]}`} /><span>{current.chapter}</span></p>
-          <AnimatedHeading as="h1" ref={heading} id="onboarding-heading" tabIndex={-1} className="onboarding-heading font-display font-medium">
-            {current.title.map((line, i) => <span key={line} className={`block ${i === current.title.length - 1 ? accents[current.accent] : ""}`}>{line}</span>)}
+          <p className="mb-6 flex items-center gap-3 text-sm text-text-2 md:mb-10">
+            <span className={`h-2 w-2 rounded-full ${progressColors[current.accent]}`} />
+            <span>{current.chapter}</span>
+          </p>
+          <AnimatedHeading
+            as="h1"
+            ref={heading}
+            id="onboarding-heading"
+            tabIndex={-1}
+            className="onboarding-heading font-display font-medium"
+          >
+            {current.title.map((line, i) => (
+              <span
+                key={line}
+                className={`block ${i === current.title.length - 1 ? accents[current.accent] : ""}`}
+              >
+                {line}
+              </span>
+            ))}
           </AnimatedHeading>
-          <p id="onboarding-description" className="mt-7 max-w-lg text-lg leading-relaxed text-text-2 md:mt-9 md:text-xl">{current.body}</p>
+          <p
+            id="onboarding-description"
+            className="mt-7 max-w-lg text-lg leading-relaxed text-text-2 md:mt-9 md:text-xl"
+          >
+            {current.body}
+          </p>
         </div>
         <div className="onboarding-visual">
-          <span className="onboarding-folio font-display text-text-3" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span className="onboarding-folio font-display text-text-3" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
           {index !== 7 && (
             <SignAvatarVisual
               key={`onboarding-img-${index}`}
@@ -168,22 +239,50 @@ export function Onboarding({ onDone }) {
             {index === 7
               ? "Languages update greetings, sign grammar, and AI prompts across all screens"
               : index === 4
-              ? "Decorative gestures · not sign-language translation"
-              : "A platform in development. A future worth sharing."}
+                ? "Decorative gestures · not sign-language translation"
+                : "A platform in development. A future worth sharing."}
           </p>
         </div>
       </div>
 
       <footer className="onboarding-controls">
         <div className="onboarding-progress">
-          <span className="text-xs text-text-2" aria-live="polite">{current.note}</span>
+          <span className="text-xs text-text-2" aria-live="polite">
+            {current.note}
+          </span>
           <nav aria-label="Introduction chapters" className="mt-3 flex gap-1">
-            {onboardingChapters.map((chapter, i) => <Button key={chapter.note} variant="ghost" aria-label={`Go to chapter ${i + 1}`} aria-current={i === index ? "step" : undefined} onClick={() => setIndex(i)} className="h-11 flex-1 rounded-none px-1 hover:bg-transparent"><span className={`h-0.5 w-full ${i <= index ? progressColors[current.accent] : "bg-border"}`} /></Button>)}
+            {onboardingChapters.map((chapter, i) => (
+              <Button
+                key={chapter.note}
+                variant="ghost"
+                aria-label={`Go to chapter ${i + 1}`}
+                aria-current={i === index ? "step" : undefined}
+                onClick={() => setIndex(i)}
+                className="h-11 flex-1 rounded-none px-1 hover:bg-transparent"
+              >
+                <span
+                  className={`h-0.5 w-full ${i <= index ? progressColors[current.accent] : "bg-border"}`}
+                />
+              </Button>
+            ))}
           </nav>
         </div>
         <div className="flex items-center justify-end gap-3 sm:gap-5">
-          <Button variant="ghost" size="icon" className="h-12 w-12" aria-label="Previous chapter" title="Previous chapter" disabled={index === 0} onClick={() => setIndex((value) => Math.max(0, value - 1))}><ArrowLeft /></Button>
-          <Button className="h-12 min-w-36 rounded-md px-6 shadow-none" onClick={advance}>{index === 7 ? "Explore Hastivo" : "Continue"}<ArrowRight /></Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-12 w-12"
+            aria-label="Previous chapter"
+            title="Previous chapter"
+            disabled={index === 0}
+            onClick={() => setIndex((value) => Math.max(0, value - 1))}
+          >
+            <ArrowLeft />
+          </Button>
+          <Button className="h-12 min-w-36 rounded-md px-6 shadow-none" onClick={advance}>
+            {index === 7 ? "Explore Hastivo" : "Continue"}
+            <ArrowRight />
+          </Button>
         </div>
       </footer>
     </section>

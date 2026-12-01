@@ -64,7 +64,8 @@ export default function SpatialCompanionPage() {
                 Participate in External Video Calls with Full Signing Autonomy
               </h2>
               <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                Launch Hastivo as a detached, floating spatial window that hovers on top of Google Meet on Microsoft Edge, WhatsApp, Zoom, or YouTube lectures.
+                Launch Hastivo as a detached, floating spatial window that hovers on top of Google
+                Meet on Microsoft Edge, WhatsApp, Zoom, or YouTube lectures.
               </p>
             </div>
 
@@ -86,9 +87,7 @@ export default function SpatialCompanionPage() {
                 <Tv className="w-5 h-5 text-coral" />
                 <span>Live Companion Workspace Preview</span>
               </h3>
-              <span className="text-xs font-mono text-muted-foreground">
-                Embedded Preview Mode
-              </span>
+              <span className="text-xs font-mono text-muted-foreground">Embedded Preview Mode</span>
             </div>
 
             <div className="w-full max-w-3xl mx-auto aspect-[16/11] rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-neutral-950">
@@ -106,7 +105,8 @@ export default function SpatialCompanionPage() {
                 1. External Meeting Audio $\to$ Sign
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Click "Listen" inside the floating HUD. Spoken audio from participants is transformed into verified ISL grammar and animated on the 3D avatar.
+                Click "Listen" inside the floating HUD. Spoken audio from participants is
+                transformed into verified ISL grammar and animated on the 3D avatar.
               </p>
             </GlassCard>
 
@@ -118,7 +118,8 @@ export default function SpatialCompanionPage() {
                 2. Camera Gestures $\to$ Voice
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Perform ISL signs directly into your camera. The companion dictates your words aloud into the meeting call and provides one-click copy to chat.
+                Perform ISL signs directly into your camera. The companion dictates your words aloud
+                into the meeting call and provides one-click copy to chat.
               </p>
             </GlassCard>
 
@@ -130,7 +131,8 @@ export default function SpatialCompanionPage() {
                 3. Cross-Browser Persistence
               </h4>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Works seamlessly when Hastivo is running in Google Chrome and your meeting is happening in Microsoft Edge or Zoom desktop.
+                Works seamlessly when Hastivo is running in Google Chrome and your meeting is
+                happening in Microsoft Edge or Zoom desktop.
               </p>
             </GlassCard>
           </div>

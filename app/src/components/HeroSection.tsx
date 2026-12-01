@@ -20,7 +20,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
       {/* Dynamic Background Rotating System Tagline Circle */}
       <div className="intro-circle red" aria-hidden="true">
         <CircularTagline
-          text="• EVERY GESTURE DESERVES TO BE HEARD • HASTIVO AI SPATIAL LINGUISTICS • 60 FPS PROCEDURAL KINEMATICS "
+          text="• EVERY GESTURE DESERVES TO BE HEARD • CONNECTING PEOPLE THROUGH SIGN LANGUAGE • EASY TO USE "
           className="w-full h-full text-[var(--primary)] opacity-85 dark:opacity-90"
         />
       </div>
@@ -50,7 +50,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
               {/* Technical Telemetry Badge overlay on image bottom-right */}
               <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[10px] text-white/90 tracking-widest uppercase flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] animate-pulse" />
-                <span>SPATIAL KINEMATICS • 60 FPS</span>
+                <span>NATURAL SIGNING • REAL-TIME</span>
               </div>
             </motion.div>
           </div>
@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
                 end="bottom 70%"
                 className="vertical-text-mode inline-block text-[14px] font-mono tracking-widest text-[var(--text-primary)] select-none opacity-80 uppercase"
               >
-                HASTIVO • AI Spatial Linguistics
+                HASTIVO • Sign Language For Everyone
               </ScrollStoryElement>
             </div>
             {/* Mobile Horizontal Text */}
@@ -80,7 +80,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
                 className="text-xs font-mono font-semibold tracking-widest uppercase text-[var(--primary)] flex items-center gap-1.5"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)]" />
-                HASTIVO • AI Spatial Linguistics
+                HASTIVO • Sign Language For Everyone
               </ScrollStoryElement>
             </div>
           </div>
@@ -112,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
                 end="bottom 45%"
                 stagger={0.04}
               >
-                EVERY GESTURE DESERVES
+                EVERY GESTURE  DESERVES
               </ScrollStoryElement>
               <ScrollStoryElement
                 as="div"
@@ -140,43 +140,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenDiscoveryCall })
                   stagger={0.04}
                   className="font-exo text-lg sm:text-xl md:text-2xl lg:text-[25px] leading-relaxed md:leading-[1.7] text-[var(--text-secondary)] mb-10"
                 >
-                  HASTIVO is an interactive, AI-assisted sign-language communication platform dedicated to the principle that every gesture deserves to be heard. By combining context-aware Subject-Object-Verb gloss parsing, 60 FPS markerless vision landmark telemetry, and WebGL procedural 3D avatar kinematics, we bridge spoken, written, and natural sign languages across seven regional languages.
+                  HASTIVO is an easy-to-use communication platform built on the belief that every gesture deserves to be heard. We help Deaf and hearing people understand each other effortlessly—turning speech into clear 3D sign language and turning hand signs into spoken words across seven languages in real time.
                 </ScrollStoryElement>
 
                 {/* Action CTAs with Card-Level / Button-Level Scroll-Driven entrance */}
                 <ScrollCardReveal
                   start="top 90%"
                   end="bottom 60%"
-                  className="flex flex-wrap items-center gap-4 pt-2"
+                  className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2 w-full sm:w-auto"
                 >
                   <MagneticButton
                     asAnchor
-                    href="#simulator"
+                    href="#downloads"
                     strength={0.25}
-                    className="scroll-card-item px-7 py-4 bg-[var(--text-primary)] text-[var(--text-inverse)] font-mono text-xs uppercase tracking-widest hover:bg-[var(--primary)] hover:text-white transition-all shadow-md group"
+                    className="scroll-card-item w-full sm:w-auto px-6 sm:px-7 py-3.5 sm:py-4 bg-[var(--primary)] text-white font-mono text-xs uppercase tracking-widest hover:bg-[var(--primary-hover)] transition-all rounded-full shadow-md text-center flex items-center justify-center gap-2"
                   >
-                    <Play className="w-4 h-4 fill-current group-hover:scale-110 transition-transform" />
-                    <span>Launch 3D Simulator</span>
+                    <Sparkles className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
+                    <span>Download App</span>
                   </MagneticButton>
 
                   <MagneticButton
                     asAnchor
                     href="#architecture"
                     strength={0.25}
-                    className="scroll-card-item px-6 py-4 border border-[var(--border)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-widest hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all group bg-[var(--surface)]"
+                    className="scroll-card-item w-full sm:w-auto px-6 py-3.5 sm:py-4 border border-[var(--border)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-widest hover:border-[var(--primary)] hover:text-[var(--primary)] transition-all group bg-[var(--surface)] text-center flex items-center justify-center gap-2"
                   >
-                    <span>Explore Architecture</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    <span>How It Works</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                   </MagneticButton>
 
                   <MagneticButton
                     asAnchor
-                    href="#waitlist"
+                    href="#vision-telemetry"
                     strength={0.25}
-                    className="scroll-card-item px-6 py-4 bg-[var(--primary)] text-white font-mono text-xs uppercase tracking-widest hover:bg-[var(--primary-hover)] transition-all rounded-full shadow-sm"
+                    className="scroll-card-item w-full sm:w-auto px-6 py-3.5 sm:py-4 border border-[var(--border)] text-[var(--text-primary)] font-mono text-xs uppercase tracking-widest hover:border-[var(--secondary)] hover:text-[var(--secondary)] transition-all group bg-[var(--surface)] text-center flex items-center justify-center gap-2"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>Join Priority Waitlist</span>
+                    <span>Try Camera AI</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
                   </MagneticButton>
                 </ScrollCardReveal>
 

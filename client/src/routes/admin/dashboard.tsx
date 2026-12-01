@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import AdminDashboardPage from "@/pages/admin/AdminDashboardPage.jsx";
+import { ScreenSkeletonLoader } from "@/components/common/ScreenSkeletonLoader";
 
 export const Route = createFileRoute("/admin/dashboard")({
   head: () => ({
@@ -8,5 +9,6 @@ export const Route = createFileRoute("/admin/dashboard")({
       { name: "description", content: "System metrics, moderation alerts, and health." },
     ],
   }),
+  pendingComponent: () => <ScreenSkeletonLoader variant="dashboard" />,
   component: AdminDashboardPage,
 });

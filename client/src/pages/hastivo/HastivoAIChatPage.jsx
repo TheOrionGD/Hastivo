@@ -143,7 +143,9 @@ export default function HastivoAIChatPage() {
         {
           id: `msg_welcome_${Date.now()}`,
           role: "assistant",
-          content: t.aiGreeting || "Hello! I am Hastivo AI. You can communicate with me through typed text, speech voice, or live sign language.",
+          content:
+            t.aiGreeting ||
+            "Hello! I am Hastivo AI. You can communicate with me through typed text, speech voice, or live sign language.",
           inputMethod: "text",
           timestamp: new Date(),
           glossSequence: ["HELLO", "WELCOME", "HASTIVO", "AI"],
@@ -244,7 +246,8 @@ export default function HastivoAIChatPage() {
         {
           id: `msg_err_${Date.now()}`,
           role: "assistant",
-          content: "I encountered a processing delay connecting to the AI language engine. Please try again or select another communication mode.",
+          content:
+            "I encountered a processing delay connecting to the AI language engine. Please try again or select another communication mode.",
           inputMethod: "text",
           isError: true,
           timestamp: new Date(),
@@ -332,366 +335,373 @@ export default function HastivoAIChatPage() {
         subtitle="Multimodal Assistant (Text • Voice • Sign)"
         featureId="ai-chat"
       >
-      <div className="flex h-[calc(100vh-140px)] gap-6 relative">
-        {/* History Drawer Sidebar */}
-        <AnimatePresence>
-          {isHistoryOpen && (
-            <motion.aside
-              initial={{ x: -280, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: -280, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="w-72 rounded-3xl bg-surface/90 border border-white/10 backdrop-blur-2xl p-4 flex flex-col z-20 shadow-2xl shrink-0"
-            >
-              <div className="flex items-center justify-between pb-3 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 text-coral" />
-                  <span className="text-xs font-heading font-bold text-foreground">
-                    Conversations
+        <div className="flex h-[calc(100vh-140px)] gap-6 relative">
+          {/* History Drawer Sidebar */}
+          <AnimatePresence>
+            {isHistoryOpen && (
+              <motion.aside
+                initial={{ x: -280, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: -280, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="w-72 rounded-3xl bg-surface/90 border border-white/10 backdrop-blur-2xl p-4 flex flex-col z-20 shadow-2xl shrink-0"
+              >
+                <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                  <div className="flex items-center gap-2">
+                    <MessageSquare className="w-4 h-4 text-coral" />
+                    <span className="text-xs font-heading font-bold text-foreground">
+                      Conversations
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setIsHistoryOpen(false)}
+                    className="p-1 rounded-lg text-text-3 hover:text-foreground"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+
+                <button
+                  onClick={handleNewConversation}
+                  className="my-3 p-2.5 rounded-2xl bg-coral/20 border border-coral/40 text-xs font-semibold text-coral flex items-center justify-center gap-2 hover:bg-coral/30 transition-colors"
+                >
+                  <Plus className="w-4 h-4" /> New Conversation
+                </button>
+
+                <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
+                  {conversationsList.map((c) => (
+                    <div
+                      key={c.conversationId}
+                      onClick={() => handleSelectConversation(c.conversationId)}
+                      className={`p-2.5 rounded-xl border text-xs cursor-pointer flex items-center justify-between group transition-colors ${
+                        c.conversationId === conversationId
+                          ? "bg-coral text-charcoal font-bold border-coral"
+                          : "bg-surface/40 border-white/5 text-text-2 hover:bg-surface/70"
+                      }`}
+                    >
+                      <span className="truncate max-w-[170px]">{c.title || "Dialogue"}</span>
+                      <button
+                        onClick={(e) => handleDeleteConversation(c.conversationId, e)}
+                        className="opacity-0 group-hover:opacity-100 p-1 hover:text-red-400"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </motion.aside>
+            )}
+          </AnimatePresence>
+
+          {/* Main Conversation Workspace */}
+          <div className="flex-1 flex flex-col min-w-0 h-full">
+            {/* Header Bar */}
+            <div className="p-3 px-4 rounded-3xl bg-surface/60 border border-white/10 backdrop-blur-xl mb-3 flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={() => setIsHistoryOpen((prev) => !prev)}
+                  className="p-2 rounded-2xl border border-white/10 bg-surface/50 text-text-2 hover:text-foreground transition-colors"
+                  title="Toggle Conversation History"
+                >
+                  <MessageSquare className="w-4 h-4" />
+                </button>
+
+                <HastivoAIOrb state={orbState} size="sm" onClick={() => setOrbState("idle")} />
+
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-heading font-bold text-foreground">
+                      {conversationTitle}
+                    </h3>
+                    <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[9px] font-bold">
+                      Active
+                    </span>
+                  </div>
+                  <span className="text-[11px] text-text-3 font-sans">
+                    Mode: {inputMode.toUpperCase()} • Lang: {meta.name}
                   </span>
                 </div>
-                <button
-                  onClick={() => setIsHistoryOpen(false)}
-                  className="p-1 rounded-lg text-text-3 hover:text-foreground"
-                >
-                  <X className="w-4 h-4" />
-                </button>
               </div>
 
-              <button
-                onClick={handleNewConversation}
-                className="my-3 p-2.5 rounded-2xl bg-coral/20 border border-coral/40 text-xs font-semibold text-coral flex items-center justify-center gap-2 hover:bg-coral/30 transition-colors"
-              >
-                <Plus className="w-4 h-4" /> New Conversation
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={handleNewConversation}
+                  className="p-2 rounded-2xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs flex items-center gap-1.5"
+                  title="Start New Chat"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">New Chat</span>
+                </button>
 
-              <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-                {conversationsList.map((c) => (
+                <Link
+                  to="/hastivo/settings"
+                  className="p-2 rounded-2xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs"
+                  title="Settings"
+                >
+                  <Settings className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Chat Stream Window */}
+            <div className="flex-1 rounded-3xl bg-surface/40 border border-white/10 backdrop-blur-xl p-4 overflow-y-auto space-y-4 mb-3">
+              {messages.map((m) => {
+                const isUser = m.role === "user";
+                return (
                   <div
-                    key={c.conversationId}
-                    onClick={() => handleSelectConversation(c.conversationId)}
-                    className={`p-2.5 rounded-xl border text-xs cursor-pointer flex items-center justify-between group transition-colors ${
-                      c.conversationId === conversationId
-                        ? "bg-coral text-charcoal font-bold border-coral"
-                        : "bg-surface/40 border-white/5 text-text-2 hover:bg-surface/70"
-                    }`}
+                    key={m.id}
+                    className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
                   >
-                    <span className="truncate max-w-[170px]">{c.title || "Dialogue"}</span>
-                    <button
-                      onClick={(e) => handleDeleteConversation(c.conversationId, e)}
-                      className="opacity-0 group-hover:opacity-100 p-1 hover:text-red-400"
+                    <div
+                      className={`max-w-[85%] sm:max-w-[70%] p-3.5 rounded-2xl border text-sm leading-relaxed ${
+                        isUser
+                          ? "bg-coral text-charcoal font-medium border-coral/80 shadow-lg shadow-coral/20 rounded-br-none"
+                          : m.isError
+                            ? "bg-red-500/20 text-red-200 border-red-500/40 rounded-bl-none"
+                            : "bg-surface/80 text-foreground border-white/10 rounded-bl-none shadow-md"
+                      }`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                      {/* Input Method Badge for User */}
+                      {isUser && m.inputMethod && (
+                        <span className="text-[10px] uppercase font-bold tracking-wider opacity-75 block mb-1">
+                          via {m.inputMethod}
+                        </span>
+                      )}
+
+                      <p className="whitespace-pre-wrap">{m.content}</p>
+
+                      {/* Actions on AI Message */}
+                      {!isUser && !m.isError && (
+                        <div className="flex items-center gap-3 pt-2 mt-2 border-t border-white/10 text-text-3 text-xs">
+                          <button
+                            onClick={() => copyMessage(m.content, m.id)}
+                            className="hover:text-foreground flex items-center gap-1"
+                            title="Copy text"
+                          >
+                            {copiedId === m.id ? (
+                              <Check className="w-3 h-3 text-teal-400" />
+                            ) : (
+                              <Copy className="w-3 h-3" />
+                            )}
+                          </button>
+                          <button
+                            onClick={() => speak(m.content)}
+                            className="hover:text-foreground flex items-center gap-1"
+                            title="Speak voice"
+                          >
+                            <Volume2 className="w-3.5 h-3.5 text-blue" />
+                          </button>
+                          <button
+                            onClick={() =>
+                              setActiveAvatarResponse({
+                                text: m.content,
+                                glossSequence: m.glossSequence || [],
+                              })
+                            }
+                            className="hover:text-foreground flex items-center gap-1"
+                            title="Animate on 3D Avatar"
+                          >
+                            <Layers className="w-3.5 h-3.5 text-yellow" />
+                          </button>
+                          <div className="ml-auto flex items-center gap-1.5">
+                            <button
+                              onClick={() => handleFeedback(m.id, "helpful")}
+                              className="hover:text-emerald-400"
+                              title="Helpful"
+                            >
+                              <ThumbsUp className="w-3 h-3" />
+                            </button>
+                            <button
+                              onClick={() => handleFeedback(m.id, "unhelpful")}
+                              className="hover:text-red-400"
+                              title="Unhelpful"
+                            >
+                              <ThumbsDown className="w-3 h-3" />
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <span className="text-[10px] text-text-3 mt-1 px-1">
+                      {new Date(m.timestamp).toLocaleTimeString([], {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                      })}
+                    </span>
                   </div>
+                );
+              })}
+
+              {isProcessing && (
+                <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-surface/50 border border-white/10 w-fit">
+                  <span className="w-2 h-2 rounded-full bg-coral animate-ping" />
+                  <span className="text-xs text-text-2 font-mono">Hastivo AI is thinking...</span>
+                </div>
+              )}
+
+              <div ref={chatEndRef} />
+            </div>
+
+            {/* Suggested Prompts if conversation is fresh */}
+            {messages.length <= 1 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 shrink-0">
+                {SUGGESTED_PROMPTS.map((prompt, i) => (
+                  <button
+                    key={i}
+                    onClick={() => dispatchMessageToAI(prompt, "text")}
+                    className="p-2.5 rounded-2xl bg-surface/40 border border-white/10 text-left text-xs text-text-2 hover:text-foreground hover:bg-surface/70 hover:border-coral/50 transition-all flex items-center justify-between"
+                  >
+                    <span className="truncate">{prompt}</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-coral shrink-0" />
+                  </button>
                 ))}
               </div>
-            </motion.aside>
-          )}
-        </AnimatePresence>
+            )}
 
-        {/* Main Conversation Workspace */}
-        <div className="flex-1 flex flex-col min-w-0 h-full">
-          {/* Header Bar */}
-          <div className="p-3 px-4 rounded-3xl bg-surface/60 border border-white/10 backdrop-blur-xl mb-3 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setIsHistoryOpen((prev) => !prev)}
-                className="p-2 rounded-2xl border border-white/10 bg-surface/50 text-text-2 hover:text-foreground transition-colors"
-                title="Toggle Conversation History"
-              >
-                <MessageSquare className="w-4 h-4" />
-              </button>
-
-              <HastivoAIOrb
-                state={orbState}
-                size="sm"
-                onClick={() => setOrbState("idle")}
-              />
-
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-heading font-bold text-foreground">
-                    {conversationTitle}
-                  </h3>
-                  <span className="px-2 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-[9px] font-bold">
-                    Active
-                  </span>
-                </div>
-                <span className="text-[11px] text-text-3 font-sans">
-                  Mode: {inputMode.toUpperCase()} • Lang: {meta.name}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleNewConversation}
-                className="p-2 rounded-2xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs flex items-center gap-1.5"
-                title="Start New Chat"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">New Chat</span>
-              </button>
-
-              <Link
-                to="/hastivo/settings"
-                className="p-2 rounded-2xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs"
-                title="Settings"
-              >
-                <Settings className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-
-          {/* Chat Stream Window */}
-          <div className="flex-1 rounded-3xl bg-surface/40 border border-white/10 backdrop-blur-xl p-4 overflow-y-auto space-y-4 mb-3">
-            {messages.map((m) => {
-              const isUser = m.role === "user";
-              return (
-                <div
-                  key={m.id}
-                  className={`flex flex-col ${isUser ? "items-end" : "items-start"}`}
-                >
-                  <div
-                    className={`max-w-[85%] sm:max-w-[70%] p-3.5 rounded-2xl border text-sm leading-relaxed ${
-                      isUser
-                        ? "bg-coral text-charcoal font-medium border-coral/80 shadow-lg shadow-coral/20 rounded-br-none"
-                        : m.isError
-                        ? "bg-red-500/20 text-red-200 border-red-500/40 rounded-bl-none"
-                        : "bg-surface/80 text-foreground border-white/10 rounded-bl-none shadow-md"
+            {/* Unified Input Composer */}
+            <div className="p-3 rounded-3xl bg-surface/80 border border-white/10 backdrop-blur-2xl shrink-0 space-y-3">
+              {/* Mode Switcher Tabs */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1 bg-surface/60 border border-white/10 rounded-2xl p-1">
+                  <button
+                    onClick={() => setInputMode("text")}
+                    className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
+                      inputMode === "text"
+                        ? "bg-coral text-charcoal shadow-md"
+                        : "text-text-3 hover:text-foreground"
                     }`}
                   >
-                    {/* Input Method Badge for User */}
-                    {isUser && m.inputMethod && (
-                      <span className="text-[10px] uppercase font-bold tracking-wider opacity-75 block mb-1">
-                        via {m.inputMethod}
+                    Text Mode
+                  </button>
+                  <button
+                    onClick={() => setInputMode("voice")}
+                    className={`px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      inputMode === "voice"
+                        ? "bg-coral text-charcoal shadow-md"
+                        : "text-text-3 hover:text-foreground"
+                    }`}
+                  >
+                    <Mic className="w-3 h-3" /> Voice
+                  </button>
+                  <button
+                    onClick={() => setInputMode("sign")}
+                    className={`px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                      inputMode === "sign"
+                        ? "bg-coral text-charcoal shadow-md"
+                        : "text-text-3 hover:text-foreground"
+                    }`}
+                  >
+                    <Camera className="w-3 h-3" /> Sign Camera
+                  </button>
+                </div>
+
+                <span className="text-[11px] text-text-3 hidden sm:inline">
+                  Enter to send • Shift+Enter newline
+                </span>
+              </div>
+
+              {/* Mode 1: Text Mode */}
+              {inputMode === "text" && (
+                <div className="flex items-end gap-2">
+                  <textarea
+                    ref={textareaRef}
+                    rows={2}
+                    value={inputText}
+                    onChange={(e) => setInputText(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder={`Ask Hastivo AI a question in ${meta.name}...`}
+                    className="flex-1 p-3 rounded-2xl bg-surface/50 border border-white/10 text-sm font-sans text-foreground outline-none focus:border-coral/60 resize-none"
+                  />
+                  <GlassButton
+                    variant="primary"
+                    icon={Send}
+                    onClick={() => dispatchMessageToAI(inputText, "text")}
+                    disabled={!inputText.trim() || isProcessing}
+                  >
+                    Send
+                  </GlassButton>
+                </div>
+              )}
+
+              {/* Mode 2: Voice Mode */}
+              {inputMode === "voice" && (
+                <div className="p-4 rounded-2xl bg-surface/50 border border-white/10 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs text-text-2 font-medium">
+                      Microphone Input ({spokenLanguageCode || `${meta.code}-IN`})
+                    </span>
+                    <span className="text-[11px] text-coral font-mono">
+                      {isListening ? "Listening..." : "Idle"}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-surface/70 border border-white/10 min-h-[50px] text-xs text-foreground">
+                    {voiceTranscript || (
+                      <span className="text-text-3 italic">
+                        Click microphone below and speak into mic...
                       </span>
-                    )}
-
-                    <p className="whitespace-pre-wrap">{m.content}</p>
-
-                    {/* Actions on AI Message */}
-                    {!isUser && !m.isError && (
-                      <div className="flex items-center gap-3 pt-2 mt-2 border-t border-white/10 text-text-3 text-xs">
-                        <button
-                          onClick={() => copyMessage(m.content, m.id)}
-                          className="hover:text-foreground flex items-center gap-1"
-                          title="Copy text"
-                        >
-                          {copiedId === m.id ? <Check className="w-3 h-3 text-teal-400" /> : <Copy className="w-3 h-3" />}
-                        </button>
-                        <button
-                          onClick={() => speak(m.content)}
-                          className="hover:text-foreground flex items-center gap-1"
-                          title="Speak voice"
-                        >
-                          <Volume2 className="w-3.5 h-3.5 text-blue" />
-                        </button>
-                        <button
-                          onClick={() =>
-                            setActiveAvatarResponse({
-                              text: m.content,
-                              glossSequence: m.glossSequence || [],
-                            })
-                          }
-                          className="hover:text-foreground flex items-center gap-1"
-                          title="Animate on 3D Avatar"
-                        >
-                          <Layers className="w-3.5 h-3.5 text-yellow" />
-                        </button>
-                        <div className="ml-auto flex items-center gap-1.5">
-                          <button
-                            onClick={() => handleFeedback(m.id, "helpful")}
-                            className="hover:text-emerald-400"
-                            title="Helpful"
-                          >
-                            <ThumbsUp className="w-3 h-3" />
-                          </button>
-                          <button
-                            onClick={() => handleFeedback(m.id, "unhelpful")}
-                            className="hover:text-red-400"
-                            title="Unhelpful"
-                          >
-                            <ThumbsDown className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
                     )}
                   </div>
 
-                  <span className="text-[10px] text-text-3 mt-1 px-1">
-                    {new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
-                  </span>
+                  <div className="flex items-center justify-between pt-1">
+                    <GlassButton
+                      variant={isListening ? "danger" : "primary"}
+                      size="sm"
+                      icon={isListening ? Square : Mic}
+                      onClick={() => {
+                        if (isListening) stopListening();
+                        else startListening();
+                      }}
+                    >
+                      {isListening ? "Stop Listening" : "Start Speaking"}
+                    </GlassButton>
+
+                    <GlassButton
+                      variant="primary"
+                      size="sm"
+                      icon={Send}
+                      onClick={() => dispatchMessageToAI(voiceTranscript, "voice")}
+                      disabled={!voiceTranscript.trim() || isProcessing}
+                    >
+                      Submit Voice
+                    </GlassButton>
+                  </div>
                 </div>
-              );
-            })}
+              )}
 
-            {isProcessing && (
-              <div className="flex items-center gap-2.5 p-3 rounded-2xl bg-surface/50 border border-white/10 w-fit">
-                <span className="w-2 h-2 rounded-full bg-coral animate-ping" />
-                <span className="text-xs text-text-2 font-mono">Hastivo AI is thinking...</span>
-              </div>
-            )}
-
-            <div ref={chatEndRef} />
-          </div>
-
-          {/* Suggested Prompts if conversation is fresh */}
-          {messages.length <= 1 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 shrink-0">
-              {SUGGESTED_PROMPTS.map((prompt, i) => (
-                <button
-                  key={i}
-                  onClick={() => dispatchMessageToAI(prompt, "text")}
-                  className="p-2.5 rounded-2xl bg-surface/40 border border-white/10 text-left text-xs text-text-2 hover:text-foreground hover:bg-surface/70 hover:border-coral/50 transition-all flex items-center justify-between"
-                >
-                  <span className="truncate">{prompt}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-coral shrink-0" />
-                </button>
-              ))}
-            </div>
-          )}
-
-          {/* Unified Input Composer */}
-          <div className="p-3 rounded-3xl bg-surface/80 border border-white/10 backdrop-blur-2xl shrink-0 space-y-3">
-            {/* Mode Switcher Tabs */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1 bg-surface/60 border border-white/10 rounded-2xl p-1">
-                <button
-                  onClick={() => setInputMode("text")}
-                  className={`px-3 py-1 rounded-xl text-xs font-semibold transition-all ${
-                    inputMode === "text"
-                      ? "bg-coral text-charcoal shadow-md"
-                      : "text-text-3 hover:text-foreground"
-                  }`}
-                >
-                  Text Mode
-                </button>
-                <button
-                  onClick={() => setInputMode("voice")}
-                  className={`px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
-                    inputMode === "voice"
-                      ? "bg-coral text-charcoal shadow-md"
-                      : "text-text-3 hover:text-foreground"
-                  }`}
-                >
-                  <Mic className="w-3 h-3" /> Voice
-                </button>
-                <button
-                  onClick={() => setInputMode("sign")}
-                  className={`px-3 py-1 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
-                    inputMode === "sign"
-                      ? "bg-coral text-charcoal shadow-md"
-                      : "text-text-3 hover:text-foreground"
-                  }`}
-                >
-                  <Camera className="w-3 h-3" /> Sign Camera
-                </button>
-              </div>
-
-              <span className="text-[11px] text-text-3 hidden sm:inline">
-                Enter to send • Shift+Enter newline
-              </span>
-            </div>
-
-            {/* Mode 1: Text Mode */}
-            {inputMode === "text" && (
-              <div className="flex items-end gap-2">
-                <textarea
-                  ref={textareaRef}
-                  rows={2}
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder={`Ask Hastivo AI a question in ${meta.name}...`}
-                  className="flex-1 p-3 rounded-2xl bg-surface/50 border border-white/10 text-sm font-sans text-foreground outline-none focus:border-coral/60 resize-none"
+              {/* Mode 3: Sign Language Camera Input */}
+              {inputMode === "sign" && (
+                <SignInputCapture
+                  targetLanguage={textOutputLanguage || currentLang}
+                  onSentenceReady={(sentence, glosses) => {
+                    dispatchMessageToAI(sentence, "sign", glosses);
+                    setInputMode("text");
+                  }}
+                  onCancel={() => setInputMode("text")}
                 />
-                <GlassButton
-                  variant="primary"
-                  icon={Send}
-                  onClick={() => dispatchMessageToAI(inputText, "text")}
-                  disabled={!inputText.trim() || isProcessing}
-                >
-                  Send
-                </GlassButton>
-              </div>
-            )}
+              )}
+            </div>
+          </div>
 
-            {/* Mode 2: Voice Mode */}
-            {inputMode === "voice" && (
-              <div className="p-4 rounded-2xl bg-surface/50 border border-white/10 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-text-2 font-medium">
-                    Microphone Input ({spokenLanguageCode || `${meta.code}-IN`})
-                  </span>
-                  <span className="text-[11px] text-coral font-mono">
-                    {isListening ? "Listening..." : "Idle"}
-                  </span>
-                </div>
-
-                <div className="p-3 rounded-xl bg-surface/70 border border-white/10 min-h-[50px] text-xs text-foreground">
-                  {voiceTranscript || <span className="text-text-3 italic">Click microphone below and speak into mic...</span>}
-                </div>
-
-                <div className="flex items-center justify-between pt-1">
-                  <GlassButton
-                    variant={isListening ? "danger" : "primary"}
-                    size="sm"
-                    icon={isListening ? Square : Mic}
-                    onClick={() => {
-                      if (isListening) stopListening();
-                      else startListening();
-                    }}
-                  >
-                    {isListening ? "Stop Listening" : "Start Speaking"}
-                  </GlassButton>
-
-                  <GlassButton
-                    variant="primary"
-                    size="sm"
-                    icon={Send}
-                    onClick={() => dispatchMessageToAI(voiceTranscript, "voice")}
-                    disabled={!voiceTranscript.trim() || isProcessing}
-                  >
-                    Submit Voice
-                  </GlassButton>
-                </div>
-              </div>
-            )}
-
-            {/* Mode 3: Sign Language Camera Input */}
-            {inputMode === "sign" && (
-              <SignInputCapture
-                targetLanguage={textOutputLanguage || currentLang}
-                onSentenceReady={(sentence, glosses) => {
-                  dispatchMessageToAI(sentence, "sign", glosses);
-                  setInputMode("text");
-                }}
-                onCancel={() => setInputMode("text")}
-              />
-            )}
+          {/* Right Pane: 3D Response Signing Avatar */}
+          <div className="hidden lg:flex w-80 xl:w-96 flex-col shrink-0 h-full">
+            <AIResponseSigningAvatar
+              text={activeAvatarResponse.text}
+              glossSequence={activeAvatarResponse.glossSequence}
+              targetSignLanguage={targetSignLanguage || "ISL"}
+              onSigningStateChange={(signing) => {
+                if (signing && orbState !== "speaking" && orbState !== "listening") {
+                  setOrbState("signing");
+                } else if (!signing && orbState === "signing") {
+                  setOrbState("idle");
+                }
+              }}
+              className="h-full"
+            />
           </div>
         </div>
-
-        {/* Right Pane: 3D Response Signing Avatar */}
-        <div className="hidden lg:flex w-80 xl:w-96 flex-col shrink-0 h-full">
-          <AIResponseSigningAvatar
-            text={activeAvatarResponse.text}
-            glossSequence={activeAvatarResponse.glossSequence}
-            targetSignLanguage={targetSignLanguage || "ISL"}
-            onSigningStateChange={(signing) => {
-              if (signing && orbState !== "speaking" && orbState !== "listening") {
-                setOrbState("signing");
-              } else if (!signing && orbState === "signing") {
-                setOrbState("idle");
-              }
-            }}
-            className="h-full"
-          />
-        </div>
-      </div>
-    </HastivoUserLayout>
-  </UniversalTutorialGate>
+      </HastivoUserLayout>
+    </UniversalTutorialGate>
   );
 }

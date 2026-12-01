@@ -84,14 +84,23 @@ export function ForgotPasswordForm() {
   // DISPLAY: Submission Status
   if (accepted) {
     return (
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} role="status" className="space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        role="status"
+        className="space-y-6"
+      >
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue/15 text-blue">
           <MailCheck size={28} aria-hidden="true" />
         </div>
         <div>
-          <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">Recovery Link Sent</h2>
+          <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+            Recovery Link Sent
+          </h2>
           <p className="mt-4 text-base sm:text-lg text-text-2 leading-relaxed">
-            If an account is associated with <span className="font-semibold text-foreground">{email.trim()}</span>, you will receive password reset instructions shortly.
+            If an account is associated with{" "}
+            <span className="font-semibold text-foreground">{email.trim()}</span>, you will receive
+            password reset instructions shortly.
           </p>
         </div>
 
@@ -99,7 +108,9 @@ export function ForgotPasswordForm() {
           <div className="rounded-lg border border-border bg-surface/80 p-4 text-xs font-mono text-text-2 space-y-1">
             <div className="flex justify-between">
               <span>LINK EXPIRATION:</span>
-              <span className="text-foreground font-semibold">{recoveryConfig.tokenValidityMinutes} Minutes</span>
+              <span className="text-foreground font-semibold">
+                {recoveryConfig.tokenValidityMinutes} Minutes
+              </span>
             </div>
             <div className="flex justify-between">
               <span>SUPPORT CONTACT:</span>
@@ -121,7 +132,10 @@ export function ForgotPasswordForm() {
   return (
     <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-8">
       <div>
-        <motion.h2 variants={rise} className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+        <motion.h2
+          variants={rise}
+          className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+        >
           Forgot Your Password?
         </motion.h2>
         <motion.p variants={rise} className="mt-3 text-base sm:text-lg text-text-2">
@@ -144,7 +158,10 @@ export function ForgotPasswordForm() {
         </motion.div>
 
         {recoveryConfig && (
-          <motion.div variants={rise} className="flex items-center gap-2 text-xs text-text-3 font-mono">
+          <motion.div
+            variants={rise}
+            className="flex items-center gap-2 text-xs text-text-3 font-mono"
+          >
             <ShieldCheck size={14} className="text-blue shrink-0" />
             <span>Secure 1-time token delivered via encrypted channel</span>
           </motion.div>
@@ -194,7 +211,9 @@ export function ResetPasswordForm() {
     let active = true;
     const searchParams = new URLSearchParams(window.location.search);
     const hash = window.location.hash || "";
-    const token = searchParams.get("token") || (hash.includes("token=") ? hash.split("token=")[1]?.split("&")[0] : "");
+    const token =
+      searchParams.get("token") ||
+      (hash.includes("token=") ? hash.split("token=")[1]?.split("&")[0] : "");
     const emailParam = searchParams.get("email") || "";
     if (emailParam) setEmail(emailParam);
 
@@ -226,7 +245,10 @@ export function ResetPasswordForm() {
     const pwError = validateNewPassword(pw);
     const confirmError = confirm === pw ? "" : "Passwords do not match.";
     let credError = "";
-    if (verificationMethod === "security_key" && (!securityKey || securityKey.trim().length !== 6)) {
+    if (
+      verificationMethod === "security_key" &&
+      (!securityKey || securityKey.trim().length !== 6)
+    ) {
       credError = "Please enter your 6-character registered security key.";
     } else if (verificationMethod === "mail_otp" && (!otpCode || otpCode.trim().length !== 6)) {
       credError = "Please enter the 6-digit verification code from your email.";
@@ -275,7 +297,9 @@ export function ResetPasswordForm() {
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-destructive/15 text-destructive">
           <AlertCircle size={28} aria-hidden="true" />
         </div>
-        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">This Link Has Expired</h2>
+        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          This Link Has Expired
+        </h2>
         <p className="mt-4 text-base sm:text-lg text-text-2">
           Password reset tokens work once for your security and expire after a short duration.
         </p>
@@ -291,11 +315,17 @@ export function ResetPasswordForm() {
   // DISPLAY: Success Confirmation Message
   if (successMessage) {
     return (
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="space-y-6"
+      >
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600">
           <CheckCircle2 size={28} />
         </div>
-        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">Password Updated</h2>
+        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          Password Updated
+        </h2>
         <p className="text-base sm:text-lg text-text-2">{successMessage}</p>
         <Link to="/auth" className="link-action text-base">
           Sign In Now &rarr;
@@ -308,7 +338,10 @@ export function ResetPasswordForm() {
   return (
     <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-8">
       <div>
-        <motion.h2 variants={rise} className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+        <motion.h2
+          variants={rise}
+          className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+        >
           Create New Password
         </motion.h2>
         <motion.p variants={rise} className="mt-3 text-base sm:text-lg text-text-2">
@@ -362,7 +395,12 @@ export function ResetPasswordForm() {
             <div>
               <label className="text-xs text-text-2 mb-1.5 block">Enter 6-Digit Email Code</label>
               <div className="flex justify-center py-1">
-                <OtpSlots maxLength={6} value={otpCode} onChange={setOtpCode} onComplete={setOtpCode} />
+                <OtpSlots
+                  maxLength={6}
+                  value={otpCode}
+                  onChange={setOtpCode}
+                  onComplete={setOtpCode}
+                />
               </div>
             </div>
           ) : (
@@ -475,7 +513,10 @@ export function AccountVerificationForm({ defaultEmail = "" }) {
       setErrorMessage("Please enter the complete 6-digit email verification code.");
       return;
     }
-    if (verificationMethod === "security_key" && (!securityKey || securityKey.trim().length !== 6)) {
+    if (
+      verificationMethod === "security_key" &&
+      (!securityKey || securityKey.trim().length !== 6)
+    ) {
       setErrorMessage("Please enter your 6-character registered security key.");
       return;
     }
@@ -534,13 +575,20 @@ export function AccountVerificationForm({ defaultEmail = "" }) {
   // DISPLAY: Verified State
   if (isVerified) {
     return (
-      <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="space-y-6"
+      >
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600">
           <CheckCircle2 size={28} />
         </div>
-        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">Account Verified</h2>
+        <h2 className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          Account Verified
+        </h2>
         <p className="text-base sm:text-lg text-text-2">
-          Your account <span className="font-semibold text-foreground">{email}</span> has been confirmed. You now have full access to Hastivo workspaces.
+          Your account <span className="font-semibold text-foreground">{email}</span> has been
+          confirmed. You now have full access to Hastivo workspaces.
         </p>
         <div className="pt-2">
           <Link to="/" className="link-action text-base font-medium">
@@ -555,17 +603,24 @@ export function AccountVerificationForm({ defaultEmail = "" }) {
   return (
     <motion.div variants={stagger} initial="hidden" animate="show" className="space-y-8">
       <div>
-        <motion.h2 variants={rise} className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+        <motion.h2
+          variants={rise}
+          className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+        >
           Verify Your Account
         </motion.h2>
         <motion.p variants={rise} className="mt-3 text-base sm:text-lg text-text-2">
-          Choose two-way verification: confirm via 6-digit email OTP or your 6-character security key.
+          Choose two-way verification: confirm via 6-digit email OTP or your 6-character security
+          key.
         </motion.p>
       </div>
 
       <form onSubmit={handleVerify} noValidate className="space-y-6">
         {/* Method Switcher */}
-        <motion.div variants={rise} className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-surface/60 border border-border">
+        <motion.div
+          variants={rise}
+          className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-surface/60 border border-border"
+        >
           <button
             type="button"
             onClick={() => setVerificationMethod("mail_otp")}
@@ -620,7 +675,10 @@ export function AccountVerificationForm({ defaultEmail = "" }) {
         )}
 
         {statusMessage && (
-          <motion.div variants={rise} className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-600">
+          <motion.div
+            variants={rise}
+            className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-600"
+          >
             {statusMessage}
           </motion.div>
         )}
@@ -633,7 +691,10 @@ export function AccountVerificationForm({ defaultEmail = "" }) {
       </form>
 
       {/* Resend Request */}
-      <motion.div variants={rise} className="flex items-center justify-between pt-2 text-sm text-text-2 border-t border-border">
+      <motion.div
+        variants={rise}
+        className="flex items-center justify-between pt-2 text-sm text-text-2 border-t border-border"
+      >
         <span>Didn't receive the email code?</span>
         <button
           type="button"

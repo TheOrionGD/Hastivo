@@ -65,11 +65,15 @@ export default function ReportBugPage() {
             <Bug className="w-3.5 h-3.5" />
             <span>Engineering Feedback & Defect Triage</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Report an Issue or Bug
           </AnimatedHeading>
           <p className="mt-2 text-text-2 text-base">
-            Help us improve Hastivo. Every report is audited by our computer vision and linguistic teams.
+            Help us improve Hastivo. Every report is audited by our computer vision and linguistic
+            teams.
           </p>
         </div>
 
@@ -78,9 +82,14 @@ export default function ReportBugPage() {
             <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="font-heading text-2xl font-bold text-foreground">Defect Report Dispatched</h2>
+            <h2 className="font-heading text-2xl font-bold text-foreground">
+              Defect Report Dispatched
+            </h2>
             <p className="text-text-2 text-sm sm:text-base max-w-md mx-auto">
-              Thank you for helping keep Hastivo robust. Reference ID: <span className="font-mono text-foreground font-semibold">BUG-2026-X{(Math.random() * 9000 | 0) + 1000}</span>
+              Thank you for helping keep Hastivo robust. Reference ID:{" "}
+              <span className="font-mono text-foreground font-semibold">
+                BUG-2026-X{((Math.random() * 9000) | 0) + 1000}
+              </span>
             </p>
             <div className="pt-4 flex justify-center gap-4">
               <GlassButton variant="secondary" onClick={() => setSubmitted(false)}>
@@ -177,7 +186,11 @@ export default function ReportBugPage() {
       </main>
 
       <footer className="border-t border-border/80 px-5 py-6 text-center text-xs text-text-3 font-mono">
-        Telemetry logs captured strictly in accordance with the <Link to="/privacy" className="text-coral">Privacy Policy</Link>.
+        Telemetry logs captured strictly in accordance with the{" "}
+        <Link to="/privacy" className="text-coral">
+          Privacy Policy
+        </Link>
+        .
       </footer>
     </div>
   );

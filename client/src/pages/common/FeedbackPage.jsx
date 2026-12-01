@@ -1,14 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import {
-  MessageSquareHeart,
-  Star,
-  ThumbsUp,
-  Send,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+import { MessageSquareHeart, Star, ThumbsUp, Send, CheckCircle2, Sparkles } from "lucide-react";
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
@@ -67,9 +60,12 @@ export default function FeedbackPage() {
               <div className="w-14 h-14 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h2 className="font-heading text-2xl font-bold text-foreground">Thank you for your feedback!</h2>
+              <h2 className="font-heading text-2xl font-bold text-foreground">
+                Thank you for your feedback!
+              </h2>
               <p className="text-sm text-text-2 max-w-md mx-auto">
-                Every suggestion helps make sign language communication more accessible, inclusive, and accurate.
+                Every suggestion helps make sign language communication more accessible, inclusive,
+                and accurate.
               </p>
               <div className="pt-4 flex justify-center gap-4">
                 <GlassButton variant="secondary" onClick={() => setSubmitted(false)}>
@@ -102,7 +98,13 @@ export default function FeedbackPage() {
                     </button>
                   ))}
                   <span className="ml-3 text-xs font-mono text-text-2">
-                    {rating === 5 ? "Exceptional" : rating >= 4 ? "Very Good" : rating === 3 ? "Adequate" : "Needs Work"}
+                    {rating === 5
+                      ? "Exceptional"
+                      : rating >= 4
+                        ? "Very Good"
+                        : rating === 3
+                          ? "Adequate"
+                          : "Needs Work"}
                   </span>
                 </div>
               </div>

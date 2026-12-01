@@ -1,7 +1,22 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { SoftBlurIn, ReviewsCarousel, CoverflowCarousel, InlineTestimonials, AiDiff } from "@/components/ui/smoothui";
+import {
+  SoftBlurIn,
+  ReviewsCarousel,
+  CoverflowCarousel,
+  InlineTestimonials,
+  AiDiff,
+} from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
-import { MessageSquare, Bug, Lightbulb, Star, Send, AlertTriangle, CheckCircle, ShieldAlert } from "lucide-react";
+import {
+  MessageSquare,
+  Bug,
+  Lightbulb,
+  Star,
+  Send,
+  AlertTriangle,
+  CheckCircle,
+  ShieldAlert,
+} from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
@@ -13,7 +28,7 @@ export default function ReviewCollaborationPage() {
   const [reviews, setReviews] = useState([]);
   const [category, setCategory] = useState("feature"); // "bug" | "feature" | "review"
   const [title, setTitle] = useState("");
-  
+
   // Real-time sentiment & harsh speech moderation hook
   const {
     text: comment,
@@ -23,7 +38,7 @@ export default function ReviewCollaborationPage() {
     allowPost,
     isChecking,
     reason,
-    isHarsh
+    isHarsh,
   } = useSentimentModeration("", 400);
 
   const [highlightId, setHighlightId] = useState(() => {
@@ -66,16 +81,19 @@ export default function ReviewCollaborationPage() {
       await fetch("/api/v1/reviews", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newReview)
+        body: JSON.stringify(newReview),
       });
     } catch {}
 
     setReviews([newReview, ...reviews]);
     logStudioActivity("review_submission", {
       title: `Submitted Review: ${newReview.title}`,
-      summary: newReview.comment.length > 70 ? `${newReview.comment.substring(0, 70)}...` : newReview.comment,
+      summary:
+        newReview.comment.length > 70
+          ? `${newReview.comment.substring(0, 70)}...`
+          : newReview.comment,
       details: { reviewId: newReview.id, category, sentimentScore: score },
-      route: `/hastivo/reviews?highlight=${newReview.id}`
+      route: `/hastivo/reviews?highlight=${newReview.id}`,
     });
 
     setTitle("");
@@ -100,9 +118,7 @@ export default function ReviewCollaborationPage() {
         {/* Form Panel (5 cols) */}
         <div className="lg:col-span-5">
           <GlassPanel elevation="z2" className="p-6 space-y-4">
-            <h3 className="font-heading text-xl font-bold text-foreground">
-              Submit Feedback
-            </h3>
+            <h3 className="font-heading text-xl font-bold text-foreground">Submit Feedback</h3>
 
             <div className="flex gap-2">
               {[
@@ -143,8 +159,8 @@ export default function ReviewCollaborationPage() {
                 isHarsh
                   ? "border-red-500/80 focus:border-red-500"
                   : score === 1
-                  ? "border-emerald-500/60 focus:border-emerald-500"
-                  : "border-border/80 focus:border-blue"
+                    ? "border-emerald-500/60 focus:border-emerald-500"
+                    : "border-border/80 focus:border-blue"
               }`}
             />
 
@@ -173,21 +189,29 @@ export default function ReviewCollaborationPage() {
                     <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold">Submission Disabled</p>
-                      <p className="text-text-2 mt-0.5">{reason || "Harsh or toxic words violate community guidelines. Please rephrase."}</p>
+                      <p className="text-text-2 mt-0.5">
+                        {reason ||
+                          "Harsh or toxic words violate community guidelines. Please rephrase."}
+                      </p>
                     </div>
                   </div>
                 )}
               </div>
             )}
 
-            <GlassButton magnetic={true}
+            <GlassButton
+              magnetic={true}
               variant={isHarsh ? "danger" : "primary"}
               className="w-full"
               icon={Send}
               disabled={!allowPost || isHarsh || isChecking || !comment.trim()}
               onClick={handleSubmit}
             >
-              {isChecking ? "Checking tone..." : isHarsh ? "Post Blocked (Harsh Words)" : "Submit Feedback"}
+              {isChecking
+                ? "Checking tone..."
+                : isHarsh
+                  ? "Post Blocked (Harsh Words)"
+                  : "Submit Feedback"}
             </GlassButton>
           </GlassPanel>
         </div>
@@ -215,12 +239,12 @@ export default function ReviewCollaborationPage() {
                       {rev.status || "Under Review"}
                     </span>
                   </div>
-                  <p className="font-sans text-sm text-text-2 mb-3">
-                    {rev.comment}
-                  </p>
+                  <p className="font-sans text-sm text-text-2 mb-3">{rev.comment}</p>
                   {rev.officialResponse && (
                     <div className="mb-3 p-3 rounded-xl bg-coral/10 border border-coral/30">
-                      <span className="text-[11px] font-bold text-coral block mb-1">Official Response:</span>
+                      <span className="text-[11px] font-bold text-coral block mb-1">
+                        Official Response:
+                      </span>
                       <p className="text-xs text-foreground font-sans">{rev.officialResponse}</p>
                     </div>
                   )}
@@ -236,4 +260,3 @@ export default function ReviewCollaborationPage() {
     </HastivoUserLayout>
   );
 }
-

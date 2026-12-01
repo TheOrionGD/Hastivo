@@ -58,13 +58,6 @@ export const Header: React.FC<HeaderProps> = ({
             Architecture
           </a>
           <a
-            href="#simulator"
-            className="hover:text-[var(--primary)] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--primary)] hover:after:w-full after:transition-all uppercase text-xs tracking-wider flex items-center gap-1 text-[var(--primary)]"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] animate-ping" />
-            3D Simulator
-          </a>
-          <a
             href="#vision-telemetry"
             className="hover:text-[var(--primary)] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--primary)] hover:after:w-full after:transition-all uppercase text-xs tracking-wider"
           >
@@ -93,12 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Authorities
           </a>
-          <a
-            href="#waitlist"
-            className="hover:text-[var(--primary)] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[var(--primary)] hover:after:w-full after:transition-all uppercase text-xs tracking-wider text-[var(--accent)] font-semibold"
-          >
-            Waitlist
-          </a>
         </nav>
 
         {/* Right Action CTAs */}
@@ -110,10 +97,10 @@ export const Header: React.FC<HeaderProps> = ({
             Book Lab Demo
           </button>
           <a
-            href="#waitlist"
+            href="#downloads"
             className="px-4 py-2 bg-[var(--primary)] text-white text-xs font-mono uppercase tracking-widest hover:bg-[var(--primary-hover)] transition-all shadow-sm rounded-full"
           >
-            Join Waitlist
+            Get App
           </a>
         </div>
 
@@ -163,13 +150,6 @@ export const Header: React.FC<HeaderProps> = ({
             Architecture
           </a>
           <a
-            href="#simulator"
-            onClick={() => setMobileMenuOpen(false)}
-            className="hover:text-[var(--primary)] transition-colors text-[var(--primary)]"
-          >
-            3D Avatar Simulator
-          </a>
-          <a
             href="#vision-telemetry"
             onClick={() => setMobileMenuOpen(false)}
             className="hover:text-[var(--primary)] transition-colors"
@@ -201,11 +181,11 @@ export const Header: React.FC<HeaderProps> = ({
             Authorities & Sources
           </a>
           <a
-            href="#waitlist"
+            href="#downloads"
             onClick={() => setMobileMenuOpen(false)}
-            className="hover:text-[var(--primary)] transition-colors text-[var(--accent)]"
+            className="hover:text-[var(--primary)] transition-colors text-[var(--primary)]"
           >
-            Join Waitlist
+            Download App
           </a>
         </div>
 

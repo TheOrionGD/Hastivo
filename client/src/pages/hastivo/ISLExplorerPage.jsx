@@ -35,13 +35,39 @@ export default function ISLExplorerPage() {
             },
             {
               id: "thank_you",
-              name: currentLang === "ta" ? "நன்றி (Nandri)" : currentLang === "te" ? "ధన్యవాదాలు (Dhanyavadalu)" : currentLang === "hi" ? "धन्यवाद (Dhanyawad)" : currentLang === "kn" ? "ಧನ್ಯವಾದಗಳು (Dhanyavadagalu)" : currentLang === "ml" ? "നന്ദി (Nandi)" : currentLang === "ur" ? "شکریہ (Shukriya)" : "Thank You",
+              name:
+                currentLang === "ta"
+                  ? "நன்றி (Nandri)"
+                  : currentLang === "te"
+                    ? "ధన్యవాదాలు (Dhanyavadalu)"
+                    : currentLang === "hi"
+                      ? "धन्यवाद (Dhanyawad)"
+                      : currentLang === "kn"
+                        ? "ಧನ್ಯವಾದಗಳು (Dhanyavadagalu)"
+                        : currentLang === "ml"
+                          ? "നന്ദി (Nandi)"
+                          : currentLang === "ur"
+                            ? "شکریہ (Shukriya)"
+                            : "Thank You",
               category: "Greetings",
               meaning: "Expressing gratitude with palms moving forward from chin.",
             },
             {
               id: "help",
-              name: currentLang === "hi" ? "मदद (Madad / Help)" : currentLang === "ta" ? "உதவி (Udhavi)" : currentLang === "te" ? "సహాయం (Sahayam)" : currentLang === "kn" ? "ಸಹಾಯ (Sahaya)" : currentLang === "ml" ? "സഹായം (Sahayam)" : currentLang === "ur" ? "مدد (Madad)" : "Help",
+              name:
+                currentLang === "hi"
+                  ? "मदद (Madad / Help)"
+                  : currentLang === "ta"
+                    ? "உதவி (Udhavi)"
+                    : currentLang === "te"
+                      ? "సహాయం (Sahayam)"
+                      : currentLang === "kn"
+                        ? "ಸಹಾಯ (Sahaya)"
+                        : currentLang === "ml"
+                          ? "സഹായം (Sahayam)"
+                          : currentLang === "ur"
+                            ? "مدد (Madad)"
+                            : "Help",
               category: "Essential",
               meaning: "Assistance request gesture with supportive palm lifting closed fist.",
             },
@@ -53,7 +79,20 @@ export default function ISLExplorerPage() {
             },
             {
               id: "water",
-              name: currentLang === "hi" ? "पानी (Paani / Water)" : currentLang === "ta" ? "தண்ணீர் (Thanneer)" : currentLang === "te" ? "నీరు (Neeru)" : currentLang === "kn" ? "ನೀರು (Neeru)" : currentLang === "ml" ? "വെള്ളം (Vellam)" : currentLang === "ur" ? "پانی (Paani)" : "Water",
+              name:
+                currentLang === "hi"
+                  ? "पानी (Paani / Water)"
+                  : currentLang === "ta"
+                    ? "தண்ணீர் (Thanneer)"
+                    : currentLang === "te"
+                      ? "నీరు (Neeru)"
+                      : currentLang === "kn"
+                        ? "ನೀರು (Neeru)"
+                        : currentLang === "ml"
+                          ? "വെള്ളം (Vellam)"
+                          : currentLang === "ur"
+                            ? "پانی (Paani)"
+                            : "Water",
               category: "Essential",
               meaning: "W-handshape tapped gently near the lower lip/chin.",
             },
@@ -86,16 +125,14 @@ export default function ISLExplorerPage() {
   };
 
   return (
-    <HastivoUserLayout
-      title={t.islExplorerTitle}
-      subtitle={t.islExplorerSubtitle}
-    >
+    <HastivoUserLayout title={t.islExplorerTitle} subtitle={t.islExplorerSubtitle}>
       <div className="mb-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           {t.islExplorerTitle}
         </AnimatedHeading>
         <p className="font-sans text-sm text-text-2 mt-1">
-          Explore certified Indian Sign Language vocabulary signs, definitions, and 3D avatar gesture demonstrations in {meta.name}.
+          Explore certified Indian Sign Language vocabulary signs, definitions, and 3D avatar
+          gesture demonstrations in {meta.name}.
         </p>
       </div>
 
@@ -131,7 +168,8 @@ export default function ISLExplorerPage() {
         {filteredSigns.map((sign) => {
           const isSaved = savedSigns.includes(sign.id);
           return (
-            <GlassCard borderBeam={true}
+            <GlassCard
+              borderBeam={true}
               key={sign.id}
               className="flex flex-col justify-between group hover:border-coral transition-colors"
               onClick={() => setSelectedSign(sign)}
@@ -156,12 +194,8 @@ export default function ISLExplorerPage() {
                   </button>
                 </div>
 
-                <h3 className="font-heading text-xl font-bold text-foreground mb-1">
-                  {sign.name}
-                </h3>
-                <p className="font-sans text-xs text-text-2 line-clamp-2">
-                  {sign.meaning}
-                </p>
+                <h3 className="font-heading text-xl font-bold text-foreground mb-1">{sign.name}</h3>
+                <p className="font-sans text-xs text-text-2 line-clamp-2">{sign.meaning}</p>
               </div>
 
               <div className="mt-4 pt-3 border-t border-border/60 flex justify-end">

@@ -1,4 +1,4 @@
-import { RevealText, SoftBlurIn, BorderBeam, DynamicIsland } from '@/components/ui/smoothui';
+import { RevealText, SoftBlurIn, BorderBeam, DynamicIsland } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -25,17 +25,19 @@ import { useTutorial } from "@/context/TutorialContext";
 import { FeatureTutorialModal } from "@/components/tutorial/FeatureTutorialModal";
 import { FeatureDocumentationModal } from "@/components/tutorial/FeatureDocumentationModal";
 
-export function HastivoUserLayout({
-  children,
-  title,
-  subtitle,
-  actions,
-  featureId,
-}) {
+export function HastivoUserLayout({ children, title, subtitle, actions, featureId }) {
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
   const { currentLang, changeLanguage, meta, supportedLanguages, t } = useLanguage();
-  const { registry, activeTutorialId, activeDocsId, closeTutorial, closeDocs, openDocs, openTutorial } = useTutorial();
+  const {
+    registry,
+    activeTutorialId,
+    activeDocsId,
+    closeTutorial,
+    closeDocs,
+    openDocs,
+    openTutorial,
+  } = useTutorial();
   const [sessionUser, setSessionUser] = useState(() => sessionManager.getUser());
   const [unreadNotifications, setUnreadNotifications] = useState(0);
 
@@ -90,10 +92,7 @@ export function HastivoUserLayout({
       <header className="sticky top-0 z-30 w-full bg-surface/75 backdrop-blur-xl border-b border-border/70 px-4 sm:px-8 py-3.5 flex items-center justify-between transition-colors">
         {/* Brand & Page Context */}
         <div className="flex items-center gap-4">
-          <Link
-            to="/hastivo/dashboard"
-            className="flex items-center gap-2.5 group outline-none"
-          >
+          <Link to="/hastivo/dashboard" className="flex items-center gap-2.5 group outline-none">
             <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-coral to-coral/80 text-charcoal font-display text-xl font-bold shadow-md group-hover:scale-105 transition-transform">
               H
             </div>
@@ -114,9 +113,7 @@ export function HastivoUserLayout({
                   <RevealText text={title} />
                 </span>
               )}
-              {subtitle && (
-                <span className="text-xs text-text-3 font-sans">• {subtitle}</span>
-              )}
+              {subtitle && <span className="text-xs text-text-3 font-sans">• {subtitle}</span>}
             </div>
           )}
         </div>
@@ -153,7 +150,11 @@ export function HastivoUserLayout({
             className="p-2 rounded-xl text-text-2 hover:text-foreground hover:bg-surface/80 border border-transparent hover:border-border/60 transition-all"
             title={`Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`}
           >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-yellow" /> : <Moon className="w-4 h-4 text-blue" />}
+            {theme === "dark" ? (
+              <Sun className="w-4 h-4 text-yellow" />
+            ) : (
+              <Moon className="w-4 h-4 text-blue" />
+            )}
           </button>
 
           {/* Notifications */}

@@ -90,7 +90,9 @@ export default function ISLLearningStudioPage() {
   const startCameraPractice = async (wordObj) => {
     setPracticeWord(wordObj);
     setPracticeStatus("tracking");
-    setRecognitionFeedback(`Position your hands in front of the camera and form the sign for "${wordObj.word}"`);
+    setRecognitionFeedback(
+      `Position your hands in front of the camera and form the sign for "${wordObj.word}"`,
+    );
     setPracticeConfidence(0);
 
     try {
@@ -109,7 +111,9 @@ export default function ISLLearningStudioPage() {
       setTimeout(() => {
         setPracticeConfidence(0.96);
         setPracticeStatus("success");
-        setRecognitionFeedback(`Excellent! Verified handshape matches the standard ISL gesture for "${wordObj.word}".`);
+        setRecognitionFeedback(
+          `Excellent! Verified handshape matches the standard ISL gesture for "${wordObj.word}".`,
+        );
 
         // Log verified attempt to backend to update user's language journey
         fetch("/api/v1/learn/practice-record", {
@@ -167,7 +171,8 @@ export default function ISLLearningStudioPage() {
                 Interactive ISL Learning Studio
               </h1>
               <p className="text-xs sm:text-sm text-text-2 max-w-xl">
-                Master Indian Sign Language with 3D avatar kinematics, structured course tracks, and real-time camera gesture recognition.
+                Master Indian Sign Language with 3D avatar kinematics, structured course tracks, and
+                real-time camera gesture recognition.
               </p>
             </div>
 
@@ -175,7 +180,9 @@ export default function ISLLearningStudioPage() {
               <button
                 onClick={() => setActiveTab("courses")}
                 className={`px-4 py-2 rounded-xl transition-all ${
-                  activeTab === "courses" ? "bg-coral text-charcoal font-bold shadow-md" : "text-text-2 hover:text-foreground"
+                  activeTab === "courses"
+                    ? "bg-coral text-charcoal font-bold shadow-md"
+                    : "text-text-2 hover:text-foreground"
                 }`}
               >
                 Structured Courses
@@ -183,7 +190,9 @@ export default function ISLLearningStudioPage() {
               <button
                 onClick={() => setActiveTab("vocabulary")}
                 className={`px-4 py-2 rounded-xl transition-all ${
-                  activeTab === "vocabulary" ? "bg-coral text-charcoal font-bold shadow-md" : "text-text-2 hover:text-foreground"
+                  activeTab === "vocabulary"
+                    ? "bg-coral text-charcoal font-bold shadow-md"
+                    : "text-text-2 hover:text-foreground"
                 }`}
               >
                 Vocabulary Explorer
@@ -284,19 +293,21 @@ export default function ISLLearningStudioPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {["All", "Greetings", "Everyday", "Family", "Emergency", "Healthcare"].map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                      selectedCategory === cat
-                        ? "bg-coral text-charcoal font-bold shadow-sm"
-                        : "bg-surface/40 text-text-2 hover:bg-surface"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                ))}
+                {["All", "Greetings", "Everyday", "Family", "Emergency", "Healthcare"].map(
+                  (cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
+                        selectedCategory === cat
+                          ? "bg-coral text-charcoal font-bold shadow-sm"
+                          : "bg-surface/40 text-text-2 hover:bg-surface"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
 
@@ -313,20 +324,12 @@ export default function ISLLearningStudioPage() {
                       <span className="px-2.5 py-0.5 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-300 font-mono text-[10px] font-bold">
                         {vocab.category}
                       </span>
-                      <span className="text-[10px] font-mono text-text-3">
-                        {vocab.difficulty}
-                      </span>
+                      <span className="text-[10px] font-mono text-text-3">{vocab.difficulty}</span>
                     </div>
 
-                    <h4 className="font-heading text-lg font-bold text-foreground">
-                      {vocab.word}
-                    </h4>
-                    <p className="text-xs text-text-2 leading-relaxed">
-                      {vocab.handshape}
-                    </p>
-                    <p className="text-[11px] text-text-3 italic">
-                      "{vocab.exampleUsage}"
-                    </p>
+                    <h4 className="font-heading text-lg font-bold text-foreground">{vocab.word}</h4>
+                    <p className="text-xs text-text-2 leading-relaxed">{vocab.handshape}</p>
+                    <p className="text-[11px] text-text-3 italic">"{vocab.exampleUsage}"</p>
                   </div>
 
                   <div className="flex items-center gap-2 pt-3 border-t border-white/5">
@@ -391,9 +394,7 @@ export default function ISLLearningStudioPage() {
 
                 {/* Lesson Content & Objectives */}
                 <div className="space-y-3">
-                  <p className="text-sm text-text-2 leading-relaxed">
-                    {activeLesson.content}
-                  </p>
+                  <p className="text-sm text-text-2 leading-relaxed">{activeLesson.content}</p>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/5 space-y-2 text-xs">
                     <span className="font-mono uppercase text-coral font-bold block">
                       Learning Objectives:
@@ -486,7 +487,9 @@ export default function ISLLearningStudioPage() {
                     <div className="absolute bottom-3 left-3 right-3 p-2.5 rounded-xl bg-black/70 backdrop-blur-md border border-white/20 text-white font-mono text-xs flex items-center justify-between">
                       <span>Status: {practiceStatus.toUpperCase()}</span>
                       <span className="text-teal-400 font-bold">
-                        {practiceConfidence > 0 ? `${(practiceConfidence * 100).toFixed(0)}% Match` : "Tracking..."}
+                        {practiceConfidence > 0
+                          ? `${(practiceConfidence * 100).toFixed(0)}% Match`
+                          : "Tracking..."}
                       </span>
                     </div>
                   </div>
@@ -500,26 +503,18 @@ export default function ISLLearningStudioPage() {
                       <p className="text-sm font-semibold text-foreground">
                         {practiceWord.handshape}
                       </p>
-                      <p className="text-xs text-text-2">
-                        {practiceWord.movement}
-                      </p>
+                      <p className="text-xs text-text-2">{practiceWord.movement}</p>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-teal-500/10 border border-teal-500/20 space-y-1">
                       <span className="text-xs font-mono uppercase text-teal-400 font-semibold block">
                         Actionable Feedback
                       </span>
-                      <p className="text-xs font-medium text-teal-200">
-                        {recognitionFeedback}
-                      </p>
+                      <p className="text-xs font-medium text-teal-200">{recognitionFeedback}</p>
                     </div>
 
                     <div className="flex items-center justify-end gap-3 pt-2">
-                      <GlassButton
-                        variant="secondary"
-                        size="sm"
-                        onClick={stopCameraPractice}
-                      >
+                      <GlassButton variant="secondary" size="sm" onClick={stopCameraPractice}>
                         Finish Practice
                       </GlassButton>
                     </div>

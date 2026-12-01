@@ -11,7 +11,15 @@ const DURATION_MS = 6000;
  */
 function EarSignIcon({ className = "w-4 h-4" }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 4-3 6-4 8.5" />
       <path d="M14 11a3 3 0 0 1-2.5 4.5" />
       <path d="M4 19.5c1.5 1 4 1.5 6.5.5" />
@@ -99,7 +107,14 @@ export function Splash({ onDone }) {
               fill="none"
             >
               <defs>
-                <pattern id="dotGrid" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+                <pattern
+                  id="dotGrid"
+                  x="0"
+                  y="0"
+                  width="12"
+                  height="12"
+                  patternUnits="userSpaceOnUse"
+                >
                   <circle cx="2" cy="2" r="1.1" fill="#60a5fa" />
                 </pattern>
                 {/* World Map Landmass Mask Clustered Silhouettes */}
@@ -116,16 +131,15 @@ export function Splash({ onDone }) {
                   <ellipse cx="525" cy="240" rx="65" ry="85" fill="#fff" />
                   {/* Asia & India */}
                   <ellipse cx="690" cy="145" rx="120" ry="70" fill="#fff" />
-                  <ellipse cx="680" cy="210" rx="45" ry="50" fill="#fff" /> {/* Indian Subcontinent */}
+                  <ellipse cx="680" cy="210" rx="45" ry="50" fill="#fff" />{" "}
+                  {/* Indian Subcontinent */}
                   <ellipse cx="800" cy="170" rx="70" ry="55" fill="#fff" />
                   {/* Australia */}
                   <ellipse cx="840" cy="320" rx="55" ry="45" fill="#fff" />
                 </mask>
               </defs>
-
               {/* Dotted World Map bounded by continent masks */}
               <rect width="1000" height="450" fill="url(#dotGrid)" mask="url(#worldMask)" />
-
               {/* Interconnecting Flight & Data Nodes */}
               <g stroke="#38bdf8" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4">
                 <path d="M230 140 Q 370 80, 510 120" fill="none" />
@@ -180,10 +194,22 @@ export function Splash({ onDone }) {
                   </radialGradient>
 
                   <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#f43f5e" floodOpacity="0.4" />
+                    <feDropShadow
+                      dx="0"
+                      dy="0"
+                      stdDeviation="3"
+                      floodColor="#f43f5e"
+                      floodOpacity="0.4"
+                    />
                   </filter>
                   <filter id="glowBlue" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="0" stdDeviation="3" floodColor="#38bdf8" floodOpacity="0.4" />
+                    <feDropShadow
+                      dx="0"
+                      dy="0"
+                      stdDeviation="3"
+                      floodColor="#38bdf8"
+                      floodOpacity="0.4"
+                    />
                   </filter>
                 </defs>
 
@@ -295,7 +321,11 @@ export function Splash({ onDone }) {
             {/* Glowing Earth Curvature Horizon Line */}
             <div className="pointer-events-none absolute bottom-12 inset-x-0 h-44 overflow-hidden">
               {/* Horizon Blue Arc */}
-              <svg className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1800px] h-36" viewBox="0 0 1800 140" fill="none">
+              <svg
+                className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[1800px] h-36"
+                viewBox="0 0 1800 140"
+                fill="none"
+              >
                 <path
                   d="M0 140 Q 900 30, 1800 140"
                   stroke="#38bdf8"
@@ -360,7 +390,10 @@ export function Splash({ onDone }) {
               className="relative z-30 flex items-center justify-center gap-4 sm:gap-6 text-white/80"
             >
               {/* 1. Sign / Ear Accessibility */}
-              <div className="p-1 text-white hover:text-[#38bdf8] transition-colors" title="Deaf & Sign Accessibility">
+              <div
+                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                title="Deaf & Sign Accessibility"
+              >
                 <EarSignIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
               </div>
 
@@ -368,7 +401,10 @@ export function Splash({ onDone }) {
               <span className="h-3.5 w-px bg-white/20" />
 
               {/* 2. Microphone / Speech */}
-              <div className="p-1 text-white hover:text-[#38bdf8] transition-colors" title="Speech & Audio Recognition">
+              <div
+                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                title="Speech & Audio Recognition"
+              >
                 <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
               </div>
 
@@ -376,7 +412,10 @@ export function Splash({ onDone }) {
               <span className="h-3.5 w-px bg-white/20" />
 
               {/* 3. Multi-Language / Translate */}
-              <div className="p-1 text-white hover:text-[#38bdf8] transition-colors" title="Universal Language Translation">
+              <div
+                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                title="Universal Language Translation"
+              >
                 <Languages className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
               </div>
 
@@ -384,7 +423,10 @@ export function Splash({ onDone }) {
               <span className="h-3.5 w-px bg-white/20" />
 
               {/* 4. Community / Inclusion */}
-              <div className="p-1 text-white hover:text-[#38bdf8] transition-colors" title="Inclusive Community">
+              <div
+                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                title="Inclusive Community"
+              >
                 <Users className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
               </div>
 
@@ -392,7 +434,10 @@ export function Splash({ onDone }) {
               <span className="h-3.5 w-px bg-white/20" />
 
               {/* 5. Global Globe */}
-              <div className="p-1 text-white hover:text-[#38bdf8] transition-colors" title="Global Worldwide Network">
+              <div
+                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                title="Global Worldwide Network"
+              >
                 <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
               </div>
             </motion.div>

@@ -15,7 +15,9 @@ export function ThemeProvider({ children }) {
 
   useEffect(() => {
     let stored = null;
-    try { stored = window.localStorage.getItem(KEY); } catch {}
+    try {
+      stored = window.localStorage.getItem(KEY);
+    } catch {}
     const initial = stored === "light" || stored === "dark" ? stored : "dark";
     current.current = initial;
     paint(initial);
@@ -25,7 +27,9 @@ export function ThemeProvider({ children }) {
   const toggle = useCallback((event) => {
     const next = current.current === "dark" ? "light" : "dark";
     current.current = next;
-    try { window.localStorage.setItem(KEY, next); } catch {}
+    try {
+      window.localStorage.setItem(KEY, next);
+    } catch {}
 
     const apply = () => paint(next);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -45,7 +49,11 @@ export function ThemeProvider({ children }) {
         .then(() => {
           document.documentElement.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-            { duration: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" },
+            {
+              duration: 700,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
           );
         })
         .catch(() => {});

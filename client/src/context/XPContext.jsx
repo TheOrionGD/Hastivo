@@ -6,11 +6,11 @@ export const XPContext = createContext(null);
 export const FEATURE_THRESHOLDS = {
   "text-to-sign": 20,
   "sign-to-text": 40,
-  "conversation": 60,
+  conversation: 60,
   "learn-isl": 80,
   "video-studio": 100,
   "reviews-post": 120,
-  "community": 130,
+  community: 130,
   "create-group": 140,
   "ai-orb": 150,
 };

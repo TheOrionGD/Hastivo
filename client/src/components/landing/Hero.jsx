@@ -7,11 +7,34 @@ import { motion } from "framer-motion";
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative flex min-h-[100svh] flex-col overflow-hidden">
+    <section
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden"
+    >
       {/* Abstract sign-language motion trails */}
-      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <path data-parallax="40" d="M-50 640 C 300 420, 520 820, 820 560 S 1300 300, 1500 420" fill="none" stroke="var(--brand-coral)" strokeWidth="1.5" opacity="0.55" />
-        <path data-parallax="70" d="M-50 700 C 260 560, 600 860, 900 640 S 1280 420, 1500 520" fill="none" stroke="var(--brand-blue)" strokeWidth="1.5" opacity="0.5" />
+      <svg
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <path
+          data-parallax="40"
+          d="M-50 640 C 300 420, 520 820, 820 560 S 1300 300, 1500 420"
+          fill="none"
+          stroke="var(--brand-coral)"
+          strokeWidth="1.5"
+          opacity="0.55"
+        />
+        <path
+          data-parallax="70"
+          d="M-50 700 C 260 560, 600 860, 900 640 S 1280 420, 1500 520"
+          fill="none"
+          stroke="var(--brand-blue)"
+          strokeWidth="1.5"
+          opacity="0.5"
+        />
       </svg>
 
       <div className="relative mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-12 items-center gap-x-6 px-5 pt-28 md:px-10">
@@ -34,7 +57,11 @@ export function Hero() {
                 </ShineText>
               </span>
             </span>
-            <span className="block overflow-hidden"><span data-line className="block text-text-3">Without</span></span>
+            <span className="block overflow-hidden">
+              <span data-line className="block text-text-3">
+                Without
+              </span>
+            </span>
             <span className="block overflow-hidden">
               <span data-line className="block">
                 Boundaries<span className="text-coral">.</span>
@@ -48,7 +75,8 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="mt-10 max-w-2xl text-lead text-text-2 font-normal text-xl md:text-2xl leading-relaxed"
           >
-            Bringing spoken language and sign language closer through intelligent, expressive technology.
+            Bringing spoken language and sign language closer through intelligent, expressive
+            technology.
           </motion.p>
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-8">
             <a href="#product" className="pill-action text-base md:text-lg px-8 py-3.5">
@@ -60,7 +88,11 @@ export function Hero() {
           </div>
         </div>
         <div className="col-span-12 h-[46vh] lg:col-span-5 lg:h-[78vh]">
-          <SignAvatarVisual className="h-full w-full" label="Hastivo Real-time Sign AI" imageIndex={0} />
+          <SignAvatarVisual
+            className="h-full w-full"
+            label="Hastivo Real-time Sign AI"
+            imageIndex={0}
+          />
         </div>
       </div>
 

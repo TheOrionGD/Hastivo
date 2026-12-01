@@ -7,21 +7,17 @@ import { GlobalBackgroundVideo } from './components/GlobalBackgroundVideo';
 import { FloatingThemeToggle } from './components/FloatingThemeToggle';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
-import { LiveAvatarSimulatorSection } from './components/LiveAvatarSimulatorSection';
 import { VisionTelemetrySection } from './components/VisionTelemetrySection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { LanguageGridSection } from './components/LanguageGridSection';
 import { BrandsSection } from './components/BrandsSection';
 import { DownloadSection } from './components/DownloadSection';
-import { WaitlistSection } from './components/WaitlistSection';
-import { Footer } from './components/Footer';
 import { EmailModal } from './components/EmailModal';
 import { ContactModal } from './components/ContactModal';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { ProjectsModal } from './components/ProjectsModal';
 import { DiscoveryCallModal } from './components/DiscoveryCallModal';
 import { CommandPalette } from './components/CommandPalette';
-import { HCIFloatingNavigator } from './components/HCIFloatingNavigator';
 import { BreakthroughProject } from './data/hastivoData';
 import { GestureType } from './three/SignAvatarScene';
 
@@ -59,14 +55,12 @@ function LandingPageWrapper() {
   return (
     <div className="relative min-h-screen bg-[var(--background)] text-[var(--text-primary)] transition-colors">
       <GlobalBackgroundVideo />
-      <HCIFloatingNavigator />
       <FloatingThemeToggle />
 
       <div className="site-wrapper flex flex-col min-h-screen relative z-10">
         <main className="flex-1">
           <HeroSection onOpenDiscoveryCall={() => setDiscoveryModalOpen(true)} />
           <ServicesSection />
-          <LiveAvatarSimulatorSection />
           <VisionTelemetrySection />
           <ProjectsSection
             onSelectProject={(project) => setSelectedProject(project)}
@@ -75,9 +69,7 @@ function LandingPageWrapper() {
           <LanguageGridSection />
           <BrandsSection />
           <DownloadSection />
-          <WaitlistSection />
         </main>
-        <Footer onOpenEmailModal={() => setEmailModalOpen(true)} />
       </div>
 
       <CommandPalette

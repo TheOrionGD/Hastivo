@@ -63,7 +63,7 @@ export default function VideoProcessingStudioPage() {
           }
         }
       }
-    } catch { }
+    } catch {}
   };
 
   // Poll active job status
@@ -173,7 +173,10 @@ export default function VideoProcessingStudioPage() {
             {activeTab === "overview" && (
               <div className="space-y-6">
                 {/* Hero Banner */}
-                <GlassPanel elevation="z2" className="rounded-[32px] p-8 bg-gradient-to-br from-white/[0.08] via-surface/40 to-black/40 border border-white/15 backdrop-blur-3xl shadow-2xl space-y-4">
+                <GlassPanel
+                  elevation="z2"
+                  className="rounded-[32px] p-8 bg-gradient-to-br from-white/[0.08] via-surface/40 to-black/40 border border-white/15 backdrop-blur-3xl shadow-2xl space-y-4"
+                >
                   <div className="max-w-2xl space-y-2">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-coral/15 border border-coral/30 text-coral text-xs font-semibold">
                       <Sparkles className="w-3.5 h-3.5" />
@@ -183,7 +186,9 @@ export default function VideoProcessingStudioPage() {
                       Video Intelligence & Translation Studio
                     </h2>
                     <p className="font-sans text-sm text-text-2 leading-relaxed">
-                      Convert recorded video files between Indian Sign Language gestures and natural spoken speech. Extract 3D skeletal landmarks, edit timestamped glosses, and preview kinematic avatar synthesis.
+                      Convert recorded video files between Indian Sign Language gestures and natural
+                      spoken speech. Extract 3D skeletal landmarks, edit timestamped glosses, and
+                      preview kinematic avatar synthesis.
                     </p>
                   </div>
 
@@ -222,7 +227,8 @@ export default function VideoProcessingStudioPage() {
                       1. Video Intake & Trimming
                     </h3>
                     <p className="text-xs text-text-3 leading-relaxed">
-                      Upload MP4, WebM, or MOV files with drag-and-drop, automated orientation detection, and segment trimming.
+                      Upload MP4, WebM, or MOV files with drag-and-drop, automated orientation
+                      detection, and segment trimming.
                     </p>
                   </div>
 
@@ -237,7 +243,8 @@ export default function VideoProcessingStudioPage() {
                       2. AI Frame Analysis
                     </h3>
                     <p className="text-xs text-text-3 leading-relaxed">
-                      Inspect frame-accurate 3D hand and pose landmarks, confidence metrics, and segmented gesture timelines.
+                      Inspect frame-accurate 3D hand and pose landmarks, confidence metrics, and
+                      segmented gesture timelines.
                     </p>
                   </div>
 
@@ -252,7 +259,8 @@ export default function VideoProcessingStudioPage() {
                       3. Kinematic Avatar Motion
                     </h3>
                     <p className="text-xs text-text-3 leading-relaxed">
-                      Replay gestures using 3D Mixamo avatars side-by-side with the original video playback.
+                      Replay gestures using 3D Mixamo avatars side-by-side with the original video
+                      playback.
                     </p>
                   </div>
                 </div>
@@ -273,8 +281,10 @@ export default function VideoProcessingStudioPage() {
             {activeTab === "analysis" && (
               <AIAnalysisWorkspace
                 activeJob={activeJob}
-                onSeekTime={(t) => { }}
-                onUpdateGlosses={(glosses) => setActiveJob((prev) => ({ ...prev, glossSequence: glosses }))}
+                onSeekTime={(t) => {}}
+                onUpdateGlosses={(glosses) =>
+                  setActiveJob((prev) => ({ ...prev, glossSequence: glosses }))
+                }
               />
             )}
 
@@ -288,21 +298,22 @@ export default function VideoProcessingStudioPage() {
 
             {/* TAB 5: AVATAR MOTION STUDIO */}
             {activeTab === "avatar" && (
-              <AvatarMotionStudio
-                activeJob={activeJob}
-                onSeekTime={(t) => { }}
-              />
+              <AvatarMotionStudio activeJob={activeJob} onSeekTime={(t) => {}} />
             )}
 
             {/* TAB 6: BATCH QUEUE */}
             {activeTab === "batch" && (
-              <GlassPanel elevation="z2" className="rounded-[32px] p-8 text-center space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+              <GlassPanel
+                elevation="z2"
+                className="rounded-[32px] p-8 text-center space-y-4 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+              >
                 <Layers className="w-10 h-10 mx-auto text-coral opacity-60" />
                 <h3 className="font-heading text-xl font-bold text-foreground">
                   Batch Video Queue
                 </h3>
                 <p className="text-xs text-text-3 max-w-md mx-auto leading-relaxed">
-                  Sequential and parallel batch processing allows translating multiple educational or broadcast sign videos in the background.
+                  Sequential and parallel batch processing allows translating multiple educational
+                  or broadcast sign videos in the background.
                 </p>
                 <GlassButton
                   variant="primary"
@@ -327,9 +338,7 @@ export default function VideoProcessingStudioPage() {
             )}
 
             {/* TAB 8: EXPORT CENTER */}
-            {activeTab === "export" && (
-              <ExportCenter activeJob={activeJob} />
-            )}
+            {activeTab === "export" && <ExportCenter activeJob={activeJob} />}
           </div>
         </div>
       </HastivoUserLayout>

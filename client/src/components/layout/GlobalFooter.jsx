@@ -76,7 +76,10 @@ export function GlobalFooter() {
     const audioElem = document.querySelector("audio");
     if (audioElem) {
       if (audioElem.paused) {
-        audioElem.play().then(() => setActiveAudio(true)).catch(() => {});
+        audioElem
+          .play()
+          .then(() => setActiveAudio(true))
+          .catch(() => {});
       } else {
         audioElem.pause();
         setActiveAudio(false);
@@ -94,7 +97,7 @@ export function GlobalFooter() {
         {/* Subtle Radial Blue & Cyan Light Wells */}
         <div className="absolute -top-32 left-1/4 h-[420px] w-[500px] rounded-full bg-gradient-to-br from-[#1d4ed8]/35 via-[#06b6d4]/20 to-transparent blur-[110px]" />
         <div className="absolute bottom-0 right-1/4 h-[380px] w-[540px] rounded-full bg-gradient-to-tl from-[#7c3aed]/25 via-[#ff6f61]/15 to-transparent blur-[120px]" />
-        
+
         {/* Animated Flowing Liquid Wave Ribbons */}
         <motion.svg
           className="absolute inset-0 h-full w-full"
@@ -157,7 +160,6 @@ export function GlobalFooter() {
       {/* 2. Main Content Container */}
       <div className="relative mx-auto w-full max-w-[1440px] px-5 py-10 md:px-10 lg:py-14">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-8 items-start">
-          
           {/* LEFT COLUMN: Brand Identity & Telemetry Card (lg:col-span-4) */}
           <div className="lg:col-span-4 flex flex-col justify-between h-full space-y-6">
             <div>
@@ -175,7 +177,10 @@ export function GlobalFooter() {
 
               {/* Big Wordmark & Trademark */}
               <div className="space-y-2">
-                <h2 id="footer-brand" className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-white flex items-baseline gap-1">
+                <h2
+                  id="footer-brand"
+                  className="font-display text-4xl sm:text-5xl font-medium tracking-tight text-white flex items-baseline gap-1"
+                >
                   {cfg.brand.name}
                   <span className="text-xs font-sans text-white/50 -top-4 relative">™</span>
                 </h2>
@@ -261,9 +266,7 @@ export function GlobalFooter() {
                         <h3 className="text-sm font-semibold tracking-wide text-white flex items-center gap-2">
                           {section.title}
                         </h3>
-                        <p className="text-[11px] text-[#94a3b8]">
-                          {section.subtitle}
-                        </p>
+                        <p className="text-[11px] text-[#94a3b8]">{section.subtitle}</p>
                       </div>
                     </div>
 
@@ -288,7 +291,10 @@ export function GlobalFooter() {
                           className="group/tile relative flex flex-col items-center justify-center p-3 rounded-2xl border border-white/[0.07] bg-white/[0.02] hover:bg-white/[0.08] hover:border-cyan-400/40 backdrop-blur-md transition-all duration-200 text-center select-none active:scale-95 shadow-sm min-h-[92px]"
                         >
                           <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-xl bg-[#131d36] border border-white/10 group-hover/tile:border-cyan-400/50 group-hover/tile:bg-cyan-500/10 group-hover/tile:text-cyan-400 transition-colors">
-                            <TileIcon size={16} className="text-cyan-400 group-hover/tile:scale-110 transition-transform" />
+                            <TileIcon
+                              size={16}
+                              className="text-cyan-400 group-hover/tile:scale-110 transition-transform"
+                            />
                           </div>
                           <span className="text-xs font-medium text-white/90 group-hover/tile:text-white leading-tight">
                             {tile.label}
@@ -301,13 +307,11 @@ export function GlobalFooter() {
               );
             })}
           </div>
-
         </div>
 
         {/* 3. Floating Bottom Status Bar */}
         <div className="mt-8 relative z-20">
           <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.12] bg-[#080e1c]/80 px-4 py-2.5 backdrop-blur-2xl shadow-2xl md:flex-row md:items-center md:justify-between text-xs font-mono text-[#94a3b8]">
-            
             {/* Left: System Status & Interactive Audio */}
             <div className="flex items-center gap-3">
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold text-[11px]">
@@ -321,9 +325,16 @@ export function GlobalFooter() {
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-white/90 transition-colors text-[11px]"
                 title="Toggle Serene Ambience Background Audio"
               >
-                <Music size={12} className={activeAudio ? "text-cyan-400 animate-pulse" : "text-white/50"} />
+                <Music
+                  size={12}
+                  className={activeAudio ? "text-cyan-400 animate-pulse" : "text-white/50"}
+                />
                 <span>{activeAudio ? "Serene Ambience Playing" : "Serene Ambience Paused"}</span>
-                {activeAudio ? <Volume2 size={12} className="text-cyan-400" /> : <VolumeX size={12} className="text-white/40" />}
+                {activeAudio ? (
+                  <Volume2 size={12} className="text-cyan-400" />
+                ) : (
+                  <VolumeX size={12} className="text-white/40" />
+                )}
               </button>
             </div>
 
@@ -337,10 +348,8 @@ export function GlobalFooter() {
               <span>{cfg.attribution}</span>
               <Heart size={13} className="text-[#ff6f61] fill-[#ff6f61]" aria-hidden="true" />
             </div>
-
           </div>
         </div>
-
       </div>
     </footer>
   );

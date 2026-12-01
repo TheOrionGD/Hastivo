@@ -17,9 +17,30 @@ export default function AuditLogsPage() {
           setLogs(data.auditRecords);
         } else {
           setLogs([
-            { id: "aud_1", actor: "admin@hastivo.org", operation: "ADMIN_LOGIN", timestamp: "2026-11-12T10:14:00Z", outcome: "SUCCESS", target: "System" },
-            { id: "aud_2", actor: "admin@hastivo.org", operation: "IDENTITY_LOOKUP_ATTEMPT", timestamp: "2026-11-12T10:30:22Z", outcome: "AUTHORIZED", target: "post_9182" },
-            { id: "aud_3", actor: "system_cron", operation: "VOLATILE_CACHE_FLUSH", timestamp: "2026-11-12T11:00:00Z", outcome: "SUCCESS", target: "Memory" },
+            {
+              id: "aud_1",
+              actor: "admin@hastivo.org",
+              operation: "ADMIN_LOGIN",
+              timestamp: "2026-11-12T10:14:00Z",
+              outcome: "SUCCESS",
+              target: "System",
+            },
+            {
+              id: "aud_2",
+              actor: "admin@hastivo.org",
+              operation: "IDENTITY_LOOKUP_ATTEMPT",
+              timestamp: "2026-11-12T10:30:22Z",
+              outcome: "AUTHORIZED",
+              target: "post_9182",
+            },
+            {
+              id: "aud_3",
+              actor: "system_cron",
+              operation: "VOLATILE_CACHE_FLUSH",
+              timestamp: "2026-11-12T11:00:00Z",
+              outcome: "SUCCESS",
+              target: "Memory",
+            },
           ]);
         }
       })
@@ -31,7 +52,7 @@ export default function AuditLogsPage() {
   };
 
   const filteredLogs = logs.filter((l) =>
-    (l.actor || l.operation || l.target || "").toLowerCase().includes(search.toLowerCase())
+    (l.actor || l.operation || l.target || "").toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -39,7 +60,13 @@ export default function AuditLogsPage() {
       title="Audit Logs"
       subtitle="Immutable Records of Administrative and Privileged Actions"
       actions={
-        <GlassButton magnetic={true} variant="glass" size="sm" icon={Download} onClick={handleExport}>
+        <GlassButton
+          magnetic={true}
+          variant="glass"
+          size="sm"
+          icon={Download}
+          onClick={handleExport}
+        >
           Export Audit Records
         </GlassButton>
       }
@@ -75,15 +102,9 @@ export default function AuditLogsPage() {
                   <td className="p-4 font-mono text-text-3">
                     {new Date(log.timestamp).toLocaleString()}
                   </td>
-                  <td className="p-4 font-semibold text-foreground">
-                    {log.actor}
-                  </td>
-                  <td className="p-4 font-mono text-coral font-bold">
-                    {log.operation}
-                  </td>
-                  <td className="p-4 text-text-2">
-                    {log.target}
-                  </td>
+                  <td className="p-4 font-semibold text-foreground">{log.actor}</td>
+                  <td className="p-4 font-mono text-coral font-bold">{log.operation}</td>
+                  <td className="p-4 text-text-2">{log.target}</td>
                   <td className="p-4">
                     <span className="px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-400 text-[10px] font-bold border border-emerald-400/30 uppercase">
                       {log.outcome}
@@ -98,4 +119,3 @@ export default function AuditLogsPage() {
     </AdminLayout>
   );
 }
-

@@ -84,9 +84,7 @@ export default function AdminDashboardPage() {
           <span className="font-heading text-3xl font-bold text-foreground">
             {moderationQueueCount || "0"}
           </span>
-          <span className="text-[11px] text-text-3 block mt-1">
-            Pending administrative review
-          </span>
+          <span className="text-[11px] text-text-3 block mt-1">Pending administrative review</span>
         </GlassCard>
 
         <GlassCard borderBeam={true} accent="blue" className="p-5">
@@ -99,9 +97,7 @@ export default function AdminDashboardPage() {
           <span className="font-heading text-3xl font-bold text-foreground">
             {auditCount || "48"}
           </span>
-          <span className="text-[11px] text-blue block mt-1">
-            Privileged events logged
-          </span>
+          <span className="text-[11px] text-blue block mt-1">Privileged events logged</span>
         </GlassCard>
 
         <GlassCard borderBeam={true} className="p-5">
@@ -111,9 +107,7 @@ export default function AdminDashboardPage() {
             </span>
             <Activity className="w-5 h-5 text-emerald-400" />
           </div>
-          <span className="font-heading text-3xl font-bold text-emerald-400">
-            99.9%
-          </span>
+          <span className="font-heading text-3xl font-bold text-emerald-400">99.9%</span>
           <span className="text-[11px] text-text-3 block mt-1">
             Express / FastAPI / Mongo active
           </span>
@@ -193,4 +187,3 @@ export default function AdminDashboardPage() {
     </AdminLayout>
   );
 }
-

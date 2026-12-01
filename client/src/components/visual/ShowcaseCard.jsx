@@ -34,13 +34,19 @@ export function ShowcaseCard({
   borderBeam = false,
 }) {
   // Resolve image directly from custom prop, mapped asset key, or fallback
-  const resolvedSrc = image || SHOWCASE_ASSETS[asset] || (asset && asset.startsWith("/") ? asset : SHOWCASE_ASSETS.avatar);
+  const resolvedSrc =
+    image ||
+    SHOWCASE_ASSETS[asset] ||
+    (asset && asset.startsWith("/") ? asset : SHOWCASE_ASSETS.avatar);
 
   const glowColors = {
-    coral: "from-coral/20 via-coral/5 to-transparent border-coral/30 hover:border-coral/60 hover:shadow-coral/10",
+    coral:
+      "from-coral/20 via-coral/5 to-transparent border-coral/30 hover:border-coral/60 hover:shadow-coral/10",
     blue: "from-blue/20 via-blue/5 to-transparent border-blue/30 hover:border-blue/60 hover:shadow-blue/10",
-    yellow: "from-yellow/20 via-yellow/5 to-transparent border-yellow/30 hover:border-yellow/60 hover:shadow-yellow/10",
-    purple: "from-purple-500/20 via-purple-500/5 to-transparent border-purple-500/30 hover:border-purple-500/60 hover:shadow-purple-500/10",
+    yellow:
+      "from-yellow/20 via-yellow/5 to-transparent border-yellow/30 hover:border-yellow/60 hover:shadow-yellow/10",
+    purple:
+      "from-purple-500/20 via-purple-500/5 to-transparent border-purple-500/30 hover:border-purple-500/60 hover:shadow-purple-500/10",
   };
 
   const badgeColors = {
@@ -57,7 +63,7 @@ export function ShowcaseCard({
       className={cn(
         "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-[#0b101f]/85 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
         glowColors[glow] || glowColors.coral,
-        className
+        className,
       )}
     >
       {/* SmoothUI BorderBeam effect */}
@@ -65,7 +71,15 @@ export function ShowcaseCard({
         <BorderBeam
           size={140}
           duration={8}
-          colorFrom={glow === "blue" ? "#6fa3ef" : glow === "yellow" ? "#ffc107" : glow === "purple" ? "#a855f7" : "#ff6f61"}
+          colorFrom={
+            glow === "blue"
+              ? "#6fa3ef"
+              : glow === "yellow"
+                ? "#ffc107"
+                : glow === "purple"
+                  ? "#a855f7"
+                  : "#ff6f61"
+          }
           colorTo="transparent"
         />
       )}
@@ -85,7 +99,7 @@ export function ShowcaseCard({
           <span
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border backdrop-blur-md",
-              badgeColors[glow] || badgeColors.coral
+              badgeColors[glow] || badgeColors.coral,
             )}
           >
             <Sparkles size={11} />
@@ -104,14 +118,10 @@ export function ShowcaseCard({
             {title}
           </h3>
           {subtitle && (
-            <p className="mt-0.5 text-xs font-mono text-cyan-400 font-medium">
-              {subtitle}
-            </p>
+            <p className="mt-0.5 text-xs font-mono text-cyan-400 font-medium">{subtitle}</p>
           )}
           {description && (
-            <p className="mt-2 text-sm text-[#94a3b8] leading-relaxed">
-              {description}
-            </p>
+            <p className="mt-2 text-sm text-[#94a3b8] leading-relaxed">{description}</p>
           )}
         </div>
 

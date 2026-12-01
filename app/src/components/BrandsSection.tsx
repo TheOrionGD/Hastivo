@@ -47,7 +47,7 @@ export const BrandsSection: React.FC = () => {
               end="bottom 70%"
               className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)] block mb-2"
             >
-              Corpora, Kinematics & Academic Provenance
+              Built On Trusted Sources & Researched Sign Dictionaries
             </ScrollStoryElement>
 
             {/* Title: Character-Level Scroll-Driven Animation */}
@@ -60,7 +60,7 @@ export const BrandsSection: React.FC = () => {
               stagger={0.025}
               className="font-felix text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[var(--text-primary)] uppercase mb-6 select-none"
             >
-              RESOURCES COLLECTED FROM AUTHORITIES.
+              VERIFIED SOURCES & RESEARCH PARTNERS.
             </ScrollStoryElement>
 
             {/* Passage-Level and Word-Level Scrubbing */}
@@ -73,7 +73,7 @@ export const BrandsSection: React.FC = () => {
               stagger={0.03}
               className="font-exo text-lg sm:text-xl md:text-2xl leading-relaxed text-[var(--text-secondary)] max-w-4xl"
             >
-              We build upon linguistic corpora, 3D kinematics datasets, computer vision models, and accessibility standards sourced directly from accredited global institutions and open research initiatives.
+              We base our signs, 3D movements, and accessibility guidelines on officially verified dictionaries and research created alongside deaf communities, top universities, and global standards.
             </ScrollStoryElement>
 
             {/* Continuous Infinite Logo Slider Marquee */}

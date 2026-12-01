@@ -77,7 +77,13 @@ export default function NotificationCentrePage() {
           <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
             Notification Centre
           </AnimatedHeading>
-          <GlassButton magnetic={true} variant="glass" size="sm" icon={CheckCheck} onClick={markAllRead}>
+          <GlassButton
+            magnetic={true}
+            variant="glass"
+            size="sm"
+            icon={CheckCheck}
+            onClick={markAllRead}
+          >
             Mark All as Read
           </GlassButton>
         </div>
@@ -115,7 +121,10 @@ export default function NotificationCentrePage() {
                       </div>
 
                       <span className="text-[10px] text-text-3 font-mono">
-                        {new Date(n.createdAt || Date.now()).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                        {new Date(n.createdAt || Date.now()).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
                       </span>
                     </div>
 
@@ -127,7 +136,10 @@ export default function NotificationCentrePage() {
                       {n.recommendationEvidence?.length > 0 && (
                         <div className="flex flex-wrap gap-1">
                           {n.recommendationEvidence.map((ev, i) => (
-                            <span key={i} className="text-[10px] px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 font-mono">
+                            <span
+                              key={i}
+                              className="text-[10px] px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 font-mono"
+                            >
                               ✓ {ev}
                             </span>
                           ))}

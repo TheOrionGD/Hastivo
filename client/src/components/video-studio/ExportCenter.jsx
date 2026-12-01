@@ -1,13 +1,5 @@
 import React, { useState } from "react";
-import {
-  Download,
-  FileText,
-  FileCode,
-  Volume2,
-  Share2,
-  CheckCircle,
-  Sparkles,
-} from "lucide-react";
+import { Download, FileText, FileCode, Volume2, Share2, CheckCircle, Sparkles } from "lucide-react";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -17,7 +9,10 @@ export function ExportCenter({ activeJob }) {
   const [downloadingFormat, setDownloadingFormat] = useState(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  const sentence = activeJob?.synthesizedSentence || activeJob?.audioTranscript || "Hastivo Indian Sign Language Translation";
+  const sentence =
+    activeJob?.synthesizedSentence ||
+    activeJob?.audioTranscript ||
+    "Hastivo Indian Sign Language Translation";
 
   const handleDownload = async (format) => {
     if (!activeJob?.jobId) return;
@@ -88,7 +83,10 @@ export function ExportCenter({ activeJob }) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left 7 cols: Export Format Cards */}
-      <GlassPanel elevation="z2" className="lg:col-span-7 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-7 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+      >
         <div className="flex items-center gap-2">
           <Download className="w-5 h-5 text-coral" />
           <h3 className="font-heading text-lg font-bold text-foreground">
@@ -108,13 +106,9 @@ export function ExportCenter({ activeJob }) {
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <Icon className={`w-4 h-4 ${item.color}`} />
-                    <h4 className="font-heading font-bold text-sm text-foreground">
-                      {item.label}
-                    </h4>
+                    <h4 className="font-heading font-bold text-sm text-foreground">{item.label}</h4>
                   </div>
-                  <p className="text-xs text-text-3 leading-relaxed">
-                    {item.desc}
-                  </p>
+                  <p className="text-xs text-text-3 leading-relaxed">{item.desc}</p>
                 </div>
 
                 <GlassButton
@@ -134,22 +128,21 @@ export function ExportCenter({ activeJob }) {
       </GlassPanel>
 
       {/* Right 5 cols: Audio Synthesis & Intelligence Summary */}
-      <GlassPanel elevation="z2" className="lg:col-span-5 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-5 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between"
+      >
         <div className="space-y-4">
           <div className="flex items-center gap-2">
             <Volume2 className="w-5 h-5 text-coral" />
-            <h3 className="font-heading text-lg font-bold text-foreground">
-              Speech Synthesis
-            </h3>
+            <h3 className="font-heading text-lg font-bold text-foreground">Speech Synthesis</h3>
           </div>
 
           <div className="p-4 rounded-2xl bg-surface/50 border border-white/10 space-y-2">
             <span className="text-[11px] font-mono text-text-3 uppercase tracking-wider block">
               Spoken Voice Output
             </span>
-            <p className="font-sans text-sm text-foreground font-medium italic">
-              "{sentence}"
-            </p>
+            <p className="font-sans text-sm text-foreground font-medium italic">"{sentence}"</p>
           </div>
 
           <GlassButton
@@ -166,11 +159,15 @@ export function ExportCenter({ activeJob }) {
         <div className="p-4 rounded-2xl bg-surface/30 border border-white/5 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <span className="text-text-3">Active Job:</span>
-            <span className="font-mono text-foreground font-bold">{activeJob?.jobId || "None"}</span>
+            <span className="font-mono text-foreground font-bold">
+              {activeJob?.jobId || "None"}
+            </span>
           </div>
           <div className="flex items-center justify-between">
             <span className="text-text-3">Tokens Exported:</span>
-            <span className="font-mono text-emerald-400 font-bold">{activeJob?.glossSequence?.length || 0} ISL Glosses</span>
+            <span className="font-mono text-emerald-400 font-bold">
+              {activeJob?.glossSequence?.length || 0} ISL Glosses
+            </span>
           </div>
         </div>
       </GlassPanel>

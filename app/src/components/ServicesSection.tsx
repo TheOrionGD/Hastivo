@@ -44,7 +44,7 @@ export const ServicesSection: React.FC = () => {
               stagger={0.04}
               className="font-felix text-3xl sm:text-5xl md:text-7xl lg:text-8xl tracking-tight text-[var(--text-primary)] uppercase mb-6 sm:mb-8 select-none"
             >
-              WHAT WE DO.
+              HOW HASTIVO WORKS.
             </ScrollStoryElement>
 
             {/* Passage-Level and Word-Level Scrubbing */}
@@ -58,7 +58,7 @@ export const ServicesSection: React.FC = () => {
                 stagger={0.03}
                 className="font-exo text-lg sm:text-xl md:text-2xl leading-relaxed text-[var(--text-secondary)]"
               >
-                HASTIVO is engineered as a multi-service spatial linguistics architecture. We do not rely on naive word-by-word substitution or isolated still gestures. We integrate real-time neural syntactic parsing, 60 FPS markerless vision tracking, procedural WebGL 3D avatar kinematics, and bilateral duplex event orchestration across seven regional languages.
+                HASTIVO makes conversations between deaf and hearing people simple and natural. Instead of translating one word at a time, we understand complete sentences, follow your hand movements through any normal camera, show clear 3D sign animations, and support smooth two-way talking across seven languages.
               </ScrollStoryElement>
             </div>
           </div>

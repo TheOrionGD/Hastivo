@@ -39,9 +39,26 @@ function VisualPanel({ headline, support }) {
         <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/60 to-[#060913]/30" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#060913]/80 via-transparent to-[#060913]/80" />
 
-        <svg aria-hidden="true" className="absolute inset-0 h-full w-full opacity-35" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice">
-          <path d="M-40 640 C 200 480, 380 760, 560 560 S 760 380, 880 460" fill="none" stroke="var(--brand-coral)" strokeWidth="1.5" opacity="0.6" />
-          <path d="M-40 700 C 180 600, 420 840, 600 640 S 780 480, 880 560" fill="none" stroke="var(--brand-blue)" strokeWidth="1.5" opacity="0.5" />
+        <svg
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full opacity-35"
+          viewBox="0 0 800 900"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <path
+            d="M-40 640 C 200 480, 380 760, 560 560 S 760 380, 880 460"
+            fill="none"
+            stroke="var(--brand-coral)"
+            strokeWidth="1.5"
+            opacity="0.6"
+          />
+          <path
+            d="M-40 700 C 180 600, 420 840, 600 640 S 780 480, 880 560"
+            fill="none"
+            stroke="var(--brand-blue)"
+            strokeWidth="1.5"
+            opacity="0.5"
+          />
         </svg>
       </div>
 
@@ -58,7 +75,10 @@ function VisualPanel({ headline, support }) {
 
       {/* Middle Text Narrative */}
       <div className="relative z-10 my-auto py-10 space-y-6">
-        <AnimatedHeading as="h1" className="font-display max-w-[12ch] text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.03em] text-white">
+        <AnimatedHeading
+          as="h1"
+          className="font-display max-w-[12ch] text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.03em] text-white"
+        >
           {headline}
         </AnimatedHeading>
         <p className="max-w-md text-base sm:text-lg text-text-2 font-normal leading-relaxed">
@@ -68,9 +88,7 @@ function VisualPanel({ headline, support }) {
         {/* Feature Highlights Grid */}
         <div className="pt-6 border-t border-white/10 grid grid-cols-2 gap-4">
           <div>
-            <span className="font-display text-2xl font-bold text-white block">
-              7 Languages
-            </span>
+            <span className="font-display text-2xl font-bold text-white block">7 Languages</span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-text-3">
               Regional Dialects
             </span>
@@ -108,12 +126,12 @@ function VisualPanel({ headline, support }) {
 export function AuthLayout({ headline, support, children, contained = true }) {
   return (
     <div className="w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 md:py-16">
-      
       {/* VisionOS Floating Container Card */}
       <div
         className="w-full max-w-[1240px] rounded-[32px] md:rounded-[40px] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.65)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-all"
         style={{
-          background: "radial-gradient(ellipse at 50% 20%, rgba(15, 23, 42, 0.88), rgba(7, 10, 19, 0.96))",
+          background:
+            "radial-gradient(ellipse at 50% 20%, rgba(15, 23, 42, 0.88), rgba(7, 10, 19, 0.96))",
         }}
       >
         {/* COLUMN 1: LEFT PANEL (Fixed, No Scrolling, Image at Background) */}
@@ -122,17 +140,20 @@ export function AuthLayout({ headline, support, children, contained = true }) {
         </div>
 
         {/* COLUMN 2: RIGHT PANEL (Data Entry, Independent Scrolling, VisionOS Form Panel) */}
-        <section
-          className="lg:col-span-6 relative flex flex-col h-full bg-[#0a0f1d]/50 backdrop-blur-2xl overflow-hidden"
-        >
+        <section className="lg:col-span-6 relative flex flex-col h-full bg-[#0a0f1d]/50 backdrop-blur-2xl overflow-hidden">
           {/* Internal Sticky Header */}
           <div className="shrink-0 flex items-center justify-between p-6 sm:p-8 border-b border-white/5 bg-black/20 backdrop-blur-md z-20">
             <Link to="/" className="flex items-center gap-3" aria-label="Hastivo home">
               <BrandMark size={32} />
-              <span className="font-display text-lg font-medium tracking-tight text-white">Hastivo</span>
+              <span className="font-display text-lg font-medium tracking-tight text-white">
+                Hastivo
+              </span>
             </Link>
             <div className="flex items-center gap-4">
-              <Link to="/" className="link-action text-sm text-text-2 hover:text-white transition-colors">
+              <Link
+                to="/"
+                className="link-action text-sm text-text-2 hover:text-white transition-colors"
+              >
                 <ArrowLeft size={16} /> Home
               </Link>
               <ThemeSwitch />

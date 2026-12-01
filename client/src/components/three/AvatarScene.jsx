@@ -6,7 +6,12 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { clone } from "three/addons/utils/SkeletonUtils.js";
 import avatarAsset from "@/assets/hastivo-avatar.glb.asset.json";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
-import { AIM_JOINTS, OFFSET_JOINTS, sampleAvatarGesture, sampleTokenSignPose } from "@/animations/avatarGestures";
+import {
+  AIM_JOINTS,
+  OFFSET_JOINTS,
+  sampleAvatarGesture,
+  sampleTokenSignPose,
+} from "@/animations/avatarGestures";
 
 // Supported Mixamo & Procedural Avatar Models
 export const AVATAR_MODELS = {
@@ -26,7 +31,7 @@ export const AVATAR_MODELS = {
     scale: 0.024,
     yOffset: -1.75,
   },
-  "default": {
+  default: {
     id: "default",
     name: "Standard Procedural Rig",
     type: "gltf",
@@ -36,7 +41,14 @@ export const AVATAR_MODELS = {
   },
 };
 
-function KinematicAvatar({ pointer, reduced, stage, modelType = "x-bot", activeToken = null, tokenProgress = 0 }) {
+function KinematicAvatar({
+  pointer,
+  reduced,
+  stage,
+  modelType = "x-bot",
+  activeToken = null,
+  tokenProgress = 0,
+}) {
   const root = useRef(null);
   const rig = useRef([]);
   const time = useRef(0);

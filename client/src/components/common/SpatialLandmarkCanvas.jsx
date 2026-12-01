@@ -3,15 +3,30 @@ import React, { useEffect, useRef } from "react";
 // Standard 21 Hand Landmark Bones (MediaPipe Hand Rig)
 const HAND_CONNECTIONS = [
   // Thumb
-  [0, 1], [1, 2], [2, 3], [3, 4],
+  [0, 1],
+  [1, 2],
+  [2, 3],
+  [3, 4],
   // Index finger
-  [0, 5], [5, 6], [6, 7], [7, 8],
+  [0, 5],
+  [5, 6],
+  [6, 7],
+  [7, 8],
   // Middle finger
-  [5, 9], [9, 10], [10, 11], [11, 12],
+  [5, 9],
+  [9, 10],
+  [10, 11],
+  [11, 12],
   // Ring finger
-  [9, 13], [13, 14], [14, 15], [15, 16],
+  [9, 13],
+  [13, 14],
+  [14, 15],
+  [15, 16],
   // Pinky
-  [13, 17], [17, 18], [18, 19], [19, 20],
+  [13, 17],
+  [17, 18],
+  [18, 19],
+  [19, 20],
   // Palm base
   [0, 17],
 ];
@@ -37,9 +52,10 @@ export function SpatialLandmarkCanvas({
       ctx.clearRect(0, 0, width, height);
 
       // Default synthetic bimanual gesture points if camera feed is active but live model keypoints are buffering
-      const points = Array.isArray(landmarks) && landmarks.length >= 21
-        ? landmarks
-        : getSyntheticSignPoints(width, height);
+      const points =
+        Array.isArray(landmarks) && landmarks.length >= 21
+          ? landmarks
+          : getSyntheticSignPoints(width, height);
 
       if (points && points.length > 0) {
         ctx.save();

@@ -38,7 +38,10 @@ export default function GroupInvitationPage() {
     const user = sessionManager.getUser();
     if (!user) {
       // Redirect to login preserving original deep-link
-      const currentUrl = typeof window !== "undefined" ? window.location.pathname : `/community/invitations/${invitationId}`;
+      const currentUrl =
+        typeof window !== "undefined"
+          ? window.location.pathname
+          : `/community/invitations/${invitationId}`;
       navigate({ to: `/auth?redirect=${encodeURIComponent(currentUrl)}` });
       return;
     }
@@ -130,9 +133,7 @@ export default function GroupInvitationPage() {
           <div className="w-12 h-12 rounded-2xl bg-red-500/20 text-red-400 flex items-center justify-center mx-auto">
             <AlertCircle className="w-6 h-6" />
           </div>
-          <h3 className="font-heading text-lg font-bold text-foreground">
-            Invitation Notice
-          </h3>
+          <h3 className="font-heading text-lg font-bold text-foreground">Invitation Notice</h3>
           <p className="text-xs text-text-2 leading-relaxed">
             {error || "This invitation link is invalid, has expired, or is no longer accessible."}
           </p>
@@ -157,7 +158,9 @@ export default function GroupInvitationPage() {
               <UserPlus className="w-6 h-6" />
             </div>
             <div>
-              <span className="text-xs text-text-3 font-mono block">Community Group Invitation</span>
+              <span className="text-xs text-text-3 font-mono block">
+                Community Group Invitation
+              </span>
               <h2 className="font-heading text-xl font-bold text-foreground">
                 {group?.name || "Community Interest Group"}
               </h2>
@@ -226,7 +229,9 @@ export default function GroupInvitationPage() {
                 Membership Terms & Historical Data Isolation:
               </span>
               <p className="leading-relaxed">
-                Accepting this invitation grants you access to read historical conversations of this specific group and participate in new discussions. Your email and phone number will remain strictly hidden from other members.
+                Accepting this invitation grants you access to read historical conversations of this
+                specific group and participate in new discussions. Your email and phone number will
+                remain strictly hidden from other members.
               </p>
             </div>
           </div>

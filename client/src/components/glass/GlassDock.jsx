@@ -45,7 +45,7 @@ function DockIcon({ item, mouseX, currentPath }) {
           "relative rounded-2xl flex items-center justify-center transition-colors cursor-pointer select-none",
           isActive
             ? "bg-coral text-charcoal shadow-lg shadow-coral/30"
-            : "bg-surface/60 text-foreground hover:bg-surface hover:text-coral border border-border/60"
+            : "bg-surface/60 text-foreground hover:bg-surface hover:text-coral border border-border/60",
         )}
         title={item.label}
       >
@@ -80,17 +80,68 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
 
   const dockItems = [
     { id: "dashboard", label: t.dashboard, path: "/hastivo/dashboard", icon: LayoutDashboard },
-    { id: "text-to-sign", label: t.textToSign, path: "/hastivo/text-to-sign", icon: Layers, locked: !isFeatureUnlocked("text-to-sign") },
-    { id: "sign-to-text", label: t.signToText, path: "/hastivo/sign-to-text", icon: Camera, locked: !isFeatureUnlocked("sign-to-text") },
-    { id: "conversation", label: t.conversation, path: "/hastivo/conversation", icon: Users, locked: !isFeatureUnlocked("conversation") },
-    { id: "video-studio", label: t.videoStudio, path: "/hastivo/video-studio", icon: Video, badge: "100 XP", locked: !isFeatureUnlocked("video-studio") },
-    { id: "companion", label: "Companion HUD", path: "/hastivo/companion", icon: Tv, badge: "HUD", locked: !isFeatureUnlocked("floating-companion") },
+    {
+      id: "text-to-sign",
+      label: t.textToSign,
+      path: "/hastivo/text-to-sign",
+      icon: Layers,
+      locked: !isFeatureUnlocked("text-to-sign"),
+    },
+    {
+      id: "sign-to-text",
+      label: t.signToText,
+      path: "/hastivo/sign-to-text",
+      icon: Camera,
+      locked: !isFeatureUnlocked("sign-to-text"),
+    },
+    {
+      id: "conversation",
+      label: t.conversation,
+      path: "/hastivo/conversation",
+      icon: Users,
+      locked: !isFeatureUnlocked("conversation"),
+    },
+    {
+      id: "video-studio",
+      label: t.videoStudio,
+      path: "/hastivo/video-studio",
+      icon: Video,
+      badge: "100 XP",
+      locked: !isFeatureUnlocked("video-studio"),
+    },
+    {
+      id: "companion",
+      label: "Companion HUD",
+      path: "/hastivo/companion",
+      icon: Tv,
+      badge: "HUD",
+      locked: !isFeatureUnlocked("floating-companion"),
+    },
     { id: "translation", label: t.translation, path: "/hastivo/translation", icon: Languages },
     { id: "speech", label: t.speech, path: "/hastivo/speech", icon: Mic },
     { id: "explorer", label: t.explorer, path: "/hastivo/explorer", icon: BookOpen },
-    { id: "ai", label: t.ai, path: "/hastivo/ai", icon: Bot, badge: "150 XP", locked: !isFeatureUnlocked("ai-orb") },
-    { id: "community", label: t.community, path: "/hastivo/community", icon: Users, locked: !isFeatureUnlocked("community") },
-    { id: "reviews", label: t.reviews, path: "/hastivo/reviews", icon: MessageSquare, locked: !isFeatureUnlocked("reviews-post") },
+    {
+      id: "ai",
+      label: t.ai,
+      path: "/hastivo/ai",
+      icon: Bot,
+      badge: "150 XP",
+      locked: !isFeatureUnlocked("ai-orb"),
+    },
+    {
+      id: "community",
+      label: t.community,
+      path: "/hastivo/community",
+      icon: Users,
+      locked: !isFeatureUnlocked("community"),
+    },
+    {
+      id: "reviews",
+      label: t.reviews,
+      path: "/hastivo/reviews",
+      icon: MessageSquare,
+      locked: !isFeatureUnlocked("reviews-post"),
+    },
     { id: "history", label: t.history, path: "/hastivo/history", icon: History },
     { id: "profile", label: t.profile, path: "/hastivo/profile", icon: User },
     { id: "xp", label: "XP & Percentile", path: "/hastivo/xp", icon: Award, badge: `${xp} XP` },

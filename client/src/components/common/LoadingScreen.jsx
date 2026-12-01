@@ -15,7 +15,11 @@ const EASE = [0.22, 1, 0.36, 1];
 export function SkeletonDisplay({ className = "", count = 3, type = "card" }) {
   if (type === "text") {
     return (
-      <div className={`space-y-3 animate-pulse ${className}`} role="status" aria-label="Loading text content">
+      <div
+        className={`space-y-3 animate-pulse ${className}`}
+        role="status"
+        aria-label="Loading text content"
+      >
         <div className="h-4 bg-foreground/10 rounded w-3/4" />
         <div className="h-4 bg-foreground/10 rounded w-full" />
         <div className="h-4 bg-foreground/10 rounded w-5/6" />
@@ -25,7 +29,11 @@ export function SkeletonDisplay({ className = "", count = 3, type = "card" }) {
 
   if (type === "avatar") {
     return (
-      <div className={`flex items-center gap-4 animate-pulse ${className}`} role="status" aria-label="Loading avatar">
+      <div
+        className={`flex items-center gap-4 animate-pulse ${className}`}
+        role="status"
+        aria-label="Loading avatar"
+      >
         <div className="h-12 w-12 rounded-full bg-foreground/10" />
         <div className="space-y-2 flex-1">
           <div className="h-4 bg-foreground/10 rounded w-1/3" />
@@ -36,7 +44,11 @@ export function SkeletonDisplay({ className = "", count = 3, type = "card" }) {
   }
 
   return (
-    <div className={`space-y-4 animate-pulse ${className}`} role="status" aria-label="Loading content">
+    <div
+      className={`space-y-4 animate-pulse ${className}`}
+      role="status"
+      aria-label="Loading content"
+    >
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="p-5 rounded-xl border border-border bg-foreground/[0.03] space-y-3">
           <div className="h-5 bg-foreground/10 rounded w-1/3" />
@@ -64,7 +76,8 @@ export function AvatarThinkingState({
       <motion.div
         className="absolute h-40 w-40 rounded-full"
         style={{
-          background: "radial-gradient(circle, color-mix(in oklab, var(--brand-blue) 25%, transparent), transparent 70%)",
+          background:
+            "radial-gradient(circle, color-mix(in oklab, var(--brand-blue) 25%, transparent), transparent 70%)",
         }}
         animate={{ scale: [1, 1.4, 1], opacity: [0.3, 0.7, 0.3] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
@@ -135,14 +148,24 @@ export function LoadingScreen({
       ) : (
         <div className="mb-6 space-y-2">
           <Loader2 size={36} className="text-coral animate-spin mx-auto mb-3" />
-          <h2 className="font-display text-xl font-medium tracking-tight text-foreground">{title}</h2>
-          <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">{description}</p>
+          <h2 className="font-display text-xl font-medium tracking-tight text-foreground">
+            {title}
+          </h2>
+          <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">
+            {description}
+          </p>
         </div>
       )}
 
       {/* Progress Bar (if provided) */}
       {typeof progress === "number" && (
-        <div className="w-full space-y-2 mb-6" role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
+        <div
+          className="w-full space-y-2 mb-6"
+          role="progressbar"
+          aria-valuenow={progress}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
           <div className="flex justify-between items-center text-xs font-mono text-muted-foreground">
             <span>Progress</span>
             <span className="text-blue font-semibold">{Math.round(progress)}%</span>
@@ -200,12 +223,7 @@ export function LoadingScreen({
     );
   }
 
-  return (
-    <div className="w-full py-12 flex items-center justify-center">
-      {content}
-    </div>
-  );
+  return <div className="w-full py-12 flex items-center justify-center">{content}</div>;
 }
 
 export default LoadingScreen;
-

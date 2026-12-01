@@ -41,7 +41,7 @@ export function GlassModal({
             className={cn(
               "relative w-full rounded-3xl bg-surface/90 backdrop-blur-3xl border border-border/80 shadow-2xl p-6 sm:p-8 z-10 text-foreground",
               sizeClasses[size],
-              className
+              className,
             )}
           >
             {/* Header */}
@@ -77,4 +77,3 @@ export function GlassModal({
 }
 
 export default GlassModal;
-

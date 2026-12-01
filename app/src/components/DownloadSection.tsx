@@ -8,13 +8,17 @@ import {
   Sparkles,
   ExternalLink,
   CheckCircle2,
-  Layers,
   ArrowRight,
-  Terminal,
-  Activity,
   FileCode2,
+  HardDrive,
+  Check
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ScrollStoryElement } from '../animation/ScrollStoryElement';
+import { ScrollScrubText } from '../animation/ScrollScrubText';
+import {
+  ShineText,
+  ScrambleHover,
+} from './ui/smoothui';
 
 const RELEASE_TAG = 'v2.3.4';
 const GITHUB_REPO_URL = 'https://github.com/TheOrionGD/Hastivo';
@@ -25,281 +29,328 @@ const DIRECT_DOWNLOADS = {
   releasePage: `https://github.com/TheOrionGD/Hastivo/releases/tag/${RELEASE_TAG}`,
 };
 
-export const DownloadSection: React.FC = () => {
-  const [downloadStarted, setDownloadStarted] = useState<string | null>(null);
+interface DownloadAssetItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  platform: 'windows' | 'android';
+  badge: string;
+  fileSize: string;
+  version: string;
+  architecture: string;
+  image: string;
+  summary: string;
+  impact: string;
+  keyHighlights: string[];
+  specs: { label: string; value: string }[];
+  primaryDownloadUrl: string;
+  secondaryActionLabel?: string;
+  secondaryActionUrl?: string;
+}
 
-  const handleDownloadTrigger = (platform: string, url: string) => {
-    setDownloadStarted(platform);
-    window.open(url, '_blank', 'noopener,noreferrer');
-    setTimeout(() => setDownloadStarted(null), 4000);
+const DOWNLOAD_ASSETS: DownloadAssetItem[] = [
+  {
+    id: 'windows-desktop',
+    number: '01',
+    title: 'Windows Desktop App',
+    subtitle: 'For Windows 10 & 11 PCs and Laptops',
+    platform: 'windows',
+    badge: 'Desktop Edition',
+    fileSize: '103.1 MB',
+    version: 'v2.3.4 (x64)',
+    architecture: 'Standard PC / Laptop',
+    image: './assets/showcase-ai/vision-tracking.png',
+    summary:
+      'Full-featured Windows application designed for everyday laptops and desktops. Runs fast and smoothly with your built-in webcam and remains completely usable even when you are offline without internet.',
+    impact:
+      'Zero extra hardware required • Works with ordinary webcams • 100% on-device privacy guarantee',
+    keyHighlights: [
+      'Easy installer with automatic updates',
+      'Smooth, responsive live sign language translation',
+      'Works completely offline without cloud uploads',
+      'Full 7-language support with simple settings'
+    ],
+    specs: [
+      { label: 'File Size', value: '103.1 MB' },
+      { label: 'System', value: 'Windows 10 / 11' },
+      { label: 'Format', value: 'Standard .exe' },
+      { label: 'Camera', value: 'Standard Webcam' }
+    ],
+    primaryDownloadUrl: DIRECT_DOWNLOADS.windowsExe,
+    secondaryActionLabel: 'Update Package',
+    secondaryActionUrl: DIRECT_DOWNLOADS.windowsBlockmap
+  },
+  {
+    id: 'android-mobile',
+    number: '02',
+    title: 'Android Mobile App',
+    subtitle: 'For Android Smartphones & Tablets',
+    platform: 'android',
+    badge: 'Mobile Edition',
+    fileSize: '17.0 MB',
+    version: 'v2.3.4 Native',
+    architecture: 'Android 9.0+',
+    image: './assets/showcase-ai/bilateral-conversation.png',
+    summary:
+      'Pocket-sized sign language translator for anywhere on the go. Designed with big, easy-to-tap buttons, gentle vibration confirmation when signs are detected, and clear spoken voice playback.',
+    impact:
+      'Instant camera setup • Hand-held two-way conversation • Lightweight battery-efficient package',
+    keyHighlights: [
+      'One-tap setup for camera and microphone',
+      'Mobile-first responsive design for comfortable one-hand use',
+      'Instant voice output with volume controls',
+      'Low memory footprint that runs well on budget phones'
+    ],
+    specs: [
+      { label: 'File Size', value: '17.0 MB' },
+      { label: 'System', value: 'Android 9.0+' },
+      { label: 'Format', value: 'Mobile Package' },
+      { label: 'Feedback', value: 'Gentle Haptics' }
+    ],
+    primaryDownloadUrl: DIRECT_DOWNLOADS.androidZip,
+    secondaryActionLabel: "What's New",
+    secondaryActionUrl: DIRECT_DOWNLOADS.releasePage
+  }
+];
+
+export const DownloadSection: React.FC = () => {
+  const [activeAssetIndex, setActiveAssetIndex] = useState(0);
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+
+  const activeAsset = DOWNLOAD_ASSETS[activeAssetIndex];
+
+  const handleDownload = (asset: DownloadAssetItem) => {
+    setDownloadingId(asset.id);
+    window.open(asset.primaryDownloadUrl, '_blank', 'noopener,noreferrer');
+    setTimeout(() => {
+      setDownloadingId(null);
+    }, 4000);
   };
 
   return (
     <section
       id="downloads"
-      className="relative w-full py-24 sm:py-32 md:py-36 border-t border-[var(--divider)] overflow-hidden transition-colors bg-[var(--background-secondary)]"
+      className="relative w-full border-t border-[var(--divider)] bg-[var(--background)] transition-colors overflow-hidden py-10 sm:py-16 md:py-20"
+      aria-label="04 Download Official Applications"
     >
-      {/* 1. Continuous Flowing Liquid Aurora & Glowing Ribbons Background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden select-none">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,var(--surface-elevated)_0%,var(--background)_85%)] opacity-85" />
-
-        {/* Continuous Fluid Liquid Wave Motion */}
-        <motion.div
-          animate={{
-            x: ['-10%', '10%', '-10%'],
-            y: ['-5%', '5%', '-5%'],
-            rotate: [0, 5, 0, -5, 0],
-          }}
-          transition={{
-            duration: 22,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-          className="absolute -top-[30%] -left-[20%] w-[140%] h-[160%] opacity-40 blur-3xl pointer-events-none"
-          style={{
-            background:
-              'radial-gradient(circle at 30% 40%, rgba(255, 111, 97, 0.25) 0%, rgba(111, 163, 239, 0.25) 40%, rgba(255, 193, 7, 0.15) 70%, transparent 100%)',
-          }}
-        />
-
-        {/* Cyber Holographic Grid Lines */}
-        <div
-          className="absolute inset-0 opacity-[0.07] pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #6fa3ef 1px, transparent 1px), linear-gradient(to bottom, #6fa3ef 1px, transparent 1px)',
-            backgroundSize: '40px 40px',
-          }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 text-[var(--primary)] text-xs font-mono font-semibold tracking-widest uppercase mb-4 shadow-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-            <span>Official Distribution Hub • {RELEASE_TAG}</span>
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-medium text-[var(--text-primary)] tracking-tight leading-[1.1]"
-          >
-            Get Hastivo on Your Devices.
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-5 text-base sm:text-lg md:text-xl text-[var(--text-secondary)] font-normal max-w-2xl mx-auto leading-relaxed"
-          >
-            Experience frictionless assistive Indian Sign Language recognition and real-time spatial synthesis natively on Windows Desktop or Android Mobile.
-          </motion.p>
-        </div>
-
-        {/* Dynamic Download Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10 items-stretch">
-          {/* CARD 1: Windows Desktop Software */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            whileHover={{ y: -6 }}
-            className="group relative flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-10 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-[var(--primary)]/40 hover:shadow-[0_25px_60px_-15px_rgba(255,111,97,0.2)] overflow-hidden"
-          >
-            {/* Top Glowing Edge Bar */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[var(--primary)] via-[var(--secondary)] to-[var(--accent)] opacity-70 group-hover:opacity-100 transition-opacity" />
-
-            <div>
-              {/* Header Lockup */}
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary)]/10 border border-[var(--primary)]/20 text-[var(--primary)] shadow-inner group-hover:scale-105 transition-transform">
-                    <Monitor className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-[var(--text-muted)] tracking-widest uppercase">
-                      Windows 10 / 11 (x64)
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-display font-semibold text-[var(--text-primary)]">
-                      Desktop Software
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[11px] font-mono text-[var(--text-secondary)]">
-                  <Activity className="w-3 h-3 text-[var(--primary)] animate-pulse" />
-                  <span>103.1 MB</span>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-6">
-                Full-featured Windows production desktop suite with local hardware acceleration, high-frequency MediaPipe tracking, multi-dialect matrix, and offline session resilience.
-              </p>
-
-              {/* Feature Highlights */}
-              <ul className="space-y-3 mb-8 text-xs sm:text-sm text-[var(--text-secondary)]">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--primary)] shrink-0" />
-                  <span>Standalone NSIS installer with verified auto-update channel</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--primary)] shrink-0" />
-                  <span>Low-latency 60 FPS 3D Avatar Kinematics engine</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--primary)] shrink-0" />
-                  <span>Integrated volatile biometric privacy architecture</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-6 border-t border-[var(--border)]/60 flex flex-col sm:flex-row items-center gap-4">
-              <button
-                type="button"
-                onClick={() => handleDownloadTrigger('windows', DIRECT_DOWNLOADS.windowsExe)}
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[var(--primary)] text-[#2e2e2e] font-semibold text-sm shadow-xl hover:shadow-[0_0_25px_rgba(255,111,97,0.4)] hover:brightness-105 active:scale-95 transition-all"
-              >
-                <Download className="w-4 h-4" />
-                <span>
-                  {downloadStarted === 'windows' ? 'Downloading Installer...' : 'Download for Windows'}
-                </span>
-              </button>
-
-              <a
-                href={DIRECT_DOWNLOADS.windowsBlockmap}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-4 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-overlay)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                title="Download delta update blockmap"
-              >
-                <FileCode2 className="w-3.5 h-3.5" />
-                <span>.blockmap</span>
-              </a>
-            </div>
-          </motion.div>
-
-          {/* CARD 2: Mobile Capacitor Application */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            whileHover={{ y: -6 }}
-            className="group relative flex flex-col justify-between rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-10 shadow-2xl backdrop-blur-xl transition-all duration-300 hover:border-[var(--secondary)]/40 hover:shadow-[0_25px_60px_-15px_rgba(111,163,239,0.2)] overflow-hidden"
-          >
-            {/* Top Glowing Edge Bar */}
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[var(--secondary)] via-[var(--accent)] to-[var(--primary)] opacity-70 group-hover:opacity-100 transition-opacity" />
-
-            <div>
-              {/* Header Lockup */}
-              <div className="flex items-start justify-between gap-4 mb-6">
-                <div className="flex items-center gap-4">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--secondary)]/10 border border-[var(--secondary)]/20 text-[var(--secondary)] shadow-inner group-hover:scale-105 transition-transform">
-                    <Smartphone className="w-7 h-7" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono text-[var(--text-muted)] tracking-widest uppercase">
-                      Android Native (Capacitor)
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-display font-semibold text-[var(--text-primary)]">
-                      Mobile Application
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--surface-elevated)] border border-[var(--border)] text-[11px] font-mono text-[var(--text-secondary)]">
-                  <Activity className="w-3 h-3 text-[var(--secondary)] animate-pulse" />
-                  <span>17.0 MB</span>
-                </div>
-              </div>
-
-              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed mb-6">
-                Native Android package built on Capacitor 8 with automated camera & microphone permissions lifecycle, haptic sign detection feedback, and deep midnight status bar theming.
-              </p>
-
-              {/* Feature Highlights */}
-              <ul className="space-y-3 mb-8 text-xs sm:text-sm text-[var(--text-secondary)]">
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--secondary)] shrink-0" />
-                  <span>Automatic camera and microphone permissions handshake</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--secondary)] shrink-0" />
-                  <span>Mobile-first fluid responsive UI with 44px+ touch targets</span>
-                </li>
-                <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[var(--secondary)] shrink-0" />
-                  <span>Hardware back button and offline network state listener</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Actions */}
-            <div className="pt-6 border-t border-[var(--border)]/60 flex flex-col sm:flex-row items-center gap-4">
-              <button
-                type="button"
-                onClick={() => handleDownloadTrigger('android', DIRECT_DOWNLOADS.androidZip)}
-                className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-[var(--secondary)] text-[#111827] font-semibold text-sm shadow-xl hover:shadow-[0_0_25px_rgba(111,163,239,0.4)] hover:brightness-105 active:scale-95 transition-all"
-              >
-                <Download className="w-4 h-4" />
-                <span>
-                  {downloadStarted === 'android' ? 'Downloading Mobile App...' : 'Download Android Package'}
-                </span>
-              </button>
-
-              <a
-                href={DIRECT_DOWNLOADS.releasePage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-4 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] hover:bg-[var(--surface-overlay)] text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                title="View full GitHub release details"
-              >
-                <span>Release Notes</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Bottom Banner: Direct Repository & Integrity Verification */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-12 sm:mt-16 rounded-2xl border border-[var(--border)] bg-[var(--surface-elevated)]/70 p-5 sm:p-6 backdrop-blur-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-secondary)]"
-        >
-          <div className="flex items-center gap-3">
-            <ShieldCheck className="w-5 h-5 text-[var(--accent)] shrink-0" />
-            <span>
-              All binaries signed and validated against GitHub release <strong className="text-[var(--text-primary)]">{RELEASE_TAG}</strong> with SHA-512 blockmaps.
+      <div className="max-w-[1720px] w-full mx-auto px-4 sm:px-8 lg:px-14 flex flex-col justify-between">
+        {/* Top Header Row with Category & Progress Bar (Matching Section 4 layout) */}
+        <div className="grid grid-cols-12 gap-4 sm:gap-6 items-center border-b border-[var(--divider)] pb-4 sm:pb-6">
+          <div className="col-span-12 sm:col-span-5 flex items-center gap-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--primary)] font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-pulse" />
+              <ScrambleHover duration={400}>Downloads / Assets</ScrambleHover>
+            </span>
+            <span className="text-[var(--border)]">|</span>
+            <span className="font-mono text-xs text-[var(--text-muted)] uppercase tracking-wider">
+              <ShineText baseColor="var(--text-muted)" shineColor="var(--primary)">
+                Official Releases
+              </ShineText>
             </span>
           </div>
 
-          <a
-            href={DIRECT_DOWNLOADS.releasePage}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[var(--primary)] hover:underline whitespace-nowrap"
-          >
-            <span>Explore All GitHub Assets</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </motion.div>
+          {/* Progress / Step Indicator (Matching Section 4) */}
+          <div className="col-span-12 sm:col-span-7 flex items-center justify-between sm:justify-end gap-3 sm:gap-4">
+            <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+              <span>PLATFORM</span>
+              <strong className="text-[var(--text-primary)] font-bold text-sm">
+                0{activeAssetIndex + 1}
+              </strong>
+              <span>/ 0{DOWNLOAD_ASSETS.length}</span>
+            </div>
+
+            {/* Segmented Progress Track */}
+            <div className="w-28 sm:w-44 h-1.5 bg-[var(--surface-elevated)] border border-[var(--border)] relative overflow-hidden rounded-full">
+              <div
+                className="h-full bg-gradient-to-r from-[var(--secondary)] via-[var(--primary)] to-amber-400 transition-all duration-300"
+                style={{ width: `${((activeAssetIndex + 1) / DOWNLOAD_ASSETS.length) * 100}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Main Split Content: Left Fixed Narrative & Right Card Stage (Matching Section 4) */}
+        <div className="grid grid-cols-12 gap-8 lg:gap-14 items-center my-auto py-6 sm:py-8 lg:py-10">
+          {/* Left Column: Bold Sticky Editorial Narrative */}
+          <div className="col-span-12 lg:col-span-5 flex flex-col justify-center">
+            {/* Title: Character-level animation */}
+            <ScrollStoryElement
+              as="h2"
+              granularity="chars"
+              variant="chromatic-lift"
+              start="top 85%"
+              end="bottom 50%"
+              stagger={0.03}
+              className="font-felix text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight text-[var(--text-primary)] uppercase mb-3 sm:mb-5 select-none"
+            >
+              GET HASTIVO.
+            </ScrollStoryElement>
+
+            {/* Scroll-Driven Character-by-Character Progress Narrative */}
+            <ScrollScrubText
+              type="words"
+              className="font-exo text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6 max-w-xl"
+            >
+              Download Hastivo natively for your Windows computer or Android smartphone. Clean, fast, and completely free of charge—with zero hardware requirements and full on-device privacy protection.
+            </ScrollScrubText>
+
+            {/* Dynamic Step Index Points-Level Pills (Matching Section 4 Pills) */}
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              {DOWNLOAD_ASSETS.map((asset, idx) => (
+                <button
+                  key={asset.id}
+                  onClick={() => setActiveAssetIndex(idx)}
+                  className={`px-3.5 py-2 text-xs font-mono transition-all duration-200 border cursor-pointer flex items-center gap-2 ${
+                    activeAssetIndex === idx
+                      ? 'border-[var(--primary)] bg-[var(--primary)] text-white font-bold shadow-md scale-102'
+                      : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {asset.platform === 'windows' ? (
+                    <Monitor className="w-3.5 h-3.5 shrink-0" />
+                  ) : (
+                    <Smartphone className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span>{asset.number} • {asset.platform === 'windows' ? 'Windows (x64)' : 'Android (APK)'}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Indicator Prompt */}
+            <div className="mt-6 pt-5 border-t border-[var(--border-subtle)] flex items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
+              <span className="w-1.5 h-5 bg-[var(--primary)] rounded-full animate-pulse" />
+              <span>Select a platform above or explore features on the right card</span>
+            </div>
+          </div>
+
+          {/* Right Column: Section 4 Pinned Journey Card Style */}
+          <div className="col-span-12 lg:col-span-7 relative w-full flex items-center justify-center">
+            <div
+              key={activeAsset.id}
+              className="w-full flex flex-col justify-between p-5 sm:p-7 md:p-9 border border-[var(--border)] bg-[var(--surface)] shadow-2xl transition-all duration-300"
+            >
+              {/* Card Top: Number, Category & Platform Info (Matching Section 4) */}
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-subtle)] font-mono text-xs text-[var(--text-muted)]">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-1 bg-[var(--primary)] text-white font-bold text-xs uppercase tracking-wider">
+                      ASSET {activeAsset.number}
+                    </span>
+                    <span className="text-[var(--text-secondary)] font-semibold">
+                      HASTIVO {activeAsset.badge}
+                    </span>
+                  </div>
+                  <span className="text-[var(--secondary)] font-bold">
+                    File Size: {activeAsset.fileSize}
+                  </span>
+                </div>
+
+                {/* Visual Media & Description Row */}
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center mb-4">
+                  <div className="sm:col-span-5 relative aspect-16/10 overflow-hidden bg-black border border-[var(--border-subtle)] shadow-inner">
+                    <img
+                      src={activeAsset.image}
+                      alt={activeAsset.title}
+                      className="w-full h-full object-cover filter contrast-110"
+                      loading="lazy"
+                    />
+                    <div className="absolute top-2 left-2 px-2 py-0.5 bg-black/80 font-mono text-[10px] text-white border border-white/10 uppercase">
+                      {activeAsset.version}
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-7">
+                    <h3 className="font-felix text-2xl sm:text-3xl text-[var(--text-primary)] uppercase leading-tight mb-1.5">
+                      {activeAsset.title}
+                    </h3>
+                    <div className="font-mono text-xs text-[var(--secondary)] font-semibold mb-2">
+                      {activeAsset.subtitle}
+                    </div>
+                    <p className="font-exo text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                      {activeAsset.summary}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Key Highlights Checklist (Mobile-friendly grid) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4 font-mono text-xs text-[var(--text-secondary)]">
+                  {activeAsset.keyHighlights.map((highlight, hIdx) => (
+                    <div key={hIdx} className="flex items-center gap-2 p-2 bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+                      <span className="truncate">{highlight}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Card Middle: Impact Strip (Matching Section 4 Clinical Impact strip) */}
+              <div className="p-3 bg-[var(--surface-elevated)] border-l-2 border-[var(--primary)] font-mono text-xs text-[var(--text-secondary)] mb-4">
+                <strong className="text-[var(--text-primary)] block mb-0.5">
+                  Verified Safety & Privacy:
+                </strong>
+                <span>{activeAsset.impact}</span>
+              </div>
+
+              {/* Card Bottom: Specs & Action Download Button (Matching Section 4 card bottom) */}
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-2 font-mono text-xs text-[var(--text-muted)]">
+                  <HardDrive className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+                  <span className="truncate">
+                    SHA-512 Signed • {RELEASE_TAG}
+                  </span>
+                </div>
+
+                <div className="flex items-center gap-2 w-full sm:w-auto">
+                  {activeAsset.secondaryActionUrl && activeAsset.secondaryActionLabel && (
+                    <a
+                      href={activeAsset.secondaryActionUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-initial px-3.5 py-2.5 bg-[var(--surface-elevated)] border border-[var(--border)] hover:border-[var(--secondary)] text-[var(--text-primary)] hover:text-[var(--secondary)] font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-1.5 transition-all shadow-sm"
+                      title={activeAsset.secondaryActionLabel}
+                    >
+                      <FileCode2 className="w-3.5 h-3.5 shrink-0" />
+                      <span>{activeAsset.secondaryActionLabel}</span>
+                    </a>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => handleDownload(activeAsset)}
+                    className="flex-1 sm:flex-initial px-5 py-2.5 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white font-mono text-xs uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+                  >
+                    <Download className="w-4 h-4 shrink-0" />
+                    <span>
+                      {downloadingId === activeAsset.id
+                        ? 'Starting Download...'
+                        : `Download (${activeAsset.fileSize})`}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Status Ribbon (Matching Section 4 Bottom Ribbon) */}
+        <div className="border-t border-[var(--divider)] pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-[var(--text-muted)]">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+            <span>All packages verified and signed against GitHub release {RELEASE_TAG}</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <a
+              href={DIRECT_DOWNLOADS.releasePage}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--primary)] hover:underline inline-flex items-center gap-1 font-semibold"
+            >
+              <span>View GitHub Release Assets</span>
+              <ExternalLink className="w-3 h-3 shrink-0" />
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

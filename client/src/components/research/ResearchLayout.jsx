@@ -38,9 +38,12 @@ export function ResearchLayout({ slug }) {
               <ArrowLeft size={16} /> Back to Hastivo
             </Link>
             <p className="eyebrow flex items-center gap-2 text-text-3">
-              <span className={`h-1.5 w-1.5 rounded-full ${DOT[page.accent]}`} /> Academic research · {String(idx + 1).padStart(2, "0")}
+              <span className={`h-1.5 w-1.5 rounded-full ${DOT[page.accent]}`} /> Academic research
+              · {String(idx + 1).padStart(2, "0")}
             </p>
-            <AnimatedHeading as="h1" className="font-display text-giant mt-6 font-medium">{page.title}</AnimatedHeading>
+            <AnimatedHeading as="h1" className="font-display text-giant mt-6 font-medium">
+              {page.title}
+            </AnimatedHeading>
             <p className="mt-8 max-w-2xl text-lead text-text-2">{page.lead}</p>
           </div>
         </section>
@@ -49,12 +52,18 @@ export function ResearchLayout({ slug }) {
           <section key={s.heading} aria-labelledby={`sec-${i}`} className="border-t">
             <div className={`${wrap} grid grid-cols-12 gap-x-6 gap-y-6 py-16 md:py-20`}>
               <div className="col-span-12 md:col-span-4">
-                <span className="font-display text-lg tabular-nums text-text-3">{String(i + 1).padStart(2, "0")}</span>
-                <h2 id={`sec-${i}`} className="font-display mt-3 text-3xl font-medium md:text-4xl">{s.heading}</h2>
+                <span className="font-display text-lg tabular-nums text-text-3">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h2 id={`sec-${i}`} className="font-display mt-3 text-3xl font-medium md:text-4xl">
+                  {s.heading}
+                </h2>
               </div>
               <div className="col-span-12 space-y-5 md:col-span-7 md:col-start-6">
                 {s.body?.map((p, j) => (
-                  <p key={j} className="text-lg leading-relaxed text-text-2">{p}</p>
+                  <p key={j} className="text-lg leading-relaxed text-text-2">
+                    {p}
+                  </p>
                 ))}
                 {s.list && (
                   <dl className="divide-y border-y">
@@ -74,8 +83,14 @@ export function ResearchLayout({ slug }) {
         <section className="border-t">
           <div className={`${wrap} py-16`}>
             <p className="text-sm text-text-3">{page.note}</p>
-            <Link to={next.path} className="font-display mt-10 flex items-center justify-between gap-6 text-3xl md:text-5xl">
-              <span><span className="block text-base text-text-3">Next</span>{next.title}</span>
+            <Link
+              to={next.path}
+              className="font-display mt-10 flex items-center justify-between gap-6 text-3xl md:text-5xl"
+            >
+              <span>
+                <span className="block text-base text-text-3">Next</span>
+                {next.title}
+              </span>
               <ArrowRight className="shrink-0" />
             </Link>
           </div>

@@ -1,23 +1,14 @@
 import React from "react";
-import {
-  Film,
-  Play,
-  Clock,
-  Sparkles,
-  CheckCircle,
-  AlertCircle,
-  ExternalLink,
-} from "lucide-react";
+import { Film, Play, Clock, Sparkles, CheckCircle, AlertCircle, ExternalLink } from "lucide-react";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 
-export function VideoLibrary({
-  history = [],
-  onSelectJob,
-  activeJobId,
-}) {
+export function VideoLibrary({ history = [], onSelectJob, activeJobId }) {
   return (
-    <GlassPanel elevation="z2" className="rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+    <GlassPanel
+      elevation="z2"
+      className="rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+    >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Film className="w-5 h-5 text-coral" />
@@ -32,7 +23,9 @@ export function VideoLibrary({
         <div className="text-center py-12 text-text-3 space-y-2">
           <Film className="w-10 h-10 mx-auto opacity-30 text-coral" />
           <p className="text-sm">No video translations processed yet.</p>
-          <span className="text-xs">Upload your first sign or speech video to start your library.</span>
+          <span className="text-xs">
+            Upload your first sign or speech video to start your library.
+          </span>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

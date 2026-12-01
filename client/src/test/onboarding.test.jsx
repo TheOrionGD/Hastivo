@@ -18,7 +18,9 @@ describe("Seven-screen introduction", () => {
     const onDone = vi.fn();
     render(<Onboarding onDone={onDone} />);
     for (let i = 1; i < 7; i += 1) {
-      expect(document.querySelector("[data-onboarding-step]")?.getAttribute("data-onboarding-step")).toBe(String(i));
+      expect(
+        document.querySelector("[data-onboarding-step]")?.getAttribute("data-onboarding-step"),
+      ).toBe(String(i));
       fireEvent.click(screen.getByRole("button", { name: "Continue", exact: true }));
       expect(onDone).not.toHaveBeenCalled();
     }
@@ -31,7 +33,9 @@ describe("Seven-screen introduction", () => {
     render(<Onboarding onDone={onDone} />);
     fireEvent.click(screen.getByRole("button", { name: "Continue", exact: true }));
     fireEvent.click(screen.getByRole("button", { name: "Previous chapter" }));
-    expect(document.querySelector("[data-onboarding-step]")?.getAttribute("data-onboarding-step")).toBe("1");
+    expect(
+      document.querySelector("[data-onboarding-step]")?.getAttribute("data-onboarding-step"),
+    ).toBe("1");
     fireEvent.click(screen.getByRole("button", { name: "Skip introduction" }));
     expect(onDone).toHaveBeenCalledTimes(1);
   });

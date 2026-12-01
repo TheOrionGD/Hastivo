@@ -62,7 +62,10 @@ export default function GuestReviewsPage() {
         <div className="p-4 rounded-2xl border border-coral/30 bg-coral/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-coral">
             <Lock size={15} />
-            <span>Submitting official feedback and feature requests requires a registered Citizen account.</span>
+            <span>
+              Submitting official feedback and feature requests requires a registered Citizen
+              account.
+            </span>
           </div>
           <Link
             to="/upgrade-account"
@@ -130,7 +133,9 @@ export default function GuestReviewsPage() {
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-foreground mb-1.5">{item.title}</h3>
+                <h3 className="font-display text-xl font-bold text-foreground mb-1.5">
+                  {item.title}
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.content}</p>
               </div>
 
@@ -150,4 +155,3 @@ export default function GuestReviewsPage() {
     </GuestLayout>
   );
 }
-

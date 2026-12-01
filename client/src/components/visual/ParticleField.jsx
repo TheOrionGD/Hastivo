@@ -13,7 +13,10 @@ export function ParticleField() {
     const canvas = ref.current;
     const ctx = canvas.getContext("2d");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let w = 0, h = 0, raf = 0, parts = [];
+    let w = 0,
+      h = 0,
+      raf = 0,
+      parts = [];
     const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
 
     const make = (randomY = true) => {
@@ -87,5 +90,11 @@ export function ParticleField() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5] h-full w-full" />;
+  return (
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-[5] h-full w-full"
+    />
+  );
 }

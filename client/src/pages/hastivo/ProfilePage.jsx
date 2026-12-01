@@ -39,16 +39,76 @@ import AvatarScene from "@/components/three/AvatarScene";
 
 // 10 Dedicated Architectural Profile Navigation Tabs
 const PROFILE_SECTIONS = [
-  { id: "personal_identity", num: "01", title: "Personal Identity", subtitle: "Who you are", icon: User },
-  { id: "communication_identity", num: "02", title: "Communication Identity", subtitle: "How you communicate", icon: Globe },
-  { id: "language_journey", num: "03", title: "Language Journey", subtitle: "What you are learning", icon: BookOpen },
-  { id: "impact_contributions", num: "04", title: "Impact & Contributions", subtitle: "What you contribute", icon: Award },
-  { id: "personal_goals", num: "05", title: "Personal Goals", subtitle: "What you aspire to", icon: Target },
-  { id: "community_connections", num: "06", title: "Community", subtitle: "Who you connect with", icon: Users },
-  { id: "conversation_portfolio", num: "07", title: "Conversation Portfolio", subtitle: "Your interactions", icon: MessageCircle },
-  { id: "avatar_persona", num: "08", title: "Avatar & Persona", subtitle: "Your digital identity", icon: Bot },
-  { id: "accessibility_preferences", num: "09", title: "Accessibility", subtitle: "Your experience", icon: Sliders },
-  { id: "account_security", num: "10", title: "Account & Security", subtitle: "Your account controls", icon: Shield },
+  {
+    id: "personal_identity",
+    num: "01",
+    title: "Personal Identity",
+    subtitle: "Who you are",
+    icon: User,
+  },
+  {
+    id: "communication_identity",
+    num: "02",
+    title: "Communication Identity",
+    subtitle: "How you communicate",
+    icon: Globe,
+  },
+  {
+    id: "language_journey",
+    num: "03",
+    title: "Language Journey",
+    subtitle: "What you are learning",
+    icon: BookOpen,
+  },
+  {
+    id: "impact_contributions",
+    num: "04",
+    title: "Impact & Contributions",
+    subtitle: "What you contribute",
+    icon: Award,
+  },
+  {
+    id: "personal_goals",
+    num: "05",
+    title: "Personal Goals",
+    subtitle: "What you aspire to",
+    icon: Target,
+  },
+  {
+    id: "community_connections",
+    num: "06",
+    title: "Community",
+    subtitle: "Who you connect with",
+    icon: Users,
+  },
+  {
+    id: "conversation_portfolio",
+    num: "07",
+    title: "Conversation Portfolio",
+    subtitle: "Your interactions",
+    icon: MessageCircle,
+  },
+  {
+    id: "avatar_persona",
+    num: "08",
+    title: "Avatar & Persona",
+    subtitle: "Your digital identity",
+    icon: Bot,
+  },
+  {
+    id: "accessibility_preferences",
+    num: "09",
+    title: "Accessibility",
+    subtitle: "Your experience",
+    icon: Sliders,
+  },
+  {
+    id: "account_security",
+    num: "10",
+    title: "Account & Security",
+    subtitle: "Your account controls",
+    icon: Shield,
+  },
 ];
 
 export default function ProfilePage() {
@@ -61,15 +121,25 @@ export default function ProfilePage() {
   const [username, setUsername] = useState(profile?.username || "");
   const [phone, setPhone] = useState(profile?.phone || "");
   const [bio, setBio] = useState(profile?.bio || "");
-  const [tagline, setTagline] = useState(profile?.tagline || "Connecting through signs, expressions, and understanding.");
+  const [tagline, setTagline] = useState(
+    profile?.tagline || "Connecting through signs, expressions, and understanding.",
+  );
   const [location, setLocation] = useState(profile?.location || "India");
 
   // Communication Identity State
-  const [communicationRole, setCommunicationRole] = useState(profile?.communicationRole || "Deaf / Hard of Hearing");
-  const [primaryLanguage, setPrimaryLanguage] = useState(profile?.primaryLanguage || "Indian Sign Language (ISL)");
+  const [communicationRole, setCommunicationRole] = useState(
+    profile?.communicationRole || "Deaf / Hard of Hearing",
+  );
+  const [primaryLanguage, setPrimaryLanguage] = useState(
+    profile?.primaryLanguage || "Indian Sign Language (ISL)",
+  );
   const [preferredSpoken, setPreferredSpoken] = useState(profile?.preferredSpoken || "English");
-  const [communicationModality, setCommunicationModality] = useState(profile?.communicationModality || "Text + Speech + Sign");
-  const [signingProficiency, setSigningProficiency] = useState(profile?.signingProficiency || "Native / Fluent");
+  const [communicationModality, setCommunicationModality] = useState(
+    profile?.communicationModality || "Text + Speech + Sign",
+  );
+  const [signingProficiency, setSigningProficiency] = useState(
+    profile?.signingProficiency || "Native / Fluent",
+  );
   const [signingDialect, setSigningDialect] = useState(profile?.signingDialect || "Standard ISL");
 
   // Avatar Persona State
@@ -79,8 +149,12 @@ export default function ProfilePage() {
   // Accessibility State
   const [highContrast, setHighContrast] = useState(profile?.accessibility?.highContrast || false);
   const [captionSize, setCaptionSize] = useState(profile?.accessibility?.captionSize || "medium");
-  const [reducedMotion, setReducedMotion] = useState(profile?.accessibility?.reducedMotion || false);
-  const [visualNotifications, setVisualNotifications] = useState(profile?.accessibility?.visualNotifications || true);
+  const [reducedMotion, setReducedMotion] = useState(
+    profile?.accessibility?.reducedMotion || false,
+  );
+  const [visualNotifications, setVisualNotifications] = useState(
+    profile?.accessibility?.visualNotifications || true,
+  );
 
   // UI status
   const [saving, setSaving] = useState(false);
@@ -200,11 +274,12 @@ export default function ProfilePage() {
                 </div>
                 <p className="text-xs font-mono text-text-3">
                   @{username || "signer"} &bull; Member since{" "}
-                  {new Date(profile?.createdAt || Date.now()).toLocaleDateString([], { month: "short", year: "numeric" })}
+                  {new Date(profile?.createdAt || Date.now()).toLocaleDateString([], {
+                    month: "short",
+                    year: "numeric",
+                  })}
                 </p>
-                <p className="text-sm text-coral font-medium italic pt-1">
-                  "{tagline}"
-                </p>
+                <p className="text-sm text-coral font-medium italic pt-1">"{tagline}"</p>
               </div>
             </div>
 
@@ -267,7 +342,9 @@ export default function ProfilePage() {
                       </span>
                     </div>
                   </div>
-                  <ChevronRight className={`w-4 h-4 ${isActive ? "text-charcoal" : "text-text-3"}`} />
+                  <ChevronRight
+                    className={`w-4 h-4 ${isActive ? "text-charcoal" : "text-text-3"}`}
+                  />
                 </button>
               );
             })}
@@ -420,7 +497,9 @@ export default function ProfilePage() {
                       >
                         <option value="Standard ISL">Indian Sign Language (Standard ISL)</option>
                         <option value="Northern ISL">Northern Region ISL (Delhi/NCR)</option>
-                        <option value="Southern ISL">Southern Region ISL (Bengaluru/Chennai)</option>
+                        <option value="Southern ISL">
+                          Southern Region ISL (Bengaluru/Chennai)
+                        </option>
                         <option value="Western ISL">Western Region ISL (Mumbai)</option>
                         <option value="ASL">American Sign Language (ASL)</option>
                       </select>
@@ -470,19 +549,27 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Signs Mastered</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Signs Mastered
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-coral">124</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Learning Progress</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Learning Progress
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-teal-400">68%</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Practice Sessions</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Practice Sessions
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-purple-400">18</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Active Goals</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Active Goals
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-amber-400">6</h4>
                   </div>
                 </div>
@@ -492,7 +579,15 @@ export default function ProfilePage() {
                     Recently Learned Signs
                   </span>
                   <div className="flex flex-wrap gap-2">
-                    {["NAMASTE", "WELCOME", "EMERGENCY", "HOSPITAL", "WATER", "FAMILY", "FRIEND"].map((sign) => (
+                    {[
+                      "NAMASTE",
+                      "WELCOME",
+                      "EMERGENCY",
+                      "HOSPITAL",
+                      "WATER",
+                      "FAMILY",
+                      "FRIEND",
+                    ].map((sign) => (
                       <span
                         key={sign}
                         className="px-3 py-1 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 font-mono text-xs font-bold"
@@ -519,15 +614,21 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Conversations Facilitated</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Conversations Facilitated
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-foreground">34</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Communication Minutes</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Communication Minutes
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-coral">186 mins</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Signs Validated</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Signs Validated
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-emerald-400">42</h4>
                   </div>
                 </div>
@@ -540,15 +641,23 @@ export default function ProfilePage() {
                     <div className="p-3.5 rounded-2xl bg-coral/10 border border-coral/30 flex items-center gap-3">
                       <Award className="w-6 h-6 text-coral shrink-0" />
                       <div>
-                        <h5 className="font-heading text-xs font-bold text-coral">Accessibility Champion</h5>
-                        <p className="text-[11px] text-text-3">Facilitated 25+ real-time bilingual sessions</p>
+                        <h5 className="font-heading text-xs font-bold text-coral">
+                          Accessibility Champion
+                        </h5>
+                        <p className="text-[11px] text-text-3">
+                          Facilitated 25+ real-time bilingual sessions
+                        </p>
                       </div>
                     </div>
                     <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center gap-3">
                       <Sparkles className="w-6 h-6 text-purple-400 shrink-0" />
                       <div>
-                        <h5 className="font-heading text-xs font-bold text-purple-300">Sign Contributor</h5>
-                        <p className="text-[11px] text-text-3">Validated 40+ regional ISL vocabulary signs</p>
+                        <h5 className="font-heading text-xs font-bold text-purple-300">
+                          Sign Contributor
+                        </h5>
+                        <p className="text-[11px] text-text-3">
+                          Validated 40+ regional ISL vocabulary signs
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -564,7 +673,8 @@ export default function ProfilePage() {
                     Personal Goals & Mission
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Why you joined Hastivo and what you aspire to achieve in inclusive communication.
+                    Why you joined Hastivo and what you aspire to achieve in inclusive
+                    communication.
                   </p>
                 </div>
 
@@ -609,18 +719,26 @@ export default function ProfilePage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 space-y-2">
                     <div className="flex items-center justify-between">
-                      <h5 className="font-heading text-sm font-bold text-foreground">ISL Learners Guild</h5>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        ISL Learners Guild
+                      </h5>
                       <span className="text-[10px] font-mono text-teal-400">Active</span>
                     </div>
-                    <p className="text-xs text-text-3">Peer review group for daily sign practice.</p>
+                    <p className="text-xs text-text-3">
+                      Peer review group for daily sign practice.
+                    </p>
                   </div>
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 space-y-2">
                     <div className="flex items-center justify-between">
-                      <h5 className="font-heading text-sm font-bold text-foreground">Accessibility Educators</h5>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Accessibility Educators
+                      </h5>
                       <span className="text-[10px] font-mono text-purple-400">Member</span>
                     </div>
-                    <p className="text-xs text-text-3">Working group advancing inclusive education materials.</p>
+                    <p className="text-xs text-text-3">
+                      Working group advancing inclusive education materials.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -640,11 +758,15 @@ export default function ProfilePage() {
 
                 <div className="grid grid-cols-3 gap-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Total Sessions</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Total Sessions
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-foreground">28</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
-                    <span className="text-[10px] uppercase font-mono text-text-3">Speech → Sign</span>
+                    <span className="text-[10px] uppercase font-mono text-text-3">
+                      Speech → Sign
+                    </span>
                     <h4 className="font-heading text-2xl font-bold text-purple-400">19</h4>
                   </div>
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 text-center space-y-1">
@@ -748,8 +870,12 @@ export default function ProfilePage() {
                 <div className="space-y-4">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">High Contrast Mesh Mode</h5>
-                      <p className="text-xs text-text-3">Amplifies skeletal tracking nodes and UI borders.</p>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        High Contrast Mesh Mode
+                      </h5>
+                      <p className="text-xs text-text-3">
+                        Amplifies skeletal tracking nodes and UI borders.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -761,8 +887,12 @@ export default function ProfilePage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">Reduced Motion</h5>
-                      <p className="text-xs text-text-3">Softens avatar kinematic transitions and floating particles.</p>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Reduced Motion
+                      </h5>
+                      <p className="text-xs text-text-3">
+                        Softens avatar kinematic transitions and floating particles.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -774,8 +904,12 @@ export default function ProfilePage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">Visual Notification Cues</h5>
-                      <p className="text-xs text-text-3">Flashes ambient glow on zero-click sign/speech triggers.</p>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Visual Notification Cues
+                      </h5>
+                      <p className="text-xs text-text-3">
+                        Flashes ambient glow on zero-click sign/speech triggers.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -796,14 +930,17 @@ export default function ProfilePage() {
                     Account, Privacy & Security
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Manage password reset, active device sessions, privacy consent, and deactivation.
+                    Manage password reset, active device sessions, privacy consent, and
+                    deactivation.
                   </p>
                 </div>
 
                 <div className="space-y-4">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">Account Email</h5>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Account Email
+                      </h5>
                       <p className="text-xs text-text-3">{profile?.email || "user@example.com"}</p>
                     </div>
                     <GlassButton variant="secondary" size="sm">
@@ -813,7 +950,9 @@ export default function ProfilePage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">Password & Two-Way Verification</h5>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Password & Two-Way Verification
+                      </h5>
                       <p className="text-xs text-text-3">Security key or email OTP verified.</p>
                     </div>
                     <GlassButton
@@ -827,7 +966,9 @@ export default function ProfilePage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-foreground">Active Sessions</h5>
+                      <h5 className="font-heading text-sm font-bold text-foreground">
+                        Active Sessions
+                      </h5>
                       <p className="text-xs text-text-3">Currently logged in on this browser.</p>
                     </div>
                     <GlassButton
@@ -842,8 +983,12 @@ export default function ProfilePage() {
 
                   <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-between">
                     <div>
-                      <h5 className="font-heading text-sm font-bold text-rose-400">Account Deactivation / Deletion</h5>
-                      <p className="text-xs text-text-3">Request permanent deletion of your data and transcripts.</p>
+                      <h5 className="font-heading text-sm font-bold text-rose-400">
+                        Account Deactivation / Deletion
+                      </h5>
+                      <p className="text-xs text-text-3">
+                        Request permanent deletion of your data and transcripts.
+                      </p>
                     </div>
                     <GlassButton variant="danger" size="sm" icon={Trash2}>
                       Delete Account
@@ -860,7 +1005,9 @@ export default function ProfilePage() {
                   <Check className="w-4 h-4" /> {saveMessage}
                 </span>
               ) : (
-                <span className="text-xs text-text-3">All preferences auto-sync to your account</span>
+                <span className="text-xs text-text-3">
+                  All preferences auto-sync to your account
+                </span>
               )}
 
               <GlassButton

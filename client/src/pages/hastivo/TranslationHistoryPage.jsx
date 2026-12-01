@@ -45,12 +45,42 @@ import AvatarScene from "@/components/three/AvatarScene";
 import { useLanguage } from "@/hooks/useLanguage";
 
 const FILTER_CATEGORIES = [
-  { id: "all", label: "All Communications", icon: Layers, desc: "Everything you've signed, typed, spoken, or watched" },
-  { id: "text_to_sign", label: "Text to Sign", icon: Sparkles, desc: "Words converted into 3D avatar gestures" },
-  { id: "sign_to_text", label: "Sign to Text", icon: Video, desc: "Camera gestures translated into sentences" },
-  { id: "realtime_conversation", label: "Live Conversations", icon: MessageCircle, desc: "Two-way live interactive dialogues" },
-  { id: "speech_studio", label: "Voice & Speech", icon: Mic, desc: "Spoken recordings and read-aloud transcripts" },
-  { id: "video_processing", label: "Video Studio", icon: Video, desc: "Recorded ISL video translations" },
+  {
+    id: "all",
+    label: "All Communications",
+    icon: Layers,
+    desc: "Everything you've signed, typed, spoken, or watched",
+  },
+  {
+    id: "text_to_sign",
+    label: "Text to Sign",
+    icon: Sparkles,
+    desc: "Words converted into 3D avatar gestures",
+  },
+  {
+    id: "sign_to_text",
+    label: "Sign to Text",
+    icon: Video,
+    desc: "Camera gestures translated into sentences",
+  },
+  {
+    id: "realtime_conversation",
+    label: "Live Conversations",
+    icon: MessageCircle,
+    desc: "Two-way live interactive dialogues",
+  },
+  {
+    id: "speech_studio",
+    label: "Voice & Speech",
+    icon: Mic,
+    desc: "Spoken recordings and read-aloud transcripts",
+  },
+  {
+    id: "video_processing",
+    label: "Video Studio",
+    icon: Video,
+    desc: "Recorded ISL video translations",
+  },
   { id: "ai_chat", label: "AI Assistant", icon: Bot, desc: "Inquiries answered by Orbis AI" },
 ];
 
@@ -62,12 +92,12 @@ export default function TranslationHistoryPage() {
   const [search, setSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [dateFilter, setDateFilter] = useState("all"); // 'all' | 'today' | '7days' | '30days'
-  
+
   // Multi-selection state for bulk actions
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteConfirmTarget, setDeleteConfirmTarget] = useState(null); // 'bulk' or id string
-  
+
   // Detail & Replay Drawer Modal State
   const [detailItem, setDetailItem] = useState(null);
   const [replayToken, setReplayToken] = useState(null);
@@ -107,7 +137,11 @@ export default function TranslationHistoryPage() {
     const title = (payload.title || item.title || "").toLowerCase();
     const summary = (payload.summary || item.summary || payload.text || "").toLowerCase();
     const tokens = (payload.details?.tokens || payload.tokens || []).join(" ").toLowerCase();
-    const sentence = (payload.details?.synthesizedSentence || payload.synthesizedSentence || "").toLowerCase();
+    const sentence = (
+      payload.details?.synthesizedSentence ||
+      payload.synthesizedSentence ||
+      ""
+    ).toLowerCase();
     const lang = (payload.details?.language || payload.language || "").toLowerCase();
     const partner = (payload.details?.partner || payload.partner || "").toLowerCase();
 
@@ -135,19 +169,28 @@ export default function TranslationHistoryPage() {
         return {
           title: "Text & Voice to 3D Sign Language",
           flowDescription: `You provided "${text}" → Hastivo synthesized ${tokenCount} avatar gestures in ${lang}.`,
-          badge: { label: "Avatar Signing", color: "bg-teal-500/10 text-teal-400 border-teal-500/30", icon: Sparkles },
+          badge: {
+            label: "Avatar Signing",
+            color: "bg-teal-500/10 text-teal-400 border-teal-500/30",
+            icon: Sparkles,
+          },
           canReplayAvatar: tokens.length > 0,
           tokens: tokens,
         };
       }
       case "sign_to_text": {
-        const sentence = payload.summary || details.synthesizedSentence || "Recognized communication";
+        const sentence =
+          payload.summary || details.synthesizedSentence || "Recognized communication";
         const rawTokens = details.tokens || [];
         const conf = details.confidence ? Math.round(details.confidence * 100) : 95;
         return {
           title: "Live Camera Sign Recognition",
           flowDescription: `Camera detected ${rawTokens.length || "hands"} sign gestures → Groq AI generated "${sentence}" (${conf}% confidence).`,
-          badge: { label: "Sign to Text", color: "bg-amber-500/10 text-amber-400 border-amber-500/30", icon: Video },
+          badge: {
+            label: "Sign to Text",
+            color: "bg-amber-500/10 text-amber-400 border-amber-500/30",
+            icon: Video,
+          },
           canSpeak: Boolean(sentence),
           sentence: sentence,
         };
@@ -158,7 +201,11 @@ export default function TranslationHistoryPage() {
         return {
           title: "Two-Way Live Conversation",
           flowDescription: `Real-time bilingual session with ${partner} → ${msgCount} interactive exchanges.`,
-          badge: { label: "Live Chat", color: "bg-coral/10 text-coral border-coral/30", icon: MessageCircle },
+          badge: {
+            label: "Live Chat",
+            color: "bg-coral/10 text-coral border-coral/30",
+            icon: MessageCircle,
+          },
           isConversation: true,
         };
       }
@@ -167,7 +214,11 @@ export default function TranslationHistoryPage() {
         return {
           title: "Voice Speech Synthesis",
           flowDescription: `Audio spoken aloud & transcribed → "${text}".`,
-          badge: { label: "Voice & Speech", color: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30", icon: Mic },
+          badge: {
+            label: "Voice & Speech",
+            color: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
+            icon: Mic,
+          },
           canSpeak: Boolean(text),
           sentence: text,
         };
@@ -177,7 +228,11 @@ export default function TranslationHistoryPage() {
         return {
           title: "Video Studio Translation",
           flowDescription: `Uploaded video "${file}" → Processed full skeletal tracking and generated subtitles.`,
-          badge: { label: "Video Translation", color: "bg-rose-500/10 text-rose-400 border-rose-500/30", icon: Video },
+          badge: {
+            label: "Video Translation",
+            color: "bg-rose-500/10 text-rose-400 border-rose-500/30",
+            icon: Video,
+          },
           isVideo: true,
         };
       }
@@ -185,14 +240,23 @@ export default function TranslationHistoryPage() {
         return {
           title: "Hastivo Assistant Inquiry",
           flowDescription: `Question to Orbis AI → "${payload.summary || payload.title || "Platform guidance"}".`,
-          badge: { label: "AI Assistant", color: "bg-purple-500/10 text-purple-400 border-purple-500/30", icon: Bot },
+          badge: {
+            label: "AI Assistant",
+            color: "bg-purple-500/10 text-purple-400 border-purple-500/30",
+            icon: Bot,
+          },
         };
       }
       default: {
         return {
           title: payload.title || item.title || "Communication Record",
-          flowDescription: payload.summary || item.summary || "Interaction logged in your Hastivo account.",
-          badge: { label: type || "Record", color: "bg-surface text-text-2 border-border", icon: History },
+          flowDescription:
+            payload.summary || item.summary || "Interaction logged in your Hastivo account.",
+          badge: {
+            label: type || "Record",
+            color: "bg-surface text-text-2 border-border",
+            icon: History,
+          },
         };
       }
     }
@@ -207,7 +271,8 @@ export default function TranslationHistoryPage() {
       // 1. Category Filter
       if (selectedCategory !== "all") {
         if (selectedCategory === "video_processing") {
-          if (act.actionType !== "video_processing" && !act.actionType?.includes("video")) return false;
+          if (act.actionType !== "video_processing" && !act.actionType?.includes("video"))
+            return false;
         } else if (act.actionType !== selectedCategory) {
           return false;
         }
@@ -227,7 +292,12 @@ export default function TranslationHistoryPage() {
         const summary = (payload.summary || act.summary || payload.text || "").toLowerCase();
         const details = JSON.stringify(payload.details || {}).toLowerCase();
         const type = (act.actionType || "").toLowerCase();
-        if (!title.includes(q) && !summary.includes(q) && !details.includes(q) && !type.includes(q)) {
+        if (
+          !title.includes(q) &&
+          !summary.includes(q) &&
+          !details.includes(q) &&
+          !type.includes(q)
+        ) {
           return false;
         }
       }
@@ -440,7 +510,9 @@ export default function TranslationHistoryPage() {
                 <button
                   onClick={() => setDateFilter("all")}
                   className={`px-3 py-1.5 rounded-xl transition-colors ${
-                    dateFilter === "all" ? "bg-coral text-charcoal font-semibold shadow-sm" : "text-text-2 hover:text-foreground"
+                    dateFilter === "all"
+                      ? "bg-coral text-charcoal font-semibold shadow-sm"
+                      : "text-text-2 hover:text-foreground"
                   }`}
                 >
                   All Time
@@ -448,7 +520,9 @@ export default function TranslationHistoryPage() {
                 <button
                   onClick={() => setDateFilter("today")}
                   className={`px-3 py-1.5 rounded-xl transition-colors ${
-                    dateFilter === "today" ? "bg-coral text-charcoal font-semibold shadow-sm" : "text-text-2 hover:text-foreground"
+                    dateFilter === "today"
+                      ? "bg-coral text-charcoal font-semibold shadow-sm"
+                      : "text-text-2 hover:text-foreground"
                   }`}
                 >
                   Today
@@ -456,7 +530,9 @@ export default function TranslationHistoryPage() {
                 <button
                   onClick={() => setDateFilter("7days")}
                   className={`px-3 py-1.5 rounded-xl transition-colors ${
-                    dateFilter === "7days" ? "bg-coral text-charcoal font-semibold shadow-sm" : "text-text-2 hover:text-foreground"
+                    dateFilter === "7days"
+                      ? "bg-coral text-charcoal font-semibold shadow-sm"
+                      : "text-text-2 hover:text-foreground"
                   }`}
                 >
                   7 Days
@@ -464,7 +540,9 @@ export default function TranslationHistoryPage() {
                 <button
                   onClick={() => setDateFilter("30days")}
                   className={`px-3 py-1.5 rounded-xl transition-colors ${
-                    dateFilter === "30days" ? "bg-coral text-charcoal font-semibold shadow-sm" : "text-text-2 hover:text-foreground"
+                    dateFilter === "30days"
+                      ? "bg-coral text-charcoal font-semibold shadow-sm"
+                      : "text-text-2 hover:text-foreground"
                   }`}
                 >
                   30 Days
@@ -515,7 +593,8 @@ export default function TranslationHistoryPage() {
                   onClick={toggleSelectAll}
                   className="flex items-center gap-1.5 text-text-2 hover:text-foreground font-medium"
                 >
-                  {selectedIds.size === filteredActivities.length && filteredActivities.length > 0 ? (
+                  {selectedIds.size === filteredActivities.length &&
+                  filteredActivities.length > 0 ? (
                     <CheckSquare className="w-4 h-4 text-coral" />
                   ) : (
                     <Square className="w-4 h-4 text-text-3" />
@@ -603,7 +682,10 @@ export default function TranslationHistoryPage() {
                     const BadgeIcon = flow.badge.icon;
                     const matchReason = getContextualMatchReason(item, search);
                     const dt = new Date(item.createdAt || item.timestamp || Date.now());
-                    const timeStr = dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                    const timeStr = dt.toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    });
 
                     return (
                       <motion.div
@@ -838,19 +920,27 @@ export default function TranslationHistoryPage() {
                 {/* Metadata Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
                   <div className="p-3 rounded-xl bg-surface/30 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-text-3 uppercase tracking-wider">Date & Time</span>
+                    <span className="text-[10px] text-text-3 uppercase tracking-wider">
+                      Date & Time
+                    </span>
                     <p className="font-mono text-foreground font-semibold">
-                      {new Date(detailItem.createdAt || detailItem.timestamp || Date.now()).toLocaleString()}
+                      {new Date(
+                        detailItem.createdAt || detailItem.timestamp || Date.now(),
+                      ).toLocaleString()}
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-surface/30 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-text-3 uppercase tracking-wider">Communication Type</span>
+                    <span className="text-[10px] text-text-3 uppercase tracking-wider">
+                      Communication Type
+                    </span>
                     <p className="font-medium text-foreground capitalize">
                       {detailItem.actionType?.replace(/_/g, " ") || "General"}
                     </p>
                   </div>
                   <div className="p-3 rounded-xl bg-surface/30 border border-white/5 space-y-1">
-                    <span className="text-[10px] text-text-3 uppercase tracking-wider">Dialect / Language</span>
+                    <span className="text-[10px] text-text-3 uppercase tracking-wider">
+                      Dialect / Language
+                    </span>
                     <p className="font-medium text-teal-400 uppercase font-mono font-bold">
                       {detailItem.actionPayload?.details?.language || "ISL"}
                     </p>
@@ -858,23 +948,24 @@ export default function TranslationHistoryPage() {
                 </div>
 
                 {/* Detailed Action Payload (Expanded Data) */}
-                {detailItem.actionPayload?.details && Object.keys(detailItem.actionPayload.details).length > 0 && (
-                  <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase tracking-wider text-text-3">
-                      Linguistic & Capture Metadata
-                    </span>
-                    <div className="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-text-2 space-y-1 overflow-x-auto">
-                      {Object.entries(detailItem.actionPayload.details).map(([k, v]) => (
-                        <div key={k} className="flex items-center justify-between gap-4">
-                          <span className="text-text-3">{k}:</span>
-                          <span className="text-foreground font-semibold">
-                            {typeof v === "object" ? JSON.stringify(v) : String(v)}
-                          </span>
-                        </div>
-                      ))}
+                {detailItem.actionPayload?.details &&
+                  Object.keys(detailItem.actionPayload.details).length > 0 && (
+                    <div className="space-y-2">
+                      <span className="text-xs font-mono uppercase tracking-wider text-text-3">
+                        Linguistic & Capture Metadata
+                      </span>
+                      <div className="p-3 rounded-xl bg-black/40 border border-white/10 font-mono text-xs text-text-2 space-y-1 overflow-x-auto">
+                        {Object.entries(detailItem.actionPayload.details).map(([k, v]) => (
+                          <div key={k} className="flex items-center justify-between gap-4">
+                            <span className="text-text-3">{k}:</span>
+                            <span className="text-foreground font-semibold">
+                              {typeof v === "object" ? JSON.stringify(v) : String(v)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
 
                 {/* Footer Buttons */}
                 <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
@@ -927,7 +1018,8 @@ export default function TranslationHistoryPage() {
                       : "Delete Communication Record?"}
                   </h3>
                   <p className="text-xs text-text-2">
-                    This will permanently remove the record from your account history and cannot be undone.
+                    This will permanently remove the record from your account history and cannot be
+                    undone.
                   </p>
                 </div>
                 <div className="flex items-center justify-center gap-3 pt-2">

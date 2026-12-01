@@ -4,7 +4,9 @@ const AvatarScene = lazy(() => import("./AvatarScene.jsx"));
 
 class AvatarErrorBoundary extends Component {
   state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
   render() {
     return this.state.failed ? <AvatarFallback className="h-full w-full" /> : this.props.children;
   }
@@ -28,21 +30,39 @@ export function AvatarFallback({ className = "" }) {
       <circle cx="91" cy="64" r="3" fill="var(--brand-blue)" />
       <circle cx="109" cy="64" r="3" fill="var(--brand-blue)" />
       <path d="M58 250 C58 150, 142 150, 142 250" fill="var(--brand-grey)" />
-      <path d="M60 170 C40 140, 50 120, 70 112" stroke="var(--brand-coral)" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M140 170 C160 140, 150 120, 130 112" stroke="var(--brand-blue)" strokeWidth="4" fill="none" strokeLinecap="round" />
+      <path
+        d="M60 170 C40 140, 50 120, 70 112"
+        stroke="var(--brand-coral)"
+        strokeWidth="4"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <path
+        d="M140 170 C160 140, 150 120, 130 112"
+        stroke="var(--brand-blue)"
+        strokeWidth="4"
+        fill="none"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
 /** Mounts the 3D avatar only on the client, when visible and WebGL is available. */
-export function AvatarStage({ className = "", label = "Hastivo's uploaded 3D communication avatar", modelType = "x-bot" }) {
+export function AvatarStage({
+  className = "",
+  label = "Hastivo's uploaded 3D communication avatar",
+  modelType = "x-bot",
+}) {
   const ref = useRef(null);
   const [state, setState] = useState("idle"); // idle | webgl | fallback
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     setState(hasWebGL() ? "webgl" : "fallback");
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "200px" });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      rootMargin: "200px",
+    });
     if (ref.current) io.observe(ref.current);
     return () => io.disconnect();
   }, []);

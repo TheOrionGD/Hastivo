@@ -261,7 +261,8 @@ export default function GuestAIPage() {
         {/* Quota notification banner */}
         <div className="flex items-center justify-between text-xs font-mono px-2 text-muted-foreground">
           <span>
-            Guest AI Quota: <strong className="text-coral">{usageRemaining} / 8 messages remaining</strong>
+            Guest AI Quota:{" "}
+            <strong className="text-coral">{usageRemaining} / 8 messages remaining</strong>
           </span>
           <Link to="/upgrade-account" className="text-blue hover:underline">
             Upgrade with Google for unlimited history &rarr;
@@ -271,4 +272,3 @@ export default function GuestAIPage() {
     </GuestLayout>
   );
 }
-

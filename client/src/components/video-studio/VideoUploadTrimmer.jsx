@@ -85,7 +85,10 @@ export function VideoUploadTrimmer({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left 6 cols: Upload & Trimmer Video Player */}
-      <GlassPanel elevation="z2" className="lg:col-span-7 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-7 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <UploadCloud className="w-5 h-5 text-coral" />
@@ -133,7 +136,9 @@ export function VideoUploadTrimmer({
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-1.5 text-coral font-semibold">
                     <Scissors className="w-4 h-4" />
-                    <span>Segment Trimmer: {trimRange.start}s – {trimRange.end}s</span>
+                    <span>
+                      Segment Trimmer: {trimRange.start}s – {trimRange.end}s
+                    </span>
                   </div>
                   <span className="text-text-3 font-mono">
                     Total: {videoMeta.duration}s ({videoMeta.sizeMb} MB)
@@ -149,7 +154,12 @@ export function VideoUploadTrimmer({
                       max={trimRange.end}
                       step="0.5"
                       value={trimRange.start}
-                      onChange={(e) => setTrimRange((prev) => ({ ...prev, start: Math.max(0, parseFloat(e.target.value) || 0) }))}
+                      onChange={(e) =>
+                        setTrimRange((prev) => ({
+                          ...prev,
+                          start: Math.max(0, parseFloat(e.target.value) || 0),
+                        }))
+                      }
                       className="w-full rounded-xl bg-surface/80 border border-white/10 px-3 py-1.5 text-xs text-foreground outline-none font-mono"
                     />
                   </div>
@@ -161,7 +171,15 @@ export function VideoUploadTrimmer({
                       max={videoMeta.duration}
                       step="0.5"
                       value={trimRange.end}
-                      onChange={(e) => setTrimRange((prev) => ({ ...prev, end: Math.min(videoMeta.duration, parseFloat(e.target.value) || videoMeta.duration) }))}
+                      onChange={(e) =>
+                        setTrimRange((prev) => ({
+                          ...prev,
+                          end: Math.min(
+                            videoMeta.duration,
+                            parseFloat(e.target.value) || videoMeta.duration,
+                          ),
+                        }))
+                      }
                       className="w-full rounded-xl bg-surface/80 border border-white/10 px-3 py-1.5 text-xs text-foreground outline-none font-mono"
                     />
                   </div>
@@ -186,7 +204,10 @@ export function VideoUploadTrimmer({
       </GlassPanel>
 
       {/* Right 5 cols: Configuration & Pipeline Trigger */}
-      <GlassPanel elevation="z2" className="lg:col-span-5 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-5 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between"
+      >
         <div className="space-y-5">
           <div className="flex items-center gap-2">
             <Sliders className="w-5 h-5 text-coral" />
@@ -210,8 +231,11 @@ export function VideoUploadTrimmer({
                     : "bg-surface/40 border-white/10 text-text-2 hover:border-white/20"
                 }`}
               >
-                <span className="font-bold text-coral block text-sm mb-0.5">Sign-to-Speech (ISL Video)</span>
-                Extracts 21 3D hand landmarks, temporal BiLSTM signs, and context-aware sentence voice.
+                <span className="font-bold text-coral block text-sm mb-0.5">
+                  Sign-to-Speech (ISL Video)
+                </span>
+                Extracts 21 3D hand landmarks, temporal BiLSTM signs, and context-aware sentence
+                voice.
               </button>
 
               <button
@@ -223,8 +247,11 @@ export function VideoUploadTrimmer({
                     : "bg-surface/40 border-white/10 text-text-2 hover:border-white/20"
                 }`}
               >
-                <span className="font-bold text-indigo-400 block text-sm mb-0.5">Speech-to-Sign (Audio / OCR)</span>
-                Transcribes spoken audio + text overlays, reconciles transcripts, and renders 3D avatar gestures.
+                <span className="font-bold text-indigo-400 block text-sm mb-0.5">
+                  Speech-to-Sign (Audio / OCR)
+                </span>
+                Transcribes spoken audio + text overlays, reconciles transcripts, and renders 3D
+                avatar gestures.
               </button>
             </div>
           </div>
@@ -232,7 +259,9 @@ export function VideoUploadTrimmer({
           {/* Extraction FPS */}
           <div>
             <div className="flex items-center justify-between mb-1.5 text-xs">
-              <span className="font-semibold text-text-3 uppercase tracking-wider">Extraction Rate</span>
+              <span className="font-semibold text-text-3 uppercase tracking-wider">
+                Extraction Rate
+              </span>
               <span className="font-mono text-coral font-bold">{targetFps} FPS</span>
             </div>
             <div className="grid grid-cols-5 gap-1.5">

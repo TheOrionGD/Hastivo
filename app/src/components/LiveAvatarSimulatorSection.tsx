@@ -85,7 +85,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
               stagger={0.04}
               className="font-felix text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[var(--text-primary)] uppercase mb-6 select-none"
             >
-              3D AVATAR SIMULATOR.
+              TRY OUR 3D SIGN HELPER.
             </ScrollStoryElement>
 
             {/* Passage-Level and Word-Level Scrubbing */}
@@ -98,7 +98,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
               stagger={0.03}
               className="font-exo text-lg sm:text-xl md:text-2xl leading-relaxed text-[var(--text-secondary)] max-w-4xl"
             >
-              Procedural WebGL inverse kinematics executing natural sign language expressions. Experience how spoken phrases translate into structured Subject-Object-Verb gloss tokens, facial non-manual markers, and spatial signing locus coordinates in real time.
+              Watch our friendly animated helper demonstrate sign language in real time. Pick an everyday phrase below or type your own sentence to see how natural hand gestures and facial expressions come together.
             </ScrollStoryElement>
           </div>
         </div>
@@ -117,10 +117,10 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="font-semibold text-[var(--text-primary)]">
-                  KINEMATICS VIEWPORT
+                  LIVE 3D VIEW
                 </span>
                 <span className="text-[var(--text-muted)]">|</span>
-                <span className="text-[var(--text-muted)]">60 FPS WebGL</span>
+                <span className="text-[var(--text-muted)]">Smooth Animation</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-[var(--primary)] font-semibold uppercase">{activeGesture}</span>
@@ -138,7 +138,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
                 className="w-full h-full"
                 subtitle={
                   customInput
-                    ? `Input: "${customInput}" → Synthesizing [${activeGesture}]`
+                    ? `Input: "${customInput}" → Showing [${activeGesture}]`
                     : currentPrompt[activeLang]
                 }
               />
@@ -146,12 +146,12 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
               {/* Viewport Floating HUD Overlays */}
               <div className="absolute top-4 left-4 pointer-events-none space-y-1.5 font-mono text-[11px] text-[var(--text-primary)] drop-shadow-sm">
                 <div className="bg-[var(--surface-overlay)] backdrop-blur-md px-2.5 py-1 border border-[var(--border)] inline-block">
-                  <span className="text-[var(--primary)] font-bold">Locus: </span>
+                  <span className="text-[var(--primary)] font-bold">Signing Area: </span>
                   <span>{currentPrompt.spatialLocus}</span>
                 </div>
                 <br />
                 <div className="bg-[var(--surface-overlay)] backdrop-blur-md px-2.5 py-1 border border-[var(--border)] inline-block">
-                  <span className="text-[var(--secondary)] font-bold">Non-Manual: </span>
+                  <span className="text-[var(--secondary)] font-bold">Expression: </span>
                   <span>{currentPrompt.facialMarker}</span>
                 </div>
               </div>
@@ -179,12 +179,12 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
             <div className="px-5 py-3 border-t border-[var(--divider)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--text-muted)] bg-[var(--surface-elevated)]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Zero Latency WebGL Pipeline (11.2ms)</span>
+                <span>Runs smoothly directly in your web browser</span>
               </div>
               <div className="flex items-center gap-4">
-                <span>Joint Bones: 48</span>
+                <span>Hand Tracking: Active</span>
                 <span>•</span>
-                <span>Morph Targets: 24</span>
+                <span>Face Expressions: Natural</span>
               </div>
             </div>
           </div>
@@ -256,7 +256,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
             <div className="bg-[var(--surface)] p-5 border border-[var(--border)]">
               <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-primary)] font-semibold mb-3 flex items-center gap-2">
                 <Sliders className="w-3.5 h-3.5 text-[var(--secondary)]" />
-                Custom Sentence Input
+                Type Your Own Phrase
               </h3>
               <form onSubmit={handleCustomSubmit} className="space-y-3">
                 <div className="relative">
@@ -282,7 +282,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
                   end="bottom 75%"
                   className="text-[11px] font-mono text-[var(--text-muted)]"
                 >
-                  Parses SVO natural language into SOV gloss tokens and executes avatar kinematics.
+                  Converts your words into natural sign gestures and shows them on the character.
                 </ScrollStoryElement>
               </form>
             </div>
@@ -291,7 +291,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
             <div className="bg-[var(--surface)] p-5 border border-[var(--border)]">
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-primary)] font-semibold">
-                  Spatial Token Decomposition
+                  How This Sign Is Formed
                 </h3>
                 <ButtonCopy
                   onCopy={() => navigator.clipboard.writeText(currentPrompt.gloss)}
@@ -300,7 +300,7 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
               </div>
               <div className="p-3 bg-[var(--surface-elevated)] border border-[var(--border-subtle)] font-mono text-xs space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-muted)]">SOV Sequence:</span>
+                  <span className="text-[var(--text-muted)]">Sign Order:</span>
                   <span className="text-[var(--primary)] font-bold">
                     <BottomUpLetters key={currentPrompt.gloss} delay={50} stagger={60}>
                       {currentPrompt.gloss}
@@ -308,11 +308,11 @@ export const LiveAvatarSimulatorSection: React.FC = () => {
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-muted)]">Locus Coordinates:</span>
+                  <span className="text-[var(--text-muted)]">Hand Position:</span>
                   <span className="text-[var(--secondary)] font-bold">{currentPrompt.spatialLocus}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[var(--text-muted)]">Facial Marker:</span>
+                  <span className="text-[var(--text-muted)]">Facial Expression:</span>
                   <span className="text-emerald-500 font-bold">{currentPrompt.facialMarker}</span>
                 </div>
               </div>

@@ -12,12 +12,9 @@ import {
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 
-export function TranscriptEditor({
-  activeJob,
-  onSaveTranscript,
-}) {
+export function TranscriptEditor({ activeJob, onSaveTranscript }) {
   const [sentence, setSentence] = useState(
-    activeJob?.synthesizedSentence || activeJob?.audioTranscript || ""
+    activeJob?.synthesizedSentence || activeJob?.audioTranscript || "",
   );
   const [glossList, setGlossList] = useState(activeJob?.glossSequence || []);
   const [isSaving, setIsSaving] = useState(false);
@@ -38,7 +35,7 @@ export function TranscriptEditor({
 
   const handleAddGloss = () => {
     if (!newGloss.trim()) return;
-    const lastEndTime = glossList.length > 0 ? (glossList[glossList.length - 1].endTime || 0) : 0;
+    const lastEndTime = glossList.length > 0 ? glossList[glossList.length - 1].endTime || 0 : 0;
     const newEntry = {
       gloss: newGloss.trim().toUpperCase(),
       startTime: Math.round(lastEndTime * 10) / 10,
@@ -86,7 +83,10 @@ export function TranscriptEditor({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
       {/* Left 6 cols: Reconstructed Sentence & Speech Reconciliation */}
-      <GlassPanel elevation="z2" className="lg:col-span-6 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-6 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl"
+      >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileEdit className="w-5 h-5 text-coral" />
@@ -155,7 +155,10 @@ export function TranscriptEditor({
       </GlassPanel>
 
       {/* Right 6 cols: Timestamped Gloss Sequence Editor */}
-      <GlassPanel elevation="z2" className="lg:col-span-6 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between">
+      <GlassPanel
+        elevation="z2"
+        className="lg:col-span-6 rounded-[32px] p-6 space-y-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between"
+      >
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="font-heading text-lg font-bold text-foreground">
@@ -201,7 +204,9 @@ export function TranscriptEditor({
                     type="number"
                     step="0.5"
                     value={g.startTime}
-                    onChange={(e) => handleUpdateGloss(idx, "startTime", parseFloat(e.target.value) || 0)}
+                    onChange={(e) =>
+                      handleUpdateGloss(idx, "startTime", parseFloat(e.target.value) || 0)
+                    }
                     className="w-12 rounded-lg bg-surface/70 border border-white/10 px-1 py-1 text-center outline-none"
                   />
                   <span className="text-text-3">-</span>
@@ -209,7 +214,9 @@ export function TranscriptEditor({
                     type="number"
                     step="0.5"
                     value={g.endTime}
-                    onChange={(e) => handleUpdateGloss(idx, "endTime", parseFloat(e.target.value) || 0)}
+                    onChange={(e) =>
+                      handleUpdateGloss(idx, "endTime", parseFloat(e.target.value) || 0)
+                    }
                     className="w-12 rounded-lg bg-surface/70 border border-white/10 px-1 py-1 text-center outline-none"
                   />
                   <span className="text-text-3">s</span>

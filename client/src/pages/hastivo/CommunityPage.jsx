@@ -132,11 +132,10 @@ export default function CommunityPage() {
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-heading text-3xl font-bold text-foreground">
-            Hastivo Community
-          </h1>
+          <h1 className="font-heading text-3xl font-bold text-foreground">Hastivo Community</h1>
           <p className="font-sans text-sm text-text-2 mt-1">
-            Connect with Deaf and hearing peers, follow broadcast channels, and collaborate in private interest circles.
+            Connect with Deaf and hearing peers, follow broadcast channels, and collaborate in
+            private interest circles.
           </p>
         </div>
 
@@ -226,7 +225,9 @@ export default function CommunityPage() {
                 onChange={handleContentChange}
                 placeholder="Share learning insights, tips, or discuss sign language concepts..."
                 className={`w-full rounded-2xl bg-surface/50 border p-4 text-sm font-sans text-foreground outline-none transition-colors ${
-                  phoneWarning ? "border-red-500/80 focus:border-red-500" : "border-white/10 focus:border-coral"
+                  phoneWarning
+                    ? "border-red-500/80 focus:border-red-500"
+                    : "border-white/10 focus:border-coral"
                 }`}
               />
 
@@ -260,7 +261,11 @@ export default function CommunityPage() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-coral to-yellow text-charcoal flex items-center justify-center font-bold text-xs">
-                        {post.isAnonymous ? <EyeOff className="w-3.5 h-3.5" /> : post.authorName?.charAt(0) || "U"}
+                        {post.isAnonymous ? (
+                          <EyeOff className="w-3.5 h-3.5" />
+                        ) : (
+                          post.authorName?.charAt(0) || "U"
+                        )}
                       </div>
                       <div>
                         <span className="text-xs font-bold text-foreground block">
@@ -313,10 +318,15 @@ export default function CommunityPage() {
               </h3>
               <div className="space-y-2">
                 {channels.map((c) => (
-                  <div key={c.channelId} className="p-3 rounded-2xl bg-surface/50 border border-white/5 space-y-1">
+                  <div
+                    key={c.channelId}
+                    className="p-3 rounded-2xl bg-surface/50 border border-white/5 space-y-1"
+                  >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-bold text-foreground">{c.name}</span>
-                      <span className="text-[10px] text-coral font-mono font-bold">{c.followerCount} followers</span>
+                      <span className="text-[10px] text-coral font-mono font-bold">
+                        {c.followerCount} followers
+                      </span>
                     </div>
                     <p className="text-[11px] text-text-3">{c.description}</p>
                   </div>
@@ -340,7 +350,9 @@ export default function CommunityPage() {
                   <span className="text-[11px] font-mono text-teal-400 font-bold">Official</span>
                 </div>
                 <h3 className="font-heading text-lg font-bold text-foreground">{c.name}</h3>
-                <p className="font-sans text-xs text-text-2 mt-1 leading-relaxed">{c.description}</p>
+                <p className="font-sans text-xs text-text-2 mt-1 leading-relaxed">
+                  {c.description}
+                </p>
               </div>
 
               <div className="pt-3 border-t border-white/10 flex items-center justify-between">
@@ -379,12 +391,19 @@ export default function CommunityPage() {
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-xs font-bold truncate">{grp.name}</span>
-                    {grp.visibility === "private" ? <Lock className="w-3 h-3 opacity-75" /> : <Globe className="w-3 h-3 opacity-75" />}
+                    {grp.visibility === "private" ? (
+                      <Lock className="w-3 h-3 opacity-75" />
+                    ) : (
+                      <Globe className="w-3 h-3 opacity-75" />
+                    )}
                   </div>
                   <p className="text-[11px] opacity-80 truncate">{grp.description}</p>
                   <div className="flex items-center gap-1.5 mt-2">
                     {grp.interestTags?.slice(0, 2).map((t, idx) => (
-                      <span key={idx} className="text-[9px] px-1.5 py-0.2 rounded bg-black/15 font-mono">
+                      <span
+                        key={idx}
+                        className="text-[9px] px-1.5 py-0.2 rounded bg-black/15 font-mono"
+                      >
                         {t}
                       </span>
                     ))}

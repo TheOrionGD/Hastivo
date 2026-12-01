@@ -173,7 +173,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               type="words"
               className="font-exo text-base sm:text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed mb-6 max-w-xl"
             >
-              Six foundational research milestones powering HASTIVO's real-time spatial linguistics and accessibility architecture. Scroll continuously to advance the journey through neural SOV parsing, 60 FPS landmarks, and biometric synthesis.
+              Six major steps that make Hastivo simple, accurate, and helpful for everyone. Scroll down to see how we make signing and speaking work together seamlessly.
             </ScrollScrubText>
 
             {/* Dynamic Step Index Points-Level Pills */}
@@ -195,7 +195,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             {/* Scroll Direction Indicator Prompt */}
             <div className="mt-8 pt-6 border-t border-[var(--border-subtle)] flex items-center gap-3 text-xs font-mono text-[var(--text-muted)]">
               <span className="w-1.5 h-6 bg-[var(--primary)] rounded-full animate-bounce" />
-              <span>Scroll down to advance milestones • Scroll up to reverse</span>
+              <span>Scroll down to see the next feature • Scroll up to go back</span>
             </div>
           </div>
 

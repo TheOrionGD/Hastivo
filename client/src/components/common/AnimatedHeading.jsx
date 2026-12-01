@@ -28,7 +28,7 @@ export function AnimatedHeading({
         className={cn(
           headingStyles[Tag] || headingStyles.h1,
           "relative inline-block bg-[linear-gradient(110deg,#ffffff,45%,#FF7A59,55%,#ffffff)] bg-[length:250%_100%] bg-clip-text text-transparent animate-shimmer",
-          className
+          className,
         )}
         {...props}
       >

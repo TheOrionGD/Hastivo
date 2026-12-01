@@ -85,14 +85,17 @@ export default function LanguageJourneyPage() {
                 Your ISL Language Journey
               </h1>
               <p className="text-xs sm:text-sm text-text-2 leading-relaxed">
-                Empowering vibrant communication between Deaf and hearing communities. Track your vocabulary mastery, daily practice consistency, and course progression in real time.
+                Empowering vibrant communication between Deaf and hearing communities. Track your
+                vocabulary mastery, daily practice consistency, and course progression in real time.
               </p>
             </div>
 
             {/* Quick Metrics & Continue CTA */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/10 text-center">
-                <span className="text-[10px] uppercase font-mono text-text-3 block">Proficiency Level</span>
+                <span className="text-[10px] uppercase font-mono text-text-3 block">
+                  Proficiency Level
+                </span>
                 <span className="font-heading text-lg font-bold text-coral">
                   {profile?.proficiencyLevel || "Beginner"}
                 </span>
@@ -120,7 +123,9 @@ export default function LanguageJourneyPage() {
               <span className="text-xs font-mono uppercase tracking-wider">Signs Mastered</span>
               <BookOpen className="w-4 h-4 text-teal-400" />
             </div>
-            <h3 className="font-heading text-3xl font-extrabold text-foreground">{totalMastered}</h3>
+            <h3 className="font-heading text-3xl font-extrabold text-foreground">
+              {totalMastered}
+            </h3>
             <span className="text-[11px] text-text-3 block">Verified ISL gestures</span>
           </GlassCard>
 
@@ -129,9 +134,14 @@ export default function LanguageJourneyPage() {
               <span className="text-xs font-mono uppercase tracking-wider">Overall Progress</span>
               <TrendingUp className="w-4 h-4 text-coral" />
             </div>
-            <h3 className="font-heading text-3xl font-extrabold text-foreground">{overallProgress}%</h3>
+            <h3 className="font-heading text-3xl font-extrabold text-foreground">
+              {overallProgress}%
+            </h3>
             <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
-              <div className="h-full bg-coral rounded-full transition-all duration-500" style={{ width: `${overallProgress}%` }} />
+              <div
+                className="h-full bg-coral rounded-full transition-all duration-500"
+                style={{ width: `${overallProgress}%` }}
+              />
             </div>
           </GlassCard>
 
@@ -140,7 +150,9 @@ export default function LanguageJourneyPage() {
               <span className="text-xs font-mono uppercase tracking-wider">Practice Sessions</span>
               <Clock className="w-4 h-4 text-purple-400" />
             </div>
-            <h3 className="font-heading text-3xl font-extrabold text-foreground">{completedSessions}</h3>
+            <h3 className="font-heading text-3xl font-extrabold text-foreground">
+              {completedSessions}
+            </h3>
             <span className="text-[11px] text-text-3 block">Interactive camera & lessons</span>
           </GlassCard>
 
@@ -170,9 +182,7 @@ export default function LanguageJourneyPage() {
                   Active Learning Goals
                 </h3>
               </div>
-              <span className="text-xs font-mono text-text-3">
-                {goals.length} Defined
-              </span>
+              <span className="text-xs font-mono text-text-3">{goals.length} Defined</span>
             </div>
 
             {goals.length === 0 ? (
@@ -195,7 +205,9 @@ export default function LanguageJourneyPage() {
                     <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
                       <div
                         className="h-full bg-teal-400 rounded-full"
-                        style={{ width: `${Math.min(100, Math.round((g.currentCount / Math.max(g.targetCount, 1)) * 100))}%` }}
+                        style={{
+                          width: `${Math.min(100, Math.round((g.currentCount / Math.max(g.targetCount, 1)) * 100))}%`,
+                        }}
                       />
                     </div>
                   </div>
@@ -254,7 +266,8 @@ export default function LanguageJourneyPage() {
                         </span>
                       </div>
                       <span className="text-[11px] text-text-3 block">
-                        Practiced {v.practiceCount} times &bull; Conf: {Math.round((v.lastConfidence || 0.9) * 100)}%
+                        Practiced {v.practiceCount} times &bull; Conf:{" "}
+                        {Math.round((v.lastConfidence || 0.9) * 100)}%
                       </span>
                     </div>
 
@@ -297,19 +310,11 @@ export default function LanguageJourneyPage() {
                 </div>
 
                 <div className="h-64 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40">
-                  <AvatarScene
-                    activeToken={replayToken}
-                    tokenProgress={0.5}
-                    cameraPreset="bust"
-                  />
+                  <AvatarScene activeToken={replayToken} tokenProgress={0.5} cameraPreset="bust" />
                 </div>
 
                 <div className="flex items-center justify-end pt-2">
-                  <GlassButton
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => setReplayToken(null)}
-                  >
+                  <GlassButton variant="secondary" size="sm" onClick={() => setReplayToken(null)}>
                     Close Replay
                   </GlassButton>
                 </div>

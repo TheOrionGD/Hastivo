@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenEmailModal }) => {
               </p>
               <div className="font-exo text-sm sm:text-base md:text-lg text-[var(--text-secondary)] leading-relaxed">
                 <PerWordCrossfade delay={150} stagger={25}>
-                  An AI-assisted spatial linguistics platform advancing communication equity across spoken and sign languages. Built with cardless Swiss grid architecture, WebGL 3D avatar kinematics, and 60 FPS sensorless landmark vision AI.
+                  An easy-to-use communication platform bringing Deaf and hearing people closer together. Designed with clear layouts, friendly 3D sign animations, and accurate camera sign translation for everyone.
                 </PerWordCrossfade>
               </div>
             </div>

@@ -26,9 +26,7 @@ export function PersistentTutorialTag({ featureId, label = "Tutorial", className
     >
       <BookOpen className="w-3.5 h-3.5 text-coral" />
       <span className="font-sans text-foreground">{label}</span>
-      {!completed && (
-        <span className="w-2 h-2 rounded-full bg-coral animate-pulse" />
-      )}
+      {!completed && <span className="w-2 h-2 rounded-full bg-coral animate-pulse" />}
     </GlassButton>
   );
 }

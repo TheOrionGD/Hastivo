@@ -20,7 +20,9 @@ export default function SystemSettingsPage() {
           <div className="py-4 flex items-center justify-between">
             <div>
               <h4 className="font-bold text-sm text-foreground">Maintenance Mode</h4>
-              <p className="text-xs text-text-3">Suspend user logins and display an administrative maintenance page.</p>
+              <p className="text-xs text-text-3">
+                Suspend user logins and display an administrative maintenance page.
+              </p>
             </div>
             <input
               type="checkbox"
@@ -33,21 +35,30 @@ export default function SystemSettingsPage() {
           <div className="py-4 flex items-center justify-between">
             <div>
               <h4 className="font-bold text-sm text-foreground">Guest Session Daily Limit</h4>
-              <p className="text-xs text-text-3">Maximum free sign-to-text inferences permitted before upgrade prompt.</p>
+              <p className="text-xs text-text-3">
+                Maximum free sign-to-text inferences permitted before upgrade prompt.
+              </p>
             </div>
-            <span className="font-mono text-sm font-bold text-coral">{guestLimits} conversions</span>
+            <span className="font-mono text-sm font-bold text-coral">
+              {guestLimits} conversions
+            </span>
           </div>
 
           <div className="py-4 flex items-center justify-between">
             <div>
-              <h4 className="font-bold text-sm text-foreground">BiLSTM Gesture Confidence Cutoff</h4>
-              <p className="text-xs text-text-3">Signs below this confidence threshold trigger uncertainty warnings.</p>
+              <h4 className="font-bold text-sm text-foreground">
+                BiLSTM Gesture Confidence Cutoff
+              </h4>
+              <p className="text-xs text-text-3">
+                Signs below this confidence threshold trigger uncertainty warnings.
+              </p>
             </div>
-            <span className="font-mono text-sm font-bold text-blue">{Math.round(bilstmThreshold * 100)}%</span>
+            <span className="font-mono text-sm font-bold text-blue">
+              {Math.round(bilstmThreshold * 100)}%
+            </span>
           </div>
         </GlassPanel>
       </div>
     </AdminLayout>
   );
 }
-

@@ -125,9 +125,7 @@ export function FeatureDocumentationModal({ feature, onBack, onClose }) {
               </span>
               Internal Architecture & User-Perspective Mechanics
             </h3>
-            <p className="text-muted-foreground leading-relaxed">
-              {docs.internalWorkings}
-            </p>
+            <p className="text-muted-foreground leading-relaxed">{docs.internalWorkings}</p>
           </section>
 
           {/* Section 3 & 4: Initialization & Step-by-Step Usage */}
@@ -211,9 +209,7 @@ export function FeatureDocumentationModal({ feature, onBack, onClose }) {
               <h4 className="font-display font-bold text-sm text-amber-400 flex items-center gap-2">
                 <Lightbulb className="w-4 h-4" /> Tips & Best Practices
               </h4>
-              <p className="text-muted-foreground text-xs leading-relaxed">
-                {docs.tips}
-              </p>
+              <p className="text-muted-foreground text-xs leading-relaxed">{docs.tips}</p>
             </section>
 
             <section className="p-5 rounded-2xl border border-red-500/30 bg-red-500/5 space-y-2">
@@ -239,12 +235,8 @@ export function FeatureDocumentationModal({ feature, onBack, onClose }) {
                     key={idx}
                     className="p-4 rounded-xl border border-border/70 bg-foreground/[0.015] space-y-1"
                   >
-                    <div className="font-semibold text-xs text-foreground">
-                      Q: {faq.q}
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      A: {faq.a}
-                    </div>
+                    <div className="font-semibold text-xs text-foreground">Q: {faq.q}</div>
+                    <div className="text-xs text-muted-foreground">A: {faq.a}</div>
                   </div>
                 ))}
               </div>

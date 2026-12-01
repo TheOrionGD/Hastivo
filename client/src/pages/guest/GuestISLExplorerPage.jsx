@@ -32,7 +32,8 @@ const PUBLIC_VOCABULARY = [
     gloss: "THANK_YOU",
     label: "Thank You / धन्यवाद",
     category: "Courtesy",
-    description: "Fingertips of flat hand placed lightly on chin and moved forward towards the observer.",
+    description:
+      "Fingertips of flat hand placed lightly on chin and moved forward towards the observer.",
     hand: "Right (Single)",
     difficulty: "Beginner",
   },
@@ -77,7 +78,8 @@ const PUBLIC_VOCABULARY = [
     gloss: "SIGN_LANGUAGE",
     label: "Sign Language / सांकेतिक भाषा",
     category: "Academic",
-    description: "Both hands with index fingers circling alternatingly in forward rotational motion.",
+    description:
+      "Both hands with index fingers circling alternatingly in forward rotational motion.",
     hand: "Both (Dual)",
     difficulty: "Intermediate",
   },
@@ -86,7 +88,8 @@ const PUBLIC_VOCABULARY = [
     gloss: "FAMILY",
     label: "Family / परिवार",
     category: "Everyday",
-    description: "Both hands forming 'F' or circular shapes touching at index fingers and drawing out.",
+    description:
+      "Both hands forming 'F' or circular shapes touching at index fingers and drawing out.",
     hand: "Both (Dual)",
     difficulty: "Advanced",
   },
@@ -125,7 +128,10 @@ export default function GuestISLExplorerPage() {
           {/* Search bar & Category filters */}
           <div className="space-y-3">
             <div className="relative">
-              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search
+                size={16}
+                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+              />
               <input
                 type="text"
                 value={searchTerm}
@@ -176,9 +182,13 @@ export default function GuestISLExplorerPage() {
                       <span className="font-mono text-xs uppercase px-2 py-0.5 rounded bg-foreground/10 font-bold text-coral">
                         {item.gloss}
                       </span>
-                      <span className="text-[11px] font-mono text-muted-foreground">{item.difficulty}</span>
+                      <span className="text-[11px] font-mono text-muted-foreground">
+                        {item.difficulty}
+                      </span>
                     </div>
-                    <h4 className="font-display text-lg font-semibold text-foreground">{item.label}</h4>
+                    <h4 className="font-display text-lg font-semibold text-foreground">
+                      {item.label}
+                    </h4>
                     <p className="text-xs text-muted-foreground mt-2 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
@@ -256,4 +266,3 @@ export default function GuestISLExplorerPage() {
     </GuestLayout>
   );
 }
-

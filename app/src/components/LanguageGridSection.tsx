@@ -159,7 +159,7 @@ export const LanguageGridSection: React.FC = () => {
               stagger={0.03}
               className="font-exo text-lg sm:text-xl md:text-2xl leading-relaxed text-[var(--text-secondary)] max-w-4xl"
             >
-              India is a linguistic continent. HASTIVO delivers native localization across seven major official languages, complete with bidirectional Right-to-Left layout for Urdu and regional dialectal mappings for Indian Sign Language (ISL).
+              India is rich with diverse languages. HASTIVO gives you complete, natural communication across seven major languages, including proper right-to-left layout for Urdu and local signs tailored to your home region.
             </ScrollStoryElement>
           </div>
         </div>

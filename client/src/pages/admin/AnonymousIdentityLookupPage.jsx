@@ -43,7 +43,9 @@ export default function AnonymousIdentityLookupPage() {
         <div className="p-4 rounded-2xl bg-coral/10 border border-coral/30 text-coral text-xs flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>
-            <strong>Legal & Compliance Warning:</strong> Identity lookup bypasses presentation anonymity. Every invocation logs your administrator ID, IP, timestamp, and justification reason into an immutable audit record.
+            <strong>Legal & Compliance Warning:</strong> Identity lookup bypasses presentation
+            anonymity. Every invocation logs your administrator ID, IP, timestamp, and justification
+            reason into an immutable audit record.
           </span>
         </div>
 
@@ -76,11 +78,10 @@ export default function AnonymousIdentityLookupPage() {
             />
           </div>
 
-          {error && (
-            <p className="text-xs text-red-500 font-semibold">{error}</p>
-          )}
+          {error && <p className="text-xs text-red-500 font-semibold">{error}</p>}
 
-          <GlassButton magnetic={true}
+          <GlassButton
+            magnetic={true}
             variant="danger"
             className="w-full"
             loading={loading}
@@ -111,7 +112,9 @@ export default function AnonymousIdentityLookupPage() {
               </div>
               <div>
                 <span className="text-text-3 block">Audit Timestamp</span>
-                <span className="text-text-2">{new Date(result.timestamp).toLocaleTimeString()}</span>
+                <span className="text-text-2">
+                  {new Date(result.timestamp).toLocaleTimeString()}
+                </span>
               </div>
             </div>
           </GlassPanel>
@@ -120,4 +123,3 @@ export default function AnonymousIdentityLookupPage() {
     </AdminLayout>
   );
 }
-

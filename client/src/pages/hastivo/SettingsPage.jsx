@@ -41,15 +41,69 @@ import {
 } from "@/services/settings/languagePreferenceService";
 
 const SETTINGS_SECTIONS = [
-  { id: "language_localization", num: "01", title: "Language & Localization", desc: "7 Languages, RTL Urdu, Decoupled Settings", icon: Globe },
-  { id: "appearance_personalization", num: "02", title: "Appearance & Themes", desc: "Dark, Light, System & 7 Accent Colors", icon: Palette },
-  { id: "camera_microphone", num: "03", title: "Camera & Microphone", desc: "Live Hardware Enumeration & Input Test", icon: Camera },
-  { id: "voice_audio", num: "04", title: "Voice & Audio", desc: "TTS Voices, Preview & Independent Avatar Speed", icon: Volume2 },
-  { id: "accessibility_preferences", num: "05", title: "Accessibility", desc: "High Contrast, Captions & Reduced Motion", icon: Sliders },
-  { id: "notifications_center", num: "06", title: "Notifications", desc: "Quiet Hours, Category Filters & Push Alerts", icon: Bell },
-  { id: "translation_sign_prefs", num: "07", title: "Translation & Sign Preferences", desc: "ISL Regional Dialects, Avatar Rig & Groq AI", icon: Sparkles },
-  { id: "privacy_data_retention", num: "08", title: "Privacy & Data", desc: "Consent, History Retention & JSON Export", icon: Shield },
-  { id: "application_preferences", num: "09", title: "Application Preferences", desc: "Default Landing Studio & Cache Reset", icon: Layers },
+  {
+    id: "language_localization",
+    num: "01",
+    title: "Language & Localization",
+    desc: "7 Languages, RTL Urdu, Decoupled Settings",
+    icon: Globe,
+  },
+  {
+    id: "appearance_personalization",
+    num: "02",
+    title: "Appearance & Themes",
+    desc: "Dark, Light, System & 7 Accent Colors",
+    icon: Palette,
+  },
+  {
+    id: "camera_microphone",
+    num: "03",
+    title: "Camera & Microphone",
+    desc: "Live Hardware Enumeration & Input Test",
+    icon: Camera,
+  },
+  {
+    id: "voice_audio",
+    num: "04",
+    title: "Voice & Audio",
+    desc: "TTS Voices, Preview & Independent Avatar Speed",
+    icon: Volume2,
+  },
+  {
+    id: "accessibility_preferences",
+    num: "05",
+    title: "Accessibility",
+    desc: "High Contrast, Captions & Reduced Motion",
+    icon: Sliders,
+  },
+  {
+    id: "notifications_center",
+    num: "06",
+    title: "Notifications",
+    desc: "Quiet Hours, Category Filters & Push Alerts",
+    icon: Bell,
+  },
+  {
+    id: "translation_sign_prefs",
+    num: "07",
+    title: "Translation & Sign Preferences",
+    desc: "ISL Regional Dialects, Avatar Rig & Groq AI",
+    icon: Sparkles,
+  },
+  {
+    id: "privacy_data_retention",
+    num: "08",
+    title: "Privacy & Data",
+    desc: "Consent, History Retention & JSON Export",
+    icon: Shield,
+  },
+  {
+    id: "application_preferences",
+    num: "09",
+    title: "Application Preferences",
+    desc: "Default Landing Studio & Cache Reset",
+    icon: Layers,
+  },
 ];
 
 export default function SettingsPage() {
@@ -306,7 +360,8 @@ export default function SettingsPage() {
                 Hastivo System Settings
               </h1>
               <p className="text-xs sm:text-sm text-text-2">
-                Preferences configured here govern real-time STT recognition, TTS dictation, Groq AI translation, and 3D avatar kinematics globally.
+                Preferences configured here govern real-time STT recognition, TTS dictation, Groq AI
+                translation, and 3D avatar kinematics globally.
               </p>
             </div>
 
@@ -358,12 +413,16 @@ export default function SettingsPage() {
                       <span className="text-xs sm:text-sm font-heading block leading-tight">
                         {sec.title}
                       </span>
-                      <span className={`text-[10px] block ${isActive ? "text-charcoal/80" : "text-text-3"}`}>
+                      <span
+                        className={`text-[10px] block ${isActive ? "text-charcoal/80" : "text-text-3"}`}
+                      >
                         {sec.desc}
                       </span>
                     </div>
                   </div>
-                  <ChevronRight className={`w-4 h-4 ${isActive ? "text-charcoal" : "text-text-3"}`} />
+                  <ChevronRight
+                    className={`w-4 h-4 ${isActive ? "text-charcoal" : "text-text-3"}`}
+                  />
                 </button>
               );
             })}
@@ -384,7 +443,8 @@ export default function SettingsPage() {
                     Language & Localization
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Configure interface language, speech recognition listening language, and output text languages independently.
+                    Configure interface language, speech recognition listening language, and output
+                    text languages independently.
                   </p>
                 </div>
 
@@ -446,7 +506,8 @@ export default function SettingsPage() {
                       <option value="ur">Urdu (اردو) — ur-IN</option>
                     </select>
                     <p className="text-[11px] text-text-3">
-                      Microphone dictation in Speech Studio and Real-Time Conversation will listen in this exact BCP-47 language.
+                      Microphone dictation in Speech Studio and Real-Time Conversation will listen
+                      in this exact BCP-47 language.
                     </p>
                   </div>
 
@@ -469,7 +530,8 @@ export default function SettingsPage() {
                       <option value="ur">Urdu (اردو - RTL Script)</option>
                     </select>
                     <p className="text-[11px] text-text-3">
-                      Sign-to-Text camera translation will synthesize natural sentences in this selected language.
+                      Sign-to-Text camera translation will synthesize natural sentences in this
+                      selected language.
                     </p>
                   </div>
                 </div>
@@ -486,7 +548,8 @@ export default function SettingsPage() {
                     Appearance & Personalization
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Customize visual theme modes and preview the 7 configurable system accent color tokens.
+                    Customize visual theme modes and preview the 7 configurable system accent color
+                    tokens.
                   </p>
                 </div>
 
@@ -546,7 +609,10 @@ export default function SettingsPage() {
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="w-4 h-4 rounded-full border border-white/20" style={{ backgroundColor: c.hex }} />
+                            <span
+                              className="w-4 h-4 rounded-full border border-white/20"
+                              style={{ backgroundColor: c.hex }}
+                            />
                             {accentColor === c.id && <Check className="w-3.5 h-3.5 text-coral" />}
                           </div>
                           <span className="text-xs font-bold text-foreground block">{c.name}</span>
@@ -569,7 +635,8 @@ export default function SettingsPage() {
                     Camera & Microphone Hardware
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Select input devices and test live streams on demand. Zero automatic permission prompts.
+                    Select input devices and test live streams on demand. Zero automatic permission
+                    prompts.
                   </p>
                 </div>
 
@@ -612,7 +679,13 @@ export default function SettingsPage() {
                     {/* Live Preview Video Canvas */}
                     {isTestingCamera && (
                       <div className="relative rounded-2xl aspect-video bg-black overflow-hidden border border-white/15">
-                        <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover transform -scale-x-100" />
+                        <video
+                          ref={videoRef}
+                          autoPlay
+                          playsInline
+                          muted
+                          className="w-full h-full object-cover transform -scale-x-100"
+                        />
                         <span className="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-black/60 text-white font-mono text-[10px]">
                           Live Test Stream
                         </span>
@@ -685,7 +758,8 @@ export default function SettingsPage() {
                     Voice & Audio Settings
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Configure speech synthesis voices, speech rate, and independent 3D avatar signing speed.
+                    Configure speech synthesis voices, speech rate, and independent 3D avatar
+                    signing speed.
                   </p>
                 </div>
 
@@ -768,15 +842,20 @@ export default function SettingsPage() {
                     Accessibility & Accommodations
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Customize sensory accommodations, contrast modes, and caption displays across all studios.
+                    Customize sensory accommodations, contrast modes, and caption displays across
+                    all studios.
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h4 className="font-heading text-sm font-bold text-foreground">High Contrast Mesh Mode</h4>
-                      <p className="text-xs text-text-3">Amplifies landmark nodes and frosted card outlines.</p>
+                      <h4 className="font-heading text-sm font-bold text-foreground">
+                        High Contrast Mesh Mode
+                      </h4>
+                      <p className="text-xs text-text-3">
+                        Amplifies landmark nodes and frosted card outlines.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -788,8 +867,12 @@ export default function SettingsPage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h4 className="font-heading text-sm font-bold text-foreground">Reduced Motion</h4>
-                      <p className="text-xs text-text-3">Softens avatar kinematic swings and floating ambient particles.</p>
+                      <h4 className="font-heading text-sm font-bold text-foreground">
+                        Reduced Motion
+                      </h4>
+                      <p className="text-xs text-text-3">
+                        Softens avatar kinematic swings and floating ambient particles.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -801,8 +884,12 @@ export default function SettingsPage() {
 
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h4 className="font-heading text-sm font-bold text-foreground">Caption Typography Size</h4>
-                      <p className="text-xs text-text-3">Adjust subtitle scale for translations and transcripts.</p>
+                      <h4 className="font-heading text-sm font-bold text-foreground">
+                        Caption Typography Size
+                      </h4>
+                      <p className="text-xs text-text-3">
+                        Adjust subtitle scale for translations and transcripts.
+                      </p>
                     </div>
                     <select
                       value={captionSize}
@@ -828,15 +915,20 @@ export default function SettingsPage() {
                     Notifications & Quiet Hours
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Manage alert channels and configure quiet hours when audio notifications are suppressed.
+                    Manage alert channels and configure quiet hours when audio notifications are
+                    suppressed.
                   </p>
                 </div>
 
                 <div className="space-y-3">
                   <div className="p-4 rounded-2xl bg-surface/40 border border-white/10 flex items-center justify-between">
                     <div>
-                      <h4 className="font-heading text-sm font-bold text-foreground">Enable Quiet Hours</h4>
-                      <p className="text-xs text-text-3">Mutes audio chime notifications during scheduled hours.</p>
+                      <h4 className="font-heading text-sm font-bold text-foreground">
+                        Enable Quiet Hours
+                      </h4>
+                      <p className="text-xs text-text-3">
+                        Mutes audio chime notifications during scheduled hours.
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -894,7 +986,8 @@ export default function SettingsPage() {
                     Privacy & Data Governance
                   </h3>
                   <p className="text-xs text-text-3 mt-0.5">
-                    Configure transcript retention rules, download your data, or request account deletion.
+                    Configure transcript retention rules, download your data, or request account
+                    deletion.
                   </p>
                 </div>
 
@@ -973,7 +1066,11 @@ export default function SettingsPage() {
                         setAccentColor("coral");
                         setAvatarSpeed(1.0);
                         setTtsSpeed(1.0);
-                        handleSaveSettings({ uiLanguage: "en", preferredSpokenLanguage: "en", preferredTextLanguage: "en" });
+                        handleSaveSettings({
+                          uiLanguage: "en",
+                          preferredSpokenLanguage: "en",
+                          preferredTextLanguage: "en",
+                        });
                       }}
                     >
                       Restore Default Settings
@@ -990,7 +1087,9 @@ export default function SettingsPage() {
                   <Check className="w-4 h-4" /> {statusFeedback}
                 </span>
               ) : (
-                <span className="text-xs text-text-3">Global settings synchronized to your account</span>
+                <span className="text-xs text-text-3">
+                  Global settings synchronized to your account
+                </span>
               )}
 
               <GlassButton

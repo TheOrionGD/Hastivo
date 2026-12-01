@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { ShineText, FocusBlurResolve, BorderBeam, CountBadge } from '@/components/ui/smoothui';
+import { ShineText, FocusBlurResolve, BorderBeam, CountBadge } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
@@ -49,7 +49,12 @@ export const ADMIN_NAV_SECTIONS = [
   {
     title: "A. Administration Overview",
     items: [
-      { id: "dashboard", label: "Admin Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
+      {
+        id: "dashboard",
+        label: "Admin Dashboard",
+        path: "/admin/dashboard",
+        icon: LayoutDashboard,
+      },
       { id: "analytics", label: "System Analytics", path: "/admin/analytics", icon: BarChart3 },
       { id: "users", label: "User Management", path: "/admin/users", icon: Users },
       { id: "roles", label: "Roles & Permissions", path: "/admin/roles", icon: KeyRound },
@@ -60,45 +65,150 @@ export const ADMIN_NAV_SECTIONS = [
   {
     title: "B. Community Management",
     items: [
-      { id: "community-overview", label: "Community Overview", path: "/admin/community-overview", icon: MessageSquare },
-      { id: "moderation-queue", label: "Moderation Queue", path: "/admin/moderation-queue", icon: AlertTriangle },
-      { id: "anonymous-lookup", label: "Anonymous Identity Lookup", path: "/admin/anonymous-lookup", icon: KeyRound },
-      { id: "categories", label: "Category Management", path: "/admin/categories", icon: FolderTree },
-      { id: "announcements", label: "Announcements", path: "/admin/announcements", icon: Megaphone },
-      { id: "restrictions", label: "Community Restrictions", path: "/admin/restrictions", icon: Ban },
+      {
+        id: "community-overview",
+        label: "Community Overview",
+        path: "/admin/community-overview",
+        icon: MessageSquare,
+      },
+      {
+        id: "moderation-queue",
+        label: "Moderation Queue",
+        path: "/admin/moderation-queue",
+        icon: AlertTriangle,
+      },
+      {
+        id: "anonymous-lookup",
+        label: "Anonymous Identity Lookup",
+        path: "/admin/anonymous-lookup",
+        icon: KeyRound,
+      },
+      {
+        id: "categories",
+        label: "Category Management",
+        path: "/admin/categories",
+        icon: FolderTree,
+      },
+      {
+        id: "announcements",
+        label: "Announcements",
+        path: "/admin/announcements",
+        icon: Megaphone,
+      },
+      {
+        id: "restrictions",
+        label: "Community Restrictions",
+        path: "/admin/restrictions",
+        icon: Ban,
+      },
     ],
   },
   {
     title: "C. Review & Feedback",
     items: [
-      { id: "feedback-overview", label: "Feedback Overview", path: "/admin/feedback-overview", icon: FileQuestion },
-      { id: "feedback-management", label: "Feedback Submissions", path: "/admin/feedback-management", icon: HelpCircle },
+      {
+        id: "feedback-overview",
+        label: "Feedback Overview",
+        path: "/admin/feedback-overview",
+        icon: FileQuestion,
+      },
+      {
+        id: "feedback-management",
+        label: "Feedback Submissions",
+        path: "/admin/feedback-management",
+        icon: HelpCircle,
+      },
       { id: "bug-reports", label: "Bug Report Details", path: "/admin/bug-reports", icon: Bug },
-      { id: "feature-requests", label: "Feature Requests", path: "/admin/feature-requests", icon: Sparkles },
+      {
+        id: "feature-requests",
+        label: "Feature Requests",
+        path: "/admin/feature-requests",
+        icon: Sparkles,
+      },
     ],
   },
   {
     title: "D. Hastivo AI Management",
     items: [
-      { id: "ai-overview", label: "AI Operational Overview", path: "/admin/ai-overview", icon: Cpu },
-      { id: "ai-monitoring", label: "Conversation Monitoring", path: "/admin/ai-monitoring", icon: Bot },
-      { id: "ai-config", label: "AI Configuration & Models", path: "/admin/ai-config", icon: Sliders },
+      {
+        id: "ai-overview",
+        label: "AI Operational Overview",
+        path: "/admin/ai-overview",
+        icon: Cpu,
+      },
+      {
+        id: "ai-monitoring",
+        label: "Conversation Monitoring",
+        path: "/admin/ai-monitoring",
+        icon: Bot,
+      },
+      {
+        id: "ai-config",
+        label: "AI Configuration & Models",
+        path: "/admin/ai-config",
+        icon: Sliders,
+      },
       { id: "ai-prompts", label: "Prompt Management", path: "/admin/ai-prompts", icon: FileCode },
-      { id: "ai-knowledge", label: "Knowledge Management", path: "/admin/ai-knowledge", icon: BookOpen },
+      {
+        id: "ai-knowledge",
+        label: "Knowledge Management",
+        path: "/admin/ai-knowledge",
+        icon: BookOpen,
+      },
       { id: "ai-safety", label: "AI Safety & Rules", path: "/admin/ai-safety", icon: Lock },
     ],
   },
   {
     title: "E. System & Infrastructure",
     items: [
-      { id: "service-config", label: "Service Configuration", path: "/admin/service-config", icon: Server },
-      { id: "backend-health", label: "Backend Health Monitor", path: "/admin/backend-health", icon: Activity },
-      { id: "websocket-monitor", label: "WebSocket Real-Time", path: "/admin/websocket-monitor", icon: Radio },
-      { id: "media-management", label: "Media & Cloudinary Assets", path: "/admin/media-management", icon: Image },
-      { id: "system-logs", label: "Application System Logs", path: "/admin/system-logs", icon: Terminal },
-      { id: "security-logs", label: "Security & Access Logs", path: "/admin/security-logs", icon: ShieldCheck },
-      { id: "email-config", label: "Email (Brevo) Service", path: "/admin/email-config", icon: Mail },
-      { id: "system-settings", label: "Global System Settings", path: "/admin/system-settings", icon: Cog },
+      {
+        id: "service-config",
+        label: "Service Configuration",
+        path: "/admin/service-config",
+        icon: Server,
+      },
+      {
+        id: "backend-health",
+        label: "Backend Health Monitor",
+        path: "/admin/backend-health",
+        icon: Activity,
+      },
+      {
+        id: "websocket-monitor",
+        label: "WebSocket Real-Time",
+        path: "/admin/websocket-monitor",
+        icon: Radio,
+      },
+      {
+        id: "media-management",
+        label: "Media & Cloudinary Assets",
+        path: "/admin/media-management",
+        icon: Image,
+      },
+      {
+        id: "system-logs",
+        label: "Application System Logs",
+        path: "/admin/system-logs",
+        icon: Terminal,
+      },
+      {
+        id: "security-logs",
+        label: "Security & Access Logs",
+        path: "/admin/security-logs",
+        icon: ShieldCheck,
+      },
+      {
+        id: "email-config",
+        label: "Email (Brevo) Service",
+        path: "/admin/email-config",
+        icon: Mail,
+      },
+      {
+        id: "system-settings",
+        label: "Global System Settings",
+        path: "/admin/system-settings",
+        icon: Cog,
+      },
     ],
   },
 ];
@@ -155,7 +265,11 @@ export function AdminLayout({ children, title, subtitle, actions }) {
             onClick={toggleTheme}
             className="p-2 rounded-xl text-text-3 hover:text-foreground hover:bg-surface border border-transparent hover:border-border/60 transition-colors"
           >
-            {theme === "dark" ? <Sun className="w-4 h-4 text-yellow" /> : <Moon className="w-4 h-4 text-blue" />}
+            {theme === "dark" ? (
+              <Sun className="w-4 h-4 text-yellow" />
+            ) : (
+              <Moon className="w-4 h-4 text-blue" />
+            )}
           </button>
         </div>
 
@@ -170,7 +284,11 @@ export function AdminLayout({ children, title, subtitle, actions }) {
                   className="w-full flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-text-3 px-2 py-1 hover:text-foreground transition-colors"
                 >
                   <span>{section.title}</span>
-                  {isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                  {isCollapsed ? (
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
                 </button>
 
                 {!isCollapsed && (
@@ -231,9 +349,7 @@ export function AdminLayout({ children, title, subtitle, actions }) {
             <AnimatedHeading as="h1" className="font-heading text-xl font-bold text-foreground">
               <ShineText text={title || "Admin Workspace"} />
             </AnimatedHeading>
-            {subtitle && (
-              <p className="font-sans text-xs text-text-3 mt-0.5">{subtitle}</p>
-            )}
+            {subtitle && <p className="font-sans text-xs text-text-3 mt-0.5">{subtitle}</p>}
           </div>
 
           <div className="flex items-center gap-3">
@@ -247,13 +363,10 @@ export function AdminLayout({ children, title, subtitle, actions }) {
           </div>
         </header>
 
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
-          {children}
-        </main>
+        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">{children}</main>
       </div>
     </div>
   );
 }
 
 export default AdminLayout;
-

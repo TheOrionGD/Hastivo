@@ -60,7 +60,10 @@ export default function GetStartedPlaceholder() {
     <div className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden text-foreground">
       {/* 1. TOP BAR: Brand lockup on left, Sign In ghost button on right */}
       <header className="relative z-30 mx-auto flex w-full max-w-[1440px] items-center justify-between px-6 pt-7 md:px-12">
-        <Link to="/" className="group flex items-center gap-3.5 transition-opacity hover:opacity-90">
+        <Link
+          to="/"
+          className="group flex items-center gap-3.5 transition-opacity hover:opacity-90"
+        >
           <BrandMark size={46} animate />
           <div className="flex flex-col">
             <span className="font-display text-2xl font-semibold tracking-tight text-white">
@@ -90,7 +93,6 @@ export default function GetStartedPlaceholder() {
 
       {/* 2. MAIN SECTION: Balanced 2-Column Split Layout */}
       <main className="relative z-20 mx-auto my-auto grid w-full max-w-[1440px] flex-1 grid-cols-12 items-center gap-y-12 lg:gap-x-12 px-6 py-12 md:px-12">
-        
         {/* Left Column: Value-Driven Copy & Refined CTA Hierarchy */}
         <div className="col-span-12 lg:col-span-7 flex flex-col justify-center">
           {/* Eyebrow Badge */}
@@ -104,14 +106,24 @@ export default function GetStartedPlaceholder() {
 
           {signedIn ? (
             <>
-              <AnimatedHeading as="h1" className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-white leading-[1.08] max-w-[15ch]">
+              <AnimatedHeading
+                as="h1"
+                className="font-display text-4xl sm:text-6xl font-medium tracking-tight text-white leading-[1.08] max-w-[15ch]"
+              >
                 {guest ? "You're exploring as a guest." : "Welcome back to your workspace."}
               </AnimatedHeading>
               <p className="mt-6 max-w-xl text-lg sm:text-xl text-text-2 font-normal leading-relaxed">
                 {guest ? (
                   "Your guest session is active on this device. Save your account with an email and password to preserve your XP, preferences, and custom vocabulary."
                 ) : (
-                  <>Signed in as <span className="text-white font-medium">{email || "your Hastivo account"}</span>. Your communication dashboard and real-time translation pipelines are getting ready.</>
+                  <>
+                    Signed in as{" "}
+                    <span className="text-white font-medium">
+                      {email || "your Hastivo account"}
+                    </span>
+                    . Your communication dashboard and real-time translation pipelines are getting
+                    ready.
+                  </>
                 )}
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-6">
@@ -121,7 +133,10 @@ export default function GetStartedPlaceholder() {
                     className="group inline-flex items-center gap-2.5 rounded-full bg-coral px-7 py-3.5 text-base font-medium text-charcoal shadow-lg hover:shadow-coral/25 hover:brightness-105 transition-all"
                   >
                     Save My Account
-                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                    <ArrowRight
+                      size={18}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
                   </Link>
                 )}
                 <button
@@ -132,18 +147,26 @@ export default function GetStartedPlaceholder() {
                   Sign Out
                 </button>
               </div>
-              {signOutError && <p className="mt-4 text-sm text-coral" role="alert">{signOutError}</p>}
+              {signOutError && (
+                <p className="mt-4 text-sm text-coral" role="alert">
+                  {signOutError}
+                </p>
+              )}
             </>
           ) : (
             <>
               {/* Value-Driven Headline */}
-              <AnimatedHeading as="h1" className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-white leading-[1.08] max-w-[15ch]">
+              <AnimatedHeading
+                as="h1"
+                className="font-display text-4xl sm:text-6xl lg:text-7xl font-medium tracking-tight text-white leading-[1.08] max-w-[15ch]"
+              >
                 A new way to connect is taking shape.
               </AnimatedHeading>
 
               {/* Upgrade Copy */}
               <p className="mt-6 max-w-xl text-lg sm:text-xl text-text-2 font-normal leading-relaxed">
-                Claim your handle and explore the platform today. Real-time Indian Sign Language kinematics and spatial communication tools are rolling out soon.
+                Claim your handle and explore the platform today. Real-time Indian Sign Language
+                kinematics and spatial communication tools are rolling out soon.
               </p>
 
               {/* Refined CTA Hierarchy */}
@@ -155,7 +178,10 @@ export default function GetStartedPlaceholder() {
                     className="group inline-flex items-center gap-3 rounded-full bg-coral px-8 py-3.5 text-base font-semibold text-charcoal shadow-xl hover:shadow-coral/30 hover:brightness-110 active:scale-95 transition-all"
                   >
                     <span>Create Account</span>
-                    <ArrowRight size={18} className="transition-transform duration-200 group-hover:translate-x-1" />
+                    <ArrowRight
+                      size={18}
+                      className="transition-transform duration-200 group-hover:translate-x-1"
+                    />
                   </Link>
 
                   {/* Secondary Outlined Ghost Action */}
@@ -174,7 +200,9 @@ export default function GetStartedPlaceholder() {
                     className="group inline-flex items-center gap-1.5 text-sm text-text-3 hover:text-white transition-colors"
                   >
                     <span>Or explore first as a guest</span>
-                    <span className="text-coral group-hover:translate-x-0.5 transition-transform">→</span>
+                    <span className="text-coral group-hover:translate-x-0.5 transition-transform">
+                      →
+                    </span>
                   </Link>
                 </div>
               </div>

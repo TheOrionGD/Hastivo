@@ -126,7 +126,10 @@ export default function PrivacyPolicyPage() {
             <Shield size={16} />
             <span>Official Policy Document</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             Privacy Policy
           </AnimatedHeading>
           <div className="flex flex-wrap gap-x-6 gap-y-1 font-mono text-xs text-text-3 pt-1">
@@ -194,4 +197,3 @@ export default function PrivacyPolicyPage() {
     </div>
   );
 }
-

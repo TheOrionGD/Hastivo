@@ -20,7 +20,9 @@ export default function PrivacySettingsPage() {
           <div className="py-4 flex items-center justify-between">
             <div>
               <h3 className="font-bold text-sm text-foreground">Default Community Anonymity</h3>
-              <p className="text-xs text-text-3">Automatically publish community questions and reviews anonymously.</p>
+              <p className="text-xs text-text-3">
+                Automatically publish community questions and reviews anonymously.
+              </p>
             </div>
             <input
               type="checkbox"
@@ -33,7 +35,10 @@ export default function PrivacySettingsPage() {
           <div className="py-4 flex items-center justify-between">
             <div>
               <h3 className="font-bold text-sm text-foreground">Camera & Frame Privacy</h3>
-              <p className="text-xs text-text-3">Live camera feeds are processed in transient memory and never saved to cloud storage.</p>
+              <p className="text-xs text-text-3">
+                Live camera feeds are processed in transient memory and never saved to cloud
+                storage.
+              </p>
             </div>
             <span className="text-xs font-semibold text-emerald-400">Strictly Local</span>
           </div>
@@ -41,7 +46,9 @@ export default function PrivacySettingsPage() {
           <div className="py-4 flex items-center justify-between">
             <div>
               <h3 className="font-bold text-sm text-foreground">Export Account Data</h3>
-              <p className="text-xs text-text-3">Download a copy of your personal translations and saved signs in JSON format.</p>
+              <p className="text-xs text-text-3">
+                Download a copy of your personal translations and saved signs in JSON format.
+              </p>
             </div>
             <GlassButton magnetic={true} variant="glass" size="sm" icon={Download}>
               Export
@@ -52,4 +59,3 @@ export default function PrivacySettingsPage() {
     </HastivoUserLayout>
   );
 }
-

@@ -1,13 +1,6 @@
 import { AiDiff, SwapPanel, CountBadge, GlowHoverCard } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
-import {
-  AlertTriangle,
-  Check,
-  X,
-  Eye,
-  ShieldAlert,
-  Search,
-} from "lucide-react";
+import { AlertTriangle, Check, X, Eye, ShieldAlert, Search } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
@@ -79,7 +72,11 @@ export default function ModerationQueuePage() {
           </GlassPanel>
         ) : (
           queue.map((item) => (
-            <GlassCard borderBeam={true} key={item.id} className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <GlassCard
+              borderBeam={true}
+              key={item.id}
+              className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
               <div>
                 <div className="flex items-center gap-2 mb-1">
                   <span className="px-2 py-0.5 rounded-full bg-coral/15 text-coral text-[10px] font-bold uppercase tracking-wider border border-coral/30">
@@ -91,16 +88,13 @@ export default function ModerationQueuePage() {
                   <span className="text-xs text-text-3">• {item.reportedAt}</span>
                 </div>
 
-                <h4 className="font-bold text-sm text-foreground mt-1">
-                  Reason: {item.reason}
-                </h4>
-                <p className="font-sans text-xs text-text-2 mt-1 italic">
-                  "{item.contentPreview}"
-                </p>
+                <h4 className="font-bold text-sm text-foreground mt-1">Reason: {item.reason}</h4>
+                <p className="font-sans text-xs text-text-2 mt-1 italic">"{item.contentPreview}"</p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <GlassButton magnetic={true}
+                <GlassButton
+                  magnetic={true}
                   variant="primary"
                   size="sm"
                   icon={Check}
@@ -108,7 +102,8 @@ export default function ModerationQueuePage() {
                 >
                   Approve
                 </GlassButton>
-                <GlassButton magnetic={true}
+                <GlassButton
+                  magnetic={true}
                   variant="danger"
                   size="sm"
                   icon={X}
@@ -124,4 +119,3 @@ export default function ModerationQueuePage() {
     </AdminLayout>
   );
 }
-

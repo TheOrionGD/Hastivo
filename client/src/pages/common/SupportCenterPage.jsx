@@ -55,9 +55,10 @@ const SUPPORT_CATEGORIES = [
 export default function SupportCenterPage() {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const filteredCategories = SUPPORT_CATEGORIES.filter((cat) =>
-    cat.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    cat.desc.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredCategories = SUPPORT_CATEGORIES.filter(
+    (cat) =>
+      cat.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      cat.desc.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   return (
@@ -86,11 +87,15 @@ export default function SupportCenterPage() {
             <LifeBuoy className="w-3.5 h-3.5" />
             <span>24/7 Assistive Care & Documentation</span>
           </div>
-          <AnimatedHeading as="h1" className="font-display text-4xl sm:text-5xl font-medium tracking-tight">
+          <AnimatedHeading
+            as="h1"
+            className="font-display text-4xl sm:text-5xl font-medium tracking-tight"
+          >
             How can we assist you today?
           </AnimatedHeading>
           <p className="text-text-2 text-base">
-            Find immediate answers to common spatial questions, camera troubleshooting, or contact our team.
+            Find immediate answers to common spatial questions, camera troubleshooting, or contact
+            our team.
           </p>
 
           <div className="pt-2 max-w-lg mx-auto">
@@ -121,7 +126,11 @@ export default function SupportCenterPage() {
                   <p className="text-sm text-text-2 leading-relaxed">{item.desc}</p>
                 </div>
                 <Link to={item.link}>
-                  <GlassButton variant="secondary" magnetic={true} className="w-full justify-between">
+                  <GlassButton
+                    variant="secondary"
+                    magnetic={true}
+                    className="w-full justify-between"
+                  >
                     <span>{item.action}</span>
                     <ArrowRight className="w-4 h-4" />
                   </GlassButton>
@@ -132,19 +141,28 @@ export default function SupportCenterPage() {
         </div>
 
         {/* Live Support Ping Banner */}
-        <GlassCard borderBeam={true} className="p-8 bg-surface/40 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <GlassCard
+          borderBeam={true}
+          className="p-8 bg-surface/40 flex flex-col sm:flex-row items-center justify-between gap-6"
+        >
           <div className="space-y-2 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-emerald-400">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>SUPPORT CLUSTER OPERATIONAL</span>
             </div>
-            <h3 className="font-heading text-xl font-bold text-foreground">Need direct human consultation?</h3>
+            <h3 className="font-heading text-xl font-bold text-foreground">
+              Need direct human consultation?
+            </h3>
             <p className="text-sm text-text-2">
               Our sign language specialists and accessibility developers respond within 24 hours.
             </p>
           </div>
           <Link to="/contact">
-            <GlassButton variant="primary" magnetic={true} className="shrink-0 bg-coral text-charcoal font-semibold">
+            <GlassButton
+              variant="primary"
+              magnetic={true}
+              className="shrink-0 bg-coral text-charcoal font-semibold"
+            >
               <Mail className="w-4 h-4 mr-2" />
               <span>Open Support Ticket</span>
             </GlassButton>

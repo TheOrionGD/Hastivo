@@ -147,7 +147,7 @@ export default function ReviewsPage() {
       const data = await res.json();
       if (data?.success && data?.reactions) {
         setReviews((prev) =>
-          prev.map((r) => (r.reviewId === reviewId ? { ...r, reactions: data.reactions } : r))
+          prev.map((r) => (r.reviewId === reviewId ? { ...r, reactions: data.reactions } : r)),
         );
       }
     } catch {}
@@ -163,7 +163,8 @@ export default function ReviewsPage() {
           Hastivo Reviews & Feedback Network
         </h1>
         <p className="font-sans text-sm text-text-2 mt-1">
-          Share experiences, review individual studio modules, discuss ideas, and follow verified admin resolution updates.
+          Share experiences, review individual studio modules, discuss ideas, and follow verified
+          admin resolution updates.
         </p>
       </div>
 
@@ -265,8 +266,8 @@ export default function ReviewsPage() {
                 isHarsh
                   ? "border-red-500/80 focus:border-red-500"
                   : score === 1
-                  ? "border-emerald-500/60 focus:border-emerald-500"
-                  : "border-white/10 focus:border-coral"
+                    ? "border-emerald-500/60 focus:border-emerald-500"
+                    : "border-white/10 focus:border-coral"
               }`}
             />
 
@@ -295,7 +296,10 @@ export default function ReviewsPage() {
                     <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                     <div>
                       <p className="font-semibold">Submission Disabled</p>
-                      <p className="text-text-2 mt-0.5">{reason || "Hostile words violate guidelines. Please rephrase constructively."}</p>
+                      <p className="text-text-2 mt-0.5">
+                        {reason ||
+                          "Hostile words violate guidelines. Please rephrase constructively."}
+                      </p>
                     </div>
                   </div>
                 )}
@@ -304,7 +308,9 @@ export default function ReviewsPage() {
 
             <div className="flex items-center justify-between pt-1">
               <span className="text-[11px] text-text-3">
-                {isAnonymous ? "🔒 Your profile name & ID will be hidden" : "👤 Will publish under your verified profile"}
+                {isAnonymous
+                  ? "🔒 Your profile name & ID will be hidden"
+                  : "👤 Will publish under your verified profile"}
               </span>
 
               <GlassButton
@@ -341,9 +347,7 @@ export default function ReviewsPage() {
               ))}
             </div>
 
-            <span className="text-xs text-text-3 font-mono shrink-0">
-              {reviews.length} reviews
-            </span>
+            <span className="text-xs text-text-3 font-mono shrink-0">{reviews.length} reviews</span>
           </div>
 
           {/* Reviews Stream */}
@@ -360,7 +364,11 @@ export default function ReviewsPage() {
                           : "bg-gradient-to-tr from-coral to-yellow text-charcoal shadow-md"
                       }`}
                     >
-                      {r.isAnonymous ? <EyeOff className="w-4 h-4" /> : r.authorName?.charAt(0) || "U"}
+                      {r.isAnonymous ? (
+                        <EyeOff className="w-4 h-4" />
+                      ) : (
+                        r.authorName?.charAt(0) || "U"
+                      )}
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
@@ -403,9 +411,7 @@ export default function ReviewsPage() {
                         <Star key={i} className="w-3.5 h-3.5 fill-current" />
                       ))}
                     </div>
-                    <h4 className="font-heading text-base font-bold text-foreground">
-                      {r.title}
-                    </h4>
+                    <h4 className="font-heading text-base font-bold text-foreground">{r.title}</h4>
                   </div>
                   <p className="font-sans text-sm text-text-2 leading-relaxed whitespace-pre-wrap">
                     {r.content}
@@ -420,7 +426,9 @@ export default function ReviewsPage() {
                         Official Resolution from Hastivo Team
                       </span>
                       {r.releaseVersion && (
-                        <span className="text-[10px] font-mono text-text-3">v{r.releaseVersion}</span>
+                        <span className="text-[10px] font-mono text-text-3">
+                          v{r.releaseVersion}
+                        </span>
                       )}
                     </div>
                     <p className="text-xs text-foreground font-sans">{r.officialResponse}</p>
@@ -457,9 +465,7 @@ export default function ReviewsPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono">
-                      {r.commentsCount || 0} comments
-                    </span>
+                    <span className="text-[11px] font-mono">{r.commentsCount || 0} comments</span>
                   </div>
                 </div>
               </GlassCard>
@@ -471,9 +477,7 @@ export default function ReviewsPage() {
         <div className="lg:col-span-4 space-y-6">
           {/* Module Ratings Summary */}
           <GlassPanel elevation="z2" className="p-5 space-y-3">
-            <h3 className="font-heading text-lg font-bold text-foreground">
-              Module Ratings
-            </h3>
+            <h3 className="font-heading text-lg font-bold text-foreground">Module Ratings</h3>
             <p className="text-xs text-text-3">
               Aggregated community feedback across core Hastivo studios.
             </p>
@@ -498,7 +502,9 @@ export default function ReviewsPage() {
                     </div>
                     <div className="flex items-center gap-1.5">
                       <Star className="w-3.5 h-3.5 text-yellow fill-current" />
-                      <span className="text-xs font-bold font-mono text-foreground">{m.rating}</span>
+                      <span className="text-xs font-bold font-mono text-foreground">
+                        {m.rating}
+                      </span>
                       <span className="text-[10px] text-text-3 font-mono">({m.reviews})</span>
                     </div>
                   </div>
@@ -509,9 +515,7 @@ export default function ReviewsPage() {
 
           {/* Feedback Lifecycle Guide */}
           <GlassPanel elevation="z2" className="p-5 space-y-3">
-            <h3 className="font-heading text-base font-bold text-foreground">
-              Feedback Lifecycle
-            </h3>
+            <h3 className="font-heading text-base font-bold text-foreground">Feedback Lifecycle</h3>
             <div className="space-y-2 text-xs">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-blue" />

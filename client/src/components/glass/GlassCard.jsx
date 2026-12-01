@@ -53,7 +53,7 @@ export function GlassCard({
         "relative rounded-2xl bg-surface/75 backdrop-blur-xl border border-border/70 p-6 shadow-md transition-colors overflow-hidden",
         accent && accentStyles[accent],
         onClick && "cursor-pointer",
-        className
+        className,
       )}
       {...props}
     >

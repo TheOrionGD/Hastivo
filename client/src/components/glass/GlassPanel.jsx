@@ -35,8 +35,9 @@ export function GlassPanel({
         "rounded-2xl border transition-all duration-300",
         elevationClasses[elevation] || elevationClasses.z1,
         highlight && highlightBorder[highlight],
-        interactive && "cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]",
-        className
+        interactive &&
+          "cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]",
+        className,
       )}
       {...props}
     >
@@ -46,4 +47,3 @@ export function GlassPanel({
 }
 
 export default GlassPanel;
-

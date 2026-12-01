@@ -42,7 +42,14 @@ export function BrandMark({ size = 36, animate = false, className = "", variant 
     : {};
 
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" className={className} role="img" aria-label="Hastivo">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 48 48"
+      className={className}
+      role="img"
+      aria-label="Hastivo"
+    >
       <motion.path
         d="M10 34 C10 18, 22 10, 30 14"
         fill="none"

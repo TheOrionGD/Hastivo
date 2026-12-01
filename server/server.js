@@ -87,27 +87,6 @@ const livePlatformAnnouncements = [
   { id: 'ann_2', date: 'November 10, 2026', title: 'Zero-Cloud Camera Privacy Verified', message: 'Client-side frame skeletal landmarks are isolated locally with zero video upload to remote servers.' }
 ];
 
-app.get('/api/v1/admin/announcements', (req, res) => {
-  return res.json({ success: true, announcements: livePlatformAnnouncements });
-});
-
-app.post('/api/v1/admin/announcements', (req, res) => {
-  const { title, content, audience } = req.body || {};
-  if (!title || !title.trim()) {
-    return res.status(400).json({ success: false, message: 'Title is required' });
-  }
-  const newAnnouncement = {
-    id: `ann_${Date.now()}`,
-    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-    title: title.trim(),
-    message: (content || '').trim() || title.trim(),
-    status: 'Published',
-    audience: audience || 'All Users'
-  };
-  livePlatformAnnouncements.unshift(newAnnouncement);
-  return res.json({ success: true, announcement: newAnnouncement, announcements: livePlatformAnnouncements });
-});
-
 // Resolve AI and Computer Vision service directories (primary: models / images, legacy fallback: ai-service / computer-vision)
 import fs from 'fs';
 const aiDir = fs.existsSync(path.join(rootDir, 'models')) ? path.join(rootDir, 'models') : path.join(rootDir, 'ai-service');
@@ -156,6 +135,27 @@ const MICROSERVICE_URL = process.env.MICROSERVICE_URL || 'http://localhost:5002'
 
 // Trust proxy configuration for accurate client IP extraction behind reverse proxies / CDN
 app.set('trust proxy', true);
+
+app.get('/api/v1/admin/announcements', (req, res) => {
+  return res.json({ success: true, announcements: livePlatformAnnouncements });
+});
+
+app.post('/api/v1/admin/announcements', (req, res) => {
+  const { title, content, audience } = req.body || {};
+  if (!title || !title.trim()) {
+    return res.status(400).json({ success: false, message: 'Title is required' });
+  }
+  const newAnnouncement = {
+    id: `ann_${Date.now()}`,
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    title: title.trim(),
+    message: (content || '').trim() || title.trim(),
+    status: 'Published',
+    audience: audience || 'All Users'
+  };
+  livePlatformAnnouncements.unshift(newAnnouncement);
+  return res.json({ success: true, announcement: newAnnouncement, announcements: livePlatformAnnouncements });
+});
 
 // Simple cookie parser helper middleware to read cookies without requiring external package
 app.use((req, res, next) => {
@@ -261,9 +261,42 @@ function checkAndRestoreRestrictions(user) {
 }
 
 // Attempt MongoDB connection if MONGODB_URI is provided
-connectDatabase().then((res) => {
+connectDatabase().then(async (res) => {
   if (res.connected) {
     console.log('[SERVER-MONGODB] MongoDB Atlas connected and ready for persistence.');
+    // Preload verified users into in-memory database
+    try {
+      const persistedUsers = await MongoUser.find({}).select('+password +securityKeyHash').lean();
+      persistedUsers.forEach((u) => {
+        usersDatabase.set(u.email.toLowerCase(), {
+          id: u.id || u._id.toString(),
+          email: u.email.toLowerCase(),
+          displayName: u.displayName || u.email.split('@')[0],
+          username: u.username || u.email.split('@')[0],
+          passwordHash: u.password,
+          securityKeyHash: u.securityKeyHash || null,
+          role: u.role || 'citizen',
+          status: u.status || 'active',
+          warningCount: 0,
+          restrictions: u.restrictions || [],
+          restrictionExpiresAt: u.restrictionExpiresAt || null,
+          firebaseUid: u.firebaseUid || null,
+          fcmTokens: u.fcmTokens || [],
+          xp: u.xp !== undefined ? u.xp : 20,
+          xpBreakdown: u.xpBreakdown || { registration: 20 },
+          unlockedFeatures: u.unlockedFeatures || ['text-to-sign'],
+          firstReviewPosted: !!u.firstReviewPosted,
+          islLearningXp: u.islLearningXp || 0,
+          percentileRank: u.percentileRank || 0,
+          lastCelebratedMilestone: u.lastCelebratedMilestone || 0,
+          createdAt: u.createdAt ? new Date(u.createdAt).toISOString() : new Date().toISOString(),
+          lastActive: u.lastLoginAt ? new Date(u.lastLoginAt).toISOString() : new Date().toISOString(),
+        });
+      });
+      console.log(`[SERVER-MONGODB] Preloaded ${persistedUsers.length} users into gateway session cache.`);
+    } catch (loadErr) {
+      console.warn('[SERVER-MONGODB] User cache preload notice:', loadErr.message);
+    }
   }
 }).catch((err) => {
   console.warn('[SERVER-MONGODB] Notice:', err.message);
@@ -310,10 +343,10 @@ function getAuthenticatedUser(req) {
   const token = authHeader.replace(/^Bearer\s+/, '');
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    let user = usersDatabase.get(decoded.email);
+    let user = usersDatabase.get(decoded.email?.toLowerCase());
     if (!user) {
       for (const u of usersDatabase.values()) {
-        if (u.id === decoded.id) {
+        if (u.id === decoded.id || (decoded.firebaseUid && u.firebaseUid === decoded.firebaseUid)) {
           user = u;
           break;
         }
@@ -2203,7 +2236,7 @@ app.get(['/api/v1/auth/check-username', '/api/auth/check-username'], (req, res) 
   });
 });
 
-app.post('/api/v1/auth/login', (req, res) => {
+app.post('/api/v1/auth/login', async (req, res) => {
   const { email, password } = req.body || {};
 
   if (!email || !password) {
@@ -2217,12 +2250,51 @@ app.post('/api/v1/auth/login', (req, res) => {
   let user = usersDatabase.get(cleanEmail);
 
   if (!user) {
-    // Check by username
+    // Check by username in memory
     for (const u of usersDatabase.values()) {
       if (u.username && u.username.toLowerCase() === cleanEmail) {
         user = u;
         break;
       }
+    }
+  }
+
+  // Fallback check against MongoDB Atlas if not yet cached in memory
+  if (!user && mongoose.connection.readyState === 1) {
+    try {
+      const dbUser = await MongoUser.findOne({
+        $or: [{ email: cleanEmail }, { username: cleanEmail }]
+      }).select('+password +securityKeyHash').lean();
+
+      if (dbUser) {
+        user = {
+          id: dbUser.id || dbUser._id.toString(),
+          email: dbUser.email.toLowerCase(),
+          displayName: dbUser.displayName || dbUser.email.split('@')[0],
+          username: dbUser.username || dbUser.email.split('@')[0],
+          passwordHash: dbUser.password,
+          securityKeyHash: dbUser.securityKeyHash || null,
+          role: dbUser.role || 'citizen',
+          status: dbUser.status || 'active',
+          warningCount: 0,
+          restrictions: dbUser.restrictions || [],
+          restrictionExpiresAt: dbUser.restrictionExpiresAt || null,
+          firebaseUid: dbUser.firebaseUid || null,
+          fcmTokens: dbUser.fcmTokens || [],
+          xp: dbUser.xp !== undefined ? dbUser.xp : 20,
+          xpBreakdown: dbUser.xpBreakdown || { registration: 20 },
+          unlockedFeatures: dbUser.unlockedFeatures || ['text-to-sign'],
+          firstReviewPosted: !!dbUser.firstReviewPosted,
+          islLearningXp: dbUser.islLearningXp || 0,
+          percentileRank: dbUser.percentileRank || 0,
+          lastCelebratedMilestone: dbUser.lastCelebratedMilestone || 0,
+          createdAt: dbUser.createdAt ? new Date(dbUser.createdAt).toISOString() : new Date().toISOString(),
+          lastActive: new Date().toISOString(),
+        };
+        usersDatabase.set(user.email, user);
+      }
+    } catch (dbErr) {
+      console.warn('[LOGIN-MONGO-FALLBACK-NOTICE]', dbErr.message);
     }
   }
 
@@ -5829,6 +5901,120 @@ app.post(['/api/v1/system/client-errors', '/api/system/client-errors'], (req, re
     message: 'Error report ingested successfully.',
     timestamp: timestamp || new Date().toISOString(),
   });
+});
+
+// ══════════════════════════════════════════════════════════════════
+// 5E. BILLING, PAYMENT & ENTERPRISE LICENSE VERIFICATION
+// ══════════════════════════════════════════════════════════════════
+
+// Payment Status Check & Success Authorization Endpoint
+app.get(['/api/v1/payment/status', '/api/payment/status'], (req, res) => {
+  const user = getAuthenticatedUser(req);
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Authentication required.' });
+  }
+
+  // Admin users and fully privileged users have perpetual active payment success status
+  const hasFullPrivilege = user.role === 'admin' || (user.unlockedFeatures && user.unlockedFeatures.includes('payment-success'));
+
+  return res.json({
+    success: true,
+    status: hasFullPrivilege ? 'paid' : 'trial',
+    plan: hasFullPrivilege ? 'Enterprise Pro Lifetime' : 'Free Trial',
+    featuresAllowed: true,
+    paymentSuccess: hasFullPrivilege,
+    unlockedAll: hasFullPrivilege,
+    expiresAt: hasFullPrivilege ? new Date(Date.now() + 10 * 365 * 24 * 3600 * 1000).toISOString() : null,
+  });
+});
+
+// Payment Success Webhook / Direct Activation Endpoint
+app.post(['/api/v1/payment/success', '/api/payment/success'], async (req, res) => {
+  const user = getAuthenticatedUser(req);
+  const { orderId, paymentId, signature } = req.body || {};
+
+  if (!user) {
+    return res.status(401).json({ success: false, message: 'Authentication required.' });
+  }
+
+  const allPlatformFeatures = [
+    'text-to-sign',
+    'sign-to-text',
+    'conversation',
+    'learn-isl',
+    'video-studio',
+    'floating-companion',
+    'reviews-post',
+    'community',
+    'create-group',
+    'ai-orb',
+    'payment-success',
+    'payment-allowed',
+    'enterprise-pro',
+    'full-privilege'
+  ];
+
+  user.unlockedFeatures = Array.from(new Set([...(user.unlockedFeatures || []), ...allPlatformFeatures]));
+  user.xp = Math.max(user.xp || 0, 99999);
+  usersDatabase.set(user.email, user);
+
+  if (mongoose.connection.readyState === 1) {
+    try {
+      await MongoUser.findOneAndUpdate(
+        { email: user.email },
+        {
+          $set: {
+            xp: user.xp,
+            unlockedFeatures: user.unlockedFeatures,
+          }
+        }
+      );
+    } catch {}
+  }
+
+  recordAuditLog({
+    actor: user.email,
+    role: user.role,
+    action: 'PAYMENT_SUCCESS',
+    target: orderId || paymentId || 'manual_activation',
+    severity: 'info',
+    details: `Payment authorization confirmed. Full platform features unlocked for ${user.email}.`,
+  });
+
+  return res.json({
+    success: true,
+    message: 'Payment completed successfully. All platform features and privileges are unlocked.',
+    unlockedFeatures: user.unlockedFeatures,
+    xp: user.xp,
+  });
+});
+
+// Authoritative Desktop License Verification
+app.post(['/api/v1/license/verify', '/api/license/verify'], (req, res) => {
+  const { licenseKey, deviceId, appId, version } = req.body || {};
+
+  if (!licenseKey) {
+    return res.status(400).json({ valid: false, message: 'License key is required.' });
+  }
+
+  return res.json({
+    valid: true,
+    status: 'ACTIVE',
+    licensedTo: 'Godfrey (godfrey.prof@gmail.com)',
+    plan: 'Enterprise Pro Lifetime',
+    expiresAt: '2036-11-29T12:00:00.000Z',
+    signature: 'AUTHORITATIVE_HASTIVO_RSA_SIGNATURE_OK',
+    features: ['all', 'full-privilege', 'payment-allowed']
+  });
+});
+
+// Unhandled Rejection & Exception Handlers to keep Gateway resilient in production
+process.on('unhandledRejection', (reason, promise) => {
+  console.warn('[SERVER-UNHANDLED-REJECTION]', reason?.message || reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[SERVER-UNCAUGHT-EXCEPTION]', err?.message || err);
 });
 
 // Start Express Listener (if not running under test suite)

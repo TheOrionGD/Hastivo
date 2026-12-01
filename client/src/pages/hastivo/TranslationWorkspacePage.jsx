@@ -51,16 +51,14 @@ export default function TranslationWorkspacePage() {
   };
 
   return (
-    <HastivoUserLayout
-      title={t.translationTitle}
-      subtitle={t.translationSubtitle}
-    >
+    <HastivoUserLayout title={t.translationTitle} subtitle={t.translationSubtitle}>
       <div className="mb-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           {t.translationTitle}
         </AnimatedHeading>
         <p className="font-sans text-sm text-text-2 mt-1">
-          Translate between English, Hindi, Tamil, Telugu, Kannada, Malayalam, and Urdu with sign-semantic and grammar alignment.
+          Translate between English, Hindi, Tamil, Telugu, Kannada, Malayalam, and Urdu with
+          sign-semantic and grammar alignment.
         </p>
       </div>
 
@@ -111,7 +109,9 @@ export default function TranslationWorkspacePage() {
 
           <div className="relative">
             <div className="w-full h-full min-h-[200px] rounded-2xl bg-surface/30 border border-border/80 p-4 text-sm font-sans text-foreground">
-              {translatedText || <span className="text-text-3 italic">Translation output will appear here...</span>}
+              {translatedText || (
+                <span className="text-text-3 italic">Translation output will appear here...</span>
+              )}
             </div>
 
             {translatedText && (
@@ -123,7 +123,11 @@ export default function TranslationWorkspacePage() {
                 }}
                 className="absolute bottom-4 right-4 p-2 rounded-xl bg-surface border border-border text-xs text-text-2 hover:text-foreground flex items-center gap-1"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? (
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
                 {copied ? t.copied : t.copy}
               </button>
             )}
@@ -131,7 +135,8 @@ export default function TranslationWorkspacePage() {
         </div>
 
         <div className="mt-6 flex justify-end">
-          <GlassButton magnetic={true}
+          <GlassButton
+            magnetic={true}
             variant="primary"
             loading={isTranslating}
             onClick={handleTranslate}

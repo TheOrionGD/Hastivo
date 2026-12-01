@@ -36,7 +36,7 @@ export default function GuestDashboardPage() {
           setData(res);
         }
       })
-      .catch(() => { })
+      .catch(() => {})
       .finally(() => {
         if (active) setLoading(false);
       });
@@ -81,9 +81,9 @@ export default function GuestDashboardPage() {
               Try All Hastivo Communication Systems Freely
             </h2>
             <p className="text-xs sm:text-sm text-text-2 leading-relaxed">
-              Experience real-time Sign-to-Text vision recognition, 3D Kinematic Text-to-Sign avatar playback, and
-              multi-lingual ISL parsing. All progress made in this guest session can be saved permanently by linking
-              your Google account.
+              Experience real-time Sign-to-Text vision recognition, 3D Kinematic Text-to-Sign avatar
+              playback, and multi-lingual ISL parsing. All progress made in this guest session can
+              be saved permanently by linking your Google account.
             </p>
           </div>
 
@@ -103,7 +103,8 @@ export default function GuestDashboardPage() {
           <div>
             <h3 className="font-display text-xl font-semibold">Backend Guest Quota Status</h3>
             <p className="text-xs text-muted-foreground">
-              Usage limits enforced at gateway level to guarantee high compute quality for all citizens
+              Usage limits enforced at gateway level to guarantee high compute quality for all
+              citizens
             </p>
           </div>
           <span className="text-xs font-mono text-blue flex items-center gap-1">
@@ -113,10 +114,34 @@ export default function GuestDashboardPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: "Sign-to-Text Vision", key: "signToText", icon: Camera, color: "text-blue", bg: "bg-blue/10" },
-            { label: "Text-to-Sign Avatar", key: "textToSign", icon: Layers, color: "text-coral", bg: "bg-coral/10" },
-            { label: "Universal Translation", key: "translation", icon: Languages, color: "text-yellow", bg: "bg-yellow/10" },
-            { label: "Hastivo AI Engine", key: "aiChat", icon: Bot, color: "text-blue", bg: "bg-blue/10" },
+            {
+              label: "Sign-to-Text Vision",
+              key: "signToText",
+              icon: Camera,
+              color: "text-blue",
+              bg: "bg-blue/10",
+            },
+            {
+              label: "Text-to-Sign Avatar",
+              key: "textToSign",
+              icon: Layers,
+              color: "text-coral",
+              bg: "bg-coral/10",
+            },
+            {
+              label: "Universal Translation",
+              key: "translation",
+              icon: Languages,
+              color: "text-yellow",
+              bg: "bg-yellow/10",
+            },
+            {
+              label: "Hastivo AI Engine",
+              key: "aiChat",
+              icon: Bot,
+              color: "text-blue",
+              bg: "bg-blue/10",
+            },
           ].map((item) => {
             const usage = limits[item.key] || { used: 0, max: 10, remaining: 10 };
             const pct = Math.round((usage.used / usage.max) * 100);
@@ -136,12 +161,15 @@ export default function GuestDashboardPage() {
                 </div>
                 <div>
                   <h4 className="text-sm font-semibold">{item.label}</h4>
-                  <p className="text-xs text-muted-foreground">{usage.remaining} operations remaining</p>
+                  <p className="text-xs text-muted-foreground">
+                    {usage.remaining} operations remaining
+                  </p>
                 </div>
                 <div className="h-1.5 w-full bg-foreground/10 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full transition-all duration-500 ${pct > 80 ? "bg-coral" : "bg-blue"
-                      }`}
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      pct > 80 ? "bg-coral" : "bg-blue"
+                    }`}
                     style={{ width: `${Math.min(100, pct)}%` }}
                   />
                 </div>
@@ -155,8 +183,12 @@ export default function GuestDashboardPage() {
       <div className="mb-10">
         <div className="flex items-center justify-between mb-5">
           <div>
-            <h3 className="font-display text-2xl font-bold text-foreground">Available Assistive Studios</h3>
-            <p className="text-xs text-muted-foreground mt-0.5">Explore real-time kinematics, camera tracking, and spatial translation engines</p>
+            <h3 className="font-display text-2xl font-bold text-foreground">
+              Available Assistive Studios
+            </h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Explore real-time kinematics, camera tracking, and spatial translation engines
+            </p>
           </div>
           <span className="text-xs font-mono text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full">
             Showcase AI Engine
@@ -240,7 +272,10 @@ export default function GuestDashboardPage() {
         </h3>
         <div className="space-y-3">
           {data?.announcements?.map((ann) => (
-            <div key={ann.id} className="p-4 rounded-xl border border-border/60 bg-background/50 space-y-1">
+            <div
+              key={ann.id}
+              className="p-4 rounded-xl border border-border/60 bg-background/50 space-y-1"
+            >
               <div className="flex items-center justify-between text-xs font-mono text-muted-foreground">
                 <span className="text-foreground font-semibold">{ann.title}</span>
                 <span>{ann.date}</span>
@@ -253,4 +288,3 @@ export default function GuestDashboardPage() {
     </GuestLayout>
   );
 }
-

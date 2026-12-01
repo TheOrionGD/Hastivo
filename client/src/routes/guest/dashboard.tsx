@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import GuestDashboardPage from "@/pages/guest/GuestDashboardPage.jsx";
+import { ScreenSkeletonLoader } from "@/components/common/ScreenSkeletonLoader";
 
 export const Route = createFileRoute("/guest/dashboard")({
   head: () => ({
@@ -11,5 +12,6 @@ export const Route = createFileRoute("/guest/dashboard")({
       },
     ],
   }),
+  pendingComponent: () => <ScreenSkeletonLoader variant="dashboard" />,
   component: GuestDashboardPage,
 });

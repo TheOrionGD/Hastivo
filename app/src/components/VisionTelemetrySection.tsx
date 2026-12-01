@@ -261,7 +261,7 @@ export const VisionTelemetrySection: React.FC = () => {
               stagger={0.03}
               className="font-felix text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight text-[var(--text-primary)] uppercase mb-6 select-none"
             >
-              60 FPS SENSORLESS VISION AI.
+              REAL-TIME CAMERA SIGN RECOGNITION.
             </ScrollStoryElement>
 
             {/* Passage-Level and Word-Level Scrubbing */}
@@ -274,7 +274,7 @@ export const VisionTelemetrySection: React.FC = () => {
               stagger={0.03}
               className="font-exo text-lg sm:text-xl md:text-2xl leading-relaxed text-[var(--text-secondary)] max-w-4xl"
             >
-              High-frequency temporal pose estimation tracking 21 hand joints, wrist trajectory, and facial morphology directly from standard webcams. Zero external hardware, zero wearable sensors, and strict client-side biometric isolation.
+              Hastivo watches your hands, fingers, and face using your regular device camera. No special gloves, no extra sensors, and complete privacy—your video never leaves your computer or phone.
             </ScrollStoryElement>
           </div>
         </div>
@@ -293,19 +293,19 @@ export const VisionTelemetrySection: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-ping" />
                 <span className="text-[var(--text-primary)] font-semibold">
-                  <ScrambleHover duration={500}>LANDMARK TELEMETRY HUD</ScrambleHover>
+                  <ScrambleHover duration={500}>LIVE CAMERA HAND TRACKER</ScrambleHover>
                 </span>
                 <span className="text-[var(--text-muted)]">|</span>
-                <span className="text-[var(--secondary)]">ST-GCN v2.4</span>
+                <span className="text-[var(--secondary)]">Active</span>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-emerald-500 font-semibold">
                   <ShineText baseColor="#10b981" shineColor="#ffffff">
-                    {`${confidenceScore}% CONFIDENCE`}
+                    {`${confidenceScore}% ACCURACY`}
                   </ShineText>
                 </span>
                 <span className="text-[var(--border)]">|</span>
-                <span className="text-[var(--text-muted)]">{frameTimeMs}ms INFERENCE</span>
+                <span className="text-[var(--text-muted)]">Real-Time</span>
               </div>
             </div>
 
@@ -323,12 +323,12 @@ export const VisionTelemetrySection: React.FC = () => {
               {/* Floating Landmark Readout Overlay */}
               <div className="absolute top-4 left-4 font-mono text-[11px] text-[var(--text-primary)] space-y-1 pointer-events-none drop-shadow-sm">
                 <div className="bg-[var(--surface-overlay)] backdrop-blur-md px-2.5 py-1 border border-[var(--border)]">
-                  <span className="text-[var(--accent)] font-bold">Active Sign: </span>
+                  <span className="text-[var(--accent)] font-bold">Sign Detected: </span>
                   <span className="text-[var(--text-primary)] font-bold">[{activeGestureRecognized}]</span>
                 </div>
                 <div className="bg-[var(--surface-overlay)] backdrop-blur-md px-2.5 py-1 border border-[var(--border)]">
-                  <span className="text-[var(--secondary)] font-bold">Tracking Mesh: </span>
-                  <span className="text-[var(--text-secondary)]">21 Hand Joints (3D Metric Space)</span>
+                  <span className="text-[var(--secondary)] font-bold">Hand Movement: </span>
+                  <span className="text-[var(--text-secondary)]">21 Finger & Hand Points Tracked</span>
                 </div>
               </div>
 
@@ -339,7 +339,7 @@ export const VisionTelemetrySection: React.FC = () => {
                   className="px-3 py-1.5 bg-[var(--surface-overlay)] hover:bg-[var(--primary)] hover:text-white border border-[var(--border)] text-[var(--text-primary)] font-mono text-xs flex items-center gap-2 transition-all cursor-pointer backdrop-blur-md shadow-sm"
                 >
                   <Camera className="w-3.5 h-3.5" />
-                  <span>Test Local Camera Stream</span>
+                  <span>Try With Your Camera</span>
                 </button>
               </div>
             </div>
@@ -354,12 +354,12 @@ export const VisionTelemetrySection: React.FC = () => {
             <div className="px-5 py-3 border-t border-[var(--divider)] flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-[var(--text-muted)] bg-[var(--surface)]">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Zero Remote Frame Egress • Ephemeral Client Memory</span>
+                <span>100% Private • Video Never Leaves Your Device</span>
               </div>
               <div className="flex items-center gap-4 text-[var(--text-muted)]">
-                <span>Buffer: 16 Frames</span>
+                <span>Status: Active</span>
                 <span>•</span>
-                <span>Sub-Pixel PCK: 98.4%</span>
+                <span>Smooth Video Stream</span>
               </div>
             </div>
           </div>
@@ -371,9 +371,9 @@ export const VisionTelemetrySection: React.FC = () => {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-primary)] font-semibold flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-[var(--primary)]" />
-                  1. Temporal Landmark Extraction
+                  1. Follows Every Finger Movement
                 </h3>
-                <span className="text-[10px] font-mono text-emerald-500 font-bold">60.0 FPS</span>
+                <span className="text-[10px] font-mono text-emerald-500 font-bold">Fast & Smooth</span>
               </div>
               <ScrollStoryElement
                 as="p"
@@ -382,22 +382,20 @@ export const VisionTelemetrySection: React.FC = () => {
                 end="bottom 70%"
                 className="font-exo text-xs text-[var(--text-secondary)] leading-relaxed mb-4"
               >
-                Processes video frames using a lightweight MobileNetV4 spatial-temporal graph
-                convolutional network. Calculates 3D Cartesian coordinates (X, Y, Z depth) for all 21
-                joints, compensating for self-occlusions and rapid wrist rotations.
+                Watches your hands through your normal webcam, mapping 21 points across your fingers, palm, and wrist so you can sign at normal everyday speed.
               </ScrollStoryElement>
               <div className="grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
                 <div className="p-2 bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
-                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">X-Axis</span>
-                  <span className="font-bold text-[var(--primary)]">± 0.28m</span>
+                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">Left / Right</span>
+                  <span className="font-bold text-[var(--primary)]">Side Motion</span>
                 </div>
                 <div className="p-2 bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
-                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">Y-Axis</span>
-                  <span className="font-bold text-[var(--secondary)]">± 0.42m</span>
+                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">Up / Down</span>
+                  <span className="font-bold text-[var(--secondary)]">Vertical</span>
                 </div>
                 <div className="p-2 bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
-                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">Z-Depth</span>
-                  <span className="font-bold text-[var(--accent)]">0.65m</span>
+                  <span className="block text-[var(--text-muted)] text-[9px] uppercase">Near / Far</span>
+                  <span className="font-bold text-[var(--accent)]">Depth</span>
                 </div>
               </div>
             </div>
@@ -407,19 +405,19 @@ export const VisionTelemetrySection: React.FC = () => {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-primary)] font-semibold flex items-center gap-2">
                   <Eye className="w-3.5 h-3.5 text-[var(--secondary)]" />
-                  2. Continuous Sign Token Stream
+                  2. Recognizes Each Sign Instantly
                 </h3>
                 <span className="text-[10px] font-mono text-[var(--primary)] uppercase font-bold">
-                  Active Token
+                  Current Sign
                 </span>
               </div>
 
               <div className="p-3 bg-[var(--surface-elevated)] border border-[var(--border-subtle)] font-mono text-xs mb-3">
-                <span className="text-[var(--text-muted)]">Tokens Recognized: </span>
+                <span className="text-[var(--text-muted)]">Words Detected: </span>
                 <span className="font-bold text-[var(--primary)]">[HELLO]</span>{' '}
-                <span className="font-bold text-[var(--secondary)]">[ME]</span>{' '}
+                <span className="font-bold text-[var(--secondary)]">[I]</span>{' '}
                 <span className="font-bold text-[var(--accent)]">[{activeGestureRecognized}]</span>{' '}
-                <span className="font-bold text-emerald-500">[CONFIRM]</span>
+                <span className="font-bold text-emerald-500">[READY]</span>
               </div>
 
               <ScrollStoryElement
@@ -429,8 +427,7 @@ export const VisionTelemetrySection: React.FC = () => {
                 end="bottom 70%"
                 className="text-[11px] font-mono text-[var(--text-muted)]"
               >
-                Maps spatial velocity vectors and hand orientations against standardized ISL & ASL
-                vocabulary matrices with continuous sliding-window inference.
+                Compares your hand gestures with thousands of standard Indian and regional signs as you sign naturally.
               </ScrollStoryElement>
             </div>
 
@@ -439,13 +436,13 @@ export const VisionTelemetrySection: React.FC = () => {
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-mono text-xs uppercase tracking-widest text-[var(--text-primary)] font-semibold flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  3. Contextual Sentence Synthesis
+                  3. Speaks the Sentence Out Loud
                 </h3>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">Natural Voice Ready</span>
+                <span className="text-[10px] font-mono text-[var(--text-muted)]">Ready to Speak</span>
               </div>
 
               <div className="p-3.5 bg-[var(--surface-elevated)] border-l-4 border-[var(--primary)] text-xs font-exo text-[var(--text-primary)] mb-3">
-                <span className="font-bold block mb-1">Synthesized Spoken Sentence:</span>
+                <span className="font-bold block mb-1">Clear Spoken Sentence:</span>
                 "Hello, I am ready to communicate and help you today."
               </div>
 

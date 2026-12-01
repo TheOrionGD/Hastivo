@@ -29,10 +29,14 @@ const SUPPORTED_LANGUAGES = [
  * - INPUT: Source text, source language, target language, translate action.
  */
 export default function GuestTranslationPage() {
-  const [sourceText, setSourceText] = useState("Good morning. Welcome to our sign language research platform.");
+  const [sourceText, setSourceText] = useState(
+    "Good morning. Welcome to our sign language research platform.",
+  );
   const [sourceLang, setSourceLang] = useState("en");
   const [targetLang, setTargetLang] = useState("isl");
-  const [translationResult, setTranslationResult] = useState("GOOD MORNING WELCOME HASTIVO SIGN PLATFORM");
+  const [translationResult, setTranslationResult] = useState(
+    "GOOD MORNING WELCOME HASTIVO SIGN PLATFORM",
+  );
   const [processing, setProcessing] = useState(false);
   const [usageRemaining, setUsageRemaining] = useState(15);
   const [limitReached, setLimitReached] = useState(false);
@@ -222,8 +226,8 @@ export default function GuestTranslationPage() {
               <AlertTriangle size={15} /> Guest Translation Limit Reached
             </div>
             <p className="text-[11px] text-muted-foreground">
-              You have exhausted your 15 guest translations. Upgrading with your Google account takes seconds and
-              preserves all previous session records.
+              You have exhausted your 15 guest translations. Upgrading with your Google account
+              takes seconds and preserves all previous session records.
             </p>
             <Link
               to="/upgrade-account"
@@ -237,4 +241,3 @@ export default function GuestTranslationPage() {
     </GuestLayout>
   );
 }
-
