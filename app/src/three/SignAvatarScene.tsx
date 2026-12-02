@@ -160,7 +160,7 @@ export const SignAvatarScene: React.FC<SignAvatarSceneProps> = ({
       const ctx = canvas.getContext('2d')!;
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = '#e2e6eb';
+      ctx.strokeStyle = '#D1CFCF';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
       for (let i = 0; i <= 256; i += 32) {

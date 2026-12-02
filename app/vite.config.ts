@@ -4,8 +4,12 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  const isPages = process.env.GITHUB_PAGES === 'true';
+  const base = isPages ? process.env.VITE_BASE_PATH || '/Hastivo/app/' : './';
+  const apiTarget = process.env.VITE_API_URL || 'http://127.0.0.1:5000';
+
   return {
-    base: './',
+    base,
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
@@ -13,6 +17,12 @@ export default defineConfig(() => {
       },
     },
     server: {
+      proxy: {
+        '/api/v1': {
+          target: apiTarget,
+          changeOrigin: true,
+        },
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

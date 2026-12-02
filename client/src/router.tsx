@@ -2,6 +2,7 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "./routeTree.gen";
 import { ScreenSkeletonLoader } from "./components/common/ScreenSkeletonLoader";
+import { getRouterBasePath } from "./lib/localEndpointBridge";
 
 export const getRouter = () => {
   const queryClient = new QueryClient({
@@ -17,6 +18,7 @@ export const getRouter = () => {
 
   const router = createRouter({
     routeTree,
+    basepath: getRouterBasePath(),
     context: { queryClient },
     scrollRestoration: true,
     // Enable eager intent-based link preloading (hovers and touch starts preload route code & loaders instantly)

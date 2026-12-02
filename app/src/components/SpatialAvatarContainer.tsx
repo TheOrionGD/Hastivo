@@ -120,7 +120,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
           x: bgAuraX,
           y: bgAuraY,
         }}
-        className="absolute -inset-4 rounded-[40px] bg-gradient-to-tr from-[#D4AF37]/20 via-[#00E5FF]/15 to-transparent blur-3xl pointer-events-none -z-10"
+        className="absolute -inset-4 rounded-[40px] bg-gradient-to-tr from-[#FFC107]/20 via-[#6FA3EF]/15 to-transparent blur-3xl pointer-events-none -z-10"
       />
 
       {/* Main 3D Frosted Glass Avatar Container with Mouse Parallax */}
@@ -134,7 +134,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
         }}
         className={`relative w-full rounded-3xl border backdrop-blur-3xl overflow-hidden shadow-2xl transition-colors duration-300 ${
           isDark
-            ? 'bg-[#0B0E17]/80 border-white/20 text-white shadow-[0_25px_70px_rgba(0,0,0,0.8)] glow-border-amber'
+            ? 'bg-[#17191E]/80 border-white/20 text-white shadow-[0_25px_70px_rgba(0,0,0,0.8)] glow-border-amber'
             : 'bg-white/90 border-slate-300 text-slate-950 shadow-[0_25px_60px_rgba(15,23,42,0.14)]'
         }`}
       >
@@ -150,7 +150,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
         {/* Chassis Top Bar: Telemetry & Spatial Header */}
         <div className="relative z-30 flex items-center justify-between p-4 sm:px-6 border-b border-slate-300 dark:border-white/10 backdrop-blur-xl font-mono text-xs">
           <div className="flex items-center gap-2.5">
-            <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#FFC107] animate-pulse" />
             <span className="font-sans font-bold uppercase tracking-wider text-xs">
               3D HUMANOID SPATIAL AVATAR
             </span>
@@ -166,7 +166,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               60 FPS PBR
             </span>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37]">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#FFC107]/40 bg-[#FFC107]/10 text-[#FFC107]">
               SPATIAL 3D
             </span>
           </motion.div>
@@ -193,7 +193,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
             }`}
           >
             <div className="text-[9px] font-mono text-slate-400 uppercase font-bold">SPATIAL ANCHOR</div>
-            <div className="text-xs font-mono font-bold text-[#D4AF37]">{spatialLocus}</div>
+            <div className="text-xs font-mono font-bold text-[#FFC107]">{spatialLocus}</div>
             <div className="text-[9px] font-mono text-slate-500 mt-0.5">{syntacticRole}</div>
           </motion.div>
 
@@ -207,7 +207,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
               isDark ? 'bg-black/60 border-white/20 text-neutral-300' : 'bg-white/90 border-slate-300 text-slate-800'
             }`}
           >
-            <Compass className="w-3 h-3 text-[#00E5FF] animate-spin" style={{ animationDuration: '8s' }} />
+            <Compass className="w-3 h-3 text-[#6FA3EF] animate-spin" style={{ animationDuration: '8s' }} />
             <span className="text-[10px] font-mono font-bold">SPATIAL PARALLAX ACTIVE</span>
           </motion.div>
         </div>
@@ -231,7 +231,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
                 onClick={() => setSelectedGesture(g.id)}
                 className={`text-[10px] font-mono px-2.5 py-1 rounded-lg border cursor-pointer transition-all duration-200 ${
                   selectedGesture === g.id
-                    ? 'bg-[#D4AF37] text-black font-extrabold border-[#D4AF37] shadow-[0_0_12px_rgba(212,175,55,0.5)] scale-105'
+                    ? 'bg-[#FFC107] text-black font-extrabold border-[#FFC107] shadow-[0_0_12px_rgba(212,175,55,0.5)] scale-105'
                     : isDark
                       ? 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/15 hover:text-white'
                       : 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200'
@@ -247,7 +247,7 @@ export const SpatialAvatarContainer: React.FC<SpatialAvatarContainerProps> = ({
             <div className="flex items-center gap-3">
               <span>LATENCY: <strong className="text-emerald-500 font-bold">8.4ms</strong></span>
               <span>&bull;</span>
-              <span>PARSER: <strong className="text-[#00E5FF] font-bold">99.4% SOV</strong></span>
+              <span>PARSER: <strong className="text-[#6FA3EF] font-bold">99.4% SOV</strong></span>
               <span>&bull;</span>
               <span>WEBGL: <strong className="text-amber-500 font-bold">ACCELERATED</strong></span>
             </div>

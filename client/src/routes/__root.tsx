@@ -21,7 +21,13 @@ import { BackgroundVideo } from "@/components/common/BackgroundVideo.jsx";
 import { ParticleField } from "@/components/visual/ParticleField.jsx";
 import { GlobalFooter } from "@/components/layout/GlobalFooter.jsx";
 import { SereneBackgroundAudio } from "@/components/common/SereneBackgroundAudio.jsx";
+import { LocalBackendConnector } from "@/components/common/LocalBackendConnector";
+import { assetUrl, installEndpointFetchBridge } from "@/lib/localEndpointBridge";
 import { mobilePermissions } from "@/services/mobile/mobilePermissions";
+
+if (typeof window !== "undefined") {
+  installEndpointFetchBridge();
+}
 
 import ErrorPage from "@/pages/ErrorPage";
 
@@ -67,6 +73,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         children: `try{var t=localStorage.getItem("hastivo-theme");if(t!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`,
       },
+      {
+        children: `(function(l){if(l.search[1]==='/'){var d=l.search.slice(1).split('&').map(function(s){return s.replace(/~and~/g,'&')}).join('?');window.history.replaceState(null,null,l.pathname.slice(0,-1)+d+l.hash)}})(window.location);`,
+      },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -79,8 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/assets/hastivo-icon.png", type: "image/png" },
-      { rel: "apple-touch-icon", href: "/assets/hastivo-icon.png" },
+      { rel: "icon", href: assetUrl("assets/hastivo-icon.png"), type: "image/png" },
+      { rel: "apple-touch-icon", href: assetUrl("assets/hastivo-icon.png") },
     ],
   }),
   shellComponent: RootShell,
@@ -107,6 +116,7 @@ function RootChild() {
   const { milestonePending, claimMilestone } = useXP();
 
   useEffect(() => {
+    installEndpointFetchBridge();
     // Automatically initialize mobile bridge & request native hardware permissions
     mobilePermissions.initMobileApp().catch(console.error);
   }, []);
@@ -116,6 +126,7 @@ function RootChild() {
       <BackgroundVideo />
       <ParticleField />
       <SereneBackgroundAudio />
+      <LocalBackendConnector />
       <Outlet />
       <GlobalFooter />
       {milestonePending && (

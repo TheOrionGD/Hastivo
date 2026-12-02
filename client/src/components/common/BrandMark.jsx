@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { assetUrl } from "@/lib/localEndpointBridge";
 
 /**
  * Official Hastivo Icon Component:
@@ -21,7 +22,7 @@ export function BrandMark({ size = 36, animate = false, className = "", variant 
         aria-label="Hastivo"
       >
         <img
-          src="/assets/hastivo-icon.png"
+          src={assetUrl("assets/hastivo-icon.png")}
           alt="Hastivo"
           width={size}
           height={size}
@@ -29,7 +30,7 @@ export function BrandMark({ size = 36, animate = false, className = "", variant 
           onError={(e) => {
             // Fallback if image path is unavailable
             e.currentTarget.onerror = null;
-            e.currentTarget.src = "/hastivo-icon.png";
+            e.currentTarget.src = assetUrl("hastivo-icon.png");
           }}
         />
       </motion.div>

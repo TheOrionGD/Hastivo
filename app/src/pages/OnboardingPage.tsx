@@ -238,7 +238,7 @@ const OnboardingGraphicIllustration: React.FC<{
   stepId: number;
 }> = ({ variant, accent, badge, stepId }) => {
   return (
-    <div className="w-full h-full min-h-[380px] lg:min-h-[460px] relative p-6 sm:p-8 flex flex-col justify-between overflow-hidden bg-[var(--surface-elevated,#f8f9fa)] border border-[var(--border,#D1CFCF)]">
+    <div className="w-full h-full min-h-[380px] lg:min-h-[460px] relative p-6 sm:p-8 flex flex-col justify-between overflow-hidden bg-[var(--surface-elevated,#F5F6F8)] border border-[var(--border,#D1CFCF)]">
       {/* Background Architectural Grid Lines */}
       <div
         className="absolute inset-0 opacity-[0.06] pointer-events-none"
@@ -252,11 +252,11 @@ const OnboardingGraphicIllustration: React.FC<{
       <div className="relative z-10 flex items-center justify-between border-b border-[var(--border,#D1CFCF)] pb-3">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
-          <span className="font-mono text-[11px] tracking-wider uppercase text-[var(--text-muted,#4B5563)] font-semibold">
+          <span className="font-mono text-[11px] tracking-wider uppercase text-[var(--text-muted,#62666D)] font-semibold">
             {badge}
           </span>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#4B5563)]">
+        <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#62666D)]">
           PREVIEW 0{stepId}
         </span>
       </div>
@@ -495,7 +495,7 @@ const OnboardingGraphicIllustration: React.FC<{
       </div>
 
       {/* Bottom Technical Calibration Bar */}
-      <div className="relative z-10 pt-3 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)]">
+      <div className="relative z-10 pt-3 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)]">
         <span>HASTIVO PREVIEW</span>
         <span>SIMPLE & HUMAN-FIRST</span>
       </div>
@@ -580,7 +580,7 @@ export const OnboardingPage: React.FC = () => {
 
   return (
     <div
-      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between p-6 sm:p-12 z-10 bg-[var(--background,#ffffff)] text-[var(--text-primary,#111827)] transition-colors"
+      className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-between p-6 sm:p-12 z-10 bg-[var(--background,#ffffff)] text-[var(--text-primary,#2E2E2E)] transition-colors"
       style={{ fontFamily: "'Lato', sans-serif" }}
     >
       {/* TOP HEADER: Progress Indicator, Status, Language Selection & Skip Controls */}
@@ -590,7 +590,7 @@ export const OnboardingPage: React.FC = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-[var(--brand-coral,#FF6F61)] font-bold">
             STEP {currentStep.id} OF {totalSteps}
           </span>
-          <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted,#4B5563)] border-l border-[var(--border,#D1CFCF)] pl-3">
+          <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted,#62666D)] border-l border-[var(--border,#D1CFCF)] pl-3">
             {completionPercentage}% COMPLETED
           </span>
           {hasCompletedBefore && (
@@ -607,20 +607,20 @@ export const OnboardingPage: React.FC = () => {
           <div className="relative">
             <button
               onClick={() => setIsLanguageMenuOpen(prev => !prev)}
-              className="flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border,#D1CFCF)] text-xs font-mono uppercase tracking-wider text-[var(--text-secondary,#374151)] hover:border-[var(--brand-coral,#FF6F61)] transition-colors cursor-pointer bg-[var(--surface,#ffffff)]"
+              className="flex items-center gap-1.5 px-3 py-1.5 border border-[var(--border,#D1CFCF)] text-xs font-mono uppercase tracking-wider text-[var(--text-secondary,#62666D)] hover:border-[var(--brand-coral,#FF6F61)] transition-colors cursor-pointer bg-[var(--surface,#ffffff)]"
               aria-label="Select Onboarding Language"
               title="Change Language"
             >
               <Globe className="w-3.5 h-3.5 text-[var(--brand-blue,#6FA3EF)]" />
               <span className="font-bold">{language.toUpperCase()}</span>
-              <span className="text-[10px] text-[var(--text-muted,#4B5563)]">
+              <span className="text-[10px] text-[var(--text-muted,#62666D)]">
                 ({LANGUAGE_METADATA[language]?.label})
               </span>
             </button>
 
             {isLanguageMenuOpen && (
               <div className="absolute right-0 mt-1 w-48 border border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] shadow-lg z-50 py-1">
-                <div className="px-3 py-1 text-[10px] font-mono uppercase text-[var(--text-muted,#4B5563)] border-b border-[var(--border,#D1CFCF)]">
+                <div className="px-3 py-1 text-[10px] font-mono uppercase text-[var(--text-muted,#62666D)] border-b border-[var(--border,#D1CFCF)]">
                   Supported Languages
                 </div>
                 {(Object.keys(LANGUAGE_METADATA) as SupportedLanguage[]).map(code => (
@@ -631,7 +631,7 @@ export const OnboardingPage: React.FC = () => {
                       setIsLanguageMenuOpen(false);
                     }}
                     className={`w-full text-left px-3 py-1.5 text-xs font-mono flex items-center justify-between hover:bg-[var(--surface-elevated,#f5f6f8)] cursor-pointer ${
-                      language === code ? 'text-[var(--brand-coral,#FF6F61)] font-bold' : 'text-[var(--text-secondary,#374151)]'
+                      language === code ? 'text-[var(--brand-coral,#FF6F61)] font-bold' : 'text-[var(--text-secondary,#62666D)]'
                     }`}
                   >
                     <span>{LANGUAGE_METADATA[code].label}</span>
@@ -645,7 +645,7 @@ export const OnboardingPage: React.FC = () => {
           {/* INPUT: Skip button */}
           <button
             onClick={handleSkip}
-            className="flex items-center gap-1 text-xs font-mono text-[var(--text-secondary,#374151)] hover:text-[var(--brand-coral,#FF6F61)] transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-xs font-mono text-[var(--text-secondary,#62666D)] hover:text-[var(--brand-coral,#FF6F61)] transition-colors cursor-pointer"
             title="Skip Onboarding"
           >
             <span>Skip Guide</span>
@@ -668,7 +668,7 @@ export const OnboardingPage: React.FC = () => {
                   isCurrent
                     ? 'bg-[var(--brand-coral,#FF6F61)]'
                     : isPast
-                    ? 'bg-[var(--text-primary,#111827)]'
+                    ? 'bg-[var(--text-primary,#2E2E2E)]'
                     : 'bg-[var(--border,#D1CFCF)]'
                 }`}
                 title={`Step ${s.id}: ${s.title}`}
@@ -678,7 +678,7 @@ export const OnboardingPage: React.FC = () => {
             );
           })}
         </div>
-        <div className="flex justify-between items-center mt-2 font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase tracking-wider">
+        <div className="flex justify-between items-center mt-2 font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase tracking-wider">
           <span>01 / VISION</span>
           <span>04 / EXPERIENCE</span>
           <span>07 / CONNECT</span>
@@ -692,14 +692,14 @@ export const OnboardingPage: React.FC = () => {
           {/* Category & Tagline Badge */}
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: currentStep.illustrationTheme.accent }} />
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted,#4B5563)] font-semibold">
+            <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted,#62666D)] font-semibold">
               {currentStep.category} &mdash; {currentStep.tagline}
             </span>
           </div>
 
           {/* Heading with Cormorant Garamond */}
           <h1
-            className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary,#111827)] leading-[1.15]"
+            className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary,#2E2E2E)] leading-[1.15]"
             style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
           >
             <PerWordCrossfade key={`title-${currentStep.id}`} delay={50} stagger={40}>
@@ -709,7 +709,7 @@ export const OnboardingPage: React.FC = () => {
 
           {/* Introduction Text with Lato Body */}
           <div
-            className="text-base sm:text-lg text-[var(--text-secondary,#374151)] leading-relaxed max-w-xl font-normal"
+            className="text-base sm:text-lg text-[var(--text-secondary,#62666D)] leading-relaxed max-w-xl font-normal"
             style={{ fontFamily: "'Lato', sans-serif" }}
           >
             <PerWordCrossfade key={`desc-${currentStep.id}`} delay={120} stagger={25}>
@@ -719,19 +719,19 @@ export const OnboardingPage: React.FC = () => {
 
           {/* DISPLAY: Feature Explanations Grid */}
           <div className="pt-2 border-t border-[var(--border,#D1CFCF)] space-y-3">
-            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold block">
+            <span className="font-mono text-xs uppercase tracking-wider text-[var(--text-muted,#62666D)] font-bold block">
               What This Means For You:
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {currentStep.features.map((feat, idx) => (
                 <div
                   key={idx}
-                  className="p-3 border border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#f9fafb)] space-y-1"
+                  className="p-3 border border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#F5F6F8)] space-y-1"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[var(--text-primary,#111827)] block">
+                  <span className="font-mono text-[11px] font-bold text-[var(--text-primary,#2E2E2E)] block">
                     {feat.label}
                   </span>
-                  <p className="text-xs text-[var(--text-secondary,#374151)] leading-snug">
+                  <p className="text-xs text-[var(--text-secondary,#62666D)] leading-snug">
                     {feat.detail}
                   </p>
                 </div>
@@ -741,12 +741,12 @@ export const OnboardingPage: React.FC = () => {
 
           {/* Highlights Checklist */}
           <div className="space-y-2 pt-1">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] block font-semibold">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#62666D)] block font-semibold">
               Key Highlights:
             </span>
             <ul className="space-y-1.5">
               {currentStep.highlights.map((h, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-primary,#111827)]">
+                <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-primary,#2E2E2E)]">
                   <span
                     className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
                     style={{ backgroundColor: currentStep.illustrationTheme.accent }}
@@ -777,8 +777,8 @@ export const OnboardingPage: React.FC = () => {
           disabled={isFirst}
           className={`flex items-center gap-2 px-5 py-2.5 text-xs font-mono uppercase tracking-wider border border-[var(--border,#D1CFCF)] transition-colors cursor-pointer ${
             isFirst
-              ? 'opacity-30 cursor-not-allowed text-[var(--text-muted,#4B5563)] bg-transparent'
-              : 'text-[var(--text-primary,#111827)] hover:border-[var(--brand-coral,#FF6F61)] bg-[var(--surface,#ffffff)]'
+              ? 'opacity-30 cursor-not-allowed text-[var(--text-muted,#62666D)] bg-transparent'
+              : 'text-[var(--text-primary,#2E2E2E)] hover:border-[var(--brand-coral,#FF6F61)] bg-[var(--surface,#ffffff)]'
           }`}
           aria-label="Previous step"
         >
@@ -787,7 +787,7 @@ export const OnboardingPage: React.FC = () => {
         </button>
 
         {/* Keyboard hint */}
-        <span className="hidden sm:inline-block font-mono text-[11px] text-[var(--text-muted,#4B5563)]">
+        <span className="hidden sm:inline-block font-mono text-[11px] text-[var(--text-muted,#62666D)]">
           Navigate with &larr; &rarr; Arrow Keys
         </span>
 
@@ -805,7 +805,7 @@ export const OnboardingPage: React.FC = () => {
           ) : (
             <button
               onClick={handleNext}
-              className="px-6 py-2.5 bg-[var(--text-primary,#111827)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-semibold flex items-center gap-2 hover:opacity-90 cursor-pointer shadow-sm"
+              className="px-6 py-2.5 bg-[var(--text-primary,#2E2E2E)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-semibold flex items-center gap-2 hover:opacity-90 cursor-pointer shadow-sm"
               aria-label="Next step"
             >
               <span>Next</span>

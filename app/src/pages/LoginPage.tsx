@@ -343,14 +343,14 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col justify-between bg-[var(--background,#ffffff)] text-[var(--text-primary,#111827)] transition-colors overflow-x-hidden font-sans">
+    <div className="relative min-h-screen w-full flex flex-col justify-between bg-[var(--background,#ffffff)] text-[var(--text-primary,#2E2E2E)] transition-colors overflow-x-hidden font-sans">
       {/* CARDLESS EDITORIAL THREE-COLUMN CANVAS */}
       <div className="flex-1 w-full grid grid-cols-1 lg:grid-cols-12 min-h-screen">
         
         {/* ========================================================================= */}
         {/* COLUMN 1: LEFT EDITORIAL PANEL (Image & Typographic Overflow, No Avatars) */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-5 relative flex flex-col justify-between p-8 sm:p-14 lg:p-16 border-b lg:border-b-0 lg:border-r border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#f8f9fa)] overflow-hidden">
+        <div className="lg:col-span-5 relative flex flex-col justify-between p-8 sm:p-14 lg:p-16 border-b lg:border-b-0 lg:border-r border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#F5F6F8)] overflow-hidden">
           
           {/* Custom Architectural Wave & Trajectory Canvas (Cardless Artwork, No Avatars) */}
           <div className="absolute inset-0 pointer-events-none opacity-40">
@@ -399,11 +399,11 @@ export const LoginPage: React.FC = () => {
           <div className="relative z-10 flex items-center justify-between">
             <Link to="/" className="flex items-center gap-3 group">
               <span className="w-3.5 h-3.5 bg-[var(--brand-coral,#FF6F61)] inline-block transition-transform group-hover:scale-110" />
-              <span className="font-serif text-2xl font-bold tracking-tight text-[var(--text-primary,#111827)]">
+              <span className="font-serif text-2xl font-bold tracking-tight text-[var(--text-primary,#2E2E2E)]">
                 HASTIVO
               </span>
             </Link>
-            <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#4B5563)] border border-[var(--border,#D1CFCF)] px-2.5 py-1 bg-[var(--surface,#ffffff)]">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#62666D)] border border-[var(--border,#D1CFCF)] px-2.5 py-1 bg-[var(--surface,#ffffff)]">
               RELEASE 2.1
             </span>
           </div>
@@ -416,7 +416,7 @@ export const LoginPage: React.FC = () => {
             </div>
 
             <h1
-              className="text-4xl sm:text-5xl xl:text-6xl font-normal tracking-tight text-[var(--text-primary,#111827)] leading-[1.05]"
+              className="text-4xl sm:text-5xl xl:text-6xl font-normal tracking-tight text-[var(--text-primary,#2E2E2E)] leading-[1.05]"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
               <PerWordCrossfade delay={100} stagger={30}>
@@ -424,7 +424,7 @@ export const LoginPage: React.FC = () => {
               </PerWordCrossfade>
             </h1>
 
-            <div className="text-base sm:text-lg text-[var(--text-secondary,#374151)] leading-relaxed max-w-md font-sans">
+            <div className="text-base sm:text-lg text-[var(--text-secondary,#62666D)] leading-relaxed max-w-md font-sans">
               <RevealText delay={200} direction="up">
                 Step into a unified workspace where spoken words, written text, and natural sign language interact spontaneously in authentic real time.
               </RevealText>
@@ -433,10 +433,10 @@ export const LoginPage: React.FC = () => {
             {/* Overflowing Key Focus Metrics */}
             <div className="pt-6 border-t border-[var(--border,#D1CFCF)] grid grid-cols-2 gap-4">
               <div>
-                <span className="font-serif text-2xl font-bold text-[var(--text-primary,#111827)] block">
+                <span className="font-serif text-2xl font-bold text-[var(--text-primary,#2E2E2E)] block">
                   7 Languages
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#4B5563)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#62666D)]">
                   Native Regional Voices
                 </span>
               </div>
@@ -444,7 +444,7 @@ export const LoginPage: React.FC = () => {
                 <span className="font-serif text-2xl font-bold text-[var(--brand-coral,#FF6F61)] block">
                   Zero Gear
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#4B5563)]">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted,#62666D)]">
                   Everyday Standard Cameras
                 </span>
               </div>
@@ -452,7 +452,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Bottom Trust & Security Banner */}
-          <div className="relative z-10 pt-4 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-xs text-[var(--text-muted,#4B5563)]">
+          <div className="relative z-10 pt-4 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-xs text-[var(--text-muted,#62666D)]">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[var(--brand-coral,#FF6F61)]" />
               <span>SECURE END-TO-END VERIFICATION</span>
@@ -469,16 +469,16 @@ export const LoginPage: React.FC = () => {
           {/* ----------------------------------------------------------------------- */}
           {/* COLUMN 2 (md:col-span-5): AUTH PATH & METHOD SELECTION                   */}
           {/* ----------------------------------------------------------------------- */}
-          <div className="md:col-span-5 p-8 sm:p-10 border-b md:border-b-0 md:border-r border-[var(--border,#D1CFCF)] flex flex-col justify-between space-y-8 bg-[var(--surface-elevated,#f8f9fa)]/40">
+          <div className="md:col-span-5 p-8 sm:p-10 border-b md:border-b-0 md:border-r border-[var(--border,#D1CFCF)] flex flex-col justify-between space-y-8 bg-[var(--surface-elevated,#F5F6F8)]/40">
             <div className="space-y-6">
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#4B5563)] block font-bold">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--text-muted,#62666D)] block font-bold">
                   STEP 01 / CHOOSE ENTRY
                 </span>
-                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary,#111827)] mt-1">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary,#2E2E2E)] mt-1">
                   How would you like to enter?
                 </h3>
-                <p className="text-xs text-[var(--text-secondary,#374151)] mt-1">
+                <p className="text-xs text-[var(--text-secondary,#62666D)] mt-1">
                   Pick your preferred access path. No separate registration screens needed.
                 </p>
               </div>
@@ -495,19 +495,19 @@ export const LoginPage: React.FC = () => {
                   className={`w-full text-left p-4 border transition-all cursor-pointer ${
                     selectedMethod === 'credentials'
                       ? 'border-[var(--brand-coral,#FF6F61)] bg-[var(--surface,#ffffff)] shadow-sm'
-                      : 'border-[var(--border,#D1CFCF)] hover:border-[var(--text-primary,#111827)] bg-transparent'
+                      : 'border-[var(--border,#D1CFCF)] hover:border-[var(--text-primary,#2E2E2E)] bg-transparent'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <KeyRound className="w-4 h-4 text-[var(--brand-coral,#FF6F61)]" />
-                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#111827)]">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#2E2E2E)]">
                         Email & Password
                       </span>
                     </div>
                     {selectedMethod === 'credentials' && <CheckCircle2 className="w-4 h-4 text-[var(--brand-coral,#FF6F61)]" />}
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary,#374151)] mt-2 font-sans">
+                  <p className="text-[11px] text-[var(--text-secondary,#62666D)] mt-2 font-sans">
                     Log in instantly or auto-create your unified account if visiting for the first time.
                   </p>
                 </button>
@@ -528,13 +528,13 @@ export const LoginPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <UserCheck className="w-4 h-4 text-[var(--brand-blue,#6FA3EF)]" />
-                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#111827)]">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#2E2E2E)]">
                         Google Sign-In
                       </span>
                     </div>
                     {selectedMethod === 'google' && <CheckCircle2 className="w-4 h-4 text-[var(--brand-blue,#6FA3EF)]" />}
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary,#374151)] mt-2 font-sans">
+                  <p className="text-[11px] text-[var(--text-secondary,#62666D)] mt-2 font-sans">
                     Fast single-click authentication through your verified Google profile.
                   </p>
                 </button>
@@ -555,13 +555,13 @@ export const LoginPage: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <Clock className="w-4 h-4 text-[var(--brand-yellow,#FFC107)]" />
-                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#111827)]">
+                      <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#2E2E2E)]">
                         Guest Account
                       </span>
                     </div>
                     {selectedMethod === 'guest' && <CheckCircle2 className="w-4 h-4 text-[var(--brand-yellow,#FFC107)]" />}
                   </div>
-                  <p className="text-[11px] text-[var(--text-secondary,#374151)] mt-2 font-sans">
+                  <p className="text-[11px] text-[var(--text-secondary,#62666D)] mt-2 font-sans">
                     Anonymous session stored locally for 30 days without entering credentials.
                   </p>
                 </button>
@@ -569,8 +569,8 @@ export const LoginPage: React.FC = () => {
             </div>
 
             {/* Column 2 Footer Info */}
-            <div className="p-3 border border-dashed border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] text-[11px] text-[var(--text-secondary,#374151)] space-y-1">
-              <div className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase font-semibold">
+            <div className="p-3 border border-dashed border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] text-[11px] text-[var(--text-secondary,#62666D)] space-y-1">
+              <div className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase font-semibold">
                 <Info className="w-3.5 h-3.5 text-[var(--brand-blue,#6FA3EF)]" />
                 <span>Single Unified System</span>
               </div>
@@ -591,11 +591,11 @@ export const LoginPage: React.FC = () => {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-coral,#FF6F61)] font-bold">
                   {isNewUserFlow ? 'PROGRESSIVE REGISTRATION' : 'STEP 02 / AUTHENTICATION'}
                 </span>
-                <span className="font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase">
+                <span className="font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase">
                   {selectedMethod.toUpperCase()} MODE
                 </span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary,#111827)] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary,#2E2E2E)] mt-1">
                 {selectedMethod === 'guest'
                   ? '30-Day Guest Pass'
                   : selectedMethod === 'google'
@@ -604,7 +604,7 @@ export const LoginPage: React.FC = () => {
                   ? 'Complete Your Profile'
                   : 'Welcome Back'}
               </h2>
-              <p className="text-xs text-[var(--text-secondary,#374151)] mt-1">
+              <p className="text-xs text-[var(--text-secondary,#62666D)] mt-1">
                 {isNewUserFlow
                   ? 'Your account was not found, so we have prepared an instant onboarding profile for you.'
                   : 'Enter your credentials to continue into your Hastivo studio.'}
@@ -631,15 +631,15 @@ export const LoginPage: React.FC = () => {
             {/* =================================================================== */}
             {selectedMethod === 'guest' && (
               <div className="space-y-6 my-auto">
-                <div className="p-4 border border-[var(--brand-yellow,#FFC107)] bg-[var(--surface-elevated,#f8f9fa)] space-y-3">
+                <div className="p-4 border border-[var(--brand-yellow,#FFC107)] bg-[var(--surface-elevated,#F5F6F8)] space-y-3">
                   <div className="flex items-center gap-2 text-[var(--brand-yellow,#FFC107)] font-mono text-xs font-bold uppercase">
                     <Clock className="w-4 h-4" />
                     <span>30-Day Browser Profile Validity Notice</span>
                   </div>
-                  <p className="text-xs text-[var(--text-secondary,#374151)] leading-relaxed font-sans">
+                  <p className="text-xs text-[var(--text-secondary,#62666D)] leading-relaxed font-sans">
                     This guest account uses an anonymous Firebase session valid whenever you utilize this specific browser or profile to access Hastivo for <strong>30 days</strong>.
                   </p>
-                  <p className="text-xs text-[var(--text-secondary,#374151)] leading-relaxed font-sans">
+                  <p className="text-xs text-[var(--text-secondary,#62666D)] leading-relaxed font-sans">
                     Within these 30 days, you can upgrade your portal account to a permanent email login at any time without losing your conversation history.
                   </p>
                 </div>
@@ -652,7 +652,7 @@ export const LoginPage: React.FC = () => {
                     onChange={e => setGuestNoticeAcknowledged(e.target.checked)}
                     className="w-4 h-4 accent-[var(--brand-coral,#FF6F61)] cursor-pointer"
                   />
-                  <label htmlFor="guestNoticeCheck" className="text-xs text-[var(--text-primary,#111827)] cursor-pointer font-medium">
+                  <label htmlFor="guestNoticeCheck" className="text-xs text-[var(--text-primary,#2E2E2E)] cursor-pointer font-medium">
                     I understand this session is stored for 30 days on this device profile.
                   </label>
                 </div>
@@ -661,7 +661,7 @@ export const LoginPage: React.FC = () => {
                   type="button"
                   onClick={handleGuestSignIn}
                   disabled={!guestNoticeAcknowledged || isLoading}
-                  className="w-full py-3 bg-[var(--text-primary,#111827)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-40 transition-opacity cursor-pointer shadow-sm"
+                  className="w-full py-3 bg-[var(--text-primary,#2E2E2E)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-2 hover:opacity-90 disabled:opacity-40 transition-opacity cursor-pointer shadow-sm"
                 >
                   <span>{isLoading ? 'Entering Studio...' : 'Enter as Guest Collaborator'}</span>
                   <ArrowRight className="w-4 h-4" />
@@ -674,7 +674,7 @@ export const LoginPage: React.FC = () => {
             {/* =================================================================== */}
             {selectedMethod === 'google' && (
               <div className="space-y-6 my-auto">
-                <div className="p-4 border border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#f8f9fa)] text-xs text-[var(--text-secondary,#374151)] space-y-2">
+                <div className="p-4 border border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#F5F6F8)] text-xs text-[var(--text-secondary,#62666D)] space-y-2">
                   <span className="font-mono text-[10px] uppercase font-bold text-[var(--brand-blue,#6FA3EF)] block">
                     Google Identity Protocol
                   </span>
@@ -703,7 +703,7 @@ export const LoginPage: React.FC = () => {
                 
                 {/* 1. Email or Username Input */}
                 <div className="space-y-1.5">
-                  <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#374151)] flex items-center justify-between">
+                  <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#62666D)] flex items-center justify-between">
                     <span>Email or Username</span>
                     {isNewUserFlow && <span className="text-[10px] text-emerald-600 font-bold">SAVED FOR PROFILE</span>}
                   </label>
@@ -714,20 +714,20 @@ export const LoginPage: React.FC = () => {
                       value={identifier}
                       onChange={e => setIdentifier(e.target.value)}
                       placeholder="e.g. alex@domain.com or alex_signer"
-                      className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-8"
+                      className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-8"
                     />
-                    <User className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#4B5563)]" />
+                    <User className="w-3.5 h-3.5 absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#62666D)]" />
                   </div>
                 </div>
 
                 {/* 2. Primary Password Input */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                    <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                       Password
                     </label>
                     {!isNewUserFlow && (
-                      <span className="text-[10px] font-mono text-[var(--text-muted,#4B5563)]">
+                      <span className="text-[10px] font-mono text-[var(--text-muted,#62666D)]">
                         Minimum 8 Characters
                       </span>
                     )}
@@ -739,12 +739,12 @@ export const LoginPage: React.FC = () => {
                       value={password}
                       onChange={e => setPassword(e.target.value)}
                       placeholder="••••••••••••"
-                      className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-10"
+                      className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-10"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#4B5563)] hover:text-[var(--text-primary,#111827)] cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer"
                       title={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -781,9 +781,9 @@ export const LoginPage: React.FC = () => {
                     
                     {/* Re-enter Password with Character-by-Character Triple-Equality Feedback */}
                     <div className="space-y-1.5">
-                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#374151)] flex items-center justify-between">
+                      <label className="font-mono text-xs uppercase tracking-wider text-[var(--text-secondary,#62666D)] flex items-center justify-between">
                         <span>Re-enter Password</span>
-                        <span className="text-[10px] font-mono text-[var(--text-muted,#4B5563)]">
+                        <span className="text-[10px] font-mono text-[var(--text-muted,#62666D)]">
                           Auto-Mismatch Highlight
                         </span>
                       </label>
@@ -794,12 +794,12 @@ export const LoginPage: React.FC = () => {
                           value={rePassword}
                           onChange={e => setRePassword(e.target.value)}
                           placeholder="Re-type matching password"
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-10"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3.5 py-2.5 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)] transition-colors pr-10"
                         />
                         <button
                           type="button"
                           onClick={() => setShowRePassword(!showRePassword)}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#4B5563)] hover:text-[var(--text-primary,#111827)] cursor-pointer"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer"
                         >
                           {showRePassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                         </button>
@@ -808,7 +808,7 @@ export const LoginPage: React.FC = () => {
                       {/* REAL-TIME CHARACTER COMPARISON COLOR VISUALIZER */}
                       {rePassword.length > 0 && (
                         <div className="mt-2 p-2 border border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] space-y-1.5">
-                          <div className="flex items-center justify-between font-mono text-[9px] text-[var(--text-muted,#4B5563)] uppercase">
+                          <div className="flex items-center justify-between font-mono text-[9px] text-[var(--text-muted,#62666D)] uppercase">
                             <span>Character Matching (Green = Equal, Red = Mismatch):</span>
                             <span>{rePassword === password ? '100% MATCH' : 'MISMATCH'}</span>
                           </div>
@@ -834,7 +834,7 @@ export const LoginPage: React.FC = () => {
                     {/* Full Name & Phone Number */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Full Name
                         </label>
                         <input
@@ -843,11 +843,11 @@ export const LoginPage: React.FC = () => {
                           value={fullName}
                           onChange={e => setFullName(e.target.value)}
                           placeholder="Your Name"
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Phone Number
                         </label>
                         <input
@@ -856,7 +856,7 @@ export const LoginPage: React.FC = () => {
                           value={phone}
                           onChange={e => setPhone(e.target.value)}
                           placeholder="+1 555-0123"
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                         />
                       </div>
                     </div>
@@ -864,7 +864,7 @@ export const LoginPage: React.FC = () => {
                     {/* Date of Birth (Boundary Value Analysis: 14 to 80) */}
                     <div className="space-y-1">
                       <div className="flex items-center justify-between">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Date of Birth (Ages 14–80)
                         </label>
                         {dob && (
@@ -878,14 +878,14 @@ export const LoginPage: React.FC = () => {
                         required
                         value={dob}
                         onChange={e => setDob(e.target.value)}
-                        className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                        className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                       />
                     </div>
 
                     {/* Location & Gender */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Location / Region
                         </label>
                         <input
@@ -894,17 +894,17 @@ export const LoginPage: React.FC = () => {
                           value={location}
                           onChange={e => setLocation(e.target.value)}
                           placeholder="e.g. New Delhi, India"
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                         />
                       </div>
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Gender
                         </label>
                         <select
                           value={gender}
                           onChange={e => setGender(e.target.value as any)}
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                         >
                           <option value="not-specified">Prefer not to say</option>
                           <option value="female">Female</option>
@@ -917,13 +917,13 @@ export const LoginPage: React.FC = () => {
                     {/* Referral & Theme Preference */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           How did you hear about us?
                         </label>
                         <select
                           value={referral}
                           onChange={e => setReferral(e.target.value)}
-                          className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
+                          className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-coral,#FF6F61)]"
                         >
                           <option value="Community / Social">Community / Social</option>
                           <option value="Accessibility Conference">Accessibility Conference</option>
@@ -933,7 +933,7 @@ export const LoginPage: React.FC = () => {
                         </select>
                       </div>
                       <div className="space-y-1">
-                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                        <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                           Preferred Workspace Theme
                         </label>
                         <div className="grid grid-cols-2 gap-2 pt-1">
@@ -943,7 +943,7 @@ export const LoginPage: React.FC = () => {
                             className={`py-1.5 px-2 text-[10px] font-mono border uppercase ${
                               userThemePref === 'light'
                                 ? 'border-[var(--brand-coral,#FF6F61)] bg-[var(--brand-coral,#FF6F61)] text-white font-bold'
-                                : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#374151)]'
+                                : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#62666D)]'
                             }`}
                           >
                             Light
@@ -954,7 +954,7 @@ export const LoginPage: React.FC = () => {
                             className={`py-1.5 px-2 text-[10px] font-mono border uppercase ${
                               userThemePref === 'dark'
                                 ? 'border-[var(--brand-coral,#FF6F61)] bg-[var(--brand-coral,#FF6F61)] text-white font-bold'
-                                : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#374151)]'
+                                : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#62666D)]'
                             }`}
                           >
                             Dark
@@ -984,8 +984,8 @@ export const LoginPage: React.FC = () => {
             )}
 
             {/* Bottom Help & Switch Notice */}
-            <div className="pt-4 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between text-xs text-[var(--text-secondary,#374151)] font-mono">
-              <span className="text-[11px] text-[var(--text-muted,#4B5563)]">
+            <div className="pt-4 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between text-xs text-[var(--text-secondary,#62666D)] font-mono">
+              <span className="text-[11px] text-[var(--text-muted,#62666D)]">
                 Protected by Hastivo Privacy Engine
               </span>
               <button
@@ -1008,7 +1008,7 @@ export const LoginPage: React.FC = () => {
           <div className="w-full max-w-md bg-[var(--surface,#ffffff)] border border-[var(--border,#D1CFCF)] p-6 sm:p-8 space-y-5 shadow-2xl relative">
             <button
               onClick={() => setGooglePromptOpen(false)}
-              className="absolute right-4 top-4 text-[var(--text-muted,#4B5563)] hover:text-[var(--text-primary,#111827)] cursor-pointer"
+              className="absolute right-4 top-4 text-[var(--text-muted,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1017,17 +1017,17 @@ export const LoginPage: React.FC = () => {
               <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--brand-blue,#6FA3EF)] font-bold block">
                 FIRST-TIME GOOGLE LINKING
               </span>
-              <h3 className="font-serif text-2xl font-bold text-[var(--text-primary,#111827)] mt-1">
+              <h3 className="font-serif text-2xl font-bold text-[var(--text-primary,#2E2E2E)] mt-1">
                 Assign a Direct Account Password
               </h3>
-              <p className="text-xs text-[var(--text-secondary,#374151)] mt-1">
+              <p className="text-xs text-[var(--text-secondary,#62666D)] mt-1">
                 Before entering the dashboard, please create an account password for your Google profile so you can access Hastivo with either method.
               </p>
             </div>
 
             <form onSubmit={handleCompleteGooglePassword} className="space-y-4">
               <div className="space-y-1">
-                <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                   Account Password
                 </label>
                 <div className="relative">
@@ -1037,12 +1037,12 @@ export const LoginPage: React.FC = () => {
                     value={googlePassword}
                     onChange={e => setGooglePassword(e.target.value)}
                     placeholder="••••••••••••"
-                    className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-blue,#6FA3EF)] pr-10"
+                    className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-blue,#6FA3EF)] pr-10"
                   />
                   <button
                     type="button"
                     onClick={() => setShowGooglePass(!showGooglePass)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#4B5563)] cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted,#62666D)] cursor-pointer"
                   >
                     {showGooglePass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -1069,7 +1069,7 @@ export const LoginPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#374151)]">
+                <label className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-secondary,#62666D)]">
                   Re-enter Password
                 </label>
                 <input
@@ -1078,7 +1078,7 @@ export const LoginPage: React.FC = () => {
                   value={googleRePassword}
                   onChange={e => setGoogleRePassword(e.target.value)}
                   placeholder="Re-type matching password"
-                  className="w-full bg-[var(--surface-elevated,#f8f9fa)] text-[var(--text-primary,#111827)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-blue,#6FA3EF)]"
+                  className="w-full bg-[var(--surface-elevated,#F5F6F8)] text-[var(--text-primary,#2E2E2E)] border border-[var(--border,#D1CFCF)] px-3 py-2 text-xs font-mono focus:outline-none focus:border-[var(--brand-blue,#6FA3EF)]"
                 />
 
                 {/* Live Character Match for Google */}
@@ -1125,7 +1125,7 @@ export const LoginPage: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>EXPERIENCE POINTS REWARD CONTAINER</span>
               </span>
-              <span className="font-mono text-xs font-bold text-[var(--text-muted,#4B5563)]">
+              <span className="font-mono text-xs font-bold text-[var(--text-muted,#62666D)]">
                 TIER 01 INITIAL REWARD
               </span>
             </div>
@@ -1136,19 +1136,19 @@ export const LoginPage: React.FC = () => {
                 <span className="font-serif text-3xl font-extrabold">+{rewardDetails.xp}</span>
                 <span className="font-mono text-xs font-bold ml-0.5">XP</span>
               </div>
-              <h3 className="font-serif text-2xl font-bold text-[var(--text-primary,#111827)]">
+              <h3 className="font-serif text-2xl font-bold text-[var(--text-primary,#2E2E2E)]">
                 {rewardDetails.googleLinked ? 'Full Active Milestone Unlocked!' : 'Profile Registered: 10 Credit Stripes Earned!'}
               </h3>
-              <p className="text-xs text-[var(--text-secondary,#374151)] max-w-md mx-auto leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary,#62666D)] max-w-md mx-auto leading-relaxed">
                 {rewardDetails.message}
               </p>
             </div>
 
             {/* XP Comparison Strip Container */}
-            <div className="p-4 rounded-lg bg-[var(--surface-elevated,#f8f9fa)] border border-[var(--border,#D1CFCF)] space-y-3 font-mono text-xs">
+            <div className="p-4 rounded-lg bg-[var(--surface-elevated,#F5F6F8)] border border-[var(--border,#D1CFCF)] space-y-3 font-mono text-xs">
               <div className="flex items-center justify-between pb-2 border-b border-[var(--border,#D1CFCF)]">
-                <span className="text-[var(--text-muted,#4B5563)] uppercase tracking-wider text-[11px]">Registration Method</span>
-                <span className="font-bold text-[var(--text-primary,#111827)]">Credit Stripes</span>
+                <span className="text-[var(--text-muted,#62666D)] uppercase tracking-wider text-[11px]">Registration Method</span>
+                <span className="font-bold text-[var(--text-primary,#2E2E2E)]">Credit Stripes</span>
               </div>
 
               {/* Row 1: Email + Password Only */}
@@ -1212,7 +1212,7 @@ export const LoginPage: React.FC = () => {
                     setXpRewardModalOpen(false);
                     navigate('/xp-guide');
                   }}
-                  className="flex-1 py-2.5 border border-[var(--border,#D1CFCF)] hover:border-[var(--brand-coral,#FF6F61)] text-[var(--text-primary,#111827)] font-mono text-xs uppercase tracking-wider font-semibold rounded-lg text-center transition-colors"
+                  className="flex-1 py-2.5 border border-[var(--border,#D1CFCF)] hover:border-[var(--brand-coral,#FF6F61)] text-[var(--text-primary,#2E2E2E)] font-mono text-xs uppercase tracking-wider font-semibold rounded-lg text-center transition-colors"
                 >
                   How XP Works Guide
                 </button>
@@ -1222,7 +1222,7 @@ export const LoginPage: React.FC = () => {
                     setXpRewardModalOpen(false);
                     navigate('/dashboard');
                   }}
-                  className="flex-1 py-2.5 bg-[var(--text-primary,#111827)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-bold rounded-lg hover:opacity-90 transition-opacity"
+                  className="flex-1 py-2.5 bg-[var(--text-primary,#2E2E2E)] text-[var(--background,#ffffff)] font-mono text-xs uppercase tracking-wider font-bold rounded-lg hover:opacity-90 transition-opacity"
                 >
                   Enter Studio
                 </button>

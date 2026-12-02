@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, Activity, Layers, Radio } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { assetUrl } from "@/lib/localEndpointBridge";
 
 /**
  * Enterprise-grade Showcase AI Visual for Hastivo:
@@ -17,43 +18,43 @@ import { cn } from "@/lib/utils";
 
 export const SHOWCASE_IMAGES = [
   {
-    src: "/assets/showcase-ai/avatar-kinematics.png",
+    src: assetUrl("assets/showcase-ai/avatar-kinematics.png"),
     title: "3D Kinematics Avatar Engine",
     subtitle: "Real-time Rigged Joint & SOV Transformation",
     badge: "Kinematics Studio",
   },
   {
-    src: "/assets/showcase-ai/vision-tracking.png",
+    src: assetUrl("assets/showcase-ai/vision-tracking.png"),
     title: "Edge Computer Vision Tracking",
     subtitle: "MediaPipe 21-Point Hand Landmark Detection",
     badge: "Computer Vision",
   },
   {
-    src: "/assets/showcase-ai/spatial-locus.png",
+    src: assetUrl("assets/showcase-ai/spatial-locus.png"),
     title: "Spatial Locus Companion HUD",
     subtitle: "Document Picture-in-Picture Floating Window",
     badge: "Spatial Companion",
   },
   {
-    src: "/assets/showcase-ai/bilateral-conversation.png",
+    src: assetUrl("assets/showcase-ai/bilateral-conversation.png"),
     title: "Duplex Room Synchronization",
     subtitle: "Simultaneous Sub-80ms Speech & Sign Relay",
     badge: "Duplex Microservice",
   },
   {
-    src: "/assets/showcase-ai/dialect-matrix.png",
+    src: assetUrl("assets/showcase-ai/dialect-matrix.png"),
     title: "Multilingual Dialect Matrix",
     subtitle: "ISL Regional Dialects & Multimodal Synthesis",
     badge: "Dialect Matrix",
   },
   {
-    src: "/assets/showcase-ai/prosodic-voice.png",
+    src: assetUrl("assets/showcase-ai/prosodic-voice.png"),
     title: "Prosodic Voice & Audio Engine",
     subtitle: "Emotionally Modulated Acoustic Articulation",
     badge: "Acoustic Prosody",
   },
   {
-    src: "/assets/showcase-ai/guest-sign-reference.png",
+    src: assetUrl("assets/showcase-ai/guest-sign-reference.png"),
     title: "Neural Gesture Recognition Core",
     subtitle: "High-Fidelity Real-time Spatial Hand Landmarks",
     badge: "Sign Recognition",
@@ -81,7 +82,7 @@ export function SignAvatarVisual({
       role="img"
       aria-label={label}
       className={cn(
-        "relative w-full h-full min-h-[340px] rounded-3xl overflow-hidden flex flex-col justify-between select-none border border-white/15 shadow-2xl backdrop-blur-2xl group bg-[#080c16]",
+        "relative w-full h-full min-h-[200px] sm:min-h-[260px] lg:min-h-[340px] rounded-2xl sm:rounded-3xl overflow-hidden flex flex-col justify-between select-none border border-border shadow-2xl backdrop-blur-2xl group bg-background",
         className,
       )}
     >
@@ -125,8 +126,18 @@ export function SignAvatarVisual({
         />
 
         {/* Cinematic Vignette & Radial Shadow */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#07090e] via-[#07090e]/40 to-[#07090e]/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#07090e]/60 via-transparent to-[#07090e]/60" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to top, #17191E 0%, rgba(23,25,30,0.4) 55%, rgba(23,25,30,0.2) 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to right, rgba(23,25,30,0.6) 0%, transparent 50%, rgba(23,25,30,0.6) 100%)",
+          }}
+        />
       </div>
 
       {/* 2. Cyber/Neural Grid Pattern Overlay */}
@@ -140,7 +151,7 @@ export function SignAvatarVisual({
       />
 
       {/* 3. Top Header Bar: Telemetry & Live Status Badge */}
-      <div className="relative z-10 flex items-center justify-between p-3 sm:p-5 border-b border-white/10 bg-black/30 backdrop-blur-md">
+      <div className="relative z-10 flex items-center justify-between px-3 py-2 sm:p-5 border-b border-white/10 bg-black/30 backdrop-blur-md">
         <div className="flex items-center gap-2">
           <span className="flex h-2 w-2 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-coral opacity-75" />
@@ -158,7 +169,7 @@ export function SignAvatarVisual({
       </div>
 
       {/* 4. Center Neural Focal Reticle */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-3 sm:p-6 text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center px-3 py-2 sm:p-6 text-center">
         {/* Pulsing reticle ring with gentle dynamic hover float */}
         <motion.div
           animate={{
@@ -169,7 +180,7 @@ export function SignAvatarVisual({
             repeat: Infinity,
             ease: "easeInOut",
           }}
-          className="relative w-20 h-20 sm:w-28 sm:h-28 md:w-32 md:h-32 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl"
+          className="relative w-14 h-14 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full border border-coral/40 bg-coral/10 flex items-center justify-center backdrop-blur-md shadow-2xl"
         >
           <motion.div
             animate={{ rotate: 360 }}
@@ -184,7 +195,7 @@ export function SignAvatarVisual({
 
           {/* Center Avatar Glyph */}
           <svg
-            className="w-9 h-9 sm:w-12 sm:h-12 md:w-14 md:h-14 text-coral relative z-10"
+            className="w-7 h-7 sm:w-11 sm:h-11 md:w-12 md:h-12 text-coral relative z-10"
             viewBox="0 0 64 64"
             fill="none"
           >

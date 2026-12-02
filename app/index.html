@@ -3,6 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var d = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, '', l.pathname.slice(0, -1) + d + l.hash);
+        }
+      })(window.location);
+    </script>
     <title>HASTIVO — Every Gesture Deserves to Be Heard</title>
     <meta name="description" content="HASTIVO — Every Gesture Deserves to Be Heard. AI-assisted sign-language communication and spatial linguistics showcase platform featuring 3D procedural kinematics avatar, 60 FPS vision landmark telemetry, and 7-language matrix." />
     <meta property="og:title" content="HASTIVO — Every Gesture Deserves to Be Heard" />

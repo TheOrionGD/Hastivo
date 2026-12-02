@@ -23,14 +23,14 @@ export const FrostedLanguageCornerToggle: React.FC = () => {
       className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 flex items-center gap-2 select-none"
     >
       {/* Discreet Frosted Glass Capsule Bar */}
-      <div className="flex items-center gap-1.5 p-1 sm:p-1.5 rounded-full backdrop-blur-2xl bg-white/80 dark:bg-[#10131B]/80 border border-black/15 dark:border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-slate-900 dark:text-white transition-all">
+      <div className="flex items-center gap-1.5 p-1 sm:p-1.5 rounded-full backdrop-blur-2xl bg-white/80 dark:bg-[#17191E]/80 border border-black/15 dark:border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.15)] dark:shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-slate-900 dark:text-white transition-all">
         {/* Terminology Toggle Button: English vs Sign Gloss */}
         <button
           onClick={toggleTerminologyMode}
           title={isGloss ? "Current: Sign Language Gloss terminology. Click for Standard English" : "Current: Standard English. Click for Sign Language Gloss terminology"}
           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 cursor-pointer ${
             isGloss
-              ? 'bg-[#FFC107]/25 text-[#B27D00] dark:text-[#FFD54F] border border-[#FFC107]/60 shadow-[0_0_12px_rgba(255,193,7,0.3)]'
+              ? 'bg-[#FFC107]/25 text-[#FFC107] dark:text-[#FFC107] border border-[#FFC107]/60 shadow-[0_0_12px_rgba(255,193,7,0.3)]'
               : 'bg-black/5 dark:bg-white/10 text-slate-800 dark:text-slate-200 hover:bg-black/10 dark:hover:bg-white/15 border border-transparent'
           }`}
         >
@@ -62,7 +62,7 @@ export const FrostedLanguageCornerToggle: React.FC = () => {
           {/* Frosted Dropdown Menu */}
           {isOpenLangDropdown && (
             <div
-              className="absolute right-0 mt-2 w-44 rounded-2xl p-1.5 backdrop-blur-3xl bg-white/95 dark:bg-[#121622]/95 border border-black/15 dark:border-white/20 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150"
+              className="absolute right-0 mt-2 w-44 rounded-2xl p-1.5 backdrop-blur-3xl bg-white/95 dark:bg-[#1E2229]/95 border border-black/15 dark:border-white/20 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-150"
               onClick={() => setIsOpenLangDropdown(false)}
             >
               <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10 mb-1">

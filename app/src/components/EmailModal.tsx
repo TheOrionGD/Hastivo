@@ -24,7 +24,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({ isOpen, onClose }) => {
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-lg bg-white dark:bg-[#1a1d24] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 md:p-8 animate-in fade-in zoom-in-95 duration-200 text-[#212121] dark:text-[#f3f4f6]">
+      <div className="relative w-full max-w-lg bg-white dark:bg-[#1E2229] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 md:p-8 animate-in fade-in zoom-in-95 duration-200 text-[#2E2E2E] dark:text-[#F5F6F8]">
         {/* Header */}
         <div className="flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center gap-2">
@@ -45,7 +45,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({ isOpen, onClose }) => {
           <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
             HASTIVO Engineering & Linguistics Hub
           </div>
-          <div className="font-felix text-2xl md:text-3xl text-[#212121] dark:text-white mb-6 select-all font-medium">
+          <div className="font-felix text-2xl md:text-3xl text-[#2E2E2E] dark:text-white mb-6 select-all font-medium">
             {email}
           </div>
 
@@ -54,7 +54,7 @@ export const EmailModal: React.FC<EmailModalProps> = ({ isOpen, onClose }) => {
             className={`w-full py-3.5 px-6 font-mono text-xs uppercase tracking-widest transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 ${
               copied
                 ? 'bg-emerald-600 text-white'
-                : 'bg-[#FF6F61] hover:bg-[#e85b4d] text-white shadow-sm'
+                : 'bg-[#FF6F61] hover:bg-[#FF6F61] text-white shadow-sm'
             }`}
           >
             {copied ? (

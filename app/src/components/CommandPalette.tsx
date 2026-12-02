@@ -59,7 +59,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         { label: 'How It Works (Core Features)', action: () => navigateTo('#architecture'), icon: <Cpu className="w-4 h-4 text-[#FF6F61]" /> },
         { label: 'Try Camera Hand & Face Tracking', action: () => navigateTo('#vision-telemetry'), icon: <Eye className="w-4 h-4 text-[#6FA3EF]" /> },
         { label: 'Inspect Research Breakthroughs', action: () => navigateTo('#breakthroughs'), icon: <BookOpen className="w-4 h-4 text-[#FFC107]" /> },
-        { label: 'Explore 7-Language Support', action: () => navigateTo('#languages'), icon: <Globe className="w-4 h-4 text-[#20B2AA]" /> },
+        { label: 'Explore 7-Language Support', action: () => navigateTo('#languages'), icon: <Globe className="w-4 h-4 text-[#6FA3EF]" /> },
         { label: 'View Verified Resources & Authorities', action: () => navigateTo('#partners'), icon: <Search className="w-4 h-4" /> },
         { label: 'Download App for Windows & Android', action: () => navigateTo('#downloads'), icon: <Search className="w-4 h-4" /> },
       ],
@@ -89,7 +89,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl bg-white dark:bg-[#1a1d24] border border-neutral-300 dark:border-neutral-700 shadow-2xl overflow-hidden text-[#212121] dark:text-[#f3f4f6]"
+        className="w-full max-w-2xl bg-white dark:bg-[#1E2229] border border-neutral-300 dark:border-neutral-700 shadow-2xl overflow-hidden text-[#2E2E2E] dark:text-[#F5F6F8]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
@@ -146,7 +146,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts hint */}
-        <div className="px-4 py-2 bg-neutral-50 dark:bg-[#14171d] border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
+        <div className="px-4 py-2 bg-neutral-50 dark:bg-[#17191E] border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-[11px] font-mono text-neutral-400">
           <span>HASTIVO Command Navigator</span>
           <div className="flex items-center gap-2">
             <kbd className="px-1.5 py-0.5 bg-neutral-200 dark:bg-neutral-800 rounded-none text-[10px]">

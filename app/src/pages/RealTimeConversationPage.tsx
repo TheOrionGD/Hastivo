@@ -383,7 +383,7 @@ export const RealTimeConversationPage: React.FC = () => {
             {!isCameraActive && (
               <div className="text-center p-6 space-y-3 text-white">
                 <Camera className="w-10 h-10 text-[#6FA3EF] mx-auto opacity-70" />
-                <p className="text-xs text-[#A0A4AB]">Webcam preview for live sign landmark tracking</p>
+                <p className="text-xs text-[#C3C7CE]">Webcam preview for live sign landmark tracking</p>
                 <button
                   onClick={toggleCamera}
                   className="px-4 py-2 bg-[var(--brand-blue)] text-white font-mono text-xs uppercase cursor-pointer"

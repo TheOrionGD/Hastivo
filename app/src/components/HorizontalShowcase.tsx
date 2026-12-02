@@ -135,14 +135,14 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
       }}
       className={`w-[92vw] sm:w-[86vw] lg:w-[1040px] max-w-[1040px] shrink-0 snap-center rounded-3xl sm:rounded-[36px] border backdrop-blur-3xl overflow-hidden transition-colors duration-300 relative shadow-2xl ${
         isDark
-          ? 'bg-[#0B0E17]/75 border-white/20 text-white shadow-[0_25px_80px_rgba(0,0,0,0.8)] glow-border-amber'
+          ? 'bg-[#17191E]/75 border-white/20 text-white shadow-[0_25px_80px_rgba(0,0,0,0.8)] glow-border-amber'
           : 'bg-white/85 border-slate-300 text-slate-950 shadow-[0_25px_60px_rgba(15,23,42,0.12)]'
       }`}
     >
       {/* Decorative Parallax Accent Sheen */}
       <motion.div
         style={{ x: fgBadgeX }}
-        className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#D4AF37]/10 dark:bg-[#D4AF37]/15 blur-3xl pointer-events-none z-0"
+        className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#FFC107]/10 dark:bg-[#FFC107]/15 blur-3xl pointer-events-none z-0"
       />
 
       {/* Main Split Grid: Left Frosted Pane & Right Stage Instrument */}
@@ -191,7 +191,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                     onClick={() => scrollToStep(stepNum)}
                     className={`transition-all cursor-pointer ${
                       stepData.step === stepNum
-                        ? 'w-3 h-3 rounded-full bg-[#D4AF37] ring-4 ring-[#D4AF37]/30 shadow-[0_0_10px_#D4AF37]'
+                        ? 'w-3 h-3 rounded-full bg-[#FFC107] ring-4 ring-[#FFC107]/30 shadow-[0_0_10px_#FFC107]'
                         : isDark
                           ? 'w-2 h-2 rounded-full border border-white/50 bg-transparent hover:border-white'
                           : 'w-2 h-2 rounded-full border border-slate-400 bg-transparent hover:border-slate-800'
@@ -201,7 +201,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                 ))}
               </div>
 
-              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37] font-bold">
+              <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full border border-[#FFC107]/40 bg-[#FFC107]/10 text-[#FFC107] font-bold">
                 {stepData.ticker}
               </span>
             </div>
@@ -211,7 +211,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
               <h4 className="font-serif font-bold text-xl sm:text-2xl tracking-tight leading-tight">
                 {stepData.title}
               </h4>
-              <p className="text-xs text-[#D4AF37] font-mono mt-1 font-bold">
+              <p className="text-xs text-[#FFC107] font-mono mt-1 font-bold">
                 {stepData.subtitle}
               </p>
             </div>
@@ -225,14 +225,14 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
             <button
               onClick={onAdvance}
               className={`group inline-flex items-center gap-3 text-xs sm:text-sm font-sans font-semibold tracking-wider transition-all cursor-pointer pt-2 ${
-                isDark ? 'text-white hover:text-[#D4AF37]' : 'text-slate-950 hover:text-amber-700'
+                isDark ? 'text-white hover:text-[#FFC107]' : 'text-slate-950 hover:text-amber-700'
               }`}
             >
               <span className="uppercase tracking-widest">{stepData.ctaText}</span>
               <div className="flex items-center">
                 <span
                   className={`w-12 sm:w-20 h-[2px] transition-all group-hover:w-24 sm:group-hover:w-28 ${
-                    isDark ? 'bg-white group-hover:bg-[#D4AF37]' : 'bg-slate-950 group-hover:bg-amber-700'
+                    isDark ? 'bg-white group-hover:bg-[#FFC107]' : 'bg-slate-950 group-hover:bg-amber-700'
                   }`}
                 />
                 <ChevronRight className="w-4 h-4 -ml-1.5 transition-all" />
@@ -301,7 +301,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                     {[32, 65, 88, 44, 78, 100, 72, 38, 84, 96, 62, 48, 82, 92, 36, 68, 86, 42, 70, 94].map((h, i) => (
                       <div
                         key={i}
-                        className="flex-1 rounded-sm bg-gradient-to-t from-emerald-500 to-[#D4AF37] transition-all duration-300"
+                        className="flex-1 rounded-sm bg-gradient-to-t from-emerald-500 to-[#FFC107] transition-all duration-300"
                         style={{ height: `${h}%` }}
                       />
                     ))}
@@ -324,7 +324,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-500 block">INGESTION DELAY</span>
-                    <span className="font-bold text-[#00E5FF]">8.2ms SUB-FRAME</span>
+                    <span className="font-bold text-[#6FA3EF]">8.2ms SUB-FRAME</span>
                   </div>
                 </div>
               </div>
@@ -390,7 +390,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center font-mono text-xs">
                   {/* Interactive Hand Mesh */}
                   <div className="sm:col-span-7 relative h-56 rounded-xl border backdrop-blur-md flex items-center justify-center overflow-hidden bg-black/40 border-white/10">
-                    <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#D4AF37]/50 stroke-2">
+                    <svg className="absolute inset-0 w-full h-full pointer-events-none stroke-[#FFC107]/50 stroke-2">
                       <line x1="50%" y1="88%" x2="18%" y2="48%" />
                       <line x1="50%" y1="88%" x2="35%" y2="16%" />
                       <line x1="50%" y1="88%" x2="52%" y2="12%" />
@@ -407,8 +407,8 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                           style={{ left: j.x, top: j.y }}
                           className={`absolute -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer transition-all ${
                             isSelected
-                              ? 'w-6 h-6 bg-[#00E5FF] shadow-[0_0_15px_#00E5FF] z-20 ring-4 ring-white/30'
-                              : 'w-4 h-4 bg-[#D4AF37] hover:scale-125 z-10'
+                              ? 'w-6 h-6 bg-[#6FA3EF] shadow-[0_0_15px_#6FA3EF] z-20 ring-4 ring-white/30'
+                              : 'w-4 h-4 bg-[#FFC107] hover:scale-125 z-10'
                           }`}
                           title={`Inspect ${j.name}`}
                         />
@@ -427,12 +427,12 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                         isDark ? 'bg-black/40 border-white/10' : 'bg-slate-50 border-slate-200'
                       }`}
                     >
-                      <div className="text-[10px] font-bold text-[#D4AF37] uppercase">NODE SPECIFICATION</div>
+                      <div className="text-[10px] font-bold text-[#FFC107] uppercase">NODE SPECIFICATION</div>
                       <div className="text-sm font-sans font-bold">{activeJoint.name}</div>
                       <div className="pt-2 border-t border-slate-200 dark:border-white/10 text-[11px] space-y-1">
                         <div>
                           <span className="text-slate-500 block">3D EUCLIDEAN:</span>
-                          <span className="font-bold text-[#00E5FF]">{activeJoint.coords}</span>
+                          <span className="font-bold text-[#6FA3EF]">{activeJoint.coords}</span>
                         </div>
                         <div>
                           <span className="text-slate-500 block">FLEXION ANGLE:</span>
@@ -495,7 +495,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
                         step="0.1"
                         value={speechPitch}
                         onChange={e => setSpeechPitch(parseFloat(e.target.value))}
-                        className="w-24 cursor-pointer accent-[#D4AF37]"
+                        className="w-24 cursor-pointer accent-[#FFC107]"
                       />
                     </div>
                   </div>
@@ -512,7 +512,7 @@ const ParallaxShowcaseCard: React.FC<ParallaxCardProps> = ({
             </div>
             <div>
               <span className="text-[9px] text-slate-500 uppercase block font-bold">EXECUTION DELAY</span>
-              <span className="font-extrabold text-[#00E5FF]">8.2ms SUB-FRAME</span>
+              <span className="font-extrabold text-[#6FA3EF]">8.2ms SUB-FRAME</span>
             </div>
             <div>
               <span className="text-[9px] text-slate-500 uppercase block font-bold">SLIPPAGE SPREAD</span>
@@ -628,13 +628,13 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({
       <div
         className={`relative z-20 flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:px-8 rounded-3xl border backdrop-blur-2xl mb-6 transition-all ${
           isDark
-            ? 'bg-[#0E121B]/80 border-white/15 text-white shadow-lg'
+            ? 'bg-[#17191E]/80 border-white/15 text-white shadow-lg'
             : 'bg-white/85 border-slate-300 text-slate-950 shadow-md'
         }`}
       >
         {/* Left: Clean Architectural Pipeline Indicator (No Social Icons) */}
         <div className="flex items-center gap-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#FFC107] shadow-[0_0_8px_#FFC107]" />
           <div>
             <span className="font-serif font-bold text-sm sm:text-base tracking-tight block">
               Multimodal Journey
@@ -667,7 +667,7 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({
                 {active && (
                   <motion.span
                     layoutId="activeShowcaseNav"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#D4AF37] shadow-[0_0_8px_#D4AF37]"
+                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#FFC107] shadow-[0_0_8px_#FFC107]"
                   />
                 )}
               </button>
@@ -788,7 +788,7 @@ export const HorizontalShowcase: React.FC<HorizontalShowcaseProps> = ({
       {/* Horizontal Progress / Status Micro-Ribbon */}
       <div className="mt-4 flex items-center justify-between text-[11px] font-mono px-4 text-slate-500 dark:text-slate-400">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+          <span className="w-2 h-2 rounded-full bg-[#FFC107]" />
           <span>PARALLAX HORIZONTAL SHOWCASE // SHIFT+SCROLL OR DRAG</span>
         </div>
         <div className="flex items-center gap-3">

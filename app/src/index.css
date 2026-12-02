@@ -1,5 +1,89 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap');
 @import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-coral: var(--brand-coral);
+  --color-blue: var(--brand-blue);
+  --color-yellow: var(--brand-yellow);
+  --color-charcoal: var(--brand-charcoal);
+  --color-greylight: var(--brand-grey);
+  --color-oncharcoal: #FFFFFF;
+
+  --color-background: var(--background);
+  --color-background-2: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-elevated: var(--surface-elevated);
+  --color-foreground: var(--text-primary);
+  --color-text-2: var(--text-secondary);
+  --color-text-3: var(--text-secondary);
+  --color-primary: var(--brand-coral);
+  --color-secondary: var(--brand-blue);
+  --color-accent: var(--brand-yellow);
+  --color-border: var(--border);
+
+  /* Constrain utility color scales strictly to the official Hastivo palette */
+  --color-slate-50: var(--background-secondary);
+  --color-slate-100: var(--background-secondary);
+  --color-slate-200: var(--border);
+  --color-slate-300: var(--border);
+  --color-slate-400: var(--text-secondary);
+  --color-slate-500: var(--text-secondary);
+  --color-slate-600: var(--text-secondary);
+  --color-slate-700: var(--surface);
+  --color-slate-800: var(--surface-elevated);
+  --color-slate-900: var(--background);
+  --color-slate-950: var(--brand-charcoal);
+
+  --color-gray-50: var(--background-secondary);
+  --color-gray-100: var(--background-secondary);
+  --color-gray-200: var(--border);
+  --color-gray-300: var(--border);
+  --color-gray-400: var(--text-secondary);
+  --color-gray-500: var(--text-secondary);
+  --color-gray-600: var(--text-secondary);
+  --color-gray-700: var(--surface);
+  --color-gray-800: var(--surface-elevated);
+  --color-gray-900: var(--background);
+  --color-gray-950: var(--brand-charcoal);
+
+  --color-neutral-50: var(--background-secondary);
+  --color-neutral-100: var(--background-secondary);
+  --color-neutral-200: var(--border);
+  --color-neutral-300: var(--border);
+  --color-neutral-400: var(--text-secondary);
+  --color-neutral-500: var(--text-secondary);
+  --color-neutral-600: var(--text-secondary);
+  --color-neutral-700: var(--surface);
+  --color-neutral-800: var(--surface-elevated);
+  --color-neutral-900: var(--background);
+  --color-neutral-950: var(--brand-charcoal);
+
+  --color-cyan-400: var(--brand-blue);
+  --color-cyan-500: var(--brand-blue);
+  --color-sky-400: var(--brand-blue);
+  --color-sky-500: var(--brand-blue);
+  --color-indigo-400: var(--brand-blue);
+  --color-indigo-500: var(--brand-blue);
+  --color-emerald-400: var(--brand-blue);
+  --color-emerald-500: var(--brand-blue);
+  --color-emerald-600: var(--brand-blue);
+  --color-green-400: var(--brand-blue);
+  --color-green-500: var(--brand-blue);
+  --color-amber-300: var(--brand-yellow);
+  --color-amber-400: var(--brand-yellow);
+  --color-amber-500: var(--brand-yellow);
+  --color-amber-800: var(--brand-charcoal);
+  --color-amber-900: var(--brand-charcoal);
+  --color-rose-300: var(--brand-coral);
+  --color-rose-400: var(--brand-coral);
+  --color-rose-500: var(--brand-coral);
+  --color-red-400: var(--brand-coral);
+  --color-red-500: var(--brand-coral);
+  --color-purple-400: var(--brand-coral);
+  --color-purple-500: var(--brand-coral);
+}
 
 @font-face {
   font-family: 'Felix';
@@ -10,20 +94,33 @@
 }
 
 :root {
+  /* Fixed Brand Tokens */
+  --brand-coral: #FF6F61;
+  --brand-blue: #6FA3EF;
+  --brand-yellow: #FFC107;
+  --brand-charcoal: #2E2E2E;
+  --brand-grey: #D1CFCF;
+  --user-accent: var(--brand-coral);
+
   /* Light Theme */
   --background: #FFFFFF;
+  --background-2: #F5F6F8;
   --background-secondary: #F5F6F8;
-  --background-tertiary: #EAECEF;
+  --background-tertiary: #F5F6F8;
 
   /* Surfaces */
   --surface: #FFFFFF;
+  --elevated: #F5F6F8;
   --surface-elevated: #F5F6F8;
+  --surface-secondary: #F5F6F8;
   --surface-overlay: rgba(255, 255, 255, 0.95);
 
   /* Text */
-  --text-primary: #111827;
-  --text-secondary: #374151;
-  --text-muted: #4B5563;
+  --foreground: #2E2E2E;
+  --text-primary: #2E2E2E;
+  --text-secondary: #62666D;
+  --text-tertiary: #62666D;
+  --text-muted: #62666D;
   --text-inverse: #FFFFFF;
 
   /* Borders */
@@ -33,32 +130,32 @@
   --border-focus: #6FA3EF;
   --divider: #D1CFCF;
 
-  /* Brand Colors */
+  /* Brand Role Aliases */
   --primary: #FF6F61;
-  --primary-hover: #e55a4c;
+  --primary-hover: color-mix(in oklab, #FF6F61 85%, #2E2E2E);
   --secondary: #6FA3EF;
-  --secondary-hover: #4d87d6;
+  --secondary-hover: color-mix(in oklab, #6FA3EF 85%, #2E2E2E);
   --accent: #FFC107;
-  --accent-hover: #e6ac00;
+  --accent-hover: color-mix(in oklab, #FFC107 85%, #2E2E2E);
 
   /* Links */
-  --link: #1d4ed8;
+  --link: #6FA3EF;
 
   /* Shadows */
   --shadow-sm: none;
   --shadow-md: none;
   --shadow-lg: none;
 
-  /* Legacy aliases for backward compatibility */
+  /* Legacy aliases mapped strictly to official palette */
   --color-coral: #FF6F61;
   --color-blue: #6FA3EF;
   --color-yellow: #FFC107;
   --color-charcoal: #2E2E2E;
   --color-light-grey: #D1CFCF;
   --color-primary: #FF6F61;
-  --color-dark: #111827;
-  --color-text-body: #374151;
-  --color-sidebar-bg: #000000;
+  --color-dark: #2E2E2E;
+  --color-text-body: #62666D;
+  --color-sidebar-bg: #F5F6F8;
   --color-sidebar-border: #D1CFCF;
 }
 
@@ -66,18 +163,23 @@
 [data-theme='dark'] {
   /* Dark Theme */
   --background: #17191E;
+  --background-2: #1E2229;
   --background-secondary: #1E2229;
   --background-tertiary: #242830;
 
   /* Surfaces */
   --surface: #242830;
+  --elevated: #2E333D;
   --surface-elevated: #2E333D;
+  --surface-secondary: #2E333D;
   --surface-overlay: rgba(23, 25, 30, 0.94);
 
   /* Text */
+  --foreground: #FFFFFF;
   --text-primary: #FFFFFF;
   --text-secondary: #C3C7CE;
-  --text-muted: #8E94A0;
+  --text-tertiary: #C3C7CE;
+  --text-muted: #C3C7CE;
   --text-inverse: #17191E;
 
   /* Borders */
@@ -87,16 +189,16 @@
   --border-focus: #6FA3EF;
   --divider: #41444B;
 
-  /* Brand Colors */
+  /* Brand Role Aliases */
   --primary: #FF6F61;
-  --primary-hover: #ff8f84;
+  --primary-hover: color-mix(in oklab, #FF6F61 85%, #FFFFFF);
   --secondary: #6FA3EF;
-  --secondary-hover: #9dc4f5;
+  --secondary-hover: color-mix(in oklab, #6FA3EF 85%, #FFFFFF);
   --accent: #FFC107;
-  --accent-hover: #ffcf3d;
+  --accent-hover: color-mix(in oklab, #FFC107 85%, #FFFFFF);
 
   /* Links */
-  --link: #9dc4f5;
+  --link: #6FA3EF;
 
   /* Shadows */
   --shadow-sm: none;
@@ -106,16 +208,24 @@
   /* Legacy aliases */
   --color-dark: #FFFFFF;
   --color-text-body: #C3C7CE;
-  --color-sidebar-bg: #101319;
+  --color-sidebar-bg: #1E2229;
   --color-sidebar-border: #41444B;
   background-color: #17191E;
   color: #FFFFFF;
 }
 
+/* Seven selectable accent choices configured from User Preferences (5 brand hexes remain fixed) */
+[data-accent='coral'] { --user-accent: #FF6F61; }
+[data-accent='blue'] { --user-accent: #6FA3EF; }
+[data-accent='yellow'] { --user-accent: #FFC107; }
+[data-accent='teal'] { --user-accent: #20B2AA; }
+[data-accent='amethyst'] { --user-accent: #9B51E0; }
+[data-accent='amber'] { --user-accent: #F2994A; }
+[data-accent='emerald'] { --user-accent: #27AE60; }
+
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  /* Fluid responsive root font-size scaling across Mobile, Tablet, Laptop, and PC */
   font-size: clamp(14px, 0.82rem + 0.38vw, 18.5px);
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
@@ -245,7 +355,6 @@ body {
   }
 }
 
-/* Site Content Wrapper (full width, menubar/header removed) */
 .site-wrapper {
   position: relative;
   width: 100%;
@@ -295,7 +404,7 @@ body {
   transform: scale(1.05);
 }
 
-/* Custom Scrollbar for Project slider */
+/* Custom Scrollbar */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -323,36 +432,30 @@ body {
 .text-theme-secondary-brand { color: var(--secondary); }
 .text-theme-accent { color: var(--accent); }
 
-/* ========================================================================= */
-/* APPLE VISION PRO SPATIAL GLASS & FLUID PHYSICS ENGINE                     */
-/* ========================================================================= */
-
-/* 1. Spatial Glass Material */
+/* Spatial Glass Material */
 .vision-glass {
-  background: rgba(255, 255, 255, 0.65);
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
   backdrop-filter: blur(32px) saturate(190%);
   -webkit-backdrop-filter: blur(32px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 
-    0 16px 40px -10px rgba(0, 0, 0, 0.07),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.03);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 16px 40px -10px color-mix(in oklab, var(--brand-charcoal) 10%, transparent),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.75);
   transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dark .vision-glass,
 [data-theme='dark'] .vision-glass {
-  background: rgba(23, 25, 30, 0.65);
+  background: color-mix(in oklab, var(--background) 72%, transparent);
   backdrop-filter: blur(32px) saturate(190%);
   -webkit-backdrop-filter: blur(32px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 
-    0 24px 50px -12px rgba(0, 0, 0, 0.5),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 24px 50px -12px rgba(23, 25, 30, 0.55),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-/* 2. Interactive Spatial Hover Depth Tile */
+/* Interactive Spatial Hover Depth Tile */
 .vision-spatial-tile {
   position: relative;
   transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s ease;
@@ -362,21 +465,18 @@ body {
 
 .vision-spatial-tile:hover {
   transform: translateY(-4px) scale(1.015);
-  box-shadow: 
-    0 30px 60px -15px rgba(255, 111, 97, 0.12),
-    0 0 35px rgba(111, 163, 239, 0.1),
-    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 30px 60px -15px rgba(255, 111, 97, 0.14),
+    0 0 35px rgba(111, 163, 239, 0.12);
 }
 
 .dark .vision-spatial-tile:hover,
 [data-theme='dark'] .vision-spatial-tile:hover {
-  box-shadow: 
-    0 35px 70px -15px rgba(0, 0, 0, 0.7),
-    0 0 40px rgba(111, 163, 239, 0.15),
-    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 35px 70px -15px rgba(23, 25, 30, 0.75),
+    0 0 40px rgba(111, 163, 239, 0.15);
 }
 
-/* 3. Specular Top Rim Lighting */
 .vision-rim-light {
   position: relative;
 }
@@ -395,7 +495,6 @@ body {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
 }
 
-/* 4. Vision Fluid Glow Orb Animation */
 @keyframes visionFloatGlow {
   0% { transform: translate(0px, 0px) scale(1); }
   50% { transform: translate(15px, -15px) scale(1.08); }
@@ -406,10 +505,6 @@ body {
   animation: visionFloatGlow 8s ease-in-out infinite alternate;
 }
 
-/* -------------------------------------------------------------
- * Dynamic Fluid Responsive Scaling System across Devices:
- * Mobile (<640px), Tablet (640px-1023px), Laptop (1024px-1535px), PC / Ultra-wide (>=1536px)
- * ------------------------------------------------------------- */
 :root {
   --container-pad-x: clamp(1rem, 3.5vw, 3rem);
   --section-pad-y: clamp(2.5rem, 6vw, 6rem);
@@ -429,12 +524,8 @@ body {
   padding-right: var(--container-pad-x);
 }
 
-/* Touch-friendly target heights */
 @media (pointer: coarse) {
   button, a, input, select, textarea {
     min-height: 44px;
   }
 }
-
-
-

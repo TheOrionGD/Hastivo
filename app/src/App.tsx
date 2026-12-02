@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { resolveRouterBasename } from './lib/localEndpointBridge';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { useSmoothScroll } from './animation/useSmoothScroll';
@@ -113,7 +114,7 @@ function LandingPageWrapper() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={resolveRouterBasename()}>
       <ThemeProvider>
         <AuthProvider>
           <Routes>

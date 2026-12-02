@@ -31,7 +31,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-5xl bg-white dark:bg-[#1a1d24] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 md:p-14 my-8 animate-in fade-in zoom-in-95 duration-200 text-[#212121] dark:text-[#f3f4f6]">
+      <div className="relative w-full max-w-5xl bg-white dark:bg-[#1E2229] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 md:p-14 my-8 animate-in fade-in zoom-in-95 duration-200 text-[#2E2E2E] dark:text-[#F5F6F8]">
         {/* Top Control Bar */}
         <div className="flex items-center justify-between pb-6 mb-8 border-b border-neutral-200 dark:border-neutral-800">
           <div className="flex items-center gap-3">
@@ -55,7 +55,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold block mb-2 font-mono">
             {project.organization} &bull; {project.year}
           </span>
-          <h2 className="font-felix text-3xl sm:text-5xl md:text-6xl text-[#212121] dark:text-white uppercase tracking-tight mb-3">
+          <h2 className="font-felix text-3xl sm:text-5xl md:text-6xl text-[#2E2E2E] dark:text-white uppercase tracking-tight mb-3">
             {project.title}
           </h2>
           <p className="font-mono text-sm text-[#FF6F61] font-semibold">
@@ -77,7 +77,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           {project.metrics.map((m, idx) => (
             <div
               key={idx}
-              className="p-4 bg-neutral-50 dark:bg-[#20232B] border border-neutral-200 dark:border-neutral-800 text-center font-mono"
+              className="p-4 bg-neutral-50 dark:bg-[#242830] border border-neutral-200 dark:border-neutral-800 text-center font-mono"
             >
               <div className="text-xs text-neutral-400 uppercase">{m.label}</div>
               <div className="text-2xl font-bold text-[#FF6F61] mt-1">{m.value}</div>
@@ -87,17 +87,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* Summary Description */}
         <div className="mb-10">
-          <h3 className="font-felix text-xl uppercase tracking-wider mb-4 text-[#212121] dark:text-white">
+          <h3 className="font-felix text-xl uppercase tracking-wider mb-4 text-[#2E2E2E] dark:text-white">
             Architecture Summary
           </h3>
-          <p className="font-exo text-base sm:text-lg leading-relaxed text-[#464646] dark:text-[#c4c7cc]">
+          <p className="font-exo text-base sm:text-lg leading-relaxed text-[#2E2E2E] dark:text-[#C3C7CE]">
             {project.summary}
           </p>
         </div>
 
         {/* Technical Specification Grid */}
         {project.technicalSpecs && (
-          <div className="mb-10 p-6 bg-neutral-50 dark:bg-[#121418] border border-neutral-200 dark:border-neutral-800">
+          <div className="mb-10 p-6 bg-neutral-50 dark:bg-[#17191E] border border-neutral-200 dark:border-neutral-800">
             <h4 className="font-mono text-xs uppercase tracking-widest text-neutral-400 mb-4 flex items-center gap-2">
               <Cpu className="w-4 h-4 text-[#6FA3EF]" />
               Engineering Specifications
@@ -105,13 +105,13 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
               <div>
                 <span className="text-neutral-400 block uppercase text-[10px]">Model Architecture</span>
-                <span className="font-semibold text-[#212121] dark:text-white">
+                <span className="font-semibold text-[#2E2E2E] dark:text-white">
                   {project.technicalSpecs.modelArchitecture}
                 </span>
               </div>
               <div>
                 <span className="text-neutral-400 block uppercase text-[10px]">Dataset Provenance</span>
-                <span className="font-semibold text-[#212121] dark:text-white">
+                <span className="font-semibold text-[#2E2E2E] dark:text-white">
                   {project.technicalSpecs.datasetProvenance}
                 </span>
               </div>
@@ -133,14 +133,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* Deliverables */}
         <div className="mb-10">
-          <h4 className="font-felix text-lg uppercase tracking-wider mb-4 text-[#212121] dark:text-white">
+          <h4 className="font-felix text-lg uppercase tracking-wider mb-4 text-[#2E2E2E] dark:text-white">
             Key Breakthrough Deliverables
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {project.deliverables.map((item, idx) => (
               <div
                 key={idx}
-                className="p-3 bg-neutral-50 dark:bg-[#20232B] border border-neutral-200 dark:border-neutral-800 flex items-center gap-2.5 text-xs font-mono"
+                className="p-3 bg-neutral-50 dark:bg-[#242830] border border-neutral-200 dark:border-neutral-800 flex items-center gap-2.5 text-xs font-mono"
               >
                 <CheckCircle2 className="w-4 h-4 text-[#FF6F61] shrink-0" />
                 <span>{item}</span>
@@ -151,7 +151,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
         {/* User / Community Quote */}
         {project.quote && (
-          <blockquote className="p-6 border-l-4 border-[#FF6F61] bg-neutral-50 dark:bg-[#20232B] italic font-exo text-base text-neutral-600 dark:text-neutral-300 mb-10">
+          <blockquote className="p-6 border-l-4 border-[#FF6F61] bg-neutral-50 dark:bg-[#242830] italic font-exo text-base text-neutral-600 dark:text-neutral-300 mb-10">
             "{project.quote}"
           </blockquote>
         )}

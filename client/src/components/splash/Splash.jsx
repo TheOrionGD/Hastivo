@@ -29,7 +29,7 @@ function EarSignIcon({ className = "w-4 h-4" }) {
 
 /**
  * Exact Pixel-Perfect Cinematic Splash Screen Replication:
- * 1. Deep Midnight Navy space background (#050811 / #070c18)
+ * 1. Deep Midnight Navy space background (#17191E / #17191E)
  * 2. Subtle Dot-Matrix World Map across upper background
  * 3. Layer-by-layer animated Hastivo Brand Icon:
  *    - Ambient neon glow backplate
@@ -39,7 +39,7 @@ function EarSignIcon({ className = "w-4 h-4" }) {
  * 4. Crisp White "Hastivo™" wordmark with custom letterforms
  * 5. Subtitle: "Vibrant Connections Through [Language in Coral] [Colors in Cerulean]"
  * 6. Smooth animated gradient progress loading bar:
- *    - #ff6f61 (coral) -> #a855f7 (violet) -> #38bdf8 (cyan)
+ *    - #ff6f61 (coral) -> #FF6F61 (violet) -> #6FA3EF (cyan)
  *    - Followed by "Initializing your experience..."
  * 7. Glowing curved horizon line (earth curvature effect) at the bottom
  * 8. Flowing blue and violet neon ribbons sweeping from edges over the horizon
@@ -90,7 +90,7 @@ export function Splash({ onDone }) {
           key="splash"
           role="dialog"
           aria-label="Hastivo introduction"
-          className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#050811] text-[#f1f5f9] select-none"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-background text-foreground select-none"
           exit={{ opacity: 0, scale: 1.02, transition: { duration: 0.8, ease: EASE } }}
         >
           {/* ============================================================== */}
@@ -98,7 +98,7 @@ export function Splash({ onDone }) {
           {/* ============================================================== */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {/* Top Center Ambient Radial Glow */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-[#1e3a8a]/25 via-[#0284c7]/15 to-transparent blur-[120px] pointer-events-none" />
+            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-blue/20 via-coral/15 to-transparent blur-[120px] pointer-events-none" />
 
             {/* Dotted Global Map Pattern Canvas */}
             <svg
@@ -115,7 +115,7 @@ export function Splash({ onDone }) {
                   height="12"
                   patternUnits="userSpaceOnUse"
                 >
-                  <circle cx="2" cy="2" r="1.1" fill="#60a5fa" />
+                  <circle cx="2" cy="2" r="1.1" fill="#6FA3EF" />
                 </pattern>
                 {/* World Map Landmass Mask Clustered Silhouettes */}
                 <mask id="worldMask">
@@ -141,16 +141,16 @@ export function Splash({ onDone }) {
               {/* Dotted World Map bounded by continent masks */}
               <rect width="1000" height="450" fill="url(#dotGrid)" mask="url(#worldMask)" />
               {/* Interconnecting Flight & Data Nodes */}
-              <g stroke="#38bdf8" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4">
+              <g stroke="#6FA3EF" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4">
                 <path d="M230 140 Q 370 80, 510 120" fill="none" />
                 <path d="M510 120 Q 600 130, 680 210" fill="none" />
                 <path d="M680 210 Q 760 250, 840 320" fill="none" />
                 <path d="M525 240 Q 600 220, 680 210" fill="none" />
               </g>
-              <circle cx="230" cy="140" r="2.5" fill="#f43f5e" />
-              <circle cx="510" cy="120" r="2.5" fill="#38bdf8" />
-              <circle cx="680" cy="210" r="3.5" fill="#fbbf24" /> {/* India Node */}
-              <circle cx="840" cy="320" r="2.5" fill="#38bdf8" />
+              <circle cx="230" cy="140" r="2.5" fill="#FF6F61" />
+              <circle cx="510" cy="120" r="2.5" fill="#6FA3EF" />
+              <circle cx="680" cy="210" r="3.5" fill="#FFC107" /> {/* India Node */}
+              <circle cx="840" cy="320" r="2.5" fill="#6FA3EF" />
             </svg>
           </div>
 
@@ -168,7 +168,7 @@ export function Splash({ onDone }) {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: [0.4, 0.7, 0.4], scale: [0.9, 1.15, 0.9] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#f43f5e]/30 via-[#38bdf8]/35 to-[#fbbf24]/20 blur-2xl pointer-events-none"
+                className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#FF6F61]/30 via-[#6FA3EF]/35 to-[#FFC107]/20 blur-2xl pointer-events-none"
               />
 
               {/* Vector Logo Drawing One Layer After Another */}
@@ -176,21 +176,21 @@ export function Splash({ onDone }) {
                 <defs>
                   {/* Coral Gradient for Upper Hand Arc */}
                   <linearGradient id="coralArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#ff7a59" />
-                    <stop offset="100%" stopColor="#f43f5e" />
+                    <stop offset="0%" stopColor="#FF6F61" />
+                    <stop offset="100%" stopColor="#FF6F61" />
                   </linearGradient>
 
-                  {/* Cerulean Gradient for Lower Hand Arc */}
+                  {/* Blue Gradient for Lower Hand Arc */}
                   <linearGradient id="blueArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#60a5fa" />
-                    <stop offset="100%" stopColor="#38bdf8" />
+                    <stop offset="0%" stopColor="#6FA3EF" />
+                    <stop offset="100%" stopColor="#6FA3EF" />
                   </linearGradient>
 
-                  {/* Amber Sun Core Gradient */}
+                  {/* Yellow Core Gradient */}
                   <radialGradient id="amberCoreGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#fef08a" />
-                    <stop offset="60%" stopColor="#fbbf24" />
-                    <stop offset="100%" stopColor="#f59e0b" />
+                    <stop offset="0%" stopColor="#FFC107" />
+                    <stop offset="60%" stopColor="#FFC107" />
+                    <stop offset="100%" stopColor="#FFC107" />
                   </radialGradient>
 
                   <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
@@ -198,7 +198,7 @@ export function Splash({ onDone }) {
                       dx="0"
                       dy="0"
                       stdDeviation="3"
-                      floodColor="#f43f5e"
+                      floodColor="#FF6F61"
                       floodOpacity="0.4"
                     />
                   </filter>
@@ -207,7 +207,7 @@ export function Splash({ onDone }) {
                       dx="0"
                       dy="0"
                       stdDeviation="3"
-                      floodColor="#38bdf8"
+                      floodColor="#6FA3EF"
                       floodOpacity="0.4"
                     />
                   </filter>
@@ -256,10 +256,10 @@ export function Splash({ onDone }) {
               transition={{ duration: 0.9, ease: EASE, delay: 1.6 }}
               className="flex items-baseline justify-center gap-1"
             >
-              <h1 className="text-5xl sm:text-6xl font-sans font-semibold tracking-[-0.03em] text-white">
+              <h1 className="text-5xl sm:text-6xl font-sans font-semibold tracking-[-0.03em] text-foreground">
                 Hastivo
               </h1>
-              <span className="text-xs font-sans text-white/60 font-normal">™</span>
+              <span className="text-xs font-sans text-text-2 font-normal">™</span>
             </motion.div>
 
             {/* Layer 5: Subtitle Text with Color Accents */}
@@ -267,18 +267,18 @@ export function Splash({ onDone }) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 2.0 }}
-              className="mt-3 text-sm sm:text-base font-sans tracking-wide text-[#cbd5e1]"
+              className="mt-3 text-sm sm:text-base font-sans tracking-wide text-text-2"
             >
               Vibrant Connections Through{" "}
-              <span className="text-[#ff7a59] font-medium drop-shadow-[0_0_8px_rgba(255,122,89,0.35)]">
+              <span className="text-[#FF6F61] font-medium">
                 Language
               </span>{" "}
-              <span className="text-[#38bdf8] font-medium drop-shadow-[0_0_8px_rgba(56,189,248,0.35)]">
+              <span className="text-[#6FA3EF] font-medium">
                 Colors
               </span>
             </motion.p>
 
-            {/* Layer 6: Animated Loading Bar (Smooth Multi-Stop Gradient) */}
+            {/* Layer 6: Animated Loading Bar (System Brand Gradient) */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -286,15 +286,14 @@ export function Splash({ onDone }) {
               className="mt-8 w-72 sm:w-80 flex flex-col items-center"
             >
               {/* Outer Progress Track */}
-              <div className="relative h-2 w-full rounded-full bg-[#131b2e] overflow-hidden p-[1px] shadow-inner">
+              <div className="relative h-2 w-full rounded-full bg-surface overflow-hidden p-[1px] border border-border shadow-inner">
                 {/* Active Colored Fill with Rounded Cap */}
                 <motion.div
                   className="h-full rounded-full relative"
                   style={{
                     width: `${progress}%`,
                     background:
-                      "linear-gradient(90deg, #ff6f61 0%, #d946ef 45%, #0ea5e9 85%, #38bdf8 100%)",
-                    boxShadow: "0 0 14px rgba(56, 189, 248, 0.55)",
+                      "linear-gradient(90deg, #FF6F61 0%, #FFC107 50%, #6FA3EF 100%)",
                   }}
                   transition={{ ease: "easeOut", duration: 0.15 }}
                 >
@@ -308,7 +307,7 @@ export function Splash({ onDone }) {
               </div>
 
               {/* Status Caption */}
-              <p className="mt-3 text-[11px] font-sans text-[#94a3b8] tracking-wide">
+              <p className="mt-3 text-[11px] font-sans text-text-2 tracking-wide">
                 Initializing your experience...
               </p>
             </motion.div>
@@ -328,13 +327,13 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M0 140 Q 900 30, 1800 140"
-                  stroke="#38bdf8"
+                  stroke="#6FA3EF"
                   strokeWidth="2.5"
                   strokeOpacity="0.85"
                 />
                 <path
                   d="M0 140 Q 900 30, 1800 140"
-                  stroke="#60a5fa"
+                  stroke="#6FA3EF"
                   strokeWidth="8"
                   strokeOpacity="0.25"
                   className="blur-sm"
@@ -349,19 +348,19 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M-50 140 C 200 40, 450 120, 650 90"
-                  stroke="#3b82f6"
+                  stroke="#6FA3EF"
                   strokeWidth="2"
                   strokeOpacity="0.65"
                 />
                 <path
                   d="M-50 160 C 220 70, 480 130, 680 85"
-                  stroke="#06b6d4"
+                  stroke="#FFC107"
                   strokeWidth="1.5"
-                  strokeOpacity="0.5"
+                  strokeOpacity="0.45"
                 />
               </motion.svg>
 
-              {/* Right Purple/Violet Glowing Wave Ribbon */}
+              {/* Right Coral Wave Ribbon */}
               <motion.svg
                 className="absolute -bottom-6 right-0 w-1/2 h-40"
                 viewBox="0 0 700 160"
@@ -369,13 +368,13 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M750 140 C 500 40, 250 120, 50 90"
-                  stroke="#a855f7"
+                  stroke="#FF6F61"
                   strokeWidth="2"
                   strokeOpacity="0.65"
                 />
                 <path
                   d="M750 160 C 480 70, 220 130, 20 85"
-                  stroke="#c084fc"
+                  stroke="#6FA3EF"
                   strokeWidth="1.5"
                   strokeOpacity="0.5"
                 />
@@ -387,58 +386,58 @@ export function Splash({ onDone }) {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: EASE, delay: 2.2 }}
-              className="relative z-30 flex items-center justify-center gap-4 sm:gap-6 text-white/80"
+              className="relative z-30 flex items-center justify-center gap-4 sm:gap-6 text-text-2"
             >
               {/* 1. Sign / Ear Accessibility */}
               <div
-                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                className="p-1 text-foreground hover:text-coral transition-colors"
                 title="Deaf & Sign Accessibility"
               >
-                <EarSignIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
+                <EarSignIcon className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
 
               {/* Separator */}
-              <span className="h-3.5 w-px bg-white/20" />
+              <span className="h-3.5 w-px bg-border" />
 
               {/* 2. Microphone / Speech */}
               <div
-                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                className="p-1 text-foreground hover:text-coral transition-colors"
                 title="Speech & Audio Recognition"
               >
-                <Mic className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
+                <Mic className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
 
               {/* Separator */}
-              <span className="h-3.5 w-px bg-white/20" />
+              <span className="h-3.5 w-px bg-border" />
 
               {/* 3. Multi-Language / Translate */}
               <div
-                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                className="p-1 text-foreground hover:text-coral transition-colors"
                 title="Universal Language Translation"
               >
-                <Languages className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
+                <Languages className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
 
               {/* Separator */}
-              <span className="h-3.5 w-px bg-white/20" />
+              <span className="h-3.5 w-px bg-border" />
 
               {/* 4. Community / Inclusion */}
               <div
-                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                className="p-1 text-foreground hover:text-coral transition-colors"
                 title="Inclusive Community"
               >
-                <Users className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
+                <Users className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
 
               {/* Separator */}
-              <span className="h-3.5 w-px bg-white/20" />
+              <span className="h-3.5 w-px bg-border" />
 
               {/* 5. Global Globe */}
               <div
-                className="p-1 text-white hover:text-[#38bdf8] transition-colors"
+                className="p-1 text-foreground hover:text-coral transition-colors"
                 title="Global Worldwide Network"
               >
-                <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-white/90" />
+                <Globe className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
             </motion.div>
 
@@ -447,7 +446,7 @@ export function Splash({ onDone }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.65 }}
               transition={{ duration: 0.8, delay: 2.5 }}
-              className="relative z-30 mt-3 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-white/60 uppercase"
+              className="relative z-30 mt-3 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-text-2 uppercase"
             >
               HASTIVO &nbsp;•&nbsp; ACCESSIBLE &nbsp;•&nbsp; INCLUSIVE &nbsp;•&nbsp; GLOBAL
             </motion.p>

@@ -291,6 +291,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     localStorage.setItem('hastivo_terminology', terminologyMode);
   }, [terminologyMode]);
 
+  useEffect(() => {
+    document.documentElement.setAttribute('data-accent', accent || 'coral');
+    localStorage.setItem('hastivo_accent', accent || 'coral');
+  }, [accent]);
+
   const toggleTheme = () => {
     setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
   };
@@ -301,7 +306,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const setAccent = (accentId: string) => {
     setAccentState(accentId);
-    localStorage.setItem('signa_accent', accentId);
+    document.documentElement.setAttribute('data-accent', accentId);
+    localStorage.setItem('hastivo_accent', accentId);
   };
 
   const toggleTerminologyMode = () => {

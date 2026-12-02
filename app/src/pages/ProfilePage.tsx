@@ -251,7 +251,7 @@ export const ProfilePage: React.FC = () => {
             </div>
             <div className="flex justify-between">
               <span className="text-[var(--text-tertiary)]">SPATIAL HUD:</span>
-              <span className={user?.hudPaymentStatus === 'APPROVED' ? 'text-emerald-500 font-bold' : user?.hudPaymentStatus === 'PENDING_VERIFICATION' ? 'text-amber-500 font-bold' : 'text-[var(--text-muted,#4B5563)] font-bold'}>
+              <span className={user?.hudPaymentStatus === 'APPROVED' ? 'text-emerald-500 font-bold' : user?.hudPaymentStatus === 'PENDING_VERIFICATION' ? 'text-amber-500 font-bold' : 'text-[var(--text-muted,#62666D)] font-bold'}>
                 {user?.hudPaymentStatus || 'UNPAID'}
               </span>
             </div>
@@ -403,7 +403,7 @@ export const ProfilePage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
                   {/* Left Column: Direct QR Code (5 cols) */}
                   <div className="md:col-span-5 flex flex-col items-center justify-center p-4 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-center space-y-3">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#62666D)] font-bold">
                       SCAN VIA ANY UPI APP (₹100)
                     </span>
 
@@ -413,31 +413,31 @@ export const ProfilePage: React.FC = () => {
                         {/* QR Matrix Pattern */}
                         <rect x="0" y="0" width="100" height="100" fill="white" />
                         {/* Top-Left Finder */}
-                        <rect x="5" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="5" y="5" width="28" height="28" fill="#2E2E2E" />
                         <rect x="9" y="9" width="20" height="20" fill="white" />
-                        <rect x="13" y="13" width="12" height="12" fill="#111827" />
+                        <rect x="13" y="13" width="12" height="12" fill="#2E2E2E" />
                         {/* Top-Right Finder */}
-                        <rect x="67" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="67" y="5" width="28" height="28" fill="#2E2E2E" />
                         <rect x="71" y="9" width="20" height="20" fill="white" />
-                        <rect x="75" y="13" width="12" height="12" fill="#111827" />
+                        <rect x="75" y="13" width="12" height="12" fill="#2E2E2E" />
                         {/* Bottom-Left Finder */}
-                        <rect x="5" y="67" width="28" height="28" fill="#111827" />
+                        <rect x="5" y="67" width="28" height="28" fill="#2E2E2E" />
                         <rect x="9" y="71" width="20" height="20" fill="white" />
-                        <rect x="13" y="75" width="12" height="12" fill="#111827" />
+                        <rect x="13" y="75" width="12" height="12" fill="#2E2E2E" />
                         {/* Data Modules */}
-                        <rect x="38" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="38" y="8" width="6" height="6" fill="#2E2E2E" />
                         <rect x="48" y="14" width="6" height="6" fill="#FF6F61" />
-                        <rect x="40" y="24" width="8" height="8" fill="#111827" />
-                        <rect x="10" y="38" width="8" height="8" fill="#111827" />
+                        <rect x="40" y="24" width="8" height="8" fill="#2E2E2E" />
+                        <rect x="10" y="38" width="8" height="8" fill="#2E2E2E" />
                         <rect x="22" y="44" width="6" height="6" fill="#6FA3EF" />
-                        <rect x="36" y="36" width="28" height="28" fill="#111827" />
+                        <rect x="36" y="36" width="28" height="28" fill="#2E2E2E" />
                         <rect x="42" y="42" width="16" height="16" fill="white" />
                         <rect x="46" y="46" width="8" height="8" fill="#FF6F61" />
-                        <rect x="68" y="38" width="6" height="6" fill="#111827" />
-                        <rect x="78" y="46" width="8" height="8" fill="#111827" />
-                        <rect x="38" y="70" width="8" height="8" fill="#111827" />
-                        <rect x="50" y="78" width="6" height="6" fill="#111827" />
-                        <rect x="68" y="68" width="10" height="10" fill="#111827" />
+                        <rect x="68" y="38" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="78" y="46" width="8" height="8" fill="#2E2E2E" />
+                        <rect x="38" y="70" width="8" height="8" fill="#2E2E2E" />
+                        <rect x="50" y="78" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="68" y="68" width="10" height="10" fill="#2E2E2E" />
                         <rect x="82" y="80" width="10" height="10" fill="#6FA3EF" />
                       </svg>
                     </div>
@@ -511,7 +511,7 @@ export const ProfilePage: React.FC = () => {
                       <span>{hudPaymentLoading ? 'Submitting Verification...' : 'Submit Transaction for Verification'}</span>
                     </button>
 
-                    <p className="text-[10px] text-[var(--text-muted,#4B5563)] font-mono text-center">
+                    <p className="text-[10px] text-[var(--text-muted,#62666D)] font-mono text-center">
                       Admin manual audit turnaround: within 24 business hours.
                     </p>
                   </form>
@@ -592,7 +592,7 @@ export const ProfilePage: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
                   {/* Left Column: Direct QR Code (5 cols) */}
                   <div className="md:col-span-5 flex flex-col items-center justify-center p-4 bg-[var(--surface-secondary)] border border-[var(--border)] rounded-lg text-center space-y-3">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#62666D)] font-bold">
                       SCAN VIA ANY UPI APP (₹200)
                     </span>
 
@@ -600,34 +600,34 @@ export const ProfilePage: React.FC = () => {
                     <div className="p-3 bg-white rounded-lg shadow-sm border border-zinc-200">
                       <svg width="140" height="140" viewBox="0 0 100 100" className="w-36 h-36">
                         <rect x="0" y="0" width="100" height="100" fill="white" />
-                        <rect x="5" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="5" y="5" width="28" height="28" fill="#2E2E2E" />
                         <rect x="9" y="9" width="20" height="20" fill="white" />
-                        <rect x="13" y="13" width="12" height="12" fill="#111827" />
-                        <rect x="67" y="5" width="28" height="28" fill="#111827" />
+                        <rect x="13" y="13" width="12" height="12" fill="#2E2E2E" />
+                        <rect x="67" y="5" width="28" height="28" fill="#2E2E2E" />
                         <rect x="71" y="9" width="20" height="20" fill="white" />
-                        <rect x="75" y="13" width="12" height="12" fill="#111827" />
-                        <rect x="5" y="67" width="28" height="28" fill="#111827" />
+                        <rect x="75" y="13" width="12" height="12" fill="#2E2E2E" />
+                        <rect x="5" y="67" width="28" height="28" fill="#2E2E2E" />
                         <rect x="9" y="71" width="20" height="20" fill="white" />
-                        <rect x="13" y="75" width="12" height="12" fill="#111827" />
-                        <rect x="38" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="13" y="75" width="12" height="12" fill="#2E2E2E" />
+                        <rect x="38" y="8" width="6" height="6" fill="#2E2E2E" />
                         <rect x="48" y="14" width="6" height="6" fill="#6FA3EF" />
-                        <rect x="58" y="8" width="6" height="6" fill="#111827" />
+                        <rect x="58" y="8" width="6" height="6" fill="#2E2E2E" />
                         <rect x="38" y="22" width="6" height="6" fill="#6FA3EF" />
-                        <rect x="48" y="28" width="6" height="6" fill="#111827" />
-                        <rect x="8" y="38" width="6" height="6" fill="#111827" />
-                        <rect x="18" y="44" width="6" height="6" fill="#111827" />
+                        <rect x="48" y="28" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="8" y="38" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="18" y="44" width="6" height="6" fill="#2E2E2E" />
                         <rect x="28" y="38" width="6" height="6" fill="#6FA3EF" />
                         <rect x="38" y="38" width="24" height="24" fill="#6FA3EF" rx="4" />
                         <rect x="44" y="44" width="12" height="12" fill="white" />
-                        <rect x="68" y="38" width="6" height="6" fill="#111827" />
-                        <rect x="78" y="44" width="6" height="6" fill="#111827" />
-                        <rect x="88" y="38" width="6" height="6" fill="#111827" />
-                        <rect x="38" y="68" width="6" height="6" fill="#111827" />
+                        <rect x="68" y="38" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="78" y="44" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="88" y="38" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="38" y="68" width="6" height="6" fill="#2E2E2E" />
                         <rect x="48" y="74" width="6" height="6" fill="#6FA3EF" />
-                        <rect x="58" y="68" width="6" height="6" fill="#111827" />
+                        <rect x="58" y="68" width="6" height="6" fill="#2E2E2E" />
                         <rect x="38" y="82" width="6" height="6" fill="#6FA3EF" />
-                        <rect x="48" y="88" width="6" height="6" fill="#111827" />
-                        <rect x="68" y="68" width="24" height="24" fill="#111827" />
+                        <rect x="48" y="88" width="6" height="6" fill="#2E2E2E" />
+                        <rect x="68" y="68" width="24" height="24" fill="#2E2E2E" />
                         <rect x="74" y="74" width="12" height="12" fill="white" />
                         <rect x="78" y="78" width="4" height="4" fill="#6FA3EF" />
                       </svg>
@@ -693,7 +693,7 @@ export const ProfilePage: React.FC = () => {
                       <span>{commPaymentLoading ? 'Submitting Verification...' : 'Submit ₹200 Payment for Verification'}</span>
                     </button>
 
-                    <p className="text-[10px] text-[var(--text-muted,#4B5563)] font-mono text-center">
+                    <p className="text-[10px] text-[var(--text-muted,#62666D)] font-mono text-center">
                       Admin manual audit turnaround: within 24 business hours.
                     </p>
                   </form>

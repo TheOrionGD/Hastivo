@@ -30,7 +30,7 @@ export const GlobalBackgroundVideo: React.FC = () => {
       aria-hidden="true"
     >
       {/* Base architectural tint for theme separation */}
-      <div className={`absolute inset-0 transition-colors duration-500 ${isDark ? 'bg-[#101319]' : 'bg-[#F2F4F8]'}`} />
+      <div className={`absolute inset-0 transition-colors duration-500 ${isDark ? 'bg-[#17191E]' : 'bg-[#F5F6F8]'}`} />
 
       {/* Cloudinary Video Layer */}
       {!videoFailed && !prefersReducedMotion && (

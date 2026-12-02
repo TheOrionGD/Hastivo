@@ -172,18 +172,54 @@ app.use((req, res, next) => {
   next();
 });
 
-// Enable JSON body parsing and CORS for frontend development
+// Enable JSON body parsing, CORS, and Private Network Access (PNA) for GitHub Pages & local clients
+const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/([a-z0-9-]+\.)?github\.io$/i,
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
+  /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
+  /^http:\/\/(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$/i,
+  /^capacitor:\/\/localhost$/i,
+];
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (process.env.ALLOWED_ORIGINS) {
+    const custom = process.env.ALLOWED_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
+    if (custom.includes(origin) || custom.includes('*')) return true;
+  }
+  return ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin));
+}
+
 app.use(express.json());
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && isAllowedOrigin(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  }
+  res.setHeader('Vary', 'Origin, Access-Control-Request-Private-Network');
+  if (req.headers['access-control-request-private-network'] === 'true') {
+    res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.setHeader(
+    'Access-Control-Allow-Headers',
+    'Content-Type, Authorization, x-session-id, x-guest-id, x-hastivo-client'
+  );
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Private-Network', 'true');
+    return res.sendStatus(204);
+  }
+  next();
+});
 app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:3000',
-    'http://127.0.0.1:3000'
-  ],
+  origin(origin, callback) {
+    if (isAllowedOrigin(origin)) return callback(null, true);
+    return callback(new Error(`Origin ${origin} not allowed by CORS`));
+  },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'x-session-id', 'x-guest-id'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'x-session-id', 'x-guest-id', 'x-hastivo-client'],
 }));
 
 // Request start & completion logging middleware

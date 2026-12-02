@@ -312,7 +312,7 @@ export const HCIFloatingNavigator: React.FC = () => {
         className="select-none font-sans"
       >
         <div
-          className={`transition-all duration-200 border border-[var(--border,#D1CFCF)] bg-[var(--surface-overlay,#ffffff)]/90 backdrop-blur-md shadow-xl text-[var(--text-primary,#111827)] ${
+          className={`transition-all duration-200 border border-[var(--border,#D1CFCF)] bg-[var(--surface-overlay,#ffffff)]/90 backdrop-blur-md shadow-xl text-[var(--text-primary,#2E2E2E)] ${
             isExpanded ? 'w-80 p-4' : 'w-auto px-3 py-2 flex items-center gap-2'
           }`}
         >
@@ -324,7 +324,7 @@ export const HCIFloatingNavigator: React.FC = () => {
             className="flex items-center justify-between cursor-move pb-1 border-b border-[var(--border,#D1CFCF)]/60 mb-2 gap-2"
             title="Click and drag to move anywhere on the screen"
           >
-            <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] font-bold">
+            <div className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted,#62666D)] font-bold">
               <GripHorizontal className="w-4 h-4 text-[var(--brand-coral,#FF6F61)]" />
               <span>HCI NAVIGATOR</span>
             </div>
@@ -332,7 +332,7 @@ export const HCIFloatingNavigator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsTutorialOpen(true)}
-                className="p-1 text-[var(--text-muted,#4B5563)] hover:text-[var(--brand-coral,#FF6F61)] cursor-pointer"
+                className="p-1 text-[var(--text-muted,#62666D)] hover:text-[var(--brand-coral,#FF6F61)] cursor-pointer"
                 title="Open HCI Tutorial Guide"
               >
                 <HelpCircle className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export const HCIFloatingNavigator: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                className="p-1 text-[var(--text-muted,#4B5563)] hover:text-[var(--text-primary,#111827)] cursor-pointer font-mono text-[10px]"
+                className="p-1 text-[var(--text-muted,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer font-mono text-[10px]"
                 title={isExpanded ? 'Collapse' : 'Expand'}
               >
                 {isExpanded ? <X className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
@@ -399,7 +399,7 @@ export const HCIFloatingNavigator: React.FC = () => {
                     {isVoiceActive ? <Mic className="w-3.5 h-3.5 text-[var(--brand-coral,#FF6F61)] animate-bounce" /> : <MicOff className="w-3.5 h-3.5" />}
                     <span>Voice Input</span>
                   </div>
-                  <span className="font-mono text-[9px] text-[var(--text-muted,#4B5563)] block mt-0.5">
+                  <span className="font-mono text-[9px] text-[var(--text-muted,#62666D)] block mt-0.5">
                     {isVoiceActive ? 'Listening active...' : 'Speak commands'}
                   </span>
                 </button>
@@ -417,7 +417,7 @@ export const HCIFloatingNavigator: React.FC = () => {
                     {isSignCameraActive ? <Camera className="w-3.5 h-3.5 text-[var(--brand-blue,#6FA3EF)] animate-pulse" /> : <CameraOff className="w-3.5 h-3.5" />}
                     <span>Sign Camera</span>
                   </div>
-                  <span className="font-mono text-[9px] text-[var(--text-muted,#4B5563)] block mt-0.5">
+                  <span className="font-mono text-[9px] text-[var(--text-muted,#62666D)] block mt-0.5">
                     {isSignCameraActive ? 'Tracking bottom-left' : 'Hand navigation'}
                   </span>
                 </button>
@@ -430,7 +430,7 @@ export const HCIFloatingNavigator: React.FC = () => {
                     <span>LIVE VOICE TRANSCRIPT</span>
                     <span className="animate-pulse">● REC</span>
                   </div>
-                  <p className="text-xs font-mono text-[var(--text-primary,#111827)] min-h-[1.2rem]">
+                  <p className="text-xs font-mono text-[var(--text-primary,#2E2E2E)] min-h-[1.2rem]">
                     {voiceTranscript || 'Say: "Go to simulator" or "Open history"...'}
                   </p>
                 </div>
@@ -438,7 +438,7 @@ export const HCIFloatingNavigator: React.FC = () => {
 
               {/* Status or Navigation Feedback Alert */}
               {voiceFeedback && (
-                <div className="p-2 bg-[var(--surface-elevated,#f8f9fa)] border border-[var(--border,#D1CFCF)] font-mono text-[10px] text-[var(--text-primary,#111827)] flex items-start gap-1.5">
+                <div className="p-2 bg-[var(--surface-elevated,#F5F6F8)] border border-[var(--border,#D1CFCF)] font-mono text-[10px] text-[var(--text-primary,#2E2E2E)] flex items-start gap-1.5">
                   <Activity className="w-3.5 h-3.5 text-[var(--brand-coral,#FF6F61)] shrink-0 mt-0.5" />
                   <span>{voiceFeedback}</span>
                 </div>
@@ -446,7 +446,7 @@ export const HCIFloatingNavigator: React.FC = () => {
 
               {/* Quick Jump Targets */}
               <div className="space-y-1 pt-1 border-t border-[var(--border,#D1CFCF)]">
-                <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted,#4B5563)] block font-bold">
+                <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--text-muted,#62666D)] block font-bold">
                   DIRECT DESTINATIONS
                 </span>
                 <div className="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto">
@@ -465,9 +465,9 @@ export const HCIFloatingNavigator: React.FC = () => {
               </div>
 
               {/* Ctrl+K Hint */}
-              <div className="pt-2 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)]">
+              <div className="pt-2 border-t border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)]">
                 <span>Or press keyboard:</span>
-                <span className="px-1.5 py-0.5 border border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] font-bold text-[var(--text-primary,#111827)]">
+                <span className="px-1.5 py-0.5 border border-[var(--border,#D1CFCF)] bg-[var(--surface,#ffffff)] font-bold text-[var(--text-primary,#2E2E2E)]">
                   Ctrl + K
                 </span>
               </div>
@@ -482,10 +482,10 @@ export const HCIFloatingNavigator: React.FC = () => {
       {isSignCameraActive && (
         <div className="fixed bottom-6 left-6 z-50 w-72 sm:w-80 border border-[var(--brand-blue,#6FA3EF)] bg-[var(--surface,#ffffff)]/95 backdrop-blur-md shadow-2xl font-sans animate-in slide-in-from-bottom-4 duration-200">
           {/* Header Bar */}
-          <div className="p-3 border-b border-[var(--border,#D1CFCF)] flex items-center justify-between bg-[var(--surface-elevated,#f8f9fa)]">
+          <div className="p-3 border-b border-[var(--border,#D1CFCF)] flex items-center justify-between bg-[var(--surface-elevated,#F5F6F8)]">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#111827)]">
+              <span className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-primary,#2E2E2E)]">
                 SIGN CAMERA (HCI)
               </span>
             </div>
@@ -526,7 +526,7 @@ export const HCIFloatingNavigator: React.FC = () => {
 
           {/* Resource & Cost Calculation Bar */}
           <div className="p-3 space-y-2 text-xs font-mono">
-            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted,#4B5563)] border-b border-[var(--border,#D1CFCF)] pb-1.5">
+            <div className="flex items-center justify-between text-[11px] text-[var(--text-muted,#62666D)] border-b border-[var(--border,#D1CFCF)] pb-1.5">
               <span>Session: {activeSessionSeconds}s</span>
               <span>Frames: {framesProcessed}</span>
               <span className="text-[var(--brand-coral,#FF6F61)] font-bold">
@@ -536,7 +536,7 @@ export const HCIFloatingNavigator: React.FC = () => {
 
             {/* Navigation Gesture Shortcuts */}
             <div className="space-y-1">
-              <span className="text-[10px] uppercase text-[var(--text-muted,#4B5563)] block font-semibold">
+              <span className="text-[10px] uppercase text-[var(--text-muted,#62666D)] block font-semibold">
                 Perform Hand Sign to Navigate:
               </span>
               <div className="grid grid-cols-3 gap-1 text-[10px]">
@@ -578,7 +578,7 @@ export const HCIFloatingNavigator: React.FC = () => {
           <div className="w-full max-w-xl bg-[var(--surface,#ffffff)] border border-[var(--border,#D1CFCF)] p-6 sm:p-8 space-y-6 shadow-2xl relative">
             <button
               onClick={() => setIsTutorialOpen(false)}
-              className="absolute right-4 top-4 text-[var(--text-muted,#4B5563)] hover:text-[var(--text-primary,#111827)] cursor-pointer"
+              className="absolute right-4 top-4 text-[var(--text-muted,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -588,25 +588,25 @@ export const HCIFloatingNavigator: React.FC = () => {
                 <Sparkles className="w-4 h-4" />
                 <span>HCI TUTORIAL GUIDE</span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary,#111827)] mt-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text-primary,#2E2E2E)] mt-1">
                 How to Navigate Hastivo with Voice & Sign
               </h2>
-              <p className="text-xs text-[var(--text-secondary,#374151)] mt-1">
+              <p className="text-xs text-[var(--text-secondary,#62666D)] mt-1">
                 Our platform has no traditional top headers or sidebars. You navigate smoothly using either spoken voice, hand signs, or Ctrl+K.
               </p>
             </div>
 
-            <div className="space-y-4 text-xs font-sans text-[var(--text-primary,#111827)]">
+            <div className="space-y-4 text-xs font-sans text-[var(--text-primary,#2E2E2E)]">
               {/* Voice Guide Card */}
-              <div className="p-4 border border-[var(--brand-coral,#FF6F61)] bg-[var(--surface-elevated,#f8f9fa)] space-y-2">
+              <div className="p-4 border border-[var(--brand-coral,#FF6F61)] bg-[var(--surface-elevated,#F5F6F8)] space-y-2">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--brand-coral,#FF6F61)] uppercase">
                   <Mic className="w-4 h-4" />
                   <span>1. Voice Control (For Speaking Users)</span>
                 </div>
-                <p className="text-xs text-[var(--text-secondary,#374151)] leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary,#62666D)] leading-relaxed">
                   Click the <strong>VOICE</strong> toggle on the top-left floating icon and say any platform destination naturally:
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[var(--text-primary,#111827)]">
+                <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px] text-[var(--text-primary,#2E2E2E)]">
                   <span className="p-1 border border-[var(--border)]">"Go to Simulator"</span>
                   <span className="p-1 border border-[var(--border)]">"Open History"</span>
                   <span className="p-1 border border-[var(--border)]">"Go to Languages"</span>
@@ -615,31 +615,31 @@ export const HCIFloatingNavigator: React.FC = () => {
               </div>
 
               {/* Sign Language Guide Card */}
-              <div className="p-4 border border-[var(--brand-blue,#6FA3EF)] bg-[var(--surface-elevated,#f8f9fa)] space-y-2">
+              <div className="p-4 border border-[var(--brand-blue,#6FA3EF)] bg-[var(--surface-elevated,#F5F6F8)] space-y-2">
                 <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--brand-blue,#6FA3EF)] uppercase">
                   <Camera className="w-4 h-4" />
                   <span>2. Sign Language Camera (For Signing Users)</span>
                 </div>
-                <p className="text-xs text-[var(--text-secondary,#374151)] leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary,#62666D)] leading-relaxed">
                   Click the <strong>SIGN</strong> toggle to activate the minimal bottom-left navigation camera. When you are done navigating, simply perform the flat palm <strong>STOP</strong> sign (or click Stop) to turn off the camera immediately and terminate all media tracks.
                 </p>
-                <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)] pt-1">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)] pt-1">
                   <span>Captures duration & compute cost</span>
                   <span className="text-emerald-600 font-bold">100% Client-Side Privacy</span>
                 </div>
               </div>
 
               {/* Drag & Move Tip */}
-              <div className="p-3 border border-dashed border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[11px] text-[var(--text-muted,#4B5563)]">
+              <div className="p-3 border border-dashed border-[var(--border,#D1CFCF)] flex items-center justify-between font-mono text-[11px] text-[var(--text-muted,#62666D)]">
                 <span>Tip: Grab the top grip to drag the navigator anywhere.</span>
-                <span className="font-bold text-[var(--text-primary,#111827)]">Or press Ctrl + K</span>
+                <span className="font-bold text-[var(--text-primary,#2E2E2E)]">Or press Ctrl + K</span>
               </div>
             </div>
 
             <button
               type="button"
               onClick={() => setIsTutorialOpen(false)}
-              className="w-full py-2.5 bg-[var(--text-primary,#111827)] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 cursor-pointer"
+              className="w-full py-2.5 bg-[var(--text-primary,#2E2E2E)] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:opacity-90 cursor-pointer"
             >
               Got It, Let's Navigate
             </button>

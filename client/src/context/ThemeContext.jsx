@@ -1,7 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 
-const ThemeContext = createContext({ theme: "dark", toggle: () => {} });
+const ThemeContext = createContext({
+  theme: "dark",
+  accent: "coral",
+  setAccent: () => {},
+  toggle: () => {},
+});
 const KEY = "hastivo-theme";
+const ACCENT_KEY = "hastivo_accent";
 
 function paint(theme) {
   const el = document.documentElement;
@@ -9,19 +15,40 @@ function paint(theme) {
   el.style.colorScheme = theme;
 }
 
+function paintAccent(accent) {
+  if (typeof document !== "undefined") {
+    document.documentElement.setAttribute("data-accent", accent || "coral");
+  }
+}
+
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("dark");
+  const [accent, setAccentState] = useState("coral");
   const current = useRef("dark");
 
   useEffect(() => {
     let stored = null;
+    let storedAccent = null;
     try {
       stored = window.localStorage.getItem(KEY);
+      storedAccent = window.localStorage.getItem(ACCENT_KEY);
     } catch {}
     const initial = stored === "light" || stored === "dark" ? stored : "dark";
+    const initialAccent = storedAccent || "coral";
     current.current = initial;
     paint(initial);
+    paintAccent(initialAccent);
     setTheme(initial);
+    setAccentState(initialAccent);
+  }, []);
+
+  const setAccent = useCallback((nextAccent) => {
+    const clean = nextAccent || "coral";
+    setAccentState(clean);
+    paintAccent(clean);
+    try {
+      window.localStorage.setItem(ACCENT_KEY, clean);
+    } catch {}
   }, []);
 
   const toggle = useCallback((event) => {
@@ -67,7 +94,11 @@ export function ThemeProvider({ children }) {
     }
   }, []);
 
-  return <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, accent, setAccent, toggle }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 }
 
 export const useTheme = () => useContext(ThemeContext);

@@ -86,7 +86,7 @@ export const DashboardPage: React.FC = () => {
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 z-10 space-y-10 font-sans text-[var(--text-primary,#111827)] transition-colors">
+    <div className="relative min-h-[calc(100vh-4rem)] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 z-10 space-y-10 font-sans text-[var(--text-primary,#2E2E2E)] transition-colors">
       
       {/* ========================================================================= */}
       {/* 1. APPLE VISION SPATIAL HERO BANNER (Glassmorphic, Warm, Clean)           */}
@@ -111,7 +111,7 @@ export const DashboardPage: React.FC = () => {
 
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-elevated,#f8f9fa)]/80 border border-[var(--border,#D1CFCF)]/80 text-xs font-mono text-[var(--text-secondary,#374151)] backdrop-blur-md">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--surface-elevated,#F5F6F8)]/80 border border-[var(--border,#D1CFCF)]/80 text-xs font-mono text-[var(--text-secondary,#62666D)] backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>SPATIAL CONVERSATION READY</span>
               <span className="opacity-40">|</span>
@@ -121,7 +121,7 @@ export const DashboardPage: React.FC = () => {
             </div>
 
             <h1
-              className="text-3xl sm:text-5xl font-medium tracking-tight text-[var(--text-primary,#111827)] leading-[1.1]"
+              className="text-3xl sm:text-5xl font-medium tracking-tight text-[var(--text-primary,#2E2E2E)] leading-[1.1]"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
               <PerWordCrossfade delay={80} stagger={40}>
@@ -129,7 +129,7 @@ export const DashboardPage: React.FC = () => {
               </PerWordCrossfade>
             </h1>
 
-            <div className="text-sm sm:text-base text-[var(--text-secondary,#374151)] leading-relaxed font-normal">
+            <div className="text-sm sm:text-base text-[var(--text-secondary,#62666D)] leading-relaxed font-normal">
               <RevealText delay={200} direction="up">
                 Whether you prefer to speak, type, or sign with your hands, Hastivo bridges your thoughts in authentic real time. Choose an experience below or pick a quick phrase to get started.
               </RevealText>
@@ -141,7 +141,7 @@ export const DashboardPage: React.FC = () => {
             <div className="px-4 py-2.5 rounded-2xl vision-glass flex items-center gap-3 shadow-sm hover:scale-105 transition-transform">
               <SunMedium className="w-4 h-4 text-emerald-600 shrink-0" />
               <div className="text-left font-mono">
-                <span className="text-[10px] text-[var(--text-muted,#4B5563)] uppercase block font-semibold">
+                <span className="text-[10px] text-[var(--text-muted,#62666D)] uppercase block font-semibold">
                   Camera & Lighting
                 </span>
                 <span className="text-xs font-bold text-emerald-600">
@@ -153,10 +153,10 @@ export const DashboardPage: React.FC = () => {
             <div className="px-4 py-2.5 rounded-2xl vision-glass flex items-center gap-3 shadow-sm hover:scale-105 transition-transform">
               <Globe className="w-4 h-4 text-[var(--brand-blue,#6FA3EF)] shrink-0" />
               <div className="text-left font-mono">
-                <span className="text-[10px] text-[var(--text-muted,#4B5563)] uppercase block font-semibold">
+                <span className="text-[10px] text-[var(--text-muted,#62666D)] uppercase block font-semibold">
                   Active Voice Language
                 </span>
-                <span className="text-xs font-bold text-[var(--text-primary,#111827)]">
+                <span className="text-xs font-bold text-[var(--text-primary,#2E2E2E)]">
                   {LANGUAGE_METADATA[language]?.label || 'English'} ({language.toUpperCase()})
                 </span>
               </div>
@@ -187,7 +187,7 @@ export const DashboardPage: React.FC = () => {
                 EXPERIENCE 01 / EXPRESSIVE
               </span>
               <h2
-                className="text-2xl font-semibold text-[var(--text-primary,#111827)] mt-1"
+                className="text-2xl font-semibold text-[var(--text-primary,#2E2E2E)] mt-1"
                 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
               >
                 <PerCharacterRise delay={150} stagger={20}>
@@ -196,7 +196,7 @@ export const DashboardPage: React.FC = () => {
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[var(--text-secondary,#374151)] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary,#62666D)] leading-relaxed">
               Type or speak what is on your mind. Watch sentences transform into natural, expressive sign language with adjustable animation speeds.
             </p>
           </div>
@@ -226,7 +226,7 @@ export const DashboardPage: React.FC = () => {
                 EXPERIENCE 02 / COMPUTER VISION
               </span>
               <h2
-                className="text-2xl font-semibold text-[var(--text-primary,#111827)] mt-1"
+                className="text-2xl font-semibold text-[var(--text-primary,#2E2E2E)] mt-1"
                 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
               >
                 <PerCharacterRise delay={200} stagger={20}>
@@ -235,7 +235,7 @@ export const DashboardPage: React.FC = () => {
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[var(--text-secondary,#374151)] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary,#62666D)] leading-relaxed">
               Sign with your hands in front of your regular webcam. Your gestures are recognized instantly and spoken aloud so everyone hears clearly.
             </p>
           </div>
@@ -265,7 +265,7 @@ export const DashboardPage: React.FC = () => {
                 EXPERIENCE 03 / SYNCHRONOUS
               </span>
               <h2
-                className="text-2xl font-semibold text-[var(--text-primary,#111827)] mt-1"
+                className="text-2xl font-semibold text-[var(--text-primary,#2E2E2E)] mt-1"
                 style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
               >
                 <PerCharacterRise delay={250} stagger={20}>
@@ -274,7 +274,7 @@ export const DashboardPage: React.FC = () => {
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[var(--text-secondary,#374151)] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary,#62666D)] leading-relaxed">
               Have real, fluid conversations together. One person speaks, the other signs, and both see and hear the live translation back and forth.
             </p>
           </div>
@@ -295,11 +295,11 @@ export const DashboardPage: React.FC = () => {
         
         {/* Metric 1: Gesture Accuracy */}
         <div className="p-5 rounded-2xl vision-glass hover:scale-105 transition-all shadow-sm space-y-1">
-          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase font-semibold">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase font-semibold">
             <span>Gesture Clarity</span>
             <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
           </div>
-          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#111827)] block">
+          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#2E2E2E)] block">
             98.6%
           </span>
           <span className="text-[11px] text-emerald-600 font-medium block">
@@ -309,42 +309,42 @@ export const DashboardPage: React.FC = () => {
 
         {/* Metric 2: Instant Response Speed */}
         <div className="p-5 rounded-2xl vision-glass hover:scale-105 transition-all shadow-sm space-y-1">
-          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase font-semibold">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase font-semibold">
             <span>Translation Speed</span>
             <Zap className="w-3.5 h-3.5 text-[var(--brand-coral,#FF6F61)]" />
           </div>
           <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--brand-coral,#FF6F61)] block">
             Instantaneous
           </span>
-          <span className="text-[11px] text-[var(--text-secondary,#374151)] font-medium block">
+          <span className="text-[11px] text-[var(--text-secondary,#62666D)] font-medium block">
             Zero lag during live chat
           </span>
         </div>
 
         {/* Metric 3: Active Sign Dialect */}
         <div className="p-5 rounded-2xl vision-glass hover:scale-105 transition-all shadow-sm space-y-1">
-          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase font-semibold">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase font-semibold">
             <span>Active Sign Dialect</span>
             <Compass className="w-3.5 h-3.5 text-[var(--brand-blue,#6FA3EF)]" />
           </div>
-          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#111827)] block">
+          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#2E2E2E)] block">
             ISL / ASL
           </span>
-          <span className="text-[11px] text-[var(--text-secondary,#374151)] font-medium block">
+          <span className="text-[11px] text-[var(--text-secondary,#62666D)] font-medium block">
             Supports regional Indian signs
           </span>
         </div>
 
         {/* Metric 4: Conversations Saved */}
         <div className="p-5 rounded-2xl vision-glass hover:scale-105 transition-all shadow-sm space-y-1">
-          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#4B5563)] uppercase font-semibold">
+          <div className="flex items-center justify-between font-mono text-[10px] text-[var(--text-muted,#62666D)] uppercase font-semibold">
             <span>Conversations Logged</span>
             <Clock className="w-3.5 h-3.5 text-[var(--brand-yellow,#FFC107)]" />
           </div>
-          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#111827)] block">
+          <span className="text-2xl sm:text-3xl font-serif font-bold text-[var(--text-primary,#2E2E2E)] block">
             {totalSessions} Sessions
           </span>
-          <span className="text-[11px] text-[var(--text-secondary,#374151)] font-medium block">
+          <span className="text-[11px] text-[var(--text-secondary,#62666D)] font-medium block">
             Saved privately on this device
           </span>
         </div>
@@ -360,13 +360,13 @@ export const DashboardPage: React.FC = () => {
               QUICK CONVERSATION SHORTCUTS
             </span>
             <h3
-              className="text-xl sm:text-2xl font-semibold text-[var(--text-primary,#111827)] mt-0.5"
+              className="text-xl sm:text-2xl font-semibold text-[var(--text-primary,#2E2E2E)] mt-0.5"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
               Everyday Phrases Ready to Tap & Play
             </h3>
           </div>
-          <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted,#4B5563)]">
+          <span className="hidden sm:inline-block font-mono text-xs text-[var(--text-muted,#62666D)]">
             One-tap translation & copy
           </span>
         </div>
@@ -375,13 +375,13 @@ export const DashboardPage: React.FC = () => {
           {QUICK_PHRASES.map((phrase, idx) => (
             <div
               key={idx}
-              className="p-4 rounded-2xl border border-[var(--border,#D1CFCF)]/60 bg-[var(--surface-elevated,#f8f9fa)]/60 backdrop-blur-md flex flex-col justify-between space-y-3 hover:border-[var(--brand-coral,#FF6F61)] transition-all duration-300 hover:scale-[1.02] shadow-xs group cursor-pointer"
+              className="p-4 rounded-2xl border border-[var(--border,#D1CFCF)]/60 bg-[var(--surface-elevated,#F5F6F8)]/60 backdrop-blur-md flex flex-col justify-between space-y-3 hover:border-[var(--brand-coral,#FF6F61)] transition-all duration-300 hover:scale-[1.02] shadow-xs group cursor-pointer"
             >
               <div className="space-y-1">
                 <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--brand-coral,#FF6F61)] font-bold">
                   {phrase.category}
                 </span>
-                <p className="text-xs sm:text-sm font-sans font-medium text-[var(--text-primary,#111827)] leading-snug">
+                <p className="text-xs sm:text-sm font-sans font-medium text-[var(--text-primary,#2E2E2E)] leading-snug">
                   "{phrase.text}"
                 </p>
               </div>
@@ -390,7 +390,7 @@ export const DashboardPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => handleCopyPhrase(phrase.text, idx)}
-                  className="flex items-center gap-1 text-[var(--text-secondary,#374151)] hover:text-[var(--text-primary,#111827)] cursor-pointer"
+                  className="flex items-center gap-1 text-[var(--text-secondary,#62666D)] hover:text-[var(--text-primary,#2E2E2E)] cursor-pointer"
                   title="Copy phrase to clipboard"
                 >
                   {copiedPhraseIndex === idx ? (
@@ -426,12 +426,12 @@ export const DashboardPage: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border,#D1CFCF)]/60 pb-4">
           <div>
             <h3
-              className="text-2xl font-semibold text-[var(--text-primary,#111827)]"
+              className="text-2xl font-semibold text-[var(--text-primary,#2E2E2E)]"
               style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
             >
               Recent Communication Sessions
             </h3>
-            <p className="text-xs text-[var(--text-secondary,#374151)] mt-0.5">
+            <p className="text-xs text-[var(--text-secondary,#62666D)] mt-0.5">
               Review your verified translations and conversations stored securely on this device.
             </p>
           </div>
@@ -443,7 +443,7 @@ export const DashboardPage: React.FC = () => {
               className={`px-3 py-1 rounded-full border transition-colors cursor-pointer ${
                 quickFilter === 'all'
                   ? 'border-[var(--brand-coral,#FF6F61)] bg-[var(--brand-coral,#FF6F61)] text-white font-bold'
-                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#374151)] hover:border-[var(--text-primary,#111827)]'
+                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#62666D)] hover:border-[var(--text-primary,#2E2E2E)]'
               }`}
             >
               All ({totalSessions})
@@ -453,7 +453,7 @@ export const DashboardPage: React.FC = () => {
               className={`px-3 py-1 rounded-full border transition-colors cursor-pointer ${
                 quickFilter === 'text'
                   ? 'border-[var(--brand-coral,#FF6F61)] bg-[var(--brand-coral,#FF6F61)] text-white font-bold'
-                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#374151)] hover:border-[var(--text-primary,#111827)]'
+                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#62666D)] hover:border-[var(--text-primary,#2E2E2E)]'
               }`}
             >
               Text-to-Sign
@@ -463,7 +463,7 @@ export const DashboardPage: React.FC = () => {
               className={`px-3 py-1 rounded-full border transition-colors cursor-pointer ${
                 quickFilter === 'sign'
                   ? 'border-[var(--brand-blue,#6FA3EF)] bg-[var(--brand-blue,#6FA3EF)] text-white font-bold'
-                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#374151)] hover:border-[var(--text-primary,#111827)]'
+                  : 'border-[var(--border,#D1CFCF)] text-[var(--text-secondary,#62666D)] hover:border-[var(--text-primary,#2E2E2E)]'
               }`}
             >
               Vision Signs
@@ -473,15 +473,15 @@ export const DashboardPage: React.FC = () => {
 
         {/* Empty State vs Filtered Records */}
         {filteredHistory.length === 0 ? (
-          <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#f8f9fa)] space-y-3">
+          <div className="py-12 px-4 text-center rounded-2xl border border-dashed border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#F5F6F8)] space-y-3">
             <div className="w-12 h-12 rounded-full bg-[var(--brand-coral,#FF6F61)]/10 text-[var(--brand-coral,#FF6F61)] flex items-center justify-center mx-auto">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="max-w-md mx-auto space-y-1">
-              <h4 className="text-base font-semibold text-[var(--text-primary,#111827)]">
+              <h4 className="text-base font-semibold text-[var(--text-primary,#2E2E2E)]">
                 No sessions in this view yet
               </h4>
-              <p className="text-xs text-[var(--text-secondary,#374151)] leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary,#62666D)] leading-relaxed">
                 Start speaking, typing, or signing in any of the studios above to build your private conversation archive.
               </p>
             </div>
@@ -498,14 +498,14 @@ export const DashboardPage: React.FC = () => {
             {filteredHistory.slice(0, 5).map((item, idx) => (
               <div
                 key={item.id || idx}
-                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono hover:bg-[var(--surface-elevated,#f8f9fa)]/60 px-3 rounded-xl transition-colors"
+                className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono hover:bg-[var(--surface-elevated,#F5F6F8)]/60 px-3 rounded-xl transition-colors"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
                     <span className="text-[var(--brand-coral,#FF6F61)] font-bold uppercase tracking-wider">
                       [{item.category || 'TRANSLATION'}]
                     </span>
-                    <span className="text-[var(--text-muted,#4B5563)] text-[11px]">
+                    <span className="text-[var(--text-muted,#62666D)] text-[11px]">
                       {new Date(item.timestamp).toLocaleString()}
                     </span>
                     {item.accuracy && (
@@ -514,13 +514,13 @@ export const DashboardPage: React.FC = () => {
                       </span>
                     )}
                   </div>
-                  <p className="text-sm font-sans text-[var(--text-primary,#111827)] line-clamp-1">
+                  <p className="text-sm font-sans text-[var(--text-primary,#2E2E2E)] line-clamp-1">
                     {item.summary || item.text || 'Dialogue session'}
                   </p>
                 </div>
                 <Link
                   to="/history"
-                  className="text-[var(--text-secondary,#374151)] hover:text-[var(--brand-coral,#FF6F61)] shrink-0 font-medium flex items-center gap-1"
+                  className="text-[var(--text-secondary,#62666D)] hover:text-[var(--brand-coral,#FF6F61)] shrink-0 font-medium flex items-center gap-1"
                 >
                   <span>Review Log</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -534,7 +534,7 @@ export const DashboardPage: React.FC = () => {
       {/* ========================================================================= */}
       {/* 6. PRIVACY & LOCAL ASSURANCE BADGE                                       */}
       {/* ========================================================================= */}
-      <div className="rounded-2xl border border-[var(--border,#D1CFCF)]/60 bg-[var(--surface-elevated,#f8f9fa)]/50 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[var(--text-muted,#4B5563)]">
+      <div className="rounded-2xl border border-[var(--border,#D1CFCF)]/60 bg-[var(--surface-elevated,#F5F6F8)]/50 p-4 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-[var(--text-muted,#62666D)]">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>Local Device Privacy • Zero Unauthorized Video Stored • 100% Encrypted</span>

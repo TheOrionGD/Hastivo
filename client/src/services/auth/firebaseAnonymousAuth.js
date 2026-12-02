@@ -53,7 +53,11 @@ function loadFirebase() {
       ]);
       const app = appSdk.getApps()[0] || appSdk.initializeApp(readFirebaseConfig());
       const auth = authSdk.getAuth(app);
-      await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+      try {
+        await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+      } catch {
+        await authSdk.setPersistence(auth, authSdk.inMemoryPersistence).catch(() => {});
+      }
       return { auth, authSdk };
     })();
     firebasePromise.catch(() => {

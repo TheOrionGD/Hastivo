@@ -19,6 +19,12 @@ async function getFirebaseAuth() {
       const config = readFirebaseConfig();
       const app = getApps().length ? getApp() : initializeApp(config);
       const auth = authSdk.getAuth(app);
+      try {
+        await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
+      } catch {
+        // Fallback if browser tracking prevention blocks persistent storage
+        await authSdk.setPersistence(auth, authSdk.inMemoryPersistence).catch(() => {});
+      }
       return { app, auth, authSdk };
     })();
   }
@@ -59,9 +65,12 @@ export async function getFirebaseMessaging() {
 export async function requestFCMToken(vapidKey = undefined) {
   try {
     if (typeof window === "undefined" || !("Notification" in window)) return null;
-    const permission = await Notification.requestPermission();
+    if (Notification.permission === "denied") return null;
+    const permission =
+      Notification.permission === "granted"
+        ? "granted"
+        : await Notification.requestPermission();
     if (permission !== "granted") {
-      console.log("[FCM] Notification permission dismissed or denied:", permission);
       return null;
     }
 
@@ -101,6 +110,20 @@ export async function onFCMMessage(callback) {
   });
 }
 
+async function parseJsonResponse(res, fallbackMessage) {
+  const contentType = res.headers?.get?.("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error(
+      `Backend API server is unreachable (HTTP ${res.status}). Make sure the backend server is running on port 5000.`,
+    );
+  }
+  const data = await res.json().catch(() => null);
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.message || fallbackMessage);
+  }
+  return data;
+}
+
 // Firebase Sign Up with Email and Password
 export async function signUpWithFirebaseEmail({ email, password, fullName, username, phone }) {
   const { auth, authSdk } = await getFirebaseAuth();
@@ -126,10 +149,10 @@ export async function signUpWithFirebaseEmail({ email, password, fullName, usern
     }),
   });
 
-  const data = await res.json();
-  if (!res.ok || !data.success) {
-    throw new Error(data.message || "Failed to synchronize Firebase user with backend.");
-  }
+  const data = await parseJsonResponse(
+    res,
+    "Failed to synchronize Firebase user with backend.",
+  );
 
   sessionManager.setSession(data.token, data.user);
   return data;
@@ -151,10 +174,7 @@ export async function signInWithFirebaseEmail({ email, password }) {
     }),
   });
 
-  const data = await res.json();
-  if (!res.ok || !data.success) {
-    throw new Error(data.message || "Failed to authenticate session with backend.");
-  }
+  const data = await parseJsonResponse(res, "Failed to authenticate session with backend.");
 
   sessionManager.setSession(data.token, data.user);
   return data;
@@ -181,10 +201,7 @@ export async function signInWithFirebaseGoogle() {
     }),
   });
 
-  const data = await res.json();
-  if (!res.ok || !data.success) {
-    throw new Error(data.message || "Google sign-in sync failed.");
-  }
+  const data = await parseJsonResponse(res, "Google sign-in sync failed.");
 
   sessionManager.setSession(data.token, data.user);
   return data;

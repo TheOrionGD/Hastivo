@@ -41,6 +41,14 @@ export function friendlyError(err) {
   return msg || "Something went wrong. Please try again.";
 }
 
+async function parseApiJson(res) {
+  const contentType = res.headers?.get?.("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    return null;
+  }
+  return res.json().catch(() => null);
+}
+
 export async function signIn({ email, password }) {
   if (isFirebaseConfigured()) {
     try {
@@ -57,7 +65,12 @@ export async function signIn({ email, password }) {
     body: JSON.stringify({ email, password }),
   });
 
-  const data = await res.json().catch(() => ({}));
+  const data = await parseApiJson(res);
+  if (!data) {
+    throw new Error(
+      `Backend API server is unreachable (HTTP ${res.status}). Make sure the backend server is running on port 5000.`,
+    );
+  }
   if (!res.ok || !data.success) {
     throw new Error(data.message || "Invalid email or password.");
   }
@@ -88,7 +101,12 @@ export async function signUp({ email, password, fullName, username, phone, secur
     }),
   });
 
-  const data = await res.json().catch(() => ({}));
+  const data = await parseApiJson(res);
+  if (!data) {
+    throw new Error(
+      `Backend API server is unreachable (HTTP ${res.status}). Make sure the backend server is running on port 5000.`,
+    );
+  }
   if (!res.ok || !data.success) {
     throw new Error(data.message || "Failed to create account.");
   }

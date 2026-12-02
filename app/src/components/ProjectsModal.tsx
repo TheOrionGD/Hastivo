@@ -37,14 +37,14 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-6xl bg-white dark:bg-[#1a1d24] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 md:p-12 my-8 animate-in fade-in zoom-in-95 duration-200 text-[#212121] dark:text-[#f3f4f6]">
+      <div className="relative w-full max-w-6xl bg-white dark:bg-[#1E2229] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 md:p-12 my-8 animate-in fade-in zoom-in-95 duration-200 text-[#2E2E2E] dark:text-[#F5F6F8]">
         {/* Top Bar with Close */}
         <div className="flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800 mb-8">
           <div>
             <span className="text-xs uppercase tracking-widest text-neutral-400 font-semibold block mb-1 font-mono">
               Research Portfolio
             </span>
-            <h2 className="font-felix text-3xl sm:text-5xl text-[#212121] dark:text-white uppercase">
+            <h2 className="font-felix text-3xl sm:text-5xl text-[#2E2E2E] dark:text-white uppercase">
               ALL BREAKTHROUGHS
             </h2>
           </div>
@@ -84,7 +84,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
                 onSelectProject(project);
                 onClose();
               }}
-              className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#20232B] hover:border-[#FF6F61] transition-all p-5 group cursor-pointer flex flex-col justify-between"
+              className="border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#242830] hover:border-[#FF6F61] transition-all p-5 group cursor-pointer flex flex-col justify-between"
             >
               <div>
                 <div className="relative overflow-hidden mb-4 bg-neutral-900 aspect-16/10">
@@ -103,7 +103,7 @@ export const ProjectsModal: React.FC<ProjectsModalProps> = ({
                   <span>{project.year}</span>
                 </div>
 
-                <h3 className="font-felix text-lg text-[#212121] dark:text-white uppercase mb-2 group-hover:text-[#FF6F61] transition-colors line-clamp-2">
+                <h3 className="font-felix text-lg text-[#2E2E2E] dark:text-white uppercase mb-2 group-hover:text-[#FF6F61] transition-colors line-clamp-2">
                   {project.title}
                 </h3>
 

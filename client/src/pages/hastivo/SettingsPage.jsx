@@ -601,7 +601,15 @@ export default function SettingsPage() {
                       {ACCENT_COLOR_OPTIONS.map((c) => (
                         <button
                           key={c.id}
-                          onClick={() => setAccentColor(c.id)}
+                          onClick={() => {
+                            setAccentColor(c.id);
+                            if (typeof document !== "undefined") {
+                              document.documentElement.setAttribute("data-accent", c.id);
+                            }
+                            try {
+                              localStorage.setItem("hastivo_accent", c.id);
+                            } catch {}
+                          }}
                           className={`p-3 rounded-2xl border text-left space-y-1 transition-all ${
                             accentColor === c.id
                               ? "bg-white/10 border-coral ring-2 ring-coral/40"

@@ -101,7 +101,7 @@ export default function GetStartedPlaceholder() {
               <span className="h-1.5 w-1.5 rounded-full bg-coral animate-pulse" />
               Hastivo Early Access
             </span>
-            <span className="text-xs font-mono text-text-3 hidden sm:inline">Phase 1 Preview</span>
+            <span className="text-xs font-mono text-text-3 hidden sm:inline">Phase 2 Preview</span>
           </div>
 
           {signedIn ? (

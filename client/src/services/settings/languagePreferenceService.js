@@ -63,13 +63,13 @@ export const LANGUAGE_REGISTRY = {
 };
 
 export const ACCENT_COLOR_OPTIONS = [
-  { id: "coral", name: "Hastivo Coral", hex: "#FF6F59", bgClass: "bg-[#FF6F59]" },
-  { id: "teal", name: "Vibrant Teal", hex: "#0D9488", bgClass: "bg-[#0D9488]" },
-  { id: "indigo", name: "Deep Indigo", hex: "#6366F1", bgClass: "bg-[#6366F1]" },
-  { id: "amber", name: "Warm Amber", hex: "#F59E0B", bgClass: "bg-[#F59E0B]" },
-  { id: "rose", name: "Blush Rose", hex: "#F43F5E", bgClass: "bg-[#F43F5E]" },
-  { id: "emerald", name: "Bright Emerald", hex: "#10B981", bgClass: "bg-[#10B981]" },
-  { id: "violet", name: "Royal Violet", hex: "#8B5CF6", bgClass: "bg-[#8B5CF6]" },
+  { id: "coral", name: "Coral (Brand)", hex: "#FF6F61", bgClass: "bg-coral" },
+  { id: "blue", name: "Blue (Brand)", hex: "#6FA3EF", bgClass: "bg-blue" },
+  { id: "yellow", name: "Yellow (Brand)", hex: "#FFC107", bgClass: "bg-yellow" },
+  { id: "teal", name: "Teal", hex: "#20B2AA", bgClass: "bg-[#20B2AA]" },
+  { id: "amethyst", name: "Amethyst", hex: "#9B51E0", bgClass: "bg-[#9B51E0]" },
+  { id: "amber", name: "Amber", hex: "#F2994A", bgClass: "bg-[#F2994A]" },
+  { id: "emerald", name: "Emerald", hex: "#27AE60", bgClass: "bg-[#27AE60]" },
 ];
 
 export function getSTTLanguageCode(langCode) {

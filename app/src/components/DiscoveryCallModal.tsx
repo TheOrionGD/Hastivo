@@ -37,7 +37,7 @@ export const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="relative w-full max-w-xl bg-white dark:bg-[#1a1d24] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 animate-in fade-in zoom-in-95 duration-200 text-[#212121] dark:text-[#f3f4f6]">
+      <div className="relative w-full max-w-xl bg-white dark:bg-[#1E2229] border border-neutral-300 dark:border-neutral-700 shadow-2xl p-6 sm:p-10 animate-in fade-in zoom-in-95 duration-200 text-[#2E2E2E] dark:text-[#F5F6F8]">
         {/* Header */}
         <div className="flex items-center justify-between pb-6 border-b border-neutral-200 dark:border-neutral-800 mb-6">
           <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ export const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({
             <div className="w-12 h-12 bg-emerald-500/10 text-emerald-500 rounded-full flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-7 h-7" />
             </div>
-            <h4 className="font-felix text-2xl uppercase text-[#212121] dark:text-white">
+            <h4 className="font-felix text-2xl uppercase text-[#2E2E2E] dark:text-white">
               Consultation Scheduled
             </h4>
             <p className="font-exo text-sm text-neutral-500 dark:text-neutral-400">
@@ -111,7 +111,7 @@ export const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Dr. Anand Verma"
-                  className="w-full px-3 py-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#212121] dark:text-white focus:outline-none focus:border-[#FF6F61]"
+                  className="w-full px-3 py-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#2E2E2E] dark:text-white focus:outline-none focus:border-[#FF6F61]"
                 />
               </div>
 
@@ -125,7 +125,7 @@ export const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="anand@institution.org"
-                  className="w-full px-3 py-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#212121] dark:text-white focus:outline-none focus:border-[#FF6F61]"
+                  className="w-full px-3 py-2.5 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#2E2E2E] dark:text-white focus:outline-none focus:border-[#FF6F61]"
                 />
               </div>
             </div>
@@ -139,14 +139,14 @@ export const DiscoveryCallModal: React.FC<DiscoveryCallModalProps> = ({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Briefly state your research or product integration goals..."
-                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#212121] dark:text-white focus:outline-none focus:border-[#FF6F61]"
+                className="w-full px-3 py-2 bg-neutral-50 dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-xs text-[#2E2E2E] dark:text-white focus:outline-none focus:border-[#FF6F61]"
               />
             </div>
 
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full py-3.5 bg-[#FF6F61] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#e85b4d] transition-all cursor-pointer shadow-md"
+                className="w-full py-3.5 bg-[#FF6F61] text-white font-mono text-xs uppercase tracking-widest hover:bg-[#FF6F61] transition-all cursor-pointer shadow-md"
               >
                 Confirm 30-Minute Lab Briefing
               </button>

@@ -42,23 +42,23 @@ export const WaitlistSection: React.FC = () => {
           <defs>
             {/* Ribbon 1 Gradient: Warm Amber to Gold */}
             <linearGradient id="ribbonGlow1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#f59e0b" stopOpacity="0.8" />
-              <stop offset="50%" stopColor="#d97706" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#b45309" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FFC107" stopOpacity="0.8" />
+              <stop offset="50%" stopColor="#FFC107" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#2E2E2E" stopOpacity="0" />
             </linearGradient>
 
             {/* Ribbon 2 Gradient: Vibrant Orange to Peach */}
             <linearGradient id="ribbonGlow2" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#fbbf24" stopOpacity="0.9" />
-              <stop offset="40%" stopColor="#f97316" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FFC107" stopOpacity="0.9" />
+              <stop offset="40%" stopColor="#FF6F61" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#FF6F61" stopOpacity="0" />
             </linearGradient>
 
             {/* Ribbon 3 Gradient: Deep Ambient Curve */}
             <linearGradient id="ribbonGlow3" x1="20%" y1="80%" x2="80%" y2="20%">
-              <stop offset="0%" stopColor="#d97706" stopOpacity="0" />
-              <stop offset="50%" stopColor="#f59e0b" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#78350f" stopOpacity="0.1" />
+              <stop offset="0%" stopColor="#FFC107" stopOpacity="0" />
+              <stop offset="50%" stopColor="#FFC107" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#2E2E2E" stopOpacity="0.1" />
             </linearGradient>
 
             <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
@@ -113,7 +113,7 @@ export const WaitlistSection: React.FC = () => {
           <path
             d="M -50 320 Q 380 40, 780 230 T 1500 220"
             fill="none"
-            stroke="#fef3c7"
+            stroke="#F5F6F8"
             strokeWidth="3.5"
             opacity="0.85"
           />
@@ -126,7 +126,7 @@ export const WaitlistSection: React.FC = () => {
             ry="105"
             transform="rotate(-18 860 270)"
             fill="none"
-            stroke="#fffbeb"
+            stroke="#F5F6F8"
             strokeWidth="4"
             opacity="0.9"
           />

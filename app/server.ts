@@ -14,6 +14,27 @@ const HOST = process.env.HOST || '0.0.0.0';
 
 app.use(express.json());
 
+// Allow GitHub Pages & localhost cross-origin + Private Network Access (PNA) preflight
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  } else {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
+  res.setHeader('Vary', 'Origin, Access-Control-Request-Private-Network');
+  if (req.headers['access-control-request-private-network'] === 'true' || req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Allow-Private-Network', 'true');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, x-session-id, x-guest-id, x-hastivo-client');
+  if (req.method === 'OPTIONS') {
+    return res.sendStatus(204);
+  }
+  next();
+});
+
 // Request logging middleware with timestamp, method, path, and duration
 app.use((req, res, next) => {
   const start = Date.now();

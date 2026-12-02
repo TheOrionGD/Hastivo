@@ -446,14 +446,14 @@ export const LandingPage: React.FC = () => {
         >
           {/* Brand Mark (HASTIVO with PACT Media Bold Modern Serif) */}
           <div className="flex items-center gap-2.5">
-            <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#D4AF37] to-[#FDE8D7] shadow-[0_0_12px_rgba(212,175,55,0.7)] inline-block" />
+            <span className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#FFC107] to-[#C3C7CE] shadow-[0_0_12px_rgba(212,175,55,0.7)] inline-block" />
             <span className={`font-serif font-black text-xl sm:text-2xl tracking-tight ${
               isDark ? 'text-white' : 'text-slate-950'
             }`}>
               HASTIVO
             </span>
             <span className={`hidden md:inline-block text-[10px] font-sans font-semibold border-l pl-2.5 uppercase tracking-wider ${
-              isDark ? 'border-white/20 text-[#D4AF37]' : 'border-slate-300 text-amber-800'
+              isDark ? 'border-white/20 text-[#FFC107]' : 'border-slate-300 text-amber-800'
             }`}>
               {isGloss ? '[SPATIAL LINGUISTICS]' : 'Spatial Linguistics'}
             </span>
@@ -461,7 +461,7 @@ export const LandingPage: React.FC = () => {
 
           {/* Center Links with Clean Sans Typography */}
           <div className={`hidden lg:flex items-center gap-7 text-xs font-sans font-medium tracking-wide ${
-            isDark ? 'text-[#C5BAAC]' : 'text-slate-700'
+            isDark ? 'text-[#C3C7CE]' : 'text-slate-700'
           }`}>
             <button
               onClick={() => scrollTo('hero')}
@@ -473,7 +473,7 @@ export const LandingPage: React.FC = () => {
             </button>
             <button
               onClick={() => scrollTo('horizontal-journey')}
-              className="hover:scale-105 transition-all cursor-pointer flex items-center gap-1.5 text-[#D4AF37] font-semibold"
+              className="hover:scale-105 transition-all cursor-pointer flex items-center gap-1.5 text-[#FFC107] font-semibold"
             >
               <Flame className="w-3.5 h-3.5" />
               <span>Horizontal Journey</span>
@@ -565,7 +565,7 @@ export const LandingPage: React.FC = () => {
         <div
           className={`relative w-full rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl backdrop-blur-2xl min-h-[620px] sm:min-h-[720px] flex items-center justify-center p-4 sm:p-8 transition-all ${
             isDark
-              ? 'bg-[#10141D]/75 border border-white/20 glow-border-amber text-white'
+              ? 'bg-[#17191E]/75 border border-white/20 glow-border-amber text-white'
               : 'bg-white/80 border border-slate-300 text-slate-950 shadow-[0_20px_60px_rgba(0,0,0,0.08)]'
           }`}
         >
@@ -602,12 +602,12 @@ export const LandingPage: React.FC = () => {
             }`}
             title="Speech-to-Sign Engine"
           >
-            <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FFC107]/20 border border-[#FFC107]/40 text-[9px] font-mono text-amber-900 dark:text-[#FFD54F] font-bold">
+            <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-[#FFC107]/20 border border-[#FFC107]/40 text-[9px] font-mono text-amber-900 dark:text-[#FFC107] font-bold">
               GLOSS 98.6%
             </div>
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-sans font-semibold">
               <span className={isDark ? 'text-white' : 'text-slate-950'}>Text &rarr; Sign</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FFC107]" />
             </div>
           </button>
 
@@ -621,12 +621,12 @@ export const LandingPage: React.FC = () => {
             }`}
             title="60 FPS Vision Tracking"
           >
-            <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-[9px] font-mono text-cyan-900 dark:text-[#00E5FF] font-bold">
+            <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-500/40 text-[9px] font-mono text-cyan-900 dark:text-[#6FA3EF] font-bold">
               60 FPS CV
             </div>
             <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between text-[11px] font-sans font-semibold">
               <span className={isDark ? 'text-white' : 'text-slate-950'}>Vision Tracking</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#6FA3EF]" />
             </div>
           </button>
 
@@ -640,7 +640,7 @@ export const LandingPage: React.FC = () => {
             }`}
             title="Terrazzo Spatial Model"
           >
-            <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-[9px] font-mono text-amber-900 dark:text-[#FFD54F] font-bold">
+            <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-500/40 text-[9px] font-mono text-amber-900 dark:text-[#FFC107] font-bold">
               SOV SYNTAX
             </div>
             <div className={`absolute top-2 left-2 right-2 text-[11px] font-sans font-semibold ${
@@ -677,13 +677,13 @@ export const LandingPage: React.FC = () => {
             animate="show"
             className={`relative z-30 max-w-md sm:max-w-xl w-full rounded-3xl p-6 sm:p-10 text-center shadow-2xl backdrop-blur-3xl overflow-hidden border transition-all duration-500 ${
               isDark
-                ? 'bg-[#121622]/85 border-white/25 glow-border-amber text-white shadow-[0_25px_60px_rgba(0,0,0,0.7)]'
+                ? 'bg-[#1E2229]/85 border-white/25 glow-border-amber text-white shadow-[0_25px_60px_rgba(0,0,0,0.7)]'
                 : 'bg-white/90 border-slate-300 text-slate-950 shadow-[0_25px_50px_rgba(0,0,0,0.1)]'
             }`}
           >
             {/* Top Indicator Badge */}
             <motion.div variants={heroItemVariants} className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full mb-3 shadow-sm border backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#FFC107] animate-pulse" />
               <span className={`text-[11px] font-sans font-semibold tracking-wide ${
                 isDark ? 'text-amber-300' : 'text-amber-800'
               }`}>
@@ -705,14 +705,14 @@ export const LandingPage: React.FC = () => {
             <motion.div
               variants={heroItemVariants}
               className={`mt-4 font-serif italic font-medium text-lg sm:text-2xl tracking-tight ${
-                isDark ? 'text-[#FDE8D7]' : 'text-amber-900'
+                isDark ? 'text-[#C3C7CE]' : 'text-amber-900'
               }`}
             >
               {isGloss ? (
                 <div>
-                  <span className="block font-mono not-italic text-sm sm:text-base text-[#D4AF37]">[GESTURE_ALL] [DESERVE] [HEARD_VOICE]</span>
+                  <span className="block font-mono not-italic text-sm sm:text-base text-[#FFC107]">[GESTURE_ALL] [DESERVE] [HEARD_VOICE]</span>
                   <span className={`text-base sm:text-xl font-serif italic block mt-1 ${
-                    isDark ? 'text-[#FDE8D7]' : 'text-amber-900'
+                    isDark ? 'text-[#C3C7CE]' : 'text-amber-900'
                   }`}>
                     “Every Gesture Deserves to Be Heard.”
                   </span>
@@ -778,14 +778,14 @@ export const LandingPage: React.FC = () => {
                 }`}
               >
                 <span>3D SPATIAL AVATAR</span>
-                <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#FFC107]" />
               </button>
 
               {activeTile !== 'center' && (
                 <button
                   onClick={() => setActiveTile('center')}
                   className={`px-4 py-2 text-xs font-sans font-semibold cursor-pointer ${
-                    isDark ? 'text-[#C5BAAC] hover:text-white' : 'text-slate-700 hover:text-slate-950'
+                    isDark ? 'text-[#C3C7CE] hover:text-white' : 'text-slate-700 hover:text-slate-950'
                   }`}
                 >
                   RESET VIEW
@@ -808,9 +808,9 @@ export const LandingPage: React.FC = () => {
               onClick={() => setActiveTile(tile.id as ShowcaseTileId)}
               className={`p-4 rounded-2xl text-left transition-all cursor-pointer backdrop-blur-2xl border ${
                 activeTile === tile.id
-                  ? 'glow-border-amber bg-white dark:bg-white/20 scale-[1.02] border-[#D4AF37]'
+                  ? 'glow-border-amber bg-white dark:bg-white/20 scale-[1.02] border-[#FFC107]'
                   : isDark
-                    ? 'bg-[#121622]/70 border-white/10 hover:bg-white/10'
+                    ? 'bg-[#1E2229]/70 border-white/10 hover:bg-white/10'
                     : 'bg-white/80 border-slate-300 hover:bg-white'
               }`}
             >
@@ -820,7 +820,7 @@ export const LandingPage: React.FC = () => {
                 {tile.label}
               </span>
               <span className={`block text-[11px] font-sans font-medium mt-0.5 ${
-                isDark ? 'text-[#A0988E]' : 'text-slate-700'
+                isDark ? 'text-[#C3C7CE]' : 'text-slate-700'
               }`}>
                 {tile.desc}
               </span>
@@ -850,7 +850,7 @@ export const LandingPage: React.FC = () => {
           variants={swissItemVariants}
           className={`rounded-2xl p-2.5 sm:p-3 backdrop-blur-2xl border flex items-center justify-between gap-4 overflow-x-auto shadow-lg transition-all ${
             isDark
-              ? 'bg-[#0B0E14]/85 border-white/15 text-white shadow-[0_10px_30px_rgba(0,0,0,0.6)]'
+              ? 'bg-[#17191E]/85 border-white/15 text-white shadow-[0_10px_30px_rgba(0,0,0,0.6)]'
               : 'bg-white/90 border-slate-300 text-slate-950 shadow-md'
           }`}
         >
@@ -882,7 +882,7 @@ export const LandingPage: React.FC = () => {
 
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-500 dark:text-slate-400">FPS/CAM</span>
-              <span className="font-extrabold text-[#00E5FF]">60.00</span>
+              <span className="font-extrabold text-[#6FA3EF]">60.00</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">
                 STABLE
               </span>
@@ -898,7 +898,7 @@ export const LandingPage: React.FC = () => {
 
             <div className="flex items-center gap-1.5">
               <span className="font-bold text-slate-500 dark:text-slate-400">LANDMARK/21J</span>
-              <span className="font-extrabold text-[#D4AF37]">21/21</span>
+              <span className="font-extrabold text-[#FFC107]">21/21</span>
               <span className="text-emerald-600 dark:text-emerald-400 font-bold text-[11px]">
                 LOCKED
               </span>
@@ -938,7 +938,7 @@ export const LandingPage: React.FC = () => {
           className="flex items-center justify-between pb-3 text-[10px] font-sf-compact font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10 mb-6"
         >
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#D4AF37]" />
+            <span className="w-1.5 h-1.5 bg-[#FFC107]" />
             <span>SWISS GRID: 12-COL // MODULAR BASELINE</span>
           </div>
           <span>SEC_01 &bull; MULTIMODAL HORIZONTAL JOURNEY</span>
@@ -978,7 +978,7 @@ export const LandingPage: React.FC = () => {
           className="flex items-center justify-between pb-3 text-[10px] font-sf-compact font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10 mb-6"
         >
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#D4AF37]" />
+            <span className="w-1.5 h-1.5 bg-[#FFC107]" />
             <span>SWISS GRID: 12-COL // MODULAR BASELINE</span>
           </div>
           <span>SEC_02 &bull; SYNTACTIC ORDER BOOK</span>
@@ -987,13 +987,13 @@ export const LandingPage: React.FC = () => {
         <motion.div
           variants={swissItemVariants}
           className={`rounded-2xl p-6 sm:p-8 backdrop-blur-3xl border shadow-xl space-y-6 transition-all ${
-            isDark ? 'bg-[#0E121B]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
+            isDark ? 'bg-[#17191E]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
           }`}
         >
           {/* Order Book Terminal Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-300 dark:border-white/10 font-mono text-xs">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-[#D4AF37]/20 text-[#D4AF37] font-bold uppercase">
+              <span className="px-2.5 py-1 rounded bg-[#FFC107]/20 text-[#FFC107] font-bold uppercase">
                 BOOK: HSTV/GLOSS
               </span>
               <span className="font-serif font-bold text-lg sm:text-xl uppercase tracking-tight">
@@ -1021,7 +1021,7 @@ export const LandingPage: React.FC = () => {
                     setSelectedGlossIndex(0);
                   }}
                   placeholder="Enter order text..."
-                  className={`w-full border px-4 py-3 rounded-xl font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37] shadow-sm font-semibold transition-all ${
+                  className={`w-full border px-4 py-3 rounded-xl font-mono text-sm focus:outline-none focus:ring-2 focus:ring-[#FFC107] shadow-sm font-semibold transition-all ${
                     isDark
                       ? 'bg-black/50 border-white/15 text-white placeholder-slate-500'
                       : 'bg-white border-slate-300 text-slate-950 placeholder-slate-400'
@@ -1060,7 +1060,7 @@ export const LandingPage: React.FC = () => {
               }`}>
                 <div className="flex items-center justify-between p-2.5 bg-black/10 dark:bg-white/5 text-[10px] font-bold text-slate-400 uppercase border-b border-slate-200 dark:border-white/10">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <BarChart3 className="w-3.5 h-3.5 text-[#FFC107]" />
                     <span>LEVEL-2 DISCOURSE BOOK</span>
                   </div>
                   <button
@@ -1098,11 +1098,11 @@ export const LandingPage: React.FC = () => {
                         onClick={() => setSelectedGlossIndex(idx)}
                         className={`w-full grid grid-cols-12 p-2.5 text-left items-center cursor-pointer transition-colors ${
                           isSelected
-                            ? 'bg-amber-500/20 text-[#D4AF37] font-bold'
+                            ? 'bg-amber-500/20 text-[#FFC107] font-bold'
                             : 'hover:bg-black/5 dark:hover:bg-white/5'
                         }`}
                       >
-                        <div className="col-span-6 sm:col-span-3 font-mono font-bold text-[#D4AF37]">
+                        <div className="col-span-6 sm:col-span-3 font-mono font-bold text-[#FFC107]">
                           [{item.token}]
                         </div>
                         <div className="hidden sm:block sm:col-span-3 text-slate-600 dark:text-slate-300 truncate">
@@ -1126,7 +1126,7 @@ export const LandingPage: React.FC = () => {
               }`}>
                 <div>
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">ACTIVE DISCOURSE REFERENT</span>
-                  <span className="font-mono font-bold text-sm text-[#D4AF37]">[{activeGloss.token}]</span>
+                  <span className="font-mono font-bold text-sm text-[#FFC107]">[{activeGloss.token}]</span>
                 </div>
                 <div>
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">SPATIAL LOCUS</span>
@@ -1170,7 +1170,7 @@ export const LandingPage: React.FC = () => {
           className="flex items-center justify-between pb-3 text-[10px] font-sf-compact font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10 mb-6"
         >
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#00E5FF]" />
+            <span className="w-1.5 h-1.5 bg-[#6FA3EF]" />
             <span>SWISS GRID: 12-COL // MODULAR BASELINE</span>
           </div>
           <span>SEC_03 &bull; 60 FPS VISION TELEMETRY</span>
@@ -1179,13 +1179,13 @@ export const LandingPage: React.FC = () => {
         <motion.div
           variants={swissItemVariants}
           className={`rounded-2xl p-6 sm:p-8 backdrop-blur-3xl border shadow-xl space-y-6 transition-all ${
-            isDark ? 'bg-[#0E121B]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
+            isDark ? 'bg-[#17191E]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
           }`}
         >
           {/* HFT Terminal Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-300 dark:border-white/10 font-mono text-xs">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-cyan-500/20 text-[#00E5FF] font-bold uppercase">
+              <span className="px-2.5 py-1 rounded bg-cyan-500/20 text-[#6FA3EF] font-bold uppercase">
                 SENSOR: RGB-CAM01
               </span>
               <span className="font-serif font-bold text-lg sm:text-xl uppercase tracking-tight">
@@ -1220,7 +1220,7 @@ export const LandingPage: React.FC = () => {
                   {liveGestures.map((row, idx) => (
                     <div key={`${row.time}-${idx}`} className="grid grid-cols-12 p-2.5 items-center">
                       <div className="col-span-3 text-slate-500">{row.time}</div>
-                      <div className="col-span-4 font-mono font-bold text-[#D4AF37]">
+                      <div className="col-span-4 font-mono font-bold text-[#FFC107]">
                         [{row.token}]
                       </div>
                       <div className="col-span-3 flex items-center gap-1 font-bold">
@@ -1262,7 +1262,7 @@ export const LandingPage: React.FC = () => {
                       }}
                       className={`p-3 rounded-lg border text-left font-mono font-bold transition-all cursor-pointer ${
                         cvActiveToken === g.token
-                          ? 'bg-[#00E5FF]/20 text-[#00E5FF] border-[#00E5FF]'
+                          ? 'bg-[#6FA3EF]/20 text-[#6FA3EF] border-[#6FA3EF]'
                           : isDark
                             ? 'bg-white/5 border-white/10 hover:bg-white/10'
                             : 'bg-white border-slate-300 hover:bg-slate-100'
@@ -1276,7 +1276,7 @@ export const LandingPage: React.FC = () => {
 
                 <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex items-center justify-between">
                   <span className="text-slate-500">Latency:</span>
-                  <span className="text-[#00E5FF] font-bold">12.4ms (TENSOR RT)</span>
+                  <span className="text-[#6FA3EF] font-bold">12.4ms (TENSOR RT)</span>
                 </div>
               </div>
             </div>
@@ -1311,7 +1311,7 @@ export const LandingPage: React.FC = () => {
         <motion.div
           variants={swissItemVariants}
           className={`rounded-2xl p-6 sm:p-8 backdrop-blur-3xl border shadow-xl space-y-6 transition-all ${
-            isDark ? 'bg-[#0E121B]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
+            isDark ? 'bg-[#17191E]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
           }`}
         >
           {/* Clearing House Header */}
@@ -1377,7 +1377,7 @@ export const LandingPage: React.FC = () => {
               </div>
               <div className="p-3 rounded bg-black/10 dark:bg-black/30 space-y-1">
                 <span className="text-[10px] text-slate-500 uppercase block">Synthesized Gloss Order:</span>
-                <p className="text-xs font-bold text-[#D4AF37]">{conversationDialogue[dialogueStep].gloss}</p>
+                <p className="text-xs font-bold text-[#FFC107]">{conversationDialogue[dialogueStep].gloss}</p>
               </div>
             </div>
 
@@ -1386,7 +1386,7 @@ export const LandingPage: React.FC = () => {
               isDark ? 'bg-black/40 border-white/10' : 'bg-slate-50 border-slate-200'
             }`}>
               <div className="flex items-center justify-between">
-                <span className="text-[#00E5FF] font-mono font-bold">CHANNEL B &bull; KINEMATIC CAMERA</span>
+                <span className="text-[#6FA3EF] font-mono font-bold">CHANNEL B &bull; KINEMATIC CAMERA</span>
                 <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-500 text-[10px] font-bold">
                   SETTLED
                 </span>
@@ -1422,7 +1422,7 @@ export const LandingPage: React.FC = () => {
           className="flex items-center justify-between pb-3 text-[10px] font-sf-compact font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10 mb-6"
         >
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[#D4AF37]" />
+            <span className="w-1.5 h-1.5 bg-[#FFC107]" />
             <span>SWISS GRID: 12-COL // MODULAR BASELINE</span>
           </div>
           <span>SEC_05 &bull; GLOBAL FX EXCHANGE BOARD</span>
@@ -1431,13 +1431,13 @@ export const LandingPage: React.FC = () => {
         <motion.div
           variants={swissItemVariants}
           className={`rounded-2xl p-6 sm:p-8 backdrop-blur-3xl border shadow-xl space-y-6 transition-all ${
-            isDark ? 'bg-[#0E121B]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
+            isDark ? 'bg-[#17191E]/85 border-white/15 text-white' : 'bg-white/95 border-slate-300 text-slate-950 shadow-md'
           }`}
         >
           {/* FX Board Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-300 dark:border-white/10 font-mono text-xs">
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-[#D4AF37]/20 text-[#D4AF37] font-bold uppercase">
+              <span className="px-2.5 py-1 rounded bg-[#FFC107]/20 text-[#FFC107] font-bold uppercase">
                 GLOBAL FX INDICES
               </span>
               <span className="font-serif font-bold text-lg sm:text-xl uppercase tracking-tight">
@@ -1467,7 +1467,7 @@ export const LandingPage: React.FC = () => {
                   onClick={() => setLanguage(item.code as SupportedLanguage)}
                   className={`p-3.5 rounded-xl text-left transition-all cursor-pointer border ${
                     isSelected
-                      ? 'bg-amber-500/20 border-[#D4AF37] shadow-lg scale-102'
+                      ? 'bg-amber-500/20 border-[#FFC107] shadow-lg scale-102'
                       : isDark
                         ? 'bg-black/30 border-white/10 hover:bg-white/5'
                         : 'bg-slate-50 border-slate-200 hover:bg-white'
@@ -1480,7 +1480,7 @@ export const LandingPage: React.FC = () => {
                   <div className="font-display font-extrabold text-sm sm:text-base text-slate-950 dark:text-white mt-1">
                     {item.native}
                   </div>
-                  <div className="text-[10px] font-bold text-[#D4AF37] mt-0.5">{item.lang}</div>
+                  <div className="text-[10px] font-bold text-[#FFC107] mt-0.5">{item.lang}</div>
                 </button>
               );
             })}
@@ -1502,7 +1502,7 @@ export const LandingPage: React.FC = () => {
         className="relative w-full py-28 overflow-hidden"
       >
         {/* Amber Radiant Glow Trail over Background Video */}
-        <div className="absolute top-[25%] left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-gradient-to-tr from-[#FF6F3C]/35 via-[#FF9A3C]/25 to-transparent rounded-full filter blur-[75px] pointer-events-none opacity-80 animate-pulse" />
+        <div className="absolute top-[25%] left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-gradient-to-tr from-[#FF6F61]/35 via-[#FFC107]/25 to-transparent rounded-full filter blur-[75px] pointer-events-none opacity-80 animate-pulse" />
 
         {/* Swiss Grid Modular Header Marker */}
         <motion.div
@@ -1511,7 +1511,7 @@ export const LandingPage: React.FC = () => {
         >
           <div className="flex items-center justify-between pb-3 text-[10px] font-sf-compact font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 border-b border-black/10 dark:border-white/10">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-[#FF9A3C]" />
+              <span className="w-1.5 h-1.5 bg-[#FFC107]" />
               <span>SWISS GRID: 12-COL // MODULAR BASELINE</span>
             </div>
             <span>SEC_06 &bull; PRIORITY ACCESS LEDGER</span>
@@ -1524,7 +1524,7 @@ export const LandingPage: React.FC = () => {
           <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full backdrop-blur-xl border text-xs font-sans font-semibold shadow-lg ${
             isDark ? 'bg-white/[0.08] border-white/20 text-neutral-200' : 'bg-white/80 border-slate-300 text-slate-800'
           }`}>
-            <span className="w-2 h-2 rounded-full bg-[#FF9A3C]" />
+            <span className="w-2 h-2 rounded-full bg-[#FFC107]" />
             <span>Waitlist</span>
           </div>
 
@@ -1538,7 +1538,7 @@ export const LandingPage: React.FC = () => {
           {/* Central Frosted Glass Card with Defined Edges */}
           <div className={`relative max-w-xl mx-auto rounded-3xl p-8 sm:p-12 text-center backdrop-blur-3xl border shadow-2xl space-y-6 glow-border-amber ${
             isDark
-              ? 'bg-[#121622]/80 border-white/20 text-white shadow-[0_25px_60px_rgba(0,0,0,0.6)]'
+              ? 'bg-[#1E2229]/80 border-white/20 text-white shadow-[0_25px_60px_rgba(0,0,0,0.6)]'
               : 'bg-white/90 border-slate-300 text-slate-950 shadow-[0_25px_50px_rgba(0,0,0,0.12)]'
           }`}>
             <div className="space-y-2">
@@ -1600,7 +1600,7 @@ export const LandingPage: React.FC = () => {
             isDark ? 'border-white/10 text-neutral-400' : 'border-slate-300 text-slate-600'
           }`}>
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+              <span className="w-2 h-2 rounded-full bg-[#FFC107]" />
               <span>&copy; 2026 HASTIVO &bull; “Every Gesture Deserves to Be Heard.”</span>
             </div>
             <div className="flex items-center gap-4 text-[10px] font-sans font-medium">

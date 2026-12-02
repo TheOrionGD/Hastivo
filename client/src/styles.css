@@ -52,51 +52,154 @@
   --color-border: var(--border);
   --color-input: var(--border);
   --color-ring: var(--brand-blue);
+  --color-user-accent: var(--user-accent);
+
+  /* Constrain any utility color scales strictly to the official Hastivo palette */
+  --color-slate-50: var(--background-2);
+  --color-slate-100: var(--background-2);
+  --color-slate-200: var(--border);
+  --color-slate-300: var(--border);
+  --color-slate-400: var(--text-2);
+  --color-slate-500: var(--text-2);
+  --color-slate-600: var(--text-2);
+  --color-slate-700: var(--surface);
+  --color-slate-800: var(--elevated);
+  --color-slate-900: var(--background);
+  --color-slate-950: var(--brand-charcoal);
+
+  --color-gray-50: var(--background-2);
+  --color-gray-100: var(--background-2);
+  --color-gray-200: var(--border);
+  --color-gray-300: var(--border);
+  --color-gray-400: var(--text-2);
+  --color-gray-500: var(--text-2);
+  --color-gray-600: var(--text-2);
+  --color-gray-700: var(--surface);
+  --color-gray-800: var(--elevated);
+  --color-gray-900: var(--background);
+  --color-gray-950: var(--brand-charcoal);
+
+  --color-zinc-50: var(--background-2);
+  --color-zinc-100: var(--background-2);
+  --color-zinc-200: var(--border);
+  --color-zinc-300: var(--border);
+  --color-zinc-400: var(--text-2);
+  --color-zinc-500: var(--text-2);
+  --color-zinc-600: var(--text-2);
+  --color-zinc-700: var(--surface);
+  --color-zinc-800: var(--elevated);
+  --color-zinc-900: var(--background);
+  --color-zinc-950: var(--brand-charcoal);
+
+  --color-neutral-50: var(--background-2);
+  --color-neutral-100: var(--background-2);
+  --color-neutral-200: var(--border);
+  --color-neutral-300: var(--border);
+  --color-neutral-400: var(--text-2);
+  --color-neutral-500: var(--text-2);
+  --color-neutral-600: var(--text-2);
+  --color-neutral-700: var(--surface);
+  --color-neutral-800: var(--elevated);
+  --color-neutral-900: var(--background);
+  --color-neutral-950: var(--brand-charcoal);
+
+  --color-cyan-300: var(--brand-blue);
+  --color-cyan-400: var(--brand-blue);
+  --color-cyan-500: var(--brand-blue);
+  --color-cyan-600: var(--brand-blue);
+  --color-sky-400: var(--brand-blue);
+  --color-sky-500: var(--brand-blue);
+  --color-indigo-400: var(--brand-blue);
+  --color-indigo-500: var(--brand-blue);
+  --color-indigo-600: var(--brand-blue);
+  --color-teal-400: var(--brand-blue);
+  --color-teal-500: var(--brand-blue);
+  --color-emerald-400: var(--brand-blue);
+  --color-emerald-500: var(--brand-blue);
+  --color-emerald-600: var(--brand-blue);
+  --color-green-400: var(--brand-blue);
+  --color-green-500: var(--brand-blue);
+  --color-green-600: var(--brand-blue);
+
+  --color-amber-300: var(--brand-yellow);
+  --color-amber-400: var(--brand-yellow);
+  --color-amber-500: var(--brand-yellow);
+  --color-amber-600: var(--brand-yellow);
+  --color-amber-800: var(--brand-charcoal);
+  --color-amber-900: var(--brand-charcoal);
+  --color-orange-400: var(--brand-coral);
+  --color-orange-500: var(--brand-coral);
+
+  --color-rose-300: var(--brand-coral);
+  --color-rose-400: var(--brand-coral);
+  --color-rose-500: var(--brand-coral);
+  --color-rose-600: var(--brand-coral);
+  --color-red-400: var(--brand-coral);
+  --color-red-500: var(--brand-coral);
+  --color-red-600: var(--brand-coral);
+  --color-purple-400: var(--brand-coral);
+  --color-purple-500: var(--brand-coral);
+  --color-purple-600: var(--brand-coral);
+  --color-violet-400: var(--brand-blue);
+  --color-violet-500: var(--brand-blue);
 }
 
 :root {
   --radius: 0.75rem;
-  --brand-coral: #ff6f61;
-  --brand-blue: #6fa3ef;
-  --brand-yellow: #ffc107;
-  --brand-charcoal: #2e2e2e;
-  --brand-grey: #d1cfcf;
+  /* Fixed Brand Tokens */
+  --brand-coral: #FF6F61;
+  --brand-blue: #6FA3EF;
+  --brand-yellow: #FFC107;
+  --brand-charcoal: #2E2E2E;
+  --brand-grey: #D1CFCF;
+  --user-accent: var(--brand-coral);
 
-  --background: #ffffff;
-  --background-2: #f5f6f8;
-  --surface: #ffffff;
-  --elevated: #f5f6f8;
-  --foreground: #2e2e2e;
-  --text-2: #62666d;
-  --text-3: #858990;
-  --border: #d1cfcf;
+  /* Light Theme */
+  --background: #FFFFFF;
+  --background-2: #F5F6F8;
+  --surface: #FFFFFF;
+  --elevated: #F5F6F8;
+  --foreground: #2E2E2E;
+  --text-2: #62666D;
+  --text-3: #62666D;
+  --border: #D1CFCF;
 
   --video-overlay: linear-gradient(
     90deg,
-    color-mix(in oklab, #ffffff 82%, transparent),
-    color-mix(in oklab, #ffffff 45%, transparent)
+    color-mix(in oklab, #FFFFFF 82%, transparent),
+    color-mix(in oklab, #FFFFFF 45%, transparent)
   );
-  --glass: color-mix(in oklab, #ffffff 62%, transparent);
-  --glass-border: color-mix(in oklab, #2e2e2e 10%, transparent);
-  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #2e2e2e 35%, transparent);
+  --glass: color-mix(in oklab, #FFFFFF 62%, transparent);
+  --glass-border: color-mix(in oklab, #2E2E2E 10%, transparent);
+  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #2E2E2E 35%, transparent);
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: #17191e;
-  --background-2: #1e2229;
+  /* Dark Theme */
+  --background: #17191E;
+  --background-2: #1E2229;
   --surface: #242830;
-  --elevated: #2e333d;
-  --foreground: #ffffff;
-  --text-2: #c3c7ce;
-  --text-3: #969ca6;
-  --border: #41444b;
+  --elevated: #2E333D;
+  --foreground: #FFFFFF;
+  --text-2: #C3C7CE;
+  --text-3: #C3C7CE;
+  --border: #41444B;
 
-  --video-overlay: color-mix(in oklab, #17191e 80%, transparent);
-  --glass: color-mix(in oklab, #1e2229 55%, transparent);
-  --glass-border: color-mix(in oklab, #ffffff 10%, transparent);
-  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #000000 70%, transparent);
+  --video-overlay: color-mix(in oklab, #17191E 80%, transparent);
+  --glass: color-mix(in oklab, #1E2229 55%, transparent);
+  --glass-border: color-mix(in oklab, #FFFFFF 10%, transparent);
+  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #17191E 85%, transparent);
 }
+
+/* Seven selectable accent choices configured from User Preferences (5 brand hexes remain fixed) */
+[data-accent="coral"] { --user-accent: #FF6F61; }
+[data-accent="blue"] { --user-accent: #6FA3EF; }
+[data-accent="yellow"] { --user-accent: #FFC107; }
+[data-accent="teal"] { --user-accent: #20B2AA; }
+[data-accent="amethyst"] { --user-accent: #9B51E0; }
+[data-accent="amber"] { --user-accent: #F2994A; }
+[data-accent="emerald"] { --user-accent: #27AE60; }
 
 @layer base {
   * {

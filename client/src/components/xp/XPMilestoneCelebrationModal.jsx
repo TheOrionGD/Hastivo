@@ -61,7 +61,7 @@ export function XPMilestoneCelebrationModal({ milestone, onClose }) {
     window.addEventListener("resize", onResize);
 
     const particles = [];
-    const colors = ["#ff6b4a", "#38bdf8", "#fbbf24", "#34d399", "#f43f5e", "#a855f7"];
+    const colors = ["#FF6F61", "#6FA3EF", "#FFC107", "#2E2E2E", "#D1CFCF"];
 
     // Spawn 3 firework burst clusters
     const spawnBurst = (x, y) => {

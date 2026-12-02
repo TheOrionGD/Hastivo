@@ -30,7 +30,7 @@ class MobilePermissionsService {
 
       // 2. Style status bar to match Hastivo dark theme
       await StatusBar.setStyle({ style: Style.Dark });
-      await StatusBar.setBackgroundColor({ color: "#07090e" });
+      await StatusBar.setBackgroundColor({ color: "#17191E" });
       await StatusBar.setOverlaysWebView({ overlay: false });
 
       // 3. Monitor network state changes

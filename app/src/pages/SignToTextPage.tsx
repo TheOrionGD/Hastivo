@@ -282,7 +282,7 @@ export const SignToTextPage: React.FC = () => {
                 <Camera className="w-12 h-12 text-[#6FA3EF] mx-auto opacity-80" />
                 <div className="space-y-1">
                   <h3 className="font-display text-lg font-bold">Webcam Inactive</h3>
-                  <p className="text-xs text-[#A0A4AB] max-w-sm">
+                  <p className="text-xs text-[#C3C7CE] max-w-sm">
                     Activate camera to track physical hand landmarks and transcribe sign language in real-time.
                   </p>
                 </div>

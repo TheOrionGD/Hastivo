@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { assetUrl } from "@/lib/localEndpointBridge";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -12,22 +13,25 @@ function VisualPanel({ headline, support }) {
   return (
     <motion.section
       aria-label="About Hastivo"
-      className="relative flex flex-col justify-between overflow-hidden p-6 sm:p-10 lg:p-12 text-white h-full"
+      className="relative flex flex-col justify-between overflow-hidden p-6 sm:p-10 lg:p-12 text-foreground h-full bg-background-2/85 dark:bg-background/90 transition-colors duration-500"
       initial={reduce ? false : { opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.9, ease: EASE }}
     >
-      {/* 1. Cinematic Architectural Background Art (Fitted at Background, No Avatar Icon) */}
+      {/* 1. Architectural Background Art blended with the Landing Page palette */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Dynamic Showcase Background Image */}
         <motion.img
-          src="/assets/showcase-ai/avatar-kinematics.png"
+          src={assetUrl("assets/showcase-ai/avatar-kinematics.png")}
           alt="Hastivo Neural Sign Architecture"
-          className="w-full h-full object-cover object-center brightness-[0.42] contrast-[1.12]"
-          animate={{
-            scale: [1.02, 1.06, 1.02],
-            y: [-4, 4, -4],
-          }}
+          className="w-full h-full object-cover object-center opacity-15 dark:opacity-35 contrast-[1.08]"
+          animate={
+            reduce
+              ? {}
+              : {
+                  scale: [1.02, 1.06, 1.02],
+                  y: [-4, 4, -4],
+                }
+          }
           transition={{
             duration: 12,
             repeat: Infinity,
@@ -35,13 +39,32 @@ function VisualPanel({ headline, support }) {
           }}
         />
 
-        {/* Ambient VisionOS Gradients and Cyber Lines */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#060913] via-[#060913]/60 to-[#060913]/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060913]/80 via-transparent to-[#060913]/80" />
+        {/* Theme-adaptive Landing Page Gradients */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(to top, var(--background-2) 8%, color-mix(in oklab, var(--background-2) 72%, transparent) 55%, color-mix(in oklab, var(--background) 55%, transparent) 100%)",
+          }}
+        />
+        <div
+          className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[90px] opacity-30"
+          style={{
+            background:
+              "radial-gradient(circle, color-mix(in oklab, var(--brand-coral) 45%, transparent), transparent 70%)",
+          }}
+        />
+        <div
+          className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full blur-[90px] opacity-25"
+          style={{
+            background:
+              "radial-gradient(circle, color-mix(in oklab, var(--brand-blue) 40%, transparent), transparent 70%)",
+          }}
+        />
 
         <svg
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full opacity-35"
+          className="absolute inset-0 h-full w-full opacity-45"
           viewBox="0 0 800 900"
           preserveAspectRatio="xMidYMid slice"
         >
@@ -64,11 +87,11 @@ function VisualPanel({ headline, support }) {
 
       {/* Top Header Badge */}
       <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 rounded-full border border-coral/30 bg-coral/10 px-3 py-1 text-xs font-mono font-semibold tracking-[0.15em] uppercase text-coral backdrop-blur-md">
+        <span className="inline-flex items-center gap-2 rounded-full border border-coral/35 bg-coral/10 px-3 py-1 text-xs font-mono font-semibold tracking-[0.15em] uppercase text-coral backdrop-blur-md">
           <Sparkles size={12} />
           Hastivo Portal
         </span>
-        <span className="text-[10px] font-mono tracking-widest uppercase text-text-3 border border-white/10 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md">
+        <span className="text-[10px] font-mono tracking-widest uppercase text-text-2 border border-border px-2.5 py-1 rounded-full bg-surface/80 backdrop-blur-md">
           Client-First
         </span>
       </div>
@@ -77,7 +100,7 @@ function VisualPanel({ headline, support }) {
       <div className="relative z-10 my-auto py-10 space-y-6">
         <AnimatedHeading
           as="h1"
-          className="font-display max-w-[12ch] text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.03em] text-white"
+          className="font-display max-w-[12ch] text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.03em]"
         >
           {headline}
         </AnimatedHeading>
@@ -86,9 +109,11 @@ function VisualPanel({ headline, support }) {
         </p>
 
         {/* Feature Highlights Grid */}
-        <div className="pt-6 border-t border-white/10 grid grid-cols-2 gap-4">
+        <div className="pt-6 border-t border-border grid grid-cols-2 gap-4">
           <div>
-            <span className="font-display text-2xl font-bold text-white block">7 Languages</span>
+            <span className="font-display text-2xl font-bold text-foreground block">
+              7 Languages
+            </span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-text-3">
               Regional Dialects
             </span>
@@ -105,7 +130,7 @@ function VisualPanel({ headline, support }) {
       </div>
 
       {/* Bottom Trust Badge */}
-      <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-text-3">
+      <div className="relative z-10 pt-4 border-t border-border flex items-center justify-between font-mono text-xs text-text-2">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-coral" />
           <span>Biometric Volatile RAM Security</span>
@@ -117,42 +142,33 @@ function VisualPanel({ headline, support }) {
 }
 
 /**
- * Split composition shared by sign in, registration and recovery with VisionOS frosted glass card aesthetic:
- * - Contained inside a max-w component card (not full-fit bleed edge-to-edge).
- * - Column 1 is fixed and does not scroll when entering form data.
- * - Column 2 contains its own internal scrollbar for form data entry.
- * - Global footer is fully reachable when scrolling down to bottom.
+ * Split composition shared by sign in, registration and recovery:
+ * Uses the exact Hastivo Landing Page design system palette across both Light and Dark themes.
  */
 export function AuthLayout({ headline, support, children, contained = true }) {
   return (
     <div className="w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 md:py-16">
-      {/* VisionOS Floating Container Card */}
-      <div
-        className="w-full max-w-[1240px] rounded-[32px] md:rounded-[40px] border border-white/15 shadow-[0_30px_90px_rgba(0,0,0,0.65)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-all"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 20%, rgba(15, 23, 42, 0.88), rgba(7, 10, 19, 0.96))",
-        }}
-      >
-        {/* COLUMN 1: LEFT PANEL (Fixed, No Scrolling, Image at Background) */}
-        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-white/10 h-full relative overflow-hidden flex flex-col">
+      {/* Floating System-Palette Container Card */}
+      <div className="w-full max-w-[1240px] rounded-[32px] md:rounded-[40px] border border-border bg-surface/90 dark:bg-background/90 shadow-[var(--shadow-ambient)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-colors duration-500">
+        {/* COLUMN 1: LEFT PANEL (Fixed, No Scrolling) */}
+        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-border h-full relative overflow-hidden flex flex-col">
           <VisualPanel headline={headline} support={support} />
         </div>
 
-        {/* COLUMN 2: RIGHT PANEL (Data Entry, Independent Scrolling, VisionOS Form Panel) */}
-        <section className="lg:col-span-6 relative flex flex-col h-full bg-[#0a0f1d]/50 backdrop-blur-2xl overflow-hidden">
+        {/* COLUMN 2: RIGHT PANEL (Data Entry, Independent Scrolling) */}
+        <section className="lg:col-span-6 relative flex flex-col h-full bg-background/85 dark:bg-background-2/75 backdrop-blur-2xl overflow-hidden transition-colors duration-500">
           {/* Internal Sticky Header */}
-          <div className="shrink-0 flex items-center justify-between p-6 sm:p-8 border-b border-white/5 bg-black/20 backdrop-blur-md z-20">
+          <div className="shrink-0 flex items-center justify-between p-6 sm:p-8 border-b border-border bg-surface/70 dark:bg-surface/50 backdrop-blur-md z-20 transition-colors duration-500">
             <Link to="/" className="flex items-center gap-3" aria-label="Hastivo home">
               <BrandMark size={32} />
-              <span className="font-display text-lg font-medium tracking-tight text-white">
+              <span className="font-display text-lg font-medium tracking-tight text-foreground">
                 Hastivo
               </span>
             </Link>
             <div className="flex items-center gap-4">
               <Link
                 to="/"
-                className="link-action text-sm text-text-2 hover:text-white transition-colors"
+                className="link-action text-sm text-text-2 hover:text-foreground transition-colors"
               >
                 <ArrowLeft size={16} /> Home
               </Link>
@@ -160,7 +176,7 @@ export function AuthLayout({ headline, support, children, contained = true }) {
             </div>
           </div>
 
-          {/* Column 2 Dedicated Scrollable Content Container (Native smooth scroll) */}
+          {/* Column 2 Dedicated Scrollable Content Container */}
           <div className="flex-1 overflow-y-auto p-6 sm:p-10 lg:p-12 no-scrollbar">
             <div className="mx-auto flex w-full max-w-md flex-col justify-center py-2">
               {children}

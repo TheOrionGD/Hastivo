@@ -61,7 +61,7 @@ export const VisionTelemetrySection: React.FC = () => {
 
       // Dynamic sci-fi telemetry grid background based on active theme
       const isDark = document.documentElement.classList.contains('dark') || document.documentElement.getAttribute('data-theme') === 'dark';
-      ctx.fillStyle = isDark ? '#0f1115' : '#f8fafc';
+      ctx.fillStyle = isDark ? '#17191E' : '#F5F6F8';
       ctx.fillRect(0, 0, width, height);
 
       // Faint background grid
@@ -142,7 +142,7 @@ export const VisionTelemetrySection: React.FC = () => {
           ctx.arc(p.x, p.y, 10 + Math.sin(t * 4 + idx) * 3, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = '#4ECDC4';
+          ctx.fillStyle = '#6FA3EF';
           ctx.beginPath();
           ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
           ctx.fill();
@@ -300,7 +300,7 @@ export const VisionTelemetrySection: React.FC = () => {
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-emerald-500 font-semibold">
-                  <ShineText baseColor="#10b981" shineColor="#ffffff">
+                  <ShineText baseColor="#6FA3EF" shineColor="#ffffff">
                     {`${confidenceScore}% ACCURACY`}
                   </ShineText>
                 </span>

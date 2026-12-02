@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import BorderBeam from "@/components/ui/smoothui/border-beam";
+import { assetUrl } from "@/lib/localEndpointBridge";
 
 /**
  * Universal ShowcaseCard component:
@@ -12,12 +13,12 @@ import BorderBeam from "@/components/ui/smoothui/border-beam";
  */
 
 export const SHOWCASE_ASSETS = {
-  avatar: "/assets/showcase-ai/avatar-kinematics.png",
-  vision: "/assets/showcase-ai/vision-tracking.png",
-  spatial: "/assets/showcase-ai/spatial-locus.png",
-  duplex: "/assets/showcase-ai/bilateral-conversation.png",
-  dialect: "/assets/showcase-ai/dialect-matrix.png",
-  prosody: "/assets/showcase-ai/prosodic-voice.png",
+  avatar: assetUrl("assets/showcase-ai/avatar-kinematics.png"),
+  vision: assetUrl("assets/showcase-ai/vision-tracking.png"),
+  spatial: assetUrl("assets/showcase-ai/spatial-locus.png"),
+  duplex: assetUrl("assets/showcase-ai/bilateral-conversation.png"),
+  dialect: assetUrl("assets/showcase-ai/dialect-matrix.png"),
+  prosody: assetUrl("assets/showcase-ai/prosodic-voice.png"),
 };
 
 export function ShowcaseCard({
@@ -46,14 +47,14 @@ export function ShowcaseCard({
     yellow:
       "from-yellow/20 via-yellow/5 to-transparent border-yellow/30 hover:border-yellow/60 hover:shadow-yellow/10",
     purple:
-      "from-purple-500/20 via-purple-500/5 to-transparent border-purple-500/30 hover:border-purple-500/60 hover:shadow-purple-500/10",
+      "from-coral/20 via-coral/5 to-transparent border-coral/30 hover:border-coral/60 hover:shadow-coral/10",
   };
 
   const badgeColors = {
     coral: "bg-coral/10 text-coral border-coral/30",
     blue: "bg-blue/10 text-blue border-blue/30",
     yellow: "bg-yellow/10 text-yellow border-yellow/30",
-    purple: "bg-purple-500/10 text-purple-400 border-purple-500/30",
+    purple: "bg-coral/10 text-coral border-coral/30",
   };
 
   return (
@@ -61,7 +62,7 @@ export function ShowcaseCard({
       whileHover={{ y: -6, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-[#0b101f]/85 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
+        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-surface/90 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
         glowColors[glow] || glowColors.coral,
         className,
       )}
@@ -73,26 +74,29 @@ export function ShowcaseCard({
           duration={8}
           colorFrom={
             glow === "blue"
-              ? "#6fa3ef"
+              ? "#6FA3EF"
               : glow === "yellow"
-                ? "#ffc107"
-                : glow === "purple"
-                  ? "#a855f7"
-                  : "#ff6f61"
+                ? "#FFC107"
+                : "#FF6F61"
           }
           colorTo="transparent"
         />
       )}
 
       {/* Visual Header with Real Showcase Art */}
-      <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#060913] mb-4">
+      <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-border bg-background-2 mb-4">
         <img
           src={resolvedSrc}
           alt={title}
           loading="lazy"
           className="h-full w-full object-cover object-center brightness-[0.9] contrast-[1.08] transition-transform duration-700 ease-out group-hover:scale-108"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0b101f] via-[#0b101f]/30 to-transparent" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to top, var(--surface) 0%, transparent 65%)",
+          }}
+        />
 
         {/* Top Badges */}
         <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
@@ -114,23 +118,23 @@ export function ShowcaseCard({
       {/* Content */}
       <div className="flex-1 flex flex-col justify-between">
         <div>
-          <h3 className="font-heading text-xl font-bold text-white group-hover:text-white transition-colors">
+          <h3 className="font-heading text-xl font-bold text-foreground group-hover:text-foreground transition-colors">
             {title}
           </h3>
           {subtitle && (
-            <p className="mt-0.5 text-xs font-mono text-cyan-400 font-medium">{subtitle}</p>
+            <p className="mt-0.5 text-xs font-mono text-blue font-medium">{subtitle}</p>
           )}
           {description && (
-            <p className="mt-2 text-sm text-[#94a3b8] leading-relaxed">{description}</p>
+            <p className="mt-2 text-sm text-text-2 leading-relaxed">{description}</p>
           )}
         </div>
 
         {/* Action Link / Button */}
         {to && (
-          <div className="mt-5 pt-3 border-t border-white/10">
+          <div className="mt-5 pt-3 border-t border-border">
             <Link
               to={to}
-              className="inline-flex items-center justify-between w-full rounded-xl bg-white/5 px-4 py-2.5 text-xs font-medium text-white/90 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all group-hover:text-white"
+              className="inline-flex items-center justify-between w-full rounded-xl bg-background-2/80 px-4 py-2.5 text-xs font-medium text-foreground border border-border hover:bg-elevated hover:border-coral/50 transition-all"
             >
               <span>{actionLabel}</span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
