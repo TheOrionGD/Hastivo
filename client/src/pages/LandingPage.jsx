@@ -1,22 +1,20 @@
-import {
-  AuroraCurtain,
-  HolographicFoil,
-  GravityStars,
-  PerspectiveText3D,
-  KineticCenterBuild,
-  InfiniteSlider,
-  OrbitalImageWheel,
-  LiquidMetal,
-  SmoothButton,
-} from "@/components/ui/smoothui";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Nav } from "@/components/navigation/Nav";
-import { Hero } from "@/components/landing/Hero";
-import { Stories } from "@/components/landing/Stories";
-import { Splash } from "@/components/splash/Splash";
 import { useScrollStory } from "@/animations/useScrollStory";
-import { Onboarding } from "@/components/onboarding/Onboarding";
 import { ONBOARDING_SEEN } from "@/components/onboarding/onboardingContent";
+
+const Splash = lazy(() =>
+  import("@/components/splash/Splash").then((m) => ({ default: m.Splash })),
+);
+const Onboarding = lazy(() =>
+  import("@/components/onboarding/Onboarding").then((m) => ({ default: m.Onboarding })),
+);
+const Hero = lazy(() =>
+  import("@/components/landing/Hero").then((m) => ({ default: m.Hero })),
+);
+const Stories = lazy(() =>
+  import("@/components/landing/Stories").then((m) => ({ default: m.Stories })),
+);
 
 const SEEN = "hastivo-splash-seen";
 
@@ -48,16 +46,23 @@ export default function LandingPage() {
   if (phase === "checking") return <div className="min-h-svh" />;
   if (phase === "splash")
     return (
-      <Splash
-        onDone={() => {
-          try {
-            window.sessionStorage.setItem(SEEN, "1");
-          } catch {}
-          setPhase("onboarding");
-        }}
-      />
+      <Suspense fallback={<div className="min-h-svh bg-background" />}>
+        <Splash
+          onDone={() => {
+            try {
+              window.sessionStorage.setItem(SEEN, "1");
+            } catch {}
+            setPhase("onboarding");
+          }}
+        />
+      </Suspense>
     );
-  if (phase === "onboarding") return <Onboarding onDone={finishOnboarding} />;
+  if (phase === "onboarding")
+    return (
+      <Suspense fallback={<div className="min-h-svh bg-background" />}>
+        <Onboarding onDone={finishOnboarding} />
+      </Suspense>
+    );
   return <LandingExperience />;
 }
 
@@ -75,8 +80,10 @@ function LandingExperience() {
       </a>
       <Nav />
       <main id="main" ref={root}>
-        <Hero />
-        <Stories />
+        <Suspense fallback={<div className="min-h-svh" />}>
+          <Hero />
+          <Stories />
+        </Suspense>
       </main>
     </>
   );

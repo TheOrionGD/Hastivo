@@ -5,8 +5,9 @@ import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import { assetUrl } from "@/lib/localEndpointBridge";
+import { SMOOTHUI_EASE } from "@/lib/smoothui-transitions";
 
-const EASE = [0.22, 1, 0.36, 1];
+const EASE = SMOOTHUI_EASE;
 
 function VisualPanel({ headline, support }) {
   const reduce = useReducedMotion();

@@ -778,3 +778,112 @@
     --card-pad: 2.25rem;
   }
 }
+
+
+/* ==========================================================================
+   Apple VisionOS Spatial Glass & Smooth UI Tokens
+   Preserves Hastivo brand accents while upgrading surfaces to 2D/3D glass.
+   ========================================================================== */
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-elevated: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-border-outer: rgba(15, 23, 42, 0.08);
+  --glass-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+  --glass-shadow:
+    0 12px 36px -8px rgba(15, 23, 42, 0.12),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  --glass-blur: 24px;
+  --lens-highlight: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.08) 40%,
+    transparent 70%
+  );
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spatial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  --glass-bg: rgba(24, 24, 29, 0.58);
+  --glass-bg-elevated: rgba(34, 34, 42, 0.74);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-outer: rgba(0, 0, 0, 0.45);
+  --glass-specular: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(255, 255, 255, 0.0) 100%
+  );
+  --glass-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.55),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  --lens-highlight: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 40%,
+    transparent 70%
+  );
+}
+
+.vision-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition:
+    transform 0.45s var(--ease-spring),
+    box-shadow 0.45s var(--ease-spring),
+    background-color 0.35s var(--ease-spatial),
+    border-color 0.35s var(--ease-spatial);
+}
+
+.vision-glass-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(calc(var(--glass-blur) * 1.25)) saturate(190%);
+  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1.25)) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.vision-glass-interactive:hover {
+  transform: translateY(-2px) scale(1.005);
+}
+
+.vision-glass-interactive:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.vision-pill-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.35s var(--ease-spring),
+    filter 0.25s ease;
+}
+
+.vision-pill-btn:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-glass,
+  .vision-glass-interactive:hover,
+  .vision-glass-interactive:active,
+  .vision-pill-btn,
+  .vision-pill-btn:active {
+    transition: none !important;
+    transform: none !important;
+  }
+}

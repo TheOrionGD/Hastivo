@@ -4,6 +4,8 @@ import { ArrowDown, ArrowRight, Hand, Languages, Sparkles } from "lucide-react";
 import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { ShineText } from "@/components/ui/smoothui";
 import { motion } from "framer-motion";
+import { SpatialGlassCard } from "@/components/ui/spatial-glass-card";
+import { SpatialLens } from "@/components/ui/spatial-lens";
 
 const HERO_HIGHLIGHTS = [
   {
@@ -115,9 +117,10 @@ export function Hero() {
             {HERO_HIGHLIGHTS.map((item) => {
               const Icon = item.icon;
               return (
-                <div
+                <SpatialGlassCard
                   key={item.label}
-                  className="glass flex items-center sm:items-start gap-2.5 rounded-2xl px-3.5 py-2.5 sm:p-3.5"
+                  tilt3D
+                  className="flex items-center sm:items-start gap-2.5 rounded-2xl px-3.5 py-2.5 sm:p-3.5"
                 >
                   <Icon size={17} className={`${item.accent} shrink-0 sm:mt-0.5`} />
                   <div className="min-w-0">
@@ -128,7 +131,7 @@ export function Hero() {
                       {item.detail}
                     </div>
                   </div>
-                </div>
+                </SpatialGlassCard>
               );
             })}
           </motion.div>
@@ -139,7 +142,7 @@ export function Hero() {
             transition={{ duration: 0.65, delay: 0.35 }}
             className="mt-6 sm:mt-8 flex flex-wrap items-center gap-4 sm:gap-7"
           >
-            <a href="#product" className="pill-action text-sm sm:text-base md:text-lg px-6 sm:px-8 py-3">
+            <a href="#product" className="pill-action vision-pill-btn text-sm sm:text-base md:text-lg px-6 sm:px-8 py-3">
               Explore the Experience <ArrowDown size={19} />
             </a>
             <Link to="/get-started" className="link-action text-base sm:text-xl font-medium">
@@ -150,11 +153,13 @@ export function Hero() {
 
         {/* Reduced mobile visual height so copy, CTAs, and 3D card stay balanced */}
         <div className="col-span-12 h-[220px] sm:h-[290px] md:h-[340px] lg:col-span-5 lg:h-[74vh]">
-          <SignAvatarVisual
-            className="h-full w-full"
-            label="Hastivo Real-time Sign AI"
-            imageIndex={0}
-          />
+          <SpatialLens className="h-full w-full">
+            <SignAvatarVisual
+              className="h-full w-full"
+              label="Hastivo Real-time Sign AI"
+              imageIndex={0}
+            />
+          </SpatialLens>
         </div>
       </div>
 

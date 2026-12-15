@@ -1,7 +1,8 @@
 import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { DURATION_INSTANT, spring } from "@/components/ui/smoothui/lib/animation";
 
 const badgeVariants = cva(
   "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 select-none",
@@ -28,12 +29,14 @@ export interface BadgeProps
   extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof badgeVariants> {}
 
 function Badge({ className, variant, ...props }: BadgeProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <motion.div
-      initial={{ scale: 0.9, opacity: 0 }}
+      initial={shouldReduceMotion ? false : { scale: 0.92, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      whileHover={{ scale: 1.05 }}
-      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+      transition={shouldReduceMotion ? DURATION_INSTANT : spring.fast}
       className={cn(badgeVariants({ variant }), className)}
       {...(props as any)}
     />

@@ -198,6 +198,35 @@ coverage/
 .parcel-cache/
 testing/oxlint_frontend.json
 testing/lint_summary.txt
+playwright-report/
+test-results/
+.playwright-mcp/
+.playwright-profile/
+.chrome-profile/
+
+# ------------------------------------------------------------------------------
+# 12. Electron, Desktop & Capacitor Native Builds
+# ------------------------------------------------------------------------------
+release/
+*.exe
+*.msi
+*.dmg
+*.pkg
+*.AppImage
+*.deb
+*.rpm
+*.blockmap
+latest.yml
+latest-mac.yml
+latest-linux.yml
+client/android/.gradle/
+client/android/app/build/
+client/android/build/
+client/android/captures/
+client/android/local.properties
+client/ios/App/Pods/
+client/ios/App/build/
+client/ios/DerivedData/
 scratch/
 */scratch/
 

@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { AlertTriangle, AlertCircle, Info, CheckCircle2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { smoothBackdropVariants, smoothModalVariants } from "@/lib/smoothui-transitions";
 
 export interface ConfirmationModalProps {
   isOpen: boolean;
@@ -69,15 +70,20 @@ export function ConfirmationModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            variants={smoothBackdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
             onClick={onClose}
-            className="fixed inset-0 bg-charcoal/60 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-charcoal/60 backdrop-blur-md"
           />
 
           {/* Dialog Container */}
           <motion.div
+            variants={smoothModalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}

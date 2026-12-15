@@ -1,8 +1,9 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { DURATION_INSTANT, PRESS_SCALE, spring } from "@/components/ui/smoothui/lib/animation";
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 select-none",
@@ -20,6 +21,8 @@ const buttonVariants = cva(
           "bg-coral text-charcoal font-semibold shadow-md hover:bg-coral/90 shadow-coral/20",
         smooth:
           "bg-surface/80 backdrop-blur-md border border-border text-foreground hover:border-coral shadow-sm",
+        vision:
+          "vision-glass vision-pill-btn text-foreground hover:bg-white/80 dark:hover:bg-white/15 border border-white/40 dark:border-white/15 shadow-lg",
       },
       size: {
         default: "h-9 px-4 py-2",
@@ -43,6 +46,8 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, asChild = false, magnetic = false, ...props }, ref) => {
+    const shouldReduceMotion = useReducedMotion();
+
     if (asChild) {
       return (
         <Slot className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />
@@ -51,9 +56,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
 
     return (
       <motion.button
-        whileHover={{ scale: 1.02, y: -1 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 400, damping: 25 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.02, y: -1 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: PRESS_SCALE }}
+        transition={shouldReduceMotion ? DURATION_INSTANT : spring.fast}
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
         {...(props as any)}

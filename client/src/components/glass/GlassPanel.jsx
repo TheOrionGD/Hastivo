@@ -1,5 +1,7 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { SMOOTHUI_SPRING_SNAPPY } from "@/lib/smoothui-transitions";
 
 /**
  * Spatial Glass Panel base container
@@ -29,14 +31,31 @@ export function GlassPanel({
     amber: "hover:border-yellow/60 focus-within:border-yellow/70",
   };
 
+  if (interactive) {
+    return (
+      <motion.div
+        whileHover={{ y: -2, scale: 1.005 }}
+        whileTap={{ scale: 0.99 }}
+        transition={SMOOTHUI_SPRING_SNAPPY}
+        className={cn(
+          "rounded-2xl border transition-colors duration-200 cursor-pointer hover:shadow-lg",
+          elevationClasses[elevation] || elevationClasses.z1,
+          highlight && highlightBorder[highlight],
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </motion.div>
+    );
+  }
+
   return (
     <div
       className={cn(
-        "rounded-2xl border transition-all duration-300",
+        "rounded-2xl border transition-colors duration-300",
         elevationClasses[elevation] || elevationClasses.z1,
         highlight && highlightBorder[highlight],
-        interactive &&
-          "cursor-pointer hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99]",
         className,
       )}
       {...props}

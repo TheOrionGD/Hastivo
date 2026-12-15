@@ -2,6 +2,7 @@ import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import BorderBeam from "@/components/ui/smoothui/border-beam";
+import { SMOOTHUI_SPRING } from "@/lib/smoothui-transitions";
 
 /**
  * Reusable GlassCard component for dashboards, feature cards, and status cards.
@@ -46,7 +47,7 @@ export function GlassCard({
       animate={{ rotateX: rotate.x, rotateY: rotate.y }}
       whileHover={{ y: -4, scale: 1.01 }}
       whileTap={onClick ? { scale: 0.99 } : {}}
-      transition={{ type: "spring", stiffness: 300, damping: 25 }}
+      transition={SMOOTHUI_SPRING}
       style={{ transformStyle: "preserve-3d" }}
       onClick={onClick}
       className={cn(

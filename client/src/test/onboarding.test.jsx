@@ -8,16 +8,16 @@ vi.mock("@/components/common/BrandMark", () => ({ BrandMark: () => null }));
 afterEach(cleanup);
 
 describe("Seven-screen introduction", () => {
-  it("has exactly seven screens and finishes after screen seven", () => {
-    expect(onboardingChapters).toHaveLength(7);
-    expect(nextChapter(5)).toBe(6);
-    expect(nextChapter(6)).toBeNull();
+  it("has eight screens and finishes after screen eight", () => {
+    expect(onboardingChapters).toHaveLength(8);
+    expect(nextChapter(6)).toBe(7);
+    expect(nextChapter(7)).toBeNull();
   });
 
-  it("continues through all seven screens before opening the landing", () => {
+  it("continues through all eight screens before opening the landing", () => {
     const onDone = vi.fn();
     render(<Onboarding onDone={onDone} />);
-    for (let i = 1; i < 7; i += 1) {
+    for (let i = 1; i < 8; i += 1) {
       expect(
         document.querySelector("[data-onboarding-step]")?.getAttribute("data-onboarding-step"),
       ).toBe(String(i));

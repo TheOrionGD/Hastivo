@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { useTheme } from "@/context/ThemeContext";
+import { SMOOTHUI_SPRING_SNAPPY } from "@/lib/smoothui-transitions";
 
 const LINKS = [
   { id: "product", label: "Product" },
@@ -15,14 +16,28 @@ const LINKS = [
 export function ThemeSwitch() {
   const { theme, toggle } = useTheme();
   return (
-    <button
+    <motion.button
       type="button"
       onClick={toggle}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.92 }}
+      transition={SMOOTHUI_SPRING_SNAPPY}
       aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="glass grid h-11 w-11 place-items-center rounded-full"
+      className="vision-glass vision-pill-btn grid h-11 w-11 place-items-center rounded-full"
     >
-      {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-    </button>
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={theme}
+          initial={{ opacity: 0, rotate: -30, scale: 0.8 }}
+          animate={{ opacity: 1, rotate: 0, scale: 1 }}
+          exit={{ opacity: 0, rotate: 30, scale: 0.8 }}
+          transition={SMOOTHUI_SPRING_SNAPPY}
+          className="flex items-center justify-center"
+        >
+          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   );
 }
 
@@ -61,7 +76,7 @@ export function Nav() {
         </a>
 
         <div
-          className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "glass" : ""}`}
+          className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "vision-glass" : ""}`}
         >
           {LINKS.map((l) => (
             <a

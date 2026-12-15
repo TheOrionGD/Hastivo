@@ -2,6 +2,7 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { smoothBackdropVariants, smoothModalVariants } from "@/lib/smoothui-transitions";
 
 export function GlassModal({
   isOpen,
@@ -25,19 +26,20 @@ export function GlassModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
           {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            variants={smoothBackdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
             onClick={onClose}
-            className="fixed inset-0 bg-charcoal/60 backdrop-blur-md transition-opacity"
+            className="fixed inset-0 bg-charcoal/60 backdrop-blur-md"
           />
 
           {/* Modal Card */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 16 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            variants={smoothModalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
             className={cn(
               "relative w-full rounded-3xl bg-surface/90 backdrop-blur-3xl border border-border/80 shadow-2xl p-6 sm:p-8 z-10 text-foreground",
               sizeClasses[size],

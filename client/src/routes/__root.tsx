@@ -8,7 +8,8 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
 import { reportSystemError } from "../lib/hastivo-error-reporting";
@@ -16,11 +17,28 @@ import { ThemeProvider } from "@/context/ThemeContext.jsx";
 import { LanguageProvider } from "@/context/LanguageContext.jsx";
 import { XPProvider, useXP } from "@/context/XPContext.jsx";
 import { TutorialProvider } from "@/context/TutorialContext.jsx";
-import { XPMilestoneCelebrationModal } from "@/components/xp/XPMilestoneCelebrationModal.jsx";
-import { BackgroundVideo } from "@/components/common/BackgroundVideo.jsx";
-import { ParticleField } from "@/components/visual/ParticleField.jsx";
 import { GlobalFooter } from "@/components/layout/GlobalFooter.jsx";
-import { SereneBackgroundAudio } from "@/components/common/SereneBackgroundAudio.jsx";
+
+const XPMilestoneCelebrationModal = lazy(() =>
+  import("@/components/xp/XPMilestoneCelebrationModal.jsx").then((m) => ({
+    default: m.XPMilestoneCelebrationModal,
+  })),
+);
+const BackgroundVideo = lazy(() =>
+  import("@/components/common/BackgroundVideo.jsx").then((m) => ({
+    default: m.BackgroundVideo,
+  })),
+);
+const ParticleField = lazy(() =>
+  import("@/components/visual/ParticleField.jsx").then((m) => ({
+    default: m.ParticleField,
+  })),
+);
+const SereneBackgroundAudio = lazy(() =>
+  import("@/components/common/SereneBackgroundAudio.jsx").then((m) => ({
+    default: m.SereneBackgroundAudio,
+  })),
+);
 import { LocalBackendConnector } from "@/components/common/LocalBackendConnector";
 import { assetUrl, installEndpointFetchBridge } from "@/lib/localEndpointBridge";
 import { mobilePermissions } from "@/services/mobile/mobilePermissions";
@@ -123,17 +141,21 @@ function RootChild() {
 
   return (
     <>
-      <BackgroundVideo />
-      <ParticleField />
-      <SereneBackgroundAudio />
+      <Suspense fallback={null}>
+        <BackgroundVideo />
+        <ParticleField />
+        <SereneBackgroundAudio />
+      </Suspense>
       <LocalBackendConnector />
       <Outlet />
       <GlobalFooter />
       {milestonePending && (
-        <XPMilestoneCelebrationModal
-          milestone={milestonePending}
-          onClose={() => claimMilestone(milestonePending)}
-        />
+        <Suspense fallback={null}>
+          <XPMilestoneCelebrationModal
+            milestone={milestonePending}
+            onClose={() => claimMilestone(milestonePending)}
+          />
+        </Suspense>
       )}
     </>
   );
@@ -143,17 +165,19 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
-    <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <ThemeProvider>
-        <LanguageProvider>
-          <XPProvider>
-            <TutorialProvider>
-              <RootChild />
-            </TutorialProvider>
-          </XPProvider>
-        </LanguageProvider>
-      </ThemeProvider>
-    </QueryClientProvider>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <ThemeProvider>
+          <LanguageProvider>
+            <XPProvider>
+              <TutorialProvider>
+                <RootChild />
+              </TutorialProvider>
+            </XPProvider>
+          </LanguageProvider>
+        </ThemeProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }

@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { Mic, Languages, Users, Globe } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
-const DURATION_MS = 6000;
+const DURATION_MS = 1800;
 
 /**
  * Custom Sign/Ear Accessibility Icon matching the left symbol in the reference
@@ -49,30 +49,11 @@ function EarSignIcon({ className = "w-4 h-4" }) {
  */
 export function Splash({ onDone }) {
   const [open, setOpen] = useState(true);
-  const [progress, setProgress] = useState(0);
   const reduced = usePrefersReducedMotion();
-
-  // Progress animation
-  useEffect(() => {
-    const startTime = Date.now();
-    const duration = reduced ? 1500 : DURATION_MS - 800;
-
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const current = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(current);
-
-      if (current >= 100) {
-        clearInterval(interval);
-      }
-    }, 40);
-
-    return () => clearInterval(interval);
-  }, [reduced]);
 
   // Keyboard dismiss & timer
   useEffect(() => {
-    const id = window.setTimeout(() => setOpen(false), reduced ? 1600 : DURATION_MS);
+    const id = window.setTimeout(() => setOpen(false), reduced ? 600 : DURATION_MS);
     const onKey = (e) => (e.key === "Escape" || e.key === "Enter") && setOpen(false);
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -91,7 +72,7 @@ export function Splash({ onDone }) {
           role="dialog"
           aria-label="Hastivo introduction"
           className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-background text-foreground select-none"
-          exit={{ opacity: 0, scale: 1.02, transition: { duration: 0.8, ease: EASE } }}
+          exit={{ opacity: 0, scale: 1.02, transition: { duration: 0.35, ease: EASE } }}
         >
           {/* ============================================================== */}
           {/* LAYER 1: Subtle Dotted World Map & Ambient Radial Lighting     */}
@@ -290,12 +271,13 @@ export function Splash({ onDone }) {
                 {/* Active Colored Fill with Rounded Cap */}
                 <motion.div
                   className="h-full rounded-full relative"
+                  initial={{ width: "0%" }}
+                  animate={{ width: "100%" }}
                   style={{
-                    width: `${progress}%`,
                     background:
                       "linear-gradient(90deg, #FF6F61 0%, #FFC107 50%, #6FA3EF 100%)",
                   }}
-                  transition={{ ease: "easeOut", duration: 0.15 }}
+                  transition={{ ease: "easeOut", duration: reduced ? 0.5 : 1.5 }}
                 >
                   {/* Subtle Light Beam */}
                   <motion.div

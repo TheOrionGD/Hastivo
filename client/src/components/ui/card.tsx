@@ -1,15 +1,33 @@
 import * as React from "react";
+import { motion, useReducedMotion } from "motion/react";
 
 import { cn } from "@/lib/utils";
+import { DURATION_INSTANT, EASE_OUT, spring } from "@/components/ui/smoothui/lib/animation";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("rounded-xl border bg-card text-card-foreground shadow", className)}
-      {...props}
-    />
-  ),
+  ({ className, ...props }, ref) => {
+    const shouldReduceMotion = useReducedMotion();
+
+    return (
+      <motion.div
+        ref={ref}
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.12 }}
+        whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+        transition={
+          shouldReduceMotion
+            ? DURATION_INSTANT
+            : { ...spring.moderate, opacity: { duration: 0.25, ease: EASE_OUT } }
+        }
+        className={cn(
+          "vision-glass vision-glass-interactive rounded-3xl text-card-foreground transition-shadow duration-300",
+          className,
+        )}
+        {...(props as Record<string, unknown>)}
+      />
+    );
+  },
 );
 Card.displayName = "Card";
 

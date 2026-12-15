@@ -195,7 +195,7 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
       </header>
 
       {/* Main Workspace Content */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 z-10">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 z-10">
         {children}
       </main>
 
