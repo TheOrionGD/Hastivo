@@ -13,6 +13,7 @@ import {
   Clock,
 } from "lucide-react";
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
+import { Badge, Meter, SoftBlurIn } from "@/components/ui/smoothui";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
@@ -83,7 +84,7 @@ export default function SystemStatusPage() {
         <ThemeSwitch />
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-5 py-12 sm:px-10 space-y-8">
+      <main className="flex-1 w-full px-5 py-12 sm:px-8 lg:px-12 xl:px-16 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">

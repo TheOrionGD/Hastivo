@@ -21,6 +21,7 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
 import { useLanguage } from "@/hooks/useLanguage";
+import { AiLoader, Alert, AnimatedStepper, Badge, CountBadge } from "@/components/ui/smoothui";
 
 // Studio Sub-Components
 import StudioNavbar from "@/components/video-studio/StudioNavbar";
@@ -143,7 +144,7 @@ export default function VideoProcessingStudioPage() {
         featureId="video-studio"
         showFooter={false}
       >
-        <div className="space-y-6 max-w-7xl mx-auto pb-12">
+        <div className="w-full space-y-6 pb-12">
           {/* Top Navigation Bar */}
           <StudioNavbar
             activeTab={activeTab}
@@ -153,19 +154,49 @@ export default function VideoProcessingStudioPage() {
 
           {/* Global Error Banner */}
           {jobError && (
-            <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-500 text-sm flex items-center justify-between">
+            <Alert variant="destructive" className="mb-4 flex items-center justify-between text-sm">
               <div className="flex items-center gap-3">
                 <AlertTriangle className="w-5 h-5 shrink-0" />
                 <span>{jobError}</span>
               </div>
               <button
                 onClick={() => setJobError(null)}
-                className="text-xs hover:underline text-red-400 font-semibold"
+                className="text-xs hover:underline font-semibold"
               >
                 Dismiss
               </button>
-            </div>
+            </Alert>
           )}
+
+          {/* Pipeline Progression Stepper */}
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <AnimatedStepper
+              currentStep={
+                activeTab === "upload"
+                  ? 0
+                  : activeTab === "analysis"
+                    ? 1
+                    : activeTab === "avatar"
+                      ? 2
+                      : activeTab === "export"
+                        ? 3
+                        : 0
+              }
+              steps={[
+                { label: "Upload" },
+                { label: "AI Analysis" },
+                { label: "Avatar Motion" },
+                { label: "Export" },
+              ]}
+            />
+            <div className="flex items-center gap-3">
+              {isProcessing && <AiLoader />}
+              {uploadProgress > 0 && <CountBadge count={uploadProgress} />}
+              <Badge variant={isProcessing ? "default" : "secondary"}>
+                {isProcessing ? currentStage || "Processing" : "Studio Ready"}
+              </Badge>
+            </div>
+          </div>
 
           {/* Tab Content Display */}
           <div className="min-h-[500px]">

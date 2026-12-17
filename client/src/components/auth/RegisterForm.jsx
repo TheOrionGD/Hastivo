@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { MailCheck } from "lucide-react";
 import { Divider, FormAlert, PasswordField, SubmitButton, TextField } from "./AuthFields";
+import { AnimatedStepper } from "@/components/ui/smoothui";
 import { GoogleAuthButton } from "./GoogleAuthButton";
 import { AnonymousAuthLink } from "./AnonymousAuthLink";
 import { rise, stagger } from "./AuthLayout";
@@ -117,7 +118,18 @@ export function RegisterForm() {
         Join the communication experience.
       </motion.p>
 
-      <form onSubmit={submit} noValidate className="mt-10 space-y-6">
+      <div className="mt-6">
+        <AnimatedStepper
+          currentStep={locked ? 1 : 0}
+          steps={[
+            { label: "Profile" },
+            { label: "Security" },
+            { label: "Verify" },
+          ]}
+        />
+      </div>
+
+      <form onSubmit={submit} noValidate className="mt-8 space-y-6">
         <motion.div variants={rise} className="grid gap-6 sm:grid-cols-2">
           <TextField
             label="Full Name"

@@ -166,7 +166,11 @@ export function LocalBackendConnector() {
             </div>
             <div className="flex items-center justify-between text-text-2">
               <span>Realtime (:5002):</span>
-              <span className={status?.microserviceConnected ? "text-coral font-semibold" : "text-text-3"}>
+              <span
+                className={
+                  status?.microserviceConnected ? "text-coral font-semibold" : "text-text-3"
+                }
+              >
                 {status?.microserviceConnected ? "Connected" : "Offline"}
               </span>
             </div>
@@ -177,7 +181,11 @@ export function LocalBackendConnector() {
               title="Copy local server startup command"
             >
               <span className="truncate">npm run dev:backend &amp;&amp; npm run dev:services</span>
-              {copied ? <Check size={12} className="text-coral shrink-0" /> : <Copy size={12} className="shrink-0" />}
+              {copied ? (
+                <Check size={12} className="text-coral shrink-0" />
+              ) : (
+                <Copy size={12} className="shrink-0" />
+              )}
             </button>
           </div>
         </div>
@@ -198,7 +206,9 @@ export function LocalBackendConnector() {
         ) : (
           <WifiOff size={13} className="text-text-3" />
         )}
-        <span>{probing ? "Checking Localhost…" : connected ? "Localhost Ready" : "Connect Localhost"}</span>
+        <span>
+          {probing ? "Checking Localhost…" : connected ? "Localhost Ready" : "Connect Localhost"}
+        </span>
       </button>
     </div>
   );

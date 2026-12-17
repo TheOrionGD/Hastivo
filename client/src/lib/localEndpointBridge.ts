@@ -79,13 +79,7 @@ export function getConfiguredWsBase(): string {
   return envWs || DEFAULT_LOCAL_WS_BASE;
 }
 
-export function setLocalEndpointConfig({
-  apiBase,
-  wsBase,
-}: {
-  apiBase?: string;
-  wsBase?: string;
-}) {
+export function setLocalEndpointConfig({ apiBase, wsBase }: { apiBase?: string; wsBase?: string }) {
   if (typeof window === "undefined") return;
   try {
     if (apiBase !== undefined) {
@@ -213,12 +207,15 @@ export function installEndpointFetchBridge() {
   };
 }
 
-async function pingEndpoint(url: string, timeoutMs = 3500): Promise<{ ok: boolean; latencyMs: number | null; error?: string }> {
+async function pingEndpoint(
+  url: string,
+  timeoutMs = 3500,
+): Promise<{ ok: boolean; latencyMs: number | null; error?: string }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   const start = performance.now();
   const rawFetch =
-    ((window as unknown as { __HASTIVO_RAW_FETCH__?: typeof window.fetch }).__HASTIVO_RAW_FETCH__) ||
+    (window as unknown as { __HASTIVO_RAW_FETCH__?: typeof window.fetch }).__HASTIVO_RAW_FETCH__ ||
     window.fetch.bind(window);
 
   try {
@@ -245,7 +242,8 @@ export async function probeLocalTerminalServices(
   customApiBase?: string,
   customWsBase?: string,
 ): Promise<LocalConnectivityStatus> {
-  const apiBase = normalizeHttpOrigin(customApiBase) || getConfiguredApiBase() || DEFAULT_LOCAL_API_BASE;
+  const apiBase =
+    normalizeHttpOrigin(customApiBase) || getConfiguredApiBase() || DEFAULT_LOCAL_API_BASE;
   const wsBase = normalizeWsOrigin(customWsBase) || getConfiguredWsBase() || DEFAULT_LOCAL_WS_BASE;
   const wsHttpBase = wsBase.replace(/^wss:/i, "https:").replace(/^ws:/i, "http:");
 

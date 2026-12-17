@@ -41,23 +41,23 @@ export function ConfirmationModal({
   const variantIcons = {
     destructive: {
       icon: AlertTriangle,
-      color: "text-rose-500 bg-rose-500/15 border-rose-500/30",
-      btn: "bg-rose-500 text-white hover:bg-rose-600",
+      color: "text-coral bg-coral/15 border-coral/30",
+      btn: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
     },
     warning: {
       icon: AlertCircle,
-      color: "text-amber-500 bg-amber-500/15 border-amber-500/30",
-      btn: "bg-amber-500 text-charcoal hover:bg-amber-600",
+      color: "text-yellow bg-yellow/15 border-yellow/30",
+      btn: "bg-yellow text-charcoal hover:bg-yellow/90",
     },
     info: {
       icon: Info,
       color: "text-blue bg-blue/15 border-blue/30",
-      btn: "bg-blue text-white hover:bg-blue/90",
+      btn: "bg-blue text-charcoal hover:bg-blue/90",
     },
     success: {
       icon: CheckCircle2,
-      color: "text-emerald-500 bg-emerald-500/15 border-emerald-500/30",
-      btn: "bg-emerald-500 text-white hover:bg-emerald-600",
+      color: "text-blue bg-blue/15 border-blue/30",
+      btn: "bg-blue text-charcoal hover:bg-blue/90",
     },
   };
 
@@ -81,7 +81,6 @@ export function ConfirmationModal({
           {/* Dialog Container */}
           <motion.div
             variants={smoothModalVariants}
-            initial="hidden"
             animate="visible"
             exit="exit"
             initial={{ opacity: 0, scale: 0.94, y: 12 }}

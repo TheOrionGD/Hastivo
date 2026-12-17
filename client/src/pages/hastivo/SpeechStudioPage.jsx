@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { WaveText, BottomUpLetters, SiriOrb, SmoothButton } from "@/components/ui/smoothui";
+import { AiLoader, AiOrbFace, AiResponse, Badge, WaveText, BottomUpLetters, SiriOrb, SmoothButton } from "@/components/ui/smoothui";
 import React, { useState } from "react";
 import { Mic, MicOff, Volume2, Play, Square, RotateCcw } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
@@ -83,14 +83,23 @@ export default function SpeechStudioPage() {
 
   return (
     <HastivoUserLayout title={t.speechTitle} subtitle={t.speechSubtitle}>
-      <div className="mb-6">
-        <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
-          {t.speechTitle}
-        </AnimatedHeading>
-        <p className="font-sans text-sm text-text-2 mt-1">
-          Convert speech audio into accessible text transcripts, or synthesize written sentences
-          into expressive natural speech voices in {meta.name}.
-        </p>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
+            {t.speechTitle}
+          </AnimatedHeading>
+          <p className="font-sans text-sm text-text-2 mt-1">
+            Convert speech audio into accessible text transcripts, or synthesize written sentences
+            into expressive natural speech voices in {meta.name}.
+          </p>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <AiOrbFace size={32} />
+          {recording && <AiLoader />}
+          <Badge variant={recording ? "default" : "secondary"}>
+            {recording ? "Listening" : "Ready"}
+          </Badge>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -104,7 +113,9 @@ export default function SpeechStudioPage() {
             dir={meta.dir}
             className="min-h-[140px] p-4 rounded-2xl bg-surface/50 border border-border/70 text-sm font-sans text-foreground mb-4"
           >
-            {transcript || (
+            {transcript ? (
+              <AiResponse>{transcript}</AiResponse>
+            ) : (
               <span className="text-text-3 italic">
                 Click record and speak into your microphone in {meta.name}...
               </span>

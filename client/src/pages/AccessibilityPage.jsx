@@ -310,7 +310,7 @@ export default function AccessibilityPage() {
       </header>
 
       {/* Main Body */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-5 py-8 sm:px-10">
+      <main className="flex-1 w-full px-5 py-8 sm:px-8 lg:px-12 xl:px-16-10">
         {/* Title & Metadata Banner */}
         <div className="border-b border-border pb-8 mb-8">
           <div className="flex flex-wrap items-center justify-between gap-4">

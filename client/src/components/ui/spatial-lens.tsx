@@ -18,11 +18,7 @@ export function SpatialLens({
   ...props
 }: SpatialLensProps) {
   const blurClass =
-    blur === "sm"
-      ? "backdrop-blur-md"
-      : blur === "lg"
-        ? "backdrop-blur-2xl"
-        : "backdrop-blur-xl";
+    blur === "sm" ? "backdrop-blur-md" : blur === "lg" ? "backdrop-blur-2xl" : "backdrop-blur-xl";
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();

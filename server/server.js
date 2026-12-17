@@ -300,39 +300,6 @@ function checkAndRestoreRestrictions(user) {
 connectDatabase().then(async (res) => {
   if (res.connected) {
     console.log('[SERVER-MONGODB] MongoDB Atlas connected and ready for persistence.');
-    // Preload verified users into in-memory database
-    try {
-      const persistedUsers = await MongoUser.find({}).select('+password +securityKeyHash').lean();
-      persistedUsers.forEach((u) => {
-        usersDatabase.set(u.email.toLowerCase(), {
-          id: u.id || u._id.toString(),
-          email: u.email.toLowerCase(),
-          displayName: u.displayName || u.email.split('@')[0],
-          username: u.username || u.email.split('@')[0],
-          passwordHash: u.password,
-          securityKeyHash: u.securityKeyHash || null,
-          role: u.role || 'citizen',
-          status: u.status || 'active',
-          warningCount: 0,
-          restrictions: u.restrictions || [],
-          restrictionExpiresAt: u.restrictionExpiresAt || null,
-          firebaseUid: u.firebaseUid || null,
-          fcmTokens: u.fcmTokens || [],
-          xp: u.xp !== undefined ? u.xp : 20,
-          xpBreakdown: u.xpBreakdown || { registration: 20 },
-          unlockedFeatures: u.unlockedFeatures || ['text-to-sign'],
-          firstReviewPosted: !!u.firstReviewPosted,
-          islLearningXp: u.islLearningXp || 0,
-          percentileRank: u.percentileRank || 0,
-          lastCelebratedMilestone: u.lastCelebratedMilestone || 0,
-          createdAt: u.createdAt ? new Date(u.createdAt).toISOString() : new Date().toISOString(),
-          lastActive: u.lastLoginAt ? new Date(u.lastLoginAt).toISOString() : new Date().toISOString(),
-        });
-      });
-      console.log(`[SERVER-MONGODB] Preloaded ${persistedUsers.length} users into gateway session cache.`);
-    } catch (loadErr) {
-      console.warn('[SERVER-MONGODB] User cache preload notice:', loadErr.message);
-    }
   }
 }).catch((err) => {
   console.warn('[SERVER-MONGODB] Notice:', err.message);

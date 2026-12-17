@@ -203,7 +203,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
   };
 
   return (
-    <div className="w-full h-full p-2 sm:p-3 flex flex-col font-sans select-none overflow-hidden bg-background/90 backdrop-blur-3xl text-foreground border border-white/20 rounded-3xl shadow-2xl">
+    <div className="w-full h-full p-2 sm:p-3 flex flex-col font-sans select-none overflow-hidden bg-background/90 backdrop-blur-3xl text-foreground border border-border/20 rounded-3xl shadow-2xl">
       {/* Top visionOS Window Bar */}
       <div className="flex items-center justify-between px-3 py-2 border-b border-border/80 shrink-0 bg-surface/40 rounded-2xl mb-2">
         <div className="flex items-center gap-2">
@@ -242,7 +242,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
       {/* MINI PILL MODE */}
       {hudMode === "mini" ? (
         <div className="flex-1 flex items-center gap-3 px-2">
-          <div className="relative w-24 h-24 rounded-2xl overflow-hidden border border-border/80 bg-black/60 shrink-0">
+          <div className="relative w-24 h-24 rounded-2xl overflow-hidden border border-border/80 bg-charcoal/60 shrink-0">
             <AvatarScene
               isPlaying={isAvatarPlaying}
               currentGloss={parsedGlosses[currentGlossIndex] || ""}
@@ -264,7 +264,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 h-[210px] shrink-0">
             {/* Left: 3D Signing Avatar Stage */}
             <div className="relative rounded-2xl overflow-hidden border border-border/80 bg-neutral-950/80 flex flex-col">
-              <div className="absolute top-2 left-2 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[9px] font-mono text-muted-foreground">
+              <div className="absolute top-2 left-2 z-20 flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-charcoal/60 backdrop-blur-md border border-border/10 text-[9px] font-mono text-muted-foreground">
                 <Layers size={10} className="text-coral" />
                 <span>3D ISL Avatar</span>
               </div>
@@ -279,7 +279,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                     className={`px-1.5 py-0.5 rounded ${
                       playbackSpeed === spd
                         ? "bg-coral text-charcoal font-bold"
-                        : "bg-black/60 text-white/70"
+                        : "bg-charcoal/60 text-foreground/70"
                     }`}
                   >
                     {spd}x
@@ -296,14 +296,14 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               </div>
 
               {/* Bottom Gloss Token Track */}
-              <div className="p-1.5 bg-black/60 border-t border-white/10 flex items-center gap-1 overflow-x-auto text-[10px] font-mono">
+              <div className="p-1.5 bg-charcoal/60 border-t border-border/10 flex items-center gap-1 overflow-x-auto text-[10px] font-mono">
                 {parsedGlosses.map((g, i) => (
                   <span
                     key={i}
                     className={`px-1.5 py-0.5 rounded shrink-0 ${
                       i === currentGlossIndex && isAvatarPlaying
                         ? "bg-coral text-charcoal font-bold"
-                        : "bg-white/10 text-white/70"
+                        : "bg-foreground/10 text-foreground/70"
                     }`}
                   >
                     {g}
@@ -388,7 +388,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                   onClick={toggleCamera}
                   className={`px-2 py-0.5 rounded-lg text-[10px] font-semibold flex items-center gap-1 ${
                     isCameraActive
-                      ? "bg-emerald-500/20 text-emerald-400"
+                      ? "bg-yellow/20 text-yellow"
                       : "bg-foreground/10 text-muted-foreground"
                   }`}
                 >
@@ -412,7 +412,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
 
             {/* Video preview or simulation bar */}
             {isCameraActive && (
-              <div className="relative aspect-video max-h-[90px] w-full rounded-xl overflow-hidden bg-black border border-border">
+              <div className="relative aspect-video max-h-[90px] w-full rounded-xl overflow-hidden bg-charcoal border border-border">
                 <video
                   ref={videoRef}
                   autoPlay
@@ -441,7 +441,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                   onClick={handleCopySentence}
                   className="px-2 py-1 rounded-lg bg-foreground/10 hover:bg-foreground/20 text-foreground text-[10px] flex items-center gap-1 shrink-0 cursor-pointer"
                 >
-                  {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
+                  {copied ? <Check size={11} className="text-yellow" /> : <Copy size={11} />}
                   <span>{copied ? "Copied" : "Copy to Chat"}</span>
                 </button>
               )}

@@ -18,6 +18,7 @@ import { LanguageProvider } from "@/context/LanguageContext.jsx";
 import { XPProvider, useXP } from "@/context/XPContext.jsx";
 import { TutorialProvider } from "@/context/TutorialContext.jsx";
 import { GlobalFooter } from "@/components/layout/GlobalFooter.jsx";
+import { ScrollProgress } from "@/components/ui/smoothui";
 
 const XPMilestoneCelebrationModal = lazy(() =>
   import("@/components/xp/XPMilestoneCelebrationModal.jsx").then((m) => ({
@@ -100,7 +101,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,300..600&family=Geist:wght@300..600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Nunito:ital,wght@0,300..800;1,300..800&display=swap",
       },
       {
         rel: "stylesheet",
@@ -141,6 +142,7 @@ function RootChild() {
 
   return (
     <>
+      <ScrollProgress />
       <Suspense fallback={null}>
         <BackgroundVideo />
         <ParticleField />

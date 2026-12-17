@@ -92,7 +92,7 @@ function LoadingShowcasePage() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-5 py-8 sm:px-10 space-y-12">
+      <main className="flex-1 w-full px-5 py-8 sm:px-8 lg:px-12 xl:px-16-10 space-y-12">
         <div className="border-b border-border pb-6">
           <AnimatedHeading
             as="h1"
@@ -190,7 +190,7 @@ function LoadingShowcasePage() {
 
         {/* Section 3: Inline Progress Demonstration */}
         {activeSimulation === "progress" && (
-          <section className="p-6 rounded-2xl border border-blue/40 bg-blue/5 max-w-xl">
+          <section className="p-6 rounded-2xl border border-blue/40 bg-blue/5 max-w-4xl">
             <LoadingScreen
               isLoading={true}
               progress={progressVal}

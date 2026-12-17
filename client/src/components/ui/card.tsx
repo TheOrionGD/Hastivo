@@ -13,7 +13,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
         ref={ref}
         initial={shouldReduceMotion ? false : { opacity: 0, y: 10, scale: 0.985 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.12 }}
+        viewport={{ once: false, amount: 0.12 }}
         whileHover={shouldReduceMotion ? undefined : { y: -2 }}
         transition={
           shouldReduceMotion

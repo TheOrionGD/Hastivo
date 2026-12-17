@@ -67,9 +67,7 @@ export async function requestFCMToken(vapidKey = undefined) {
     if (typeof window === "undefined" || !("Notification" in window)) return null;
     if (Notification.permission === "denied") return null;
     const permission =
-      Notification.permission === "granted"
-        ? "granted"
-        : await Notification.requestPermission();
+      Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
     if (permission !== "granted") {
       return null;
     }
@@ -149,10 +147,7 @@ export async function signUpWithFirebaseEmail({ email, password, fullName, usern
     }),
   });
 
-  const data = await parseJsonResponse(
-    res,
-    "Failed to synchronize Firebase user with backend.",
-  );
+  const data = await parseJsonResponse(res, "Failed to synchronize Firebase user with backend.");
 
   sessionManager.setSession(data.token, data.user);
   return data;

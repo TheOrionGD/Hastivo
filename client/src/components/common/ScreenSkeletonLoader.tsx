@@ -10,16 +10,13 @@ export interface PageSkeletonProps {
 /**
  * High-performance, shimmering skeleton block
  */
-export function SkeletonBlock({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) {
+export function SkeletonBlock({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
         "relative overflow-hidden rounded-xl bg-foreground/[0.06] border border-foreground/[0.04] backdrop-blur-xs",
         "before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.8s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/[0.08] before:to-transparent",
-        className
+        className,
       )}
       aria-hidden="true"
       {...props}
@@ -39,8 +36,8 @@ export function ScreenSkeletonLoader({
   return (
     <div
       className={cn(
-        "relative w-full min-h-screen px-4 py-6 md:px-8 md:py-8 mx-auto max-w-7xl animate-in fade-in duration-200 select-none",
-        className
+        "relative w-full min-h-screen px-4 py-6 md:px-8 md:py-8 animate-in fade-in duration-200 select-none",
+        className,
       )}
       role="status"
       aria-busy="true"

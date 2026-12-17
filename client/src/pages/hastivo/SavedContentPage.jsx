@@ -14,7 +14,7 @@ export default function SavedContentPage() {
 
   return (
     <HastivoUserLayout title="Saved Content" subtitle="Bookmarked Signs & Translations">
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           Saved Content
         </AnimatedHeading>

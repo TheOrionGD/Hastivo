@@ -24,13 +24,7 @@ const PopoverContent = React.forwardRef<
 
   return (
     <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content
-        ref={ref}
-        align={align}
-        sideOffset={sideOffset}
-        asChild
-        {...props}
-      >
+      <PopoverPrimitive.Content ref={ref} align={align} sideOffset={sideOffset} asChild {...props}>
         <motion.div
           initial={shouldReduceMotion ? false : OVERLAY_ENTER_INITIAL}
           animate={OVERLAY_ENTER}

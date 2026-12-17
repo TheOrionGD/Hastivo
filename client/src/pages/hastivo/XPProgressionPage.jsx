@@ -107,7 +107,7 @@ export default function XPProgressionPage() {
         subtitle="Relative JEE-Style Percentile System — Unlocking Platform Power Without Paywalls"
         featureId="xp-progression"
       >
-        <div className="max-w-6xl mx-auto space-y-8 px-4 sm:px-6">
+        <div className="w-full space-y-8">
           {/* Top Metric Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Current XP Card */}

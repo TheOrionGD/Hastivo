@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge, CountBadge } from "@/components/ui/smoothui";
 import {
   History,
   Trash2,
@@ -478,6 +479,10 @@ export default function TranslationHistoryPage() {
       title="Conversation History & Activity"
       subtitle="Easily search, replay, and manage your past sign language translations, speech, and live sessions"
     >
+      <div className="mb-4 flex items-center gap-2">
+        <Badge variant="secondary">Timeline</Badge>
+        <CountBadge count={0} />
+      </div>
       <div className="space-y-6">
         {/* ══════════════════════════════════════════════════════════════ */}
         {/* HEADER TOOLBAR: SEARCH, FILTERS, EXPORT & BULK ACTIONS        */}

@@ -154,7 +154,7 @@ export default function GuestAIPage() {
       title="Guest Hastivo AI Companion"
       subtitle="Intelligent linguistics and accessibility assistant for ISL grammar questions"
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         {/* Chat Stream Window */}
         <div className="h-[480px] rounded-2xl border border-border bg-foreground/[0.01] p-5 overflow-y-auto space-y-4 flex flex-col justify-between">
           <div className="space-y-4">

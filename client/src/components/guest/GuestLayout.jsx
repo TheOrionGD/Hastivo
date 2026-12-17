@@ -244,7 +244,7 @@ export function GuestLayout({
         </div>
 
         {/* Children Page View */}
-        <div className="flex-1 p-5 sm:p-8 max-w-[1400px] w-full mx-auto">{children}</div>
+        <div className="flex-1 p-5 sm:p-8 lg:p-10 w-full">{children}</div>
       </main>
 
       {/* Global Voluntary Tutorial Replay Overlay */}

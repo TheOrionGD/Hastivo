@@ -114,7 +114,7 @@ export default function RollingText({
   trigger = "mount",
 }: RollingTextProps) {
   const containerRef = useRef<HTMLSpanElement>(null);
-  const inView = useInView(containerRef, { once: true });
+  const inView = useInView(containerRef, { once: false });
   const shouldReduceMotion = useReducedMotion();
   const [playCount, setPlayCount] = useState(() => (trigger === "mount" ? 1 : 0));
   const [isHoverDevice, setIsHoverDevice] = useState(false);

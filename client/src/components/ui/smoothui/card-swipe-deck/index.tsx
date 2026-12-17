@@ -316,7 +316,7 @@ export default function CardSwipeDeck({
     vector: ThrowVector;
   } | null>(null);
 
-  const remaining = items.filter((item) => !removedIds.has(item.id));
+  const remaining = (items ?? []).filter((item) => !removedIds.has(item.id));
   // One extra card is mounted so the stack keeps its depth while the top
   // card is flying away.
   const visible = remaining.slice(0, stackSize + 1);

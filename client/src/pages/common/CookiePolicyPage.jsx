@@ -32,7 +32,7 @@ export default function CookiePolicyPage() {
         <ThemeSwitch />
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-5 py-12 sm:px-10 space-y-8">
+      <main className="flex-1 w-full px-5 py-12 sm:px-8 lg:px-12 xl:px-16 space-y-8">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-amber-500/10 text-amber-500 border border-amber-500/20">
             <Cookie className="w-3.5 h-3.5" />

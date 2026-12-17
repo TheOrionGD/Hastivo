@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, Lock, LockOpen } from "lucide-react";
+import { Alert, AnimatedList, Badge, Input } from "@/components/ui/smoothui";
 import { PASSWORD_RULES, passwordScore } from "@/services/auth/validation";
 
 /** Inline message with icon + text, never colour alone. */
@@ -36,7 +37,7 @@ export function TextField({ label, error, success, hint, className = "", ...prop
       <label htmlFor={id} className="block text-sm font-medium text-text-2">
         {label}
       </label>
-      <input
+      <Input
         id={id}
         className="auth-input"
         aria-invalid={error ? "true" : "false"}
@@ -132,29 +133,32 @@ export function PasswordField({
               />
             ))}
           </div>
-          <p className="mt-2 text-sm text-text-2">Strength: {strength}</p>
-          <ul className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
+          <div className="mt-2 flex items-center gap-2">
+            <span className="text-sm text-text-2">Strength:</span>
+            <Badge variant={score >= 4 ? "default" : "secondary"}>{strength}</Badge>
+          </div>
+          <AnimatedList delay={60} className="mt-2 grid gap-1.5 text-sm sm:grid-cols-2 items-stretch">
             {PASSWORD_RULES.map((r) => {
               const ok = r.test(value);
               return (
-                <li
+                <div
                   key={r.id}
                   className={`flex items-center gap-2 ${ok ? "text-text-2" : "text-text-3"}`}
                 >
                   {ok ? (
-                    <CheckCircle2 size={14} className="text-blue" aria-hidden="true" />
+                    <CheckCircle2 size={14} className="text-blue shrink-0" aria-hidden="true" />
                   ) : (
                     <span
-                      className="inline-block h-3.5 w-3.5 rounded-full border"
+                      className="inline-block h-3.5 w-3.5 rounded-full border shrink-0"
                       aria-hidden="true"
                     />
                   )}
-                  {r.label}
+                  <span>{r.label}</span>
                   <span className="sr-only">{ok ? "(met)" : "(not met)"}</span>
-                </li>
+                </div>
               );
             })}
-          </ul>
+          </AnimatedList>
         </div>
       )}
       <FieldMessage id={msgId} error={error} success={success} />
@@ -182,7 +186,26 @@ export function SubmitButton({ loading, children, loadingText }) {
 }
 
 export function FormAlert({ error, success }) {
-  return <FieldMessage id="form-alert" error={error} success={success} />;
+  return (
+    <AnimatePresence initial={false}>
+      {(error || success) && (
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+        >
+          <Alert variant={error ? "destructive" : "default"} className="flex items-start gap-2 text-sm">
+            {error ? (
+              <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-blue" aria-hidden="true" />
+            )}
+            <span>{error || success}</span>
+          </Alert>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
 }
 
 export function Divider() {

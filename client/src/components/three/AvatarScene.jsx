@@ -13,13 +13,36 @@ import {
   sampleTokenSignPose,
 } from "@/animations/avatarGestures";
 
-// Supported Mixamo & Procedural Avatar Models
+const CANONICAL_JOINT_ALIASES = {
+  leftarm: "LeftArm",
+  leftupperarm: "LeftArm",
+  rightarm: "RightArm",
+  rightupperarm: "RightArm",
+  leftforearm: "LeftForeArm",
+  leftlowerarm: "LeftForeArm",
+  rightforearm: "RightForeArm",
+  rightlowerarm: "RightForeArm",
+  lefthand: "LeftHand",
+  righthand: "RightHand",
+  head: "Head",
+  spine2: "Spine2",
+  chest: "Spine2",
+};
+
+function resolveCanonicalJointName(boneName) {
+  if (!boneName) return null;
+  const cleaned = boneName
+    .replace(/^mixamorig[:_]?/i, "")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toLowerCase();
+  return CANONICAL_JOINT_ALIASES[cleaned] || null;
+}
 export const AVATAR_MODELS = {
   "x-bot": {
     id: "x-bot",
     name: "X-Bot (Female Kinematic Rig)",
     type: "fbx",
-    path: "/models/X_Bot.fbx",
+    path: "/models/x-bot.fbx",
     scale: 0.024,
     yOffset: -1.75,
   },
@@ -27,7 +50,7 @@ export const AVATAR_MODELS = {
     id: "y-bot",
     name: "Y-Bot (Male Kinematic Rig)",
     type: "fbx",
-    path: "/models/Y_Bot.fbx",
+    path: "/models/y-bot.fbx",
     scale: 0.024,
     yOffset: -1.75,
   },
@@ -161,6 +184,7 @@ function KinematicAvatar({
   useLayoutEffect(() => {
     if (!loadedScene) return;
     const joints = [];
+    const mappedNames = new Set();
     const names = [...AIM_JOINTS, ...OFFSET_JOINTS];
     loadedScene.scene.updateMatrixWorld(true);
     const refInv = loadedScene.scene.getWorldQuaternion(new THREE.Quaternion()).invert();
@@ -168,10 +192,9 @@ function KinematicAvatar({
 
     loadedScene.scene.traverse((node) => {
       if (!node.isBone) return;
-      // Match bone names in both Mixamo rig (mixamorigRightArm) and glTF rigs
-      const cleanName = node.name.replace("mixamorig", "").replace(":", "_");
-      const matched = names.find((part) => cleanName.toLowerCase().includes(part.toLowerCase()));
-      if (!matched) return;
+      const matched = resolveCanonicalJointName(node.name);
+      if (!matched || mappedNames.has(matched)) return;
+      mappedNames.add(matched);
 
       const joint = {
         node,
@@ -227,7 +250,7 @@ function KinematicAvatar({
       ? sampleTokenSignPose(activeToken, tokenProgress)
       : sampleAvatarGesture(t, reduced);
 
-    loadedScene.scene.updateWorldMatrix(true, false);
+    root.current.updateMatrixWorld(true);
     loadedScene.scene.getWorldQuaternion(tmp.ref).invert();
 
     for (const joint of rig.current) {
@@ -235,9 +258,8 @@ function KinematicAvatar({
       if (joint.aim && joint.bindDir && joint.bindQuat && node.parent) {
         node.parent.updateWorldMatrix(true, false);
         node.parent.getWorldQuaternion(tmp.parent).premultiply(tmp.ref);
-        tmp.aim
-          .setFromUnitVectors(joint.bindDir, tmp.dir.set(...pose[name]))
-          .multiply(joint.bindQuat);
+        tmp.dir.set(...pose[name]).normalize();
+        tmp.aim.setFromUnitVectors(joint.bindDir, tmp.dir).multiply(joint.bindQuat);
         node.quaternion.copy(tmp.parent.invert().multiply(tmp.aim));
       } else if (pose[name]) {
         euler.set(...pose[name]);
@@ -301,15 +323,34 @@ export default function AvatarScene({
         };
       }}
     >
+      {/* Sealed-Coating HASTIVO Emblem & Palette Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden rounded-2xl"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 42%, rgba(255,107,107,0.16), rgba(77,171,247,0.10) 45%, rgba(8,9,12,0.85) 85%)",
+        }}
+      >
+        <div className="relative flex h-64 w-64 items-center justify-center rounded-full border border-white/10 bg-white/[0.02] shadow-[inset_0_0_40px_rgba(77,171,247,0.12)]">
+          <div className="absolute inset-3 rounded-full border border-coral/25" />
+          <span className="font-display text-xs font-bold tracking-[0.35em] text-white/20 uppercase">
+            HASTIVO
+          </span>
+        </div>
+      </div>
+
       <Canvas
         dpr={[1, 1.5]}
         camera={{ position: [0, 0, 5], fov: 35 }}
         gl={{ antialias: true, alpha: true }}
         onCreated={() => onReady?.()}
       >
-        <ambientLight intensity={1.8} />
-        <directionalLight position={[2.5, 3, 4]} intensity={3.5} />
-        <directionalLight position={[-3, 1, 2]} intensity={2.2} />
+        <ambientLight intensity={1.6} />
+        <directionalLight position={[2.5, 3, 4]} intensity={3.2} color="#ffffff" />
+        <directionalLight position={[-3, 1, 2]} intensity={2.0} color="#4dabf7" />
+        <pointLight position={[2, -1, 2.5]} intensity={1.8} color="#ff6b6b" />
+        <pointLight position={[0, 2.5, -1]} intensity={1.2} color="#ffd43b" />
         <Suspense fallback={null}>
           <KinematicAvatar
             pointer={pointer}

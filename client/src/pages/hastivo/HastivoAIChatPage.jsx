@@ -33,6 +33,7 @@ import {
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import { GlassPanel } from "@/components/glass/GlassPanel";
+import { AiContextMeter, AiLoader, AiOrbFace, Badge } from "@/components/ui/smoothui";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { HastivoAIOrb } from "@/components/ai/HastivoAIOrb";
 import { SignInputCapture } from "@/components/ai/SignInputCapture";
@@ -335,6 +336,16 @@ export default function HastivoAIChatPage() {
         subtitle="Multimodal Assistant (Text • Voice • Sign)"
         featureId="ai-chat"
       >
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <AiOrbFace size={28} />
+            <Badge variant="secondary">Hastivo AI Ready</Badge>
+            <AiLoader />
+          </div>
+          <div className="w-40">
+            <AiContextMeter used={28} max={100} />
+          </div>
+        </div>
         <div className="flex h-[calc(100vh-140px)] gap-6 relative">
           {/* History Drawer Sidebar */}
           <AnimatePresence>

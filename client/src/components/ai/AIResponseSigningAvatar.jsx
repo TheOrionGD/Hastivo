@@ -113,12 +113,12 @@ export function AIResponseSigningAvatar({
 
   return (
     <div
-      className={`relative rounded-3xl bg-surface/70 border border-white/10 backdrop-blur-xl overflow-hidden flex flex-col ${
+      className={`relative rounded-3xl bg-surface/70 border border-border/10 backdrop-blur-xl overflow-hidden flex flex-col ${
         isFullscreen ? "fixed inset-4 z-50 bg-charcoal/95 border-coral/40" : ""
       } ${className}`}
     >
       {/* Header Bar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-surface/40">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-border/10 bg-surface/40">
         <div className="flex items-center gap-2">
           <div className="w-2.5 h-2.5 rounded-full bg-coral animate-pulse" />
           <span className="text-xs font-heading font-bold text-foreground">
@@ -133,7 +133,7 @@ export function AIResponseSigningAvatar({
 
         <div className="flex items-center gap-2">
           {/* Speed Selector */}
-          <div className="flex items-center gap-1 text-[11px] text-text-3 bg-surface/60 border border-white/10 rounded-xl px-2 py-1">
+          <div className="flex items-center gap-1 text-[11px] text-text-3 bg-surface/60 border border-border/10 rounded-xl px-2 py-1">
             <Gauge className="w-3 h-3 text-coral" />
             <select
               value={speed}
@@ -157,7 +157,7 @@ export function AIResponseSigningAvatar({
 
           <button
             onClick={() => setIsFullscreen((prev) => !prev)}
-            className="p-1.5 rounded-xl border border-white/10 bg-surface/40 text-text-2 hover:text-foreground text-xs"
+            className="p-1.5 rounded-xl border border-border/10 bg-surface/40 text-text-2 hover:text-foreground text-xs"
             title={isFullscreen ? "Exit Fullscreen" : "Fullscreen View"}
           >
             {isFullscreen ? (
@@ -180,16 +180,16 @@ export function AIResponseSigningAvatar({
 
         {/* Live Token Overlay */}
         {activeToken && (
-          <div className="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-charcoal/80 backdrop-blur-md border border-white/20">
+          <div className="absolute top-3 left-3 px-3 py-1.5 rounded-xl bg-charcoal/80 backdrop-blur-md border border-border/20">
             <span className="text-[10px] text-coral font-mono block uppercase">Signing Token</span>
-            <span className="text-sm font-bold text-white font-mono">{activeToken}</span>
+            <span className="text-sm font-bold text-foreground font-mono">{activeToken}</span>
           </div>
         )}
       </div>
 
       {/* Synchronized Words Strip */}
       {tokens.length > 0 && (
-        <div className="px-4 py-2 bg-surface/40 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="px-4 py-2 bg-surface/40 border-t border-border/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
           {tokens.map((token, idx) => (
             <span
               key={idx}
@@ -198,7 +198,7 @@ export function AIResponseSigningAvatar({
                   ? "bg-coral text-charcoal font-bold shadow-md shadow-coral/30"
                   : idx < currentIndex
                     ? "text-text-3 line-through opacity-60"
-                    : "text-text-2 bg-surface/50 border border-white/5"
+                    : "text-text-2 bg-surface/50 border border-border/5"
               }`}
             >
               {token}
@@ -208,7 +208,7 @@ export function AIResponseSigningAvatar({
       )}
 
       {/* Playback Controls */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-t border-white/10 bg-surface/60">
+      <div className="flex items-center justify-between px-4 py-2.5 border-t border-border/10 bg-surface/60">
         <div className="flex items-center gap-2">
           <GlassButton
             variant={isPlaying ? "secondary" : "primary"}

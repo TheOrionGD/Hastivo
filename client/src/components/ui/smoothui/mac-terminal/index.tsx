@@ -38,10 +38,10 @@ export function MacTerminal({
         className,
       )}
     >
-      <div className="flex items-center px-4 py-2.5 bg-black/40 border-b border-white/10 gap-2 select-none">
-        <span className="w-3 h-3 rounded-full bg-red-500/80 inline-block" />
-        <span className="w-3 h-3 rounded-full bg-yellow-500/80 inline-block" />
-        <span className="w-3 h-3 rounded-full bg-green-500/80 inline-block" />
+      <div className="flex items-center px-4 py-2.5 bg-charcoal/40 border-b border-border/10 gap-2 select-none">
+        <span className="w-3 h-3 rounded-full bg-destructive/80 inline-block" />
+        <span className="w-3 h-3 rounded-full bg-yellow/80 inline-block" />
+        <span className="w-3 h-3 rounded-full bg-blue/80 inline-block" />
         <span className="ml-2 text-text-3 font-sans text-xs">{title}</span>
       </div>
       <div className="p-4 space-y-2 min-h-[120px]">
@@ -53,7 +53,7 @@ export function MacTerminal({
             className="flex gap-2"
           >
             <span className="text-coral select-none">❯</span>
-            <span className="text-gray-200">{l}</span>
+            <span className="text-text-2">{l}</span>
           </motion.div>
         ))}
         <span className="inline-block w-2 h-4 bg-coral animate-pulse align-middle" />

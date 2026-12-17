@@ -54,7 +54,7 @@ export const SHOWCASE_IMAGES = [
     badge: "Acoustic Prosody",
   },
   {
-    src: assetUrl("assets/showcase-ai/guest-sign-reference.png"),
+    src: assetUrl("assets/showcase-ai/avatar-kinematics.png"),
     title: "Neural Gesture Recognition Core",
     subtitle: "High-Fidelity Real-time Spatial Hand Landmarks",
     badge: "Sign Recognition",

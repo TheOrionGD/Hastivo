@@ -1,13 +1,28 @@
-import React, { forwardRef, useRef, useState } from "react";
+import React, { forwardRef, useRef, useState, type ReactNode } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export const GlassButton = forwardRef(function GlassButton(
+type GlassButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "glass";
+type GlassButtonSize = "sm" | "md" | "lg" | "icon";
+
+export interface GlassButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  children?: ReactNode;
+  variant?: GlassButtonVariant;
+  size?: GlassButtonSize;
+  disabled?: boolean;
+  loading?: boolean;
+  magnetic?: boolean;
+  borderBeam?: boolean;
+  icon?: React.ElementType;
+  onClick?: () => void;
+}
+
+export const GlassButton = forwardRef<HTMLButtonElement, GlassButtonProps>(function GlassButton(
   {
     children,
     className = "",
-    variant = "primary", // "primary" | "secondary" | "ghost" | "danger" | "glass"
-    size = "md", // "sm" | "md" | "lg" | "icon"
+    variant = "primary",
+    size = "md",
     disabled = false,
     loading = false,
     magnetic = true,
@@ -18,10 +33,10 @@ export const GlassButton = forwardRef(function GlassButton(
   },
   ref,
 ) {
-  const btnRef = useRef(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (!magnetic || disabled || loading) return;
     const target = btnRef.current;
     if (!target) return;
@@ -53,7 +68,8 @@ export const GlassButton = forwardRef(function GlassButton(
       "bg-surface/60 backdrop-blur-md text-foreground border border-border/80 hover:bg-surface/90 hover:border-border shadow-sm",
     ghost:
       "bg-transparent text-foreground hover:bg-surface/40 hover:text-coral border border-transparent",
-    danger: "bg-red-500/15 text-red-500 border border-red-500/30 hover:bg-red-500/25",
+    danger:
+      "bg-destructive/15 text-destructive border border-destructive/30 hover:bg-destructive/25",
   };
 
   return (
@@ -94,15 +110,21 @@ export const GlassButton = forwardRef(function GlassButton(
             d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
           />
         </svg>
-      ) : Icon ? (
-        <Icon className={cn("shrink-0", size === "sm" ? "w-3.5 h-3.5" : "w-4 h-4")} />
       ) : null}
-      <span className="relative z-10 flex items-center gap-1.5">{children}</span>
+      {children}
     </motion.button>
   );
 });
 
-export const GlassInput = forwardRef(function GlassInput(
+type GlassInputVariant = "default";
+
+export interface GlassInputProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  className?: string;
+  icon?: React.ElementType;
+  error?: boolean;
+}
+
+export const GlassInput = forwardRef<HTMLInputElement, GlassInputProps>(function GlassInput(
   { className = "", icon: Icon, error = false, ...props },
   ref,
 ) {
@@ -121,7 +143,7 @@ export const GlassInput = forwardRef(function GlassInput(
           "w-full h-11 bg-surface/60 backdrop-blur-md border rounded-xl px-4 text-sm text-foreground placeholder:text-text-3 outline-none transition-all",
           Icon && "pl-10",
           error
-            ? "border-red-500/80 focus:ring-2 focus:ring-red-500/20"
+            ? "border-destructive/80 focus:ring-2 focus:ring-destructive/20"
             : "border-border/80 focus:border-coral focus:ring-2 focus:ring-coral/20",
           className,
         )}
@@ -131,17 +153,27 @@ export const GlassInput = forwardRef(function GlassInput(
   );
 });
 
+type GlassBadgeVariant = "neutral" | "coral" | "blue" | "success" | "warning";
+type GlassBadgeSize = "sm" | "md";
+
+export interface GlassBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  children?: ReactNode;
+  className?: string;
+  variant?: GlassBadgeVariant;
+  size?: GlassBadgeSize;
+}
+
 export const GlassBadge = function GlassBadge({
   children,
   className = "",
-  variant = "neutral", // "neutral" | "coral" | "blue" | "success" | "warning"
-  size = "md", // "sm" | "md"
-}) {
+  variant = "neutral",
+  size = "md",
+}: GlassBadgeProps) {
   const variantStyles = {
     neutral: "bg-surface/70 text-text-2 border-border/80",
     coral: "bg-coral/15 text-coral border-coral/30",
     blue: "bg-blue/15 text-blue border-blue/30",
-    success: "bg-green-500/15 text-green-400 border-green-500/30",
+    success: "bg-blue/15 text-blue border-blue/30",
     warning: "bg-yellow/15 text-yellow border-yellow/30",
   };
 

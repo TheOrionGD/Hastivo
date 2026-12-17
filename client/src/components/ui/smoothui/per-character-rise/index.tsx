@@ -32,7 +32,7 @@ export default function PerCharacterRise({
   triggerOnView = false,
 }: PerCharacterRiseProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: false });
   const shouldReduceMotion = useReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
   const characters = Array.from(children);

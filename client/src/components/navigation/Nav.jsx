@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { useTheme } from "@/context/ThemeContext";
-import { SMOOTHUI_SPRING_SNAPPY } from "@/lib/smoothui-transitions";
+import { Breadcrumb, ThemeToggle } from "@/components/ui/smoothui";
 
 const LINKS = [
   { id: "product", label: "Product" },
@@ -16,28 +16,11 @@ const LINKS = [
 export function ThemeSwitch() {
   const { theme, toggle } = useTheme();
   return (
-    <motion.button
-      type="button"
-      onClick={toggle}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.92 }}
-      transition={SMOOTHUI_SPRING_SNAPPY}
-      aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-      className="vision-glass vision-pill-btn grid h-11 w-11 place-items-center rounded-full"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          initial={{ opacity: 0, rotate: -30, scale: 0.8 }}
-          animate={{ opacity: 1, rotate: 0, scale: 1 }}
-          exit={{ opacity: 0, rotate: 30, scale: 0.8 }}
-          transition={SMOOTHUI_SPRING_SNAPPY}
-          className="flex items-center justify-center"
-        >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-        </motion.span>
-      </AnimatePresence>
-    </motion.button>
+    <ThemeToggle
+      theme={theme}
+      onToggle={toggle}
+      className="vision-glass vision-pill-btn h-11 w-11 rounded-full"
+    />
   );
 }
 
@@ -63,17 +46,25 @@ export function Nav() {
     <header className="fixed inset-x-0 top-0 z-40">
       <nav
         aria-label="Primary"
-        className={`mx-auto flex max-w-[1440px] items-center justify-between px-5 py-3 transition-all duration-500 md:px-10 ${scrolled ? "md:py-3" : "md:py-6"}`}
+        className={`flex w-full items-center justify-between px-5 py-3 transition-all duration-500 md:px-10 ${scrolled ? "md:py-3" : "md:py-6"}`}
       >
-        <a
-          href="#top"
-          onClick={go("top")}
-          className="flex items-center gap-3"
-          aria-label="Hastivo home"
-        >
-          <BrandMark size={30} />
-          <span className="font-display text-xl font-medium tracking-tight">Hastivo</span>
-        </a>
+        <div className="flex items-center gap-4">
+          <a
+            href="#top"
+            onClick={go("top")}
+            className="flex items-center gap-3"
+            aria-label="Hastivo home"
+          >
+            <BrandMark size={30} />
+            <span className="font-display text-xl font-medium tracking-tight">Hastivo</span>
+          </a>
+          {scrolled && (
+            <Breadcrumb
+              className="hidden lg:flex"
+              items={[{ label: "Home", href: "#top" }, { label: "Overview" }]}
+            />
+          )}
+        </div>
 
         <div
           className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "vision-glass" : ""}`}

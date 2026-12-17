@@ -28,7 +28,7 @@ export default function CategoryManagementPage() {
       title="Community Category Management"
       subtitle="Organize Discussions, ISL Signs & Knowledge Topics"
     >
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <div className="flex gap-3">
           <GlassInput
             placeholder="New Category Name..."

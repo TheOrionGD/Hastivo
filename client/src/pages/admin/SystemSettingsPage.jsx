@@ -15,7 +15,7 @@ export default function SystemSettingsPage() {
       title="Global System Settings"
       subtitle="Feature Flags, Global Limits & Security Parameters"
     >
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <GlassPanel elevation="z2" className="p-6 divide-y divide-border/60">
           <div className="py-4 flex items-center justify-between">
             <div>

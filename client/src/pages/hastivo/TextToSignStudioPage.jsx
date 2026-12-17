@@ -29,6 +29,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import { useSpeechAndTrigger } from "@/hooks/useSpeechAndTrigger";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
 import { ISL_KINEMATIC_POSES } from "@/animations/avatarGestures";
+import { AiOrbFace, Badge, TiltCard } from "@/components/ui/smoothui";
 
 export default function TextToSignStudioPage() {
   const {
@@ -236,7 +237,21 @@ export default function TextToSignStudioPage() {
             {/* LEFT PANEL: VisionOS Glass Control Card (5 cols)               */}
             {/* ══════════════════════════════════════════════════════════════ */}
             <div className="lg:col-span-5 space-y-5">
-              <div className="relative rounded-[32px] p-6 sm:p-7 bg-surface/40 dark:bg-black/40 border border-white/20 dark:border-white/10 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] space-y-5">
+              <TiltCard maxTilt={5} glareOpacity={0.1} className="rounded-[32px]">
+                <div className="relative rounded-[32px] p-6 sm:p-7 bg-surface/40 dark:bg-black/40 border border-white/20 dark:border-white/10 backdrop-blur-3xl shadow-[0_20px_50px_rgba(0,0,0,0.4)] space-y-5">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <AiOrbFace size={28} />
+                      <Badge variant={isPlaying ? "default" : "secondary"}>
+                        {isTranslating ? "Translating" : isPlaying ? "Signing" : "Ready"}
+                      </Badge>
+                    </div>
+                    {tokens.length > 0 && (
+                      <Badge variant="outline">
+                        {tokens[currentWordIndex] || tokens[0]}
+                      </Badge>
+                    )}
+                  </div>
                 {/* Dialect & Language Selector */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-text-2">
@@ -391,6 +406,7 @@ export default function TextToSignStudioPage() {
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </GlassButton>
               </div>
+              </TiltCard>
             </div>
 
             {/* ══════════════════════════════════════════════════════════════ */}

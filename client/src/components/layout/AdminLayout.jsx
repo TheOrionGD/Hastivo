@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { ShineText, FocusBlurResolve, BorderBeam, CountBadge } from "@/components/ui/smoothui";
+import { ShineText, FocusBlurResolve, BorderBeam, CountBadge, Badge, AiContextMeter } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
@@ -354,6 +354,10 @@ export function AdminLayout({ children, title, subtitle, actions }) {
 
           <div className="flex items-center gap-3">
             {actions}
+            <Badge variant="secondary">Admin Console</Badge>
+            <div className="hidden md:block w-32">
+              <AiContextMeter used={18} max={100} />
+            </div>
             <Link
               to="/hastivo/dashboard"
               className="text-xs text-blue hover:underline font-medium px-3 py-1.5 rounded-xl border border-blue/30 bg-blue/10"
@@ -363,7 +367,7 @@ export function AdminLayout({ children, title, subtitle, actions }) {
           </div>
         </header>
 
-        <main className="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">{children}</main>
+        <main className="flex-1 p-6 lg:p-8 w-full space-y-6">{children}</main>
       </div>
     </div>
   );

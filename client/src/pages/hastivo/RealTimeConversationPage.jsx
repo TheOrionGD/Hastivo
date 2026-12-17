@@ -33,6 +33,13 @@ import { logStudioActivity } from "@/services/activity/ipActivityService";
 import AvatarScene from "@/components/three/AvatarScene";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
+import {
+  AiContextMeter,
+  AiLoader,
+  AiOrbFace,
+  AnimatedAvatarGroup,
+  Badge,
+} from "@/components/ui/smoothui";
 
 export default function RealTimeConversationPage() {
   const { currentLang, meta, spokenLanguageCode, textOutputLanguage, ttsLanguageCode } =
@@ -536,7 +543,33 @@ export default function RealTimeConversationPage() {
         featureId="conversation"
         showFooter={false}
       >
-        <div className="space-y-6 max-w-7xl mx-auto">
+        <div className="w-full space-y-6">
+          {/* Presence & Status Bar */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-surface/60 px-5 py-3 backdrop-blur-xl">
+            <div className="flex items-center gap-3">
+              <AiOrbFace size={28} />
+              <Badge variant={sessionState === "active" ? "default" : "secondary"}>
+                {sessionState === "active"
+                  ? "Session Active"
+                  : sessionState === "paused"
+                    ? "Session Paused"
+                    : "Session Ready"}
+              </Badge>
+              {sessionState === "active" && <AiLoader />}
+            </div>
+            <div className="flex items-center gap-4">
+              <AnimatedAvatarGroup
+                size={30}
+                avatars={[
+                  { src: "/assets/hastivo-icon.png", alt: "Speaker" },
+                  { src: "/assets/hastivo-icon.png", alt: "Signer" },
+                ]}
+              />
+              <div className="w-36">
+                <AiContextMeter used={sessionState === "active" ? 42 : 12} max={100} />
+              </div>
+            </div>
+          </div>
           {/* ══════════════════════════════════════════════════════════════ */}
           {/* TOP WORKSPACE: TWO COORDINATED VISIONOS SPATIAL COLUMNS       */}
           {/* ══════════════════════════════════════════════════════════════ */}

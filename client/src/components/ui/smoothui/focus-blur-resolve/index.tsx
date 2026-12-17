@@ -30,7 +30,7 @@ export default function FocusBlurResolve({
   triggerOnView = false,
 }: FocusBlurResolveProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: false });
   const shouldReduceMotion = useReducedMotion();
   const play = (!triggerOnView || inView) && !shouldReduceMotion;
 

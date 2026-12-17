@@ -22,7 +22,7 @@ const buttonVariants = cva(
         smooth:
           "bg-surface/80 backdrop-blur-md border border-border text-foreground hover:border-coral shadow-sm",
         vision:
-          "vision-glass vision-pill-btn text-foreground hover:bg-white/80 dark:hover:bg-white/15 border border-white/40 dark:border-white/15 shadow-lg",
+          "vision-glass vision-pill-btn text-foreground hover:bg-foreground/80 dark:hover:bg-foreground/15 border border-foreground/40 dark:border-foreground/15 shadow-lg",
       },
       size: {
         default: "h-9 px-4 py-2",

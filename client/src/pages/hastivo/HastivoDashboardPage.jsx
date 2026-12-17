@@ -1,11 +1,18 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import {
-  ShineText,
-  DigitRoll,
-  NumberFlow,
+  AiOrbFace,
+  AnimatedList,
+  Badge,
+  BottomUpLetters,
+  ContentSkeleton,
   ContributionGraph,
+  CountBadge,
+  DigitRoll,
   DitherChart,
+  NumberFlow,
   ScrollableCardStack,
+  ShineText,
+  TiltCard,
 } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
@@ -152,8 +159,15 @@ export default function HastivoDashboardPage() {
               as="h1"
               className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground"
             >
-              {t.welcomeTitle}, <span className="text-coral">{displayName}</span>.
+              <BottomUpLetters stagger={28}>{String(t.welcomeTitle || "Welcome back")}</BottomUpLetters>,{" "}
+              <span className="text-coral">{displayName}</span>.
             </AnimatedHeading>
+            <div className="mt-3 flex items-center gap-3">
+              <AiOrbFace size={28} />
+              <Badge variant="secondary">
+                AI {servicesStatus.hastivoAI === "operational" ? "Ready" : "Checking"}
+              </Badge>
+            </div>
             <p className="font-sans text-base sm:text-lg text-text-2 mt-2 max-w-2xl">
               {meta.welcome}. Access your sign-language studio, prerecorded video processing,
               real-time conversation, and assistive AI engine.
@@ -172,49 +186,55 @@ export default function HastivoDashboardPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Video Processing Studio */}
-            <ShowcaseCard
-              title={t.videoStudioTitle || "Video Processing Studio"}
-              subtitle="Cloudinary & Temporal Pipeline"
-              description={
-                t.videoStudioDesc ||
-                "Bi-directional video parsing, speech extraction, and real-time gloss sequencing."
-              }
-              asset="spatial"
-              badge="Bi-Directional Video"
-              glow="coral"
-              to="/hastivo/video-studio"
-              actionLabel={t.startVideoPipeline || "Open Studio"}
-            />
+            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
+              <ShowcaseCard
+                title={t.videoStudioTitle || "Video Processing Studio"}
+                subtitle="Cloudinary & Temporal Pipeline"
+                description={
+                  t.videoStudioDesc ||
+                  "Bi-directional video parsing, speech extraction, and real-time gloss sequencing."
+                }
+                asset="spatial"
+                badge="Bi-Directional Video"
+                glow="coral"
+                to="/hastivo/video-studio"
+                actionLabel={t.startVideoPipeline || "Open Studio"}
+              />
+            </TiltCard>
 
             {/* Sign-to-Text Studio */}
-            <ShowcaseCard
-              title={t.signToTextTitle || "Sign-to-Text Studio"}
-              subtitle="MediaPipe 21-Point Edge Tracking"
-              description={
-                t.signToTextDesc ||
-                "Real-time webcam geometric hand vector recognition and continuous sentence synthesis."
-              }
-              asset="vision"
-              badge="Computer Vision"
-              glow="blue"
-              to="/hastivo/sign-to-text"
-              actionLabel={t.startCamera || "Launch Camera"}
-            />
+            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
+              <ShowcaseCard
+                title={t.signToTextTitle || "Sign-to-Text Studio"}
+                subtitle="MediaPipe 21-Point Edge Tracking"
+                description={
+                  t.signToTextDesc ||
+                  "Real-time webcam geometric hand vector recognition and continuous sentence synthesis."
+                }
+                asset="vision"
+                badge="Computer Vision"
+                glow="blue"
+                to="/hastivo/sign-to-text"
+                actionLabel={t.startCamera || "Launch Camera"}
+              />
+            </TiltCard>
 
             {/* Text-to-Sign Studio */}
-            <ShowcaseCard
-              title={t.textToSignTitle || "Text-to-Sign 3D Studio"}
-              subtitle="Three.js Rigged Avatar Bones"
-              description={
-                t.textToSignDesc ||
-                "Natural language translation into grammatically ordered ISL gloss sequences and 3D kinematics."
-              }
-              asset="avatar"
-              badge="3D Kinematics"
-              glow="yellow"
-              to="/hastivo/text-to-sign"
-              actionLabel={t.synthesizeSequence || "Animate Avatar"}
-            />
+            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
+              <ShowcaseCard
+                title={t.textToSignTitle || "Text-to-Sign 3D Studio"}
+                subtitle="Three.js Rigged Avatar Bones"
+                description={
+                  t.textToSignDesc ||
+                  "Natural language translation into grammatically ordered ISL gloss sequences and 3D kinematics."
+                }
+                asset="avatar"
+                badge="3D Kinematics"
+                glow="yellow"
+                to="/hastivo/text-to-sign"
+                actionLabel={t.synthesizeSequence || "Animate Avatar"}
+              />
+            </TiltCard>
 
             {/* Real-Time Conversation */}
             <ShowcaseCard

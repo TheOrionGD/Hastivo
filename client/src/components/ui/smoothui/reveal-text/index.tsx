@@ -27,7 +27,7 @@ const RevealText: React.FC<RevealTextProps> = ({
   className = "",
 }) => {
   const ref = React.useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: false });
   const shouldReduceMotion = useReducedMotion();
   const animate = (!triggerOnView || inView) && !shouldReduceMotion;
 

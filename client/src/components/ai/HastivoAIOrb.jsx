@@ -80,12 +80,12 @@ export function HastivoAIOrb({
   const colorStyles = {
     idle: "from-blue/40 via-coral/30 to-yellow/20 shadow-blue/20",
     listening: "from-coral/80 via-coral/50 to-yellow/40 shadow-coral/40",
-    capturing_sign: "from-emerald-500/80 via-teal-400/50 to-blue/40 shadow-emerald-500/30",
+    capturing_sign: "from-blue/80 via-blue/50 to-blue/40 shadow-blue/30",
     processing: "from-yellow/70 via-coral/50 to-blue/40 shadow-yellow/30",
-    generating: "from-purple-500/70 via-coral/50 to-blue/50 shadow-purple-500/40",
-    speaking: "from-blue/80 via-sky-400/50 to-coral/40 shadow-blue/40",
-    signing: "from-amber-400/80 via-coral/60 to-purple-500/40 shadow-amber-400/30",
-    error: "from-red-500/80 via-coral/60 to-red-600/40 shadow-red-500/40",
+    generating: "from-coral/70 via-coral/50 to-blue/50 shadow-coral/40",
+    speaking: "from-blue/80 via-blue/50 to-coral/40 shadow-blue/40",
+    signing: "from-yellow/80 via-coral/60 to-coral/40 shadow-yellow/30",
+    error: "from-coral/80 via-coral/60 to-coral/40 shadow-coral/40",
   };
 
   return (
@@ -118,19 +118,19 @@ export function HastivoAIOrb({
         variants={orbVariants}
         animate={state}
         className={cn(
-          "relative w-full h-full rounded-full bg-gradient-to-tr border border-white/40 shadow-2xl backdrop-blur-md overflow-hidden flex items-center justify-center",
+          "relative w-full h-full rounded-full bg-gradient-to-tr border border-foreground/40 shadow-2xl backdrop-blur-md overflow-hidden flex items-center justify-center",
           colorStyles[state] || colorStyles.idle,
         )}
       >
         {/* Core highlight reflection */}
-        <div className="absolute top-1 left-2 w-1/3 h-1/3 rounded-full bg-white/40 blur-[2px]" />
+        <div className="absolute top-1 left-2 w-1/3 h-1/3 rounded-full bg-foreground/40 blur-[2px]" />
 
         {/* Internal scanning rings for Processing, Recognizing & Signing */}
         {(state === "processing" || state === "capturing_sign" || state === "signing") && (
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-            className="w-3/4 h-3/4 rounded-full border border-dashed border-white/60"
+            className="w-3/4 h-3/4 rounded-full border border-dashed border-foreground/60"
           />
         )}
 
@@ -139,7 +139,7 @@ export function HastivoAIOrb({
           <motion.div
             animate={{ scale: [0.8, 1.2, 0.8], opacity: [0.8, 0.2, 0.8] }}
             transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
-            className="absolute inset-1 rounded-full border border-white/70"
+            className="absolute inset-1 rounded-full border border-foreground/70"
           />
         )}
       </motion.div>

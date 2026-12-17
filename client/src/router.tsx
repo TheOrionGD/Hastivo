@@ -25,9 +25,6 @@ export const getRouter = () => {
     defaultPreload: "intent",
     defaultPreloadDelay: 50,
     defaultPreloadStaleTime: 1000 * 60 * 5,
-    defaultPendingComponent: () => <ScreenSkeletonLoader variant="default" />,
-    defaultPendingMinMs: 0,
-    defaultPendingMs: 150,
   });
 
   return router;

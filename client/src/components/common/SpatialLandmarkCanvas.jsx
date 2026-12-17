@@ -46,6 +46,13 @@ export function SpatialLandmarkCanvas({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
+    // Resolve theme-aware colors from CSS design tokens
+    const root = document.documentElement;
+    const getToken = (name) =>
+      getComputedStyle(root).getPropertyValue(name).trim() || "#FFFFFF";
+    const foreground = getToken("--foreground");
+    const fgRgb = hexToRgb(foreground);
+
     const render = () => {
       const width = canvas.width;
       const height = canvas.height;
@@ -61,9 +68,9 @@ export function SpatialLandmarkCanvas({
         ctx.save();
 
         // 1. Draw connecting kinematic bone lines with subtle spatial glow
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.strokeStyle = `rgba(${fgRgb.r}, ${fgRgb.g}, ${fgRgb.b}, 0.45)`;
         ctx.lineWidth = 1.8;
-        ctx.shadowColor = "rgba(255, 255, 255, 0.6)";
+        ctx.shadowColor = `rgba(${fgRgb.r}, ${fgRgb.g}, ${fgRgb.b}, 0.6)`;
         ctx.shadowBlur = 8;
 
         for (const [startIdx, endIdx] of HAND_CONNECTIONS) {
@@ -88,14 +95,14 @@ export function SpatialLandmarkCanvas({
           // Outer luminous glow
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, radius + 3, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(255, 255, 255, 0.25)";
+          ctx.fillStyle = `rgba(${fgRgb.r}, ${fgRgb.g}, ${fgRgb.b}, 0.25)`;
           ctx.fill();
 
           // Solid bright center core
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
-          ctx.fillStyle = "#FFFFFF";
-          ctx.shadowColor = "#FFFFFF";
+          ctx.fillStyle = foreground;
+          ctx.shadowColor = foreground;
           ctx.shadowBlur = 10;
           ctx.fill();
         }
@@ -157,4 +164,16 @@ function getSyntheticSignPoints(w, h) {
     { x: cx + 50, y: cy - 58 }, // 19: Pinky DIP
     { x: cx + 55, y: cy - 75 + breathe }, // 20: Pinky TIP
   ];
+}
+
+// Helper: convert hex color to RGB object
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16),
+      }
+    : { r: 255, g: 255, b: 255 };
 }

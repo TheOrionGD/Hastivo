@@ -47,7 +47,7 @@ export default function SpatialCompanionPage() {
         subtitle="Cross-App Overlay for Google Meet, WhatsApp, Microsoft Teams, & Zoom"
         featureId="floating-companion"
       >
-        <div className="max-w-6xl mx-auto space-y-8 px-4 sm:px-6 pb-12">
+        <div className="w-full space-y-8 pb-12">
           {/* Header Action Banner */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-surface/80 border border-white/20 shadow-2xl backdrop-blur-2xl">
             <div className="space-y-1">
@@ -90,7 +90,7 @@ export default function SpatialCompanionPage() {
               <span className="text-xs font-mono text-muted-foreground">Embedded Preview Mode</span>
             </div>
 
-            <div className="w-full max-w-3xl mx-auto aspect-[16/11] rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-neutral-950">
+            <div className="w-full max-w-6xl mx-auto aspect-[16/11] rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-neutral-950">
               <SpatialCompanionHUD initialMode="full" />
             </div>
           </div>

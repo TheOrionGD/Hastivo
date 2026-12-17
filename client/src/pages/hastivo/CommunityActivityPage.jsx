@@ -8,7 +8,7 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 export default function CommunityActivityPage() {
   return (
     <HastivoUserLayout title="My Activity" subtitle="Posts, Reviews & Interactions">
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           My Community Activity
         </AnimatedHeading>

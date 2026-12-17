@@ -12,6 +12,7 @@ import {
   Search,
 } from "lucide-react";
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
+import { SoftBlurIn, Badge } from "@/components/ui/smoothui";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassInput } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
@@ -85,7 +86,7 @@ export default function HelpFaqPage() {
         <ThemeSwitch />
       </header>
 
-      <main className="flex-1 max-w-4xl w-full mx-auto px-5 py-12 sm:px-10 space-y-10">
+      <main className="flex-1 w-full px-5 py-12 sm:px-8 lg:px-12 xl:px-16 space-y-10">
         <div className="text-center space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-coral/10 text-coral border border-coral/20">
             <HelpCircle className="w-3.5 h-3.5" />

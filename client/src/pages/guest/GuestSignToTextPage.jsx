@@ -174,7 +174,7 @@ export default function GuestSignToTextPage() {
                 />
               ) : (
                 <img
-                  src="/guest-sign-reference.png"
+                  src="/assets/showcase-ai/avatar-kinematics.png"
                   alt="ISL sign demonstration with landmark wireframe"
                   className="w-full h-full object-cover"
                 />

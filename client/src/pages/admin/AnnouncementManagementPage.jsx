@@ -77,7 +77,7 @@ export default function AnnouncementManagementPage() {
       title="Community Announcement Management"
       subtitle="Broadcast Platform News, Feature Releases & Service Updates"
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <GlassPanel elevation="z2" className="p-6 space-y-4">
           <h3 className="font-heading text-lg font-bold text-foreground">
             Publish New Announcement

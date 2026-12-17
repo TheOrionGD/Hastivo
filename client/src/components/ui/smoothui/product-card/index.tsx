@@ -208,7 +208,7 @@ export default function ProductCard({
       }
       role="article"
       transition={shouldReduceMotion ? { duration: 0 } : SPRING}
-      viewport={{ margin: "-50px", once: true }}
+      viewport={{ margin: "-50px", once: false }}
       whileInView={
         shouldReduceMotion ? { opacity: 1 } : { opacity: 1, transform: "translateY(0px) scale(1)" }
       }

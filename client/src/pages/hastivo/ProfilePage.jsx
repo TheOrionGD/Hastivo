@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge, ContributionGraph } from "@/components/ui/smoothui";
 import {
   User,
   Shield,
@@ -243,7 +244,11 @@ export default function ProfilePage() {
       title="Profile & Personal Space"
       subtitle="Your identity, communication journey, and accessibility contributions"
     >
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-surface/60 p-4 backdrop-blur-xl">
+        <Badge variant="secondary">Activity</Badge>
+        <ContributionGraph />
+      </div>
+      <div className="w-full space-y-6">
         {/* Top Header Card: Summary & Identity Tagline */}
         <GlassPanel
           elevation="z2"

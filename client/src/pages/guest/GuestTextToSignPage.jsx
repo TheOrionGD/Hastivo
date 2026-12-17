@@ -126,11 +126,16 @@ export default function GuestTextToSignPage() {
 
       if (res.ok) {
         const data = await res.json();
-        const glosses = data.islGlossSequence || inputText.toUpperCase().split(/\s+/);
+        const glosses = data.islGlossSequence || inputText.trim().toUpperCase().split(/\s+/);
         setGlossSequence(glosses);
         setCurrentWordIndex(0);
         setIsPlaying(true);
         setUsageRemaining((prev) => Math.max(0, prev - 1));
+      } else {
+        const fallback = inputText.trim().toUpperCase().split(/\s+/);
+        setGlossSequence(fallback);
+        setCurrentWordIndex(0);
+        setIsPlaying(true);
       }
     } catch {
       // Fallback local glossing

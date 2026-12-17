@@ -1,27 +1,38 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Moon, Sun, Check, Globe } from "lucide-react";
+import { ArrowLeft, ArrowRight, Moon, Sun, Check, Globe, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/common/BrandMark";
 import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { useTheme } from "@/context/ThemeContext";
 import { onboardingChapters, nextChapter } from "./onboardingContent";
+import { PendulumScene3D } from "./PendulumScene3D";
 import { SUPPORTED_LANGUAGES, getStoredLanguage, setStoredLanguage } from "@/lib/multilingual";
 
 const accents = { coral: "text-coral", blue: "text-blue", yellow: "text-yellow" };
 const progressColors = { coral: "bg-coral", blue: "bg-blue", yellow: "bg-yellow" };
+const CHAPTER_IMAGES = [
+  "/assets/showcase-ai/avatar-kinematics.png",
+  "/assets/showcase-ai/bilateral-conversation.png",
+  "/assets/showcase-ai/dialect-matrix.png",
+  "/assets/showcase-ai/avatar-kinematics.png",
+  "/assets/showcase-ai/prosodic-voice.png",
+  "/assets/hero-editorial.jpg",
+  "/assets/hastivo-icon.png",
+  "/assets/hastivo-icon.jpg",
+];
 
 function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage }) {
   if (motif === "language_selection") {
     return (
-      <div className="w-full max-w-md p-4 rounded-3xl bg-surface/85 backdrop-blur-xl border border-border/80 shadow-2xl space-y-2 z-10">
-        <div className="flex items-center gap-2 mb-3 px-2">
-          <Globe className="w-4 h-4 text-blue" />
-          <span className="text-xs font-semibold text-text-2 uppercase tracking-wider">
+      <div className="w-full max-w-3xl space-y-2 z-10">
+        <div className="flex items-center justify-center gap-2 mb-3 px-1">
+          <Globe className="w-4 h-4 text-charcoal" />
+          <span className="text-xs font-semibold uppercase tracking-wider">
             Available Languages & Scripts
           </span>
         </div>
-        <div className="grid grid-cols-1 gap-1.5 max-h-[280px] overflow-y-auto pr-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
           {SUPPORTED_LANGUAGES.map((lang) => {
             const isSelected = selectedLanguage === lang.code;
             return (
@@ -97,10 +108,87 @@ function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage }) {
 export function Onboarding({ onDone }) {
   const [index, setIndex] = useState(0);
   const [selectedLanguage, setSelectedLanguage] = useState(() => getStoredLanguage());
+  const [showCustomise, setShowCustomise] = useState(false);
+  const [customisations, setCustomisations] = useState(() => {
+    try {
+      const saved = localStorage.getItem("hastivo-onboarding-customisation");
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [angle, setAngle] = useState(-0.35);
+  const angleRef = useRef(-0.35);
+  const velocityRef = useRef(0.018);
+  const draggingRef = useRef(false);
+  const lastXRef = useRef(0);
   const dialog = useRef(null);
   const heading = useRef(null);
   const { theme, toggle } = useTheme();
   const current = onboardingChapters[index];
+  const activeCustom = {
+    ...current.customisationDefaults,
+    ...(customisations[index] || {}),
+  };
+
+  function updateCustom(patch) {
+    setCustomisations((prev) => {
+      const next = {
+        ...prev,
+        [index]: { ...(prev[index] || current.customisationDefaults), ...patch },
+      };
+      try {
+        localStorage.setItem("hastivo-onboarding-customisation", JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  }
+
+  useEffect(() => {
+    let rafId;
+    const gravity = 0.0022;
+    const damping = 0.992;
+
+    function tick() {
+      if (!draggingRef.current) {
+        // Gentle automatic pendulum swing
+        const accel = -gravity * Math.sin(angleRef.current);
+        velocityRef.current = (velocityRef.current + accel) * damping;
+        // Keep a subtle minimum swing so the wipe stays alive
+        if (Math.abs(velocityRef.current) < 0.002 && Math.abs(angleRef.current) < 0.05) {
+          velocityRef.current += angleRef.current >= 0 ? 0.004 : -0.004;
+        }
+        angleRef.current += velocityRef.current;
+        setAngle(angleRef.current);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
+  function handlePendulumPointerDown(e) {
+    draggingRef.current = true;
+    lastXRef.current = e.clientX;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  }
+
+  function handlePendulumPointerMove(e) {
+    if (!draggingRef.current) return;
+    const dx = e.clientX - lastXRef.current;
+    lastXRef.current = e.clientX;
+    const nextAngle = angleRef.current + dx * 0.008;
+    velocityRef.current = dx * 0.0025;
+    angleRef.current = nextAngle;
+    setAngle(nextAngle);
+  }
+
+  function handlePendulumPointerUp() {
+    draggingRef.current = false;
+  }
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -124,15 +212,25 @@ export function Onboarding({ onDone }) {
     setStoredLanguage(code);
   }
 
-  function advance() {
-    const next = nextChapter(index);
-    if (next === null) {
-      setStoredLanguage(selectedLanguage);
-      onDone();
-    } else {
-      setIndex(next);
+  useEffect(() => {
+    function onWindowKeyDown(event) {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        const next = nextChapter(index);
+        if (next === null) {
+          setStoredLanguage(selectedLanguage);
+          onDone();
+        } else {
+          setIndex(next);
+        }
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setIndex((value) => Math.max(0, value - 1));
+      }
     }
-  }
+    window.addEventListener("keydown", onWindowKeyDown);
+    return () => window.removeEventListener("keydown", onWindowKeyDown);
+  }, [index, selectedLanguage, onDone]);
 
   function handleKeys(event) {
     if (event.key !== "Tab") return;
@@ -165,126 +263,139 @@ export function Onboarding({ onDone }) {
       className="onboarding-shell"
       data-onboarding-step={index + 1}
     >
-      <header className="onboarding-header">
-        <div className="flex items-center gap-3">
-          <BrandMark size={32} />
-          <span className="font-display text-xl font-medium">Hastivo</span>
+      <header className="onboarding-header py-2 px-4 min-h-0">
+        <div className="flex items-center gap-2">
+          <BrandMark size={22} />
+          <span className="font-display text-base font-medium">Hastivo</span>
         </div>
-        <div className="flex items-center gap-2 sm:gap-6">
+        <div className="flex items-center gap-2 sm:gap-4">
           <Button
             variant="ghost"
             size="icon"
-            className="h-11 w-11"
+            className="h-8 w-8"
             onClick={toggle}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
             title="Change theme"
           >
-            {theme === "dark" ? <Sun /> : <Moon />}
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
-          <Button variant="ghost" className="h-11 text-text-2" onClick={onDone}>
-            Skip introduction <ArrowRight />
+          <Button variant="ghost" className="h-8 text-xs text-text-2 px-2.5" onClick={onDone}>
+            Skip introduction <ArrowRight className="h-3.5 w-3.5" />
           </Button>
         </div>
       </header>
 
-      <div className="onboarding-body">
-        <div className="onboarding-copy" key={index}>
-          <p className="mb-6 flex items-center gap-3 text-sm text-text-2 md:mb-10">
-            <span className={`h-2 w-2 rounded-full ${progressColors[current.accent]}`} />
-            <span>{current.chapter}</span>
-          </p>
-          <AnimatedHeading
-            as="h1"
-            ref={heading}
-            id="onboarding-heading"
-            tabIndex={-1}
-            className="onboarding-heading font-display font-medium"
-          >
-            {current.title.map((line, i) => (
-              <span
-                key={line}
-                className={`block ${i === current.title.length - 1 ? accents[current.accent] : ""}`}
+      <div
+        className="relative w-full flex-1 flex items-center overflow-hidden"
+        style={{ overflow: "hidden", width: "100%" }}
+      >
+        {/* Real 3D Pendulum & Wipe Line (hidden on Section 8) */}
+        {index !== 7 && (
+          <div className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center">
+            <div className="w-full h-full pointer-events-auto">
+              <PendulumScene3D
+                objectType={current.objectType}
+                angle={angle}
+                finish={activeCustom.finish}
+                color={activeCustom.color}
+                scale={activeCustom.scale}
+                spin={activeCustom.spin}
+                imageUrl={CHAPTER_IMAGES[index % CHAPTER_IMAGES.length]}
+                onPointerDown={handlePendulumPointerDown}
+                onPointerMove={handlePendulumPointerMove}
+                onPointerUp={handlePendulumPointerUp}
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Horizontal Journey Track */}
+        <div
+          className="relative z-10 flex w-full h-full transition-transform duration-500 ease-out pointer-events-none"
+          style={{
+            display: "flex",
+            width: "100%",
+            height: "100%",
+            transform: `translateX(-${index * 100}%)`,
+          }}
+        >
+          {onboardingChapters.map((chapter, chapterIdx) => {
+            const topX = 50;
+            const tanVal = Math.abs(Math.cos(angle)) < 0.05 ? Math.sign(Math.sin(angle)) * 20 : Math.tan(angle);
+            const bottomX = Math.max(-200, Math.min(300, 50 + tanVal * 60));
+            return (
+              <div
+                key={chapter.note}
+                className="relative shrink-0 w-full h-full overflow-hidden"
+                style={{ flex: "0 0 100%", width: "100%", minWidth: "100%", height: "100%" }}
+                aria-hidden={chapterIdx !== index}
               >
-                {line}
-              </span>
-            ))}
-          </AnimatedHeading>
-          <p
-            id="onboarding-description"
-            className="mt-7 max-w-lg text-lg leading-relaxed text-text-2 md:mt-9 md:text-xl"
-          >
-            {current.body}
-          </p>
-        </div>
-        <div className="onboarding-visual">
-          <span className="onboarding-folio font-display text-text-3" aria-hidden="true">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          {index !== 7 && (
-            <SignAvatarVisual
-              key={`onboarding-img-${index}`}
-              imageIndex={index % 7}
-              interactive={true}
-              className="onboarding-avatar min-h-[300px]"
-              label={`Hastivo Guided Onboarding — Screen ${index + 1}`}
-            />
-          )}
-          <ChapterArtwork
-            motif={current.motif}
-            accent={current.accent}
-            selectedLanguage={selectedLanguage}
-            onSelectLanguage={handleLanguageSelect}
-          />
-          <p className="onboarding-caption text-xs text-text-2">
-            {index === 7
-              ? "Languages update greetings, sign grammar, and AI prompts across all screens"
-              : index === 4
-                ? "Decorative gestures · not sign-language translation"
-                : "A platform in development. A future worth sharing."}
-          </p>
+                {/* Layer 1 (Left of line): Brand Answer — full-bleed accent background */}
+                <div
+                  className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+                  style={{ backgroundColor: chapter.palette.primary, color: "#111113" }}
+                >
+                  <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] opacity-80">
+                    {chapter.note} · {chapter.chapter}
+                  </p>
+                  <h2
+                    className={`max-w-4xl text-4xl sm:text-6xl md:text-7xl font-black uppercase leading-[0.95] ${chapter.typography || "font-display"}`}
+                  >
+                    {chapter.answer}
+                  </h2>
+                  <p className="mt-6 max-w-xl text-sm sm:text-base font-medium opacity-85">
+                    {chapter.body}
+                  </p>
+                  {chapter.motif === "language_selection" && (
+                    <div className="mt-6 pointer-events-auto">
+                      <ChapterArtwork
+                        motif={chapter.motif}
+                        accent={chapter.accent}
+                        selectedLanguage={selectedLanguage}
+                        onSelectLanguage={handleLanguageSelect}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                {/* Layer 2 (Right of line): Visitor Question — dark background, diagonally clipped by the pendulum line (omitted on Section 8) */}
+                {chapterIdx !== 7 && (
+                  <div
+                    className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center bg-[#111113]"
+                    style={{
+                      clipPath: `polygon(${topX}% 0%, 100% 0%, 100% 100%, ${bottomX}% 100%)`,
+                    }}
+                  >
+                    <p
+                      className="mb-4 text-xs font-semibold uppercase tracking-[0.2em]"
+                      style={{ color: chapter.palette.primary }}
+                    >
+                      {chapter.note} · {chapter.chapter}
+                    </p>
+                    <AnimatedHeading
+                      as="h1"
+                      ref={chapterIdx === index ? heading : undefined}
+                      id={chapterIdx === index ? "onboarding-heading" : undefined}
+                      tabIndex={chapterIdx === index ? -1 : undefined}
+                      className={`max-w-4xl text-4xl sm:text-6xl md:text-7xl font-black uppercase leading-[0.95] ${chapter.typography || "font-display"}`}
+                      style={{ color: chapter.palette.primary }}
+                    >
+                      {chapter.question}
+                    </AnimatedHeading>
+                    <p
+                      id={chapterIdx === index ? "onboarding-description" : undefined}
+                      className="mt-6 max-w-xl text-sm sm:text-base text-white/70"
+                    >
+                      {chapter.title.join(" ")}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      <footer className="onboarding-controls">
-        <div className="onboarding-progress">
-          <span className="text-xs text-text-2" aria-live="polite">
-            {current.note}
-          </span>
-          <nav aria-label="Introduction chapters" className="mt-3 flex gap-1">
-            {onboardingChapters.map((chapter, i) => (
-              <Button
-                key={chapter.note}
-                variant="ghost"
-                aria-label={`Go to chapter ${i + 1}`}
-                aria-current={i === index ? "step" : undefined}
-                onClick={() => setIndex(i)}
-                className="h-11 flex-1 rounded-none px-1 hover:bg-transparent"
-              >
-                <span
-                  className={`h-0.5 w-full ${i <= index ? progressColors[current.accent] : "bg-border"}`}
-                />
-              </Button>
-            ))}
-          </nav>
-        </div>
-        <div className="flex items-center justify-end gap-3 sm:gap-5">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-12 w-12"
-            aria-label="Previous chapter"
-            title="Previous chapter"
-            disabled={index === 0}
-            onClick={() => setIndex((value) => Math.max(0, value - 1))}
-          >
-            <ArrowLeft />
-          </Button>
-          <Button className="h-12 min-w-36 rounded-md px-6 shadow-none" onClick={advance}>
-            {index === 7 ? "Explore Hastivo" : "Continue"}
-            <ArrowRight />
-          </Button>
-        </div>
-      </footer>
     </section>
   );
 }

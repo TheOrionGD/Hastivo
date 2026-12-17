@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge, CountBadge } from "@/components/ui/smoothui";
 import {
   MessageSquare,
   Bug,
@@ -158,6 +159,10 @@ export default function ReviewsPage() {
       title="Hastivo Reviews"
       subtitle="Experience Sharing & Product Feedback Network"
     >
+      <div className="mb-4 flex items-center gap-2">
+        <Badge variant="secondary">Verified Reviews</Badge>
+        <CountBadge count={0} />
+      </div>
       <div className="mb-6">
         <h1 className="font-heading text-3xl font-bold text-foreground">
           Hastivo Reviews & Feedback Network

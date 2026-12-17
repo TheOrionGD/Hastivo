@@ -39,7 +39,7 @@ export default function AnonymousIdentityLookupPage() {
       title="Anonymous Identity Lookup"
       subtitle="Privileged Author Identity Resolution (Strictly Audited)"
     >
-      <div className="max-w-2xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <div className="p-4 rounded-2xl bg-coral/10 border border-coral/30 text-coral text-xs flex items-center gap-3">
           <ShieldAlert className="w-5 h-5 shrink-0" />
           <span>

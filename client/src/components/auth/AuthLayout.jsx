@@ -6,6 +6,7 @@ import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import { assetUrl } from "@/lib/localEndpointBridge";
 import { SMOOTHUI_EASE } from "@/lib/smoothui-transitions";
+import { AuroraCurtain, BorderBeam } from "@/components/ui/smoothui";
 
 const EASE = SMOOTHUI_EASE;
 
@@ -148,9 +149,23 @@ function VisualPanel({ headline, support }) {
  */
 export function AuthLayout({ headline, support, children, contained = true }) {
   return (
-    <div className="w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 md:py-16">
+    <div className="relative w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 md:py-16 overflow-hidden">
+      <AuroraCurtain
+        intensity={0.2}
+        bands={3}
+        colors={["var(--brand-coral)", "var(--brand-blue)"]}
+        className="pointer-events-none absolute inset-0"
+      />
       {/* Floating System-Palette Container Card */}
-      <div className="w-full max-w-[1240px] rounded-[32px] md:rounded-[40px] border border-border bg-surface/90 dark:bg-background/90 shadow-[var(--shadow-ambient)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-colors duration-500">
+      <BorderBeam
+        radius={36}
+        duration={8}
+        borderWidth={1.5}
+        colorFrom="#FF6F61"
+        colorTo="#6FA3EF"
+        className="w-full rounded-[32px] md:rounded-[40px]"
+      >
+        <div className="w-full rounded-[32px] md:rounded-[40px] border border-border bg-surface/90 dark:bg-background/90 shadow-[var(--shadow-ambient)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-colors duration-500">
         {/* COLUMN 1: LEFT PANEL (Fixed, No Scrolling) */}
         <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-border h-full relative overflow-hidden flex flex-col">
           <VisualPanel headline={headline} support={support} />
@@ -159,10 +174,10 @@ export function AuthLayout({ headline, support, children, contained = true }) {
         {/* COLUMN 2: RIGHT PANEL (Data Entry, Independent Scrolling) */}
         <section className="lg:col-span-6 relative flex flex-col h-full bg-background/85 dark:bg-background-2/75 backdrop-blur-2xl overflow-hidden transition-colors duration-500">
           {/* Internal Sticky Header */}
-          <div className="shrink-0 flex items-center justify-between p-6 sm:p-8 border-b border-border bg-surface/70 dark:bg-surface/50 backdrop-blur-md z-20 transition-colors duration-500">
-            <Link to="/" className="flex items-center gap-3" aria-label="Hastivo home">
-              <BrandMark size={32} />
-              <span className="font-display text-lg font-medium tracking-tight text-foreground">
+          <div className="shrink-0 flex items-center justify-between px-5 py-3 sm:px-6 sm:py-3.5 border-b border-border bg-surface/70 dark:bg-surface/50 backdrop-blur-md z-20 transition-colors duration-500">
+            <Link to="/" className="flex items-center gap-2.5" aria-label="Hastivo home">
+              <BrandMark size={26} />
+              <span className="font-display text-base font-medium tracking-tight text-foreground">
                 Hastivo
               </span>
             </Link>
@@ -185,6 +200,7 @@ export function AuthLayout({ headline, support, children, contained = true }) {
           </div>
         </section>
       </div>
+      </BorderBeam>
     </div>
   );
 }

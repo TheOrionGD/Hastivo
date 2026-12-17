@@ -28,6 +28,7 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import AvatarScene from "@/components/three/AvatarScene";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
+import { AnimatedStepper, Badge, CountBadge } from "@/components/ui/smoothui";
 
 export default function ISLLearningStudioPage() {
   const navigate = useNavigate();
@@ -153,7 +154,21 @@ export default function ISLLearningStudioPage() {
       title="ISL Learning Studio"
       subtitle="Interactive Indian Sign Language education, verified vocabulary, and live camera practice"
     >
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <AnimatedStepper
+          currentStep={0}
+          steps={[
+            { label: "Select Course" },
+            { label: "Practice Signs" },
+            { label: "Camera Mastery" },
+          ]}
+        />
+        <div className="flex items-center gap-2">
+          <CountBadge count={courses.length} />
+          <Badge variant="secondary">ISL Studio</Badge>
+        </div>
+      </div>
+      <div className="w-full space-y-8">
         {/* ══════════════════════════════════════════════════════════════ */}
         {/* HEADER & NAVIGATION TABS                                       */}
         {/* ══════════════════════════════════════════════════════════════ */}
@@ -359,7 +374,7 @@ export default function ISLLearningStudioPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-3xl bg-charcoal/95 border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto"
+                className="w-full max-w-6xl bg-charcoal/95 border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>
@@ -447,7 +462,7 @@ export default function ISLLearningStudioPage() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="w-full max-w-4xl bg-charcoal/95 border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-6"
+                className="w-full max-w-6xl bg-charcoal/95 border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-6"
               >
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <div>

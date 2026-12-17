@@ -26,6 +26,17 @@ import { BrandMark } from "@/components/common/BrandMark";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import { useLanguage } from "@/hooks/useLanguage";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
+import {
+  AiLoader,
+  AiOrbFace,
+  AiResponse,
+  AiSuggestions,
+  Alert,
+  AnimatedList,
+  AnimatedTags,
+  CountBadge,
+  TiltCard,
+} from "@/components/ui/smoothui";
 
 const AVAILABLE_SIGNS = [
   "HELLO",
@@ -238,7 +249,7 @@ export default function SignToTextStudioPage() {
         featureId="sign-to-text"
         showFooter={false}
       >
-        <div className="space-y-6 pb-8 max-w-[1600px] mx-auto">
+        <div className="w-full space-y-6 pb-8">
           {/* Main 16:9 Vision Pro Cinema Viewport */}
           <div className="relative rounded-[32px] overflow-hidden bg-black/80 aspect-video w-full border border-white/20 dark:border-white/10 shadow-[0_30px_70px_rgba(0,0,0,0.6)] flex flex-col justify-between select-none">
             {/* Background Video Stream */}
@@ -259,9 +270,14 @@ export default function SignToTextStudioPage() {
             {/* Inactive Camera Poster / Placeholder */}
             {!cameraActive && (
               <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-charcoal via-background to-charcoal">
-                <div className="w-20 h-20 rounded-full bg-white/[0.06] border border-white/15 backdrop-blur-2xl flex items-center justify-center text-coral shadow-2xl mb-4">
-                  <Camera className="w-10 h-10" />
+                <div className="mb-4 flex items-center justify-center">
+                  <AiOrbFace size={64} />
                 </div>
+                {cameraError && (
+                  <Alert variant="destructive" className="mb-4 max-w-md text-left text-xs">
+                    {cameraError}
+                  </Alert>
+                )}
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
                   Hastivo Spatial Gesture Workspace
                 </h2>
@@ -303,7 +319,7 @@ export default function SignToTextStudioPage() {
 
                 {/* Progress & Confidence Line */}
                 <div className="flex items-center gap-2 pt-1">
-                  <div className="w-2.5 h-2.5 rounded-full bg-white/70" />
+                  <CountBadge count={Math.round(confidence * 100)} />
                   <div className="h-1 flex-1 rounded-full bg-white/20 overflow-hidden">
                     <div
                       className="h-full bg-white/80 rounded-full transition-all duration-300"

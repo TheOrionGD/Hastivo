@@ -111,7 +111,7 @@ export default function GuestTranslationPage() {
       title="Guest Universal Translation"
       subtitle="Synthesize English, Hindi, and regional phrases into ISL SOV grammatical structures"
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         {/* Language Selection Header Bar */}
         <div className="p-4 rounded-2xl border border-border/80 bg-foreground/[0.02] flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">

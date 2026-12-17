@@ -24,7 +24,7 @@ export function SpatialHeading({
     <MotionTag
       initial={{ opacity: 0, y: 10, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{
         duration: 0.55,
         delay,
@@ -46,16 +46,12 @@ export interface RevealTextProps {
 /**
  * Smooth body text reveal for spatial layouts.
  */
-export function RevealText({
-  children,
-  className,
-  delay = 0.08,
-}: RevealTextProps) {
+export function RevealText({ children, className, delay = 0.08 }: RevealTextProps) {
   return (
     <motion.p
       initial={{ opacity: 0, y: 8 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: false, amount: 0.2 }}
       transition={{
         duration: 0.45,
         delay,

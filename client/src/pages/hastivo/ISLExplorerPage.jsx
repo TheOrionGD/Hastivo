@@ -1,5 +1,5 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
-import { PerspectiveText3D, GravityLetters, TiltCard, Squircle } from "@/components/ui/smoothui";
+import { CountBadge, PerspectiveText3D, GravityLetters, TiltCard, Squircle } from "@/components/ui/smoothui";
 import React, { useState, useEffect } from "react";
 import { BookOpen, Search, Bookmark, BookmarkCheck } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
@@ -161,6 +161,11 @@ export default function ISLExplorerPage() {
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="mb-4 flex items-center gap-2 text-xs text-text-2">
+        <span>Results:</span>
+        <CountBadge count={filteredSigns.length} />
       </div>
 
       {/* Vocabulary Grid */}

@@ -60,7 +60,7 @@ export default function GuestCommunityPage() {
       title="Guest Community Showcase"
       subtitle="Read public discussions, educational insights, and research benchmarks from the community"
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         {/* Guest Read-Only Notice Pill */}
         <div className="p-4 rounded-2xl border border-blue/30 bg-blue/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-blue">

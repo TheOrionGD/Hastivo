@@ -2,8 +2,7 @@ import * as React from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export interface SpatialGlassCardProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+export interface SpatialGlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Enable subtle 3D perspective tilt on pointer move */
   tilt3D?: boolean;
   /** Enable cursor-following specular lens highlight */
@@ -16,10 +15,7 @@ export interface SpatialGlassCardProps
  * Apple VisionOS-inspired 2D/3D spatial glass card with specular rim,
  * frosted backdrop, and optional 3D tilt & lens highlight.
  */
-export const SpatialGlassCard = React.forwardRef<
-  HTMLDivElement,
-  SpatialGlassCardProps
->(
+export const SpatialGlassCard = React.forwardRef<HTMLDivElement, SpatialGlassCardProps>(
   (
     {
       className,
@@ -75,7 +71,7 @@ export const SpatialGlassCard = React.forwardRef<
         }
         initial={{ opacity: 0, y: 12, scale: 0.985 }}
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
+        viewport={{ once: false, amount: 0.15 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className={cn(
           "relative overflow-hidden rounded-3xl p-6",

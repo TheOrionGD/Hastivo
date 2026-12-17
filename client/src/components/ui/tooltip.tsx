@@ -21,12 +21,7 @@ const TooltipContent = React.forwardRef<
 
   return (
     <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
-        ref={ref}
-        sideOffset={sideOffset}
-        asChild
-        {...props}
-      >
+      <TooltipPrimitive.Content ref={ref} sideOffset={sideOffset} asChild {...props}>
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94, y: 2 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

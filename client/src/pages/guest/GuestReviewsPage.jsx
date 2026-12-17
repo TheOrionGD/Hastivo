@@ -57,7 +57,7 @@ export default function GuestReviewsPage() {
       title="Guest Review & Collaboration"
       subtitle="Public academic reviews, capstone evaluations, and feature request tracking"
     >
-      <div className="max-w-4xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         {/* Read-only Submission Notice */}
         <div className="p-4 rounded-2xl border border-coral/30 bg-coral/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono">
           <div className="flex items-center gap-2 text-coral">

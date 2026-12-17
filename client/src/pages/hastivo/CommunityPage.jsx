@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
+import { AnimatedAvatarGroup, Badge } from "@/components/ui/smoothui";
 import {
   Users,
   Radio,
@@ -130,6 +131,17 @@ export default function CommunityPage() {
       title="Hastivo Community"
       subtitle="Social Learning, Channels, & Interest-Based Groups"
     >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
+        <Badge variant="secondary">Active Community</Badge>
+        <AnimatedAvatarGroup
+          size={32}
+          avatars={[
+            { src: "/assets/hastivo-icon.png", alt: "Member 1" },
+            { src: "/assets/hastivo-icon.png", alt: "Member 2" },
+            { src: "/assets/hastivo-icon.png", alt: "Member 3" },
+          ]}
+        />
+      </div>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-heading text-3xl font-bold text-foreground">Hastivo Community</h1>

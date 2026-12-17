@@ -38,8 +38,8 @@ describe("Hero, SereneBackgroundAudio, and GlobalFooter upgrades", () => {
   it("renders Hero with expanded content, capability highlights, and compact mobile visual", () => {
     const { container } = render(<Hero />);
 
-    expect(screen.getByText("Communication")).toBeInTheDocument();
-    expect(screen.getByText("Without")).toBeInTheDocument();
+    expect(screen.getByLabelText("Communication")).toBeInTheDocument();
+    expect(screen.getByLabelText("Without")).toBeInTheDocument();
     expect(screen.getByText(/turning speech into fluid 3D sign avatars/i)).toBeInTheDocument();
     expect(screen.getByText("Speech → 3D Sign")).toBeInTheDocument();
     expect(screen.getByText("21-Point Tracking")).toBeInTheDocument();

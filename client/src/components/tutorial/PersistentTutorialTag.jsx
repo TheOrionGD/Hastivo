@@ -21,7 +21,7 @@ export function PersistentTutorialTag({ featureId, label = "Tutorial", className
       variant="secondary"
       magnetic={true}
       onClick={() => openTutorial(featureId)}
-      className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 border-coral/30 hover:border-coral/60 transition-all ${className}`}
+      className={`px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5 bg-white/[0.06] backdrop-blur-xl border border-white/20 hover:border-coral/60 transition-all ${className}`}
       title="Open interactive feature tutorial and documentation"
     >
       <BookOpen className="w-3.5 h-3.5 text-coral" />

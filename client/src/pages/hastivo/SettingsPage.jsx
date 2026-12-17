@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Badge, ThemeToggle } from "@/components/ui/smoothui";
 import {
   Globe,
   Palette,
@@ -344,7 +345,11 @@ export default function SettingsPage() {
       title="Settings Center"
       subtitle="Centralized preferences, localization, hardware configuration, and accessibility"
     >
-      <div className={`max-w-7xl mx-auto space-y-6 ${isRTL ? "text-right" : "text-left"}`}>
+      <div className="mb-4 flex items-center justify-between gap-4">
+        <Badge variant="secondary">Preferences</Badge>
+        <ThemeToggle />
+      </div>
+      <div className={`w-full space-y-6 ${isRTL ? "text-right" : "text-left"}`}>
         {/* Top Header Card */}
         <GlassPanel
           elevation="z2"

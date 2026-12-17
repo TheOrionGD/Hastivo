@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { MessageSquareHeart, Star, ThumbsUp, Send, CheckCircle2, Sparkles } from "lucide-react";
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
+import { Alert, Badge, SmoothButton, SoftBlurIn } from "@/components/ui/smoothui";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
@@ -40,7 +41,7 @@ export default function FeedbackPage() {
         <ThemeSwitch />
       </header>
 
-      <main className="flex-1 max-w-2xl w-full mx-auto px-5 py-12 sm:px-10 space-y-8">
+      <main className="flex-1 w-full px-5 py-12 sm:px-8 lg:px-12 xl:px-16 space-y-8">
         <div className="text-center space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium bg-coral/10 text-coral border border-coral/20">
             <MessageSquareHeart className="w-3.5 h-3.5" />

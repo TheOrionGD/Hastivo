@@ -96,42 +96,42 @@ export function Splash({ onDone }) {
                   height="12"
                   patternUnits="userSpaceOnUse"
                 >
-                  <circle cx="2" cy="2" r="1.1" fill="#6FA3EF" />
+                  <circle cx="2" cy="2" r="1.1" fill="var(--brand-blue)" />
                 </pattern>
                 {/* World Map Landmass Mask Clustered Silhouettes */}
                 <mask id="worldMask">
                   {/* North America */}
-                  <ellipse cx="230" cy="140" rx="95" ry="65" fill="#fff" />
-                  <ellipse cx="170" cy="100" rx="60" ry="40" fill="#fff" />
+                  <ellipse cx="230" cy="140" rx="95" ry="65" fill="var(--foreground)" />
+                  <ellipse cx="170" cy="100" rx="60" ry="40" fill="var(--foreground)" />
                   {/* South America */}
-                  <ellipse cx="320" cy="290" rx="55" ry="90" fill="#fff" />
+                  <ellipse cx="320" cy="290" rx="55" ry="90" fill="var(--foreground)" />
                   {/* Europe */}
-                  <ellipse cx="510" cy="120" rx="50" ry="40" fill="#fff" />
-                  <ellipse cx="560" cy="100" rx="45" ry="30" fill="#fff" />
+                  <ellipse cx="510" cy="120" rx="50" ry="40" fill="var(--foreground)" />
+                  <ellipse cx="560" cy="100" rx="45" ry="30" fill="var(--foreground)" />
                   {/* Africa */}
-                  <ellipse cx="525" cy="240" rx="65" ry="85" fill="#fff" />
+                  <ellipse cx="525" cy="240" rx="65" ry="85" fill="var(--foreground)" />
                   {/* Asia & India */}
-                  <ellipse cx="690" cy="145" rx="120" ry="70" fill="#fff" />
-                  <ellipse cx="680" cy="210" rx="45" ry="50" fill="#fff" />{" "}
+                  <ellipse cx="690" cy="145" rx="120" ry="70" fill="var(--foreground)" />
+                  <ellipse cx="680" cy="210" rx="45" ry="50" fill="var(--foreground)" />{" "}
                   {/* Indian Subcontinent */}
-                  <ellipse cx="800" cy="170" rx="70" ry="55" fill="#fff" />
+                  <ellipse cx="800" cy="170" rx="70" ry="55" fill="var(--foreground)" />
                   {/* Australia */}
-                  <ellipse cx="840" cy="320" rx="55" ry="45" fill="#fff" />
+                  <ellipse cx="840" cy="320" rx="55" ry="45" fill="var(--foreground)" />
                 </mask>
               </defs>
               {/* Dotted World Map bounded by continent masks */}
               <rect width="1000" height="450" fill="url(#dotGrid)" mask="url(#worldMask)" />
               {/* Interconnecting Flight & Data Nodes */}
-              <g stroke="#6FA3EF" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4">
+              <g stroke="var(--brand-blue)" strokeWidth="0.75" opacity="0.4" strokeDasharray="3 4">
                 <path d="M230 140 Q 370 80, 510 120" fill="none" />
                 <path d="M510 120 Q 600 130, 680 210" fill="none" />
                 <path d="M680 210 Q 760 250, 840 320" fill="none" />
                 <path d="M525 240 Q 600 220, 680 210" fill="none" />
               </g>
-              <circle cx="230" cy="140" r="2.5" fill="#FF6F61" />
-              <circle cx="510" cy="120" r="2.5" fill="#6FA3EF" />
-              <circle cx="680" cy="210" r="3.5" fill="#FFC107" /> {/* India Node */}
-              <circle cx="840" cy="320" r="2.5" fill="#6FA3EF" />
+              <circle cx="230" cy="140" r="2.5" fill="var(--brand-coral)" />
+              <circle cx="510" cy="120" r="2.5" fill="var(--brand-blue)" />
+              <circle cx="680" cy="210" r="3.5" fill="var(--brand-yellow)" /> {/* India Node */}
+              <circle cx="840" cy="320" r="2.5" fill="var(--brand-blue)" />
             </svg>
           </div>
 
@@ -149,7 +149,7 @@ export function Splash({ onDone }) {
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: [0.4, 0.7, 0.4], scale: [0.9, 1.15, 0.9] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#FF6F61]/30 via-[#6FA3EF]/35 to-[#FFC107]/20 blur-2xl pointer-events-none"
+                className="absolute inset-0 rounded-full bg-gradient-to-tr from-coral/30 via-blue/35 to-yellow/20 blur-2xl pointer-events-none"
               />
 
               {/* Vector Logo Drawing One Layer After Another */}
@@ -157,21 +157,21 @@ export function Splash({ onDone }) {
                 <defs>
                   {/* Coral Gradient for Upper Hand Arc */}
                   <linearGradient id="coralArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#FF6F61" />
-                    <stop offset="100%" stopColor="#FF6F61" />
+                    <stop offset="0%" stopColor="var(--brand-coral)" />
+                    <stop offset="100%" stopColor="var(--brand-coral)" />
                   </linearGradient>
 
                   {/* Blue Gradient for Lower Hand Arc */}
                   <linearGradient id="blueArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#6FA3EF" />
-                    <stop offset="100%" stopColor="#6FA3EF" />
+                    <stop offset="0%" stopColor="var(--brand-blue)" />
+                    <stop offset="100%" stopColor="var(--brand-blue)" />
                   </linearGradient>
 
                   {/* Yellow Core Gradient */}
                   <radialGradient id="amberCoreGrad" cx="50%" cy="50%" r="50%">
-                    <stop offset="0%" stopColor="#FFC107" />
-                    <stop offset="60%" stopColor="#FFC107" />
-                    <stop offset="100%" stopColor="#FFC107" />
+                    <stop offset="0%" stopColor="var(--brand-yellow)" />
+                    <stop offset="60%" stopColor="var(--brand-yellow)" />
+                    <stop offset="100%" stopColor="var(--brand-yellow)" />
                   </radialGradient>
 
                   <filter id="glowEffect" x="-20%" y="-20%" width="140%" height="140%">
@@ -179,7 +179,7 @@ export function Splash({ onDone }) {
                       dx="0"
                       dy="0"
                       stdDeviation="3"
-                      floodColor="#FF6F61"
+                      floodColor="var(--brand-coral)"
                       floodOpacity="0.4"
                     />
                   </filter>
@@ -188,7 +188,7 @@ export function Splash({ onDone }) {
                       dx="0"
                       dy="0"
                       stdDeviation="3"
-                      floodColor="#6FA3EF"
+                      floodColor="var(--brand-blue)"
                       floodOpacity="0.4"
                     />
                   </filter>
@@ -224,7 +224,7 @@ export function Splash({ onDone }) {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1], delay: 1.4 }}
                   style={{
-                    filter: "drop-shadow(0 0 8px rgba(251, 191, 36, 0.75))",
+                    filter: "drop-shadow(0 0 8px color-mix(in oklab, var(--brand-yellow) 75%, transparent))",
                   }}
                 />
               </svg>
@@ -251,10 +251,10 @@ export function Splash({ onDone }) {
               className="mt-3 text-sm sm:text-base font-sans tracking-wide text-text-2"
             >
               Vibrant Connections Through{" "}
-              <span className="text-[#FF6F61] font-medium">
+              <span className="text-coral font-medium">
                 Language
               </span>{" "}
-              <span className="text-[#6FA3EF] font-medium">
+              <span className="text-blue font-medium">
                 Colors
               </span>
             </motion.p>
@@ -275,7 +275,7 @@ export function Splash({ onDone }) {
                   animate={{ width: "100%" }}
                   style={{
                     background:
-                      "linear-gradient(90deg, #FF6F61 0%, #FFC107 50%, #6FA3EF 100%)",
+                      "linear-gradient(90deg, var(--brand-coral) 0%, var(--brand-yellow) 50%, var(--brand-blue) 100%)",
                   }}
                   transition={{ ease: "easeOut", duration: reduced ? 0.5 : 1.5 }}
                 >
@@ -283,7 +283,7 @@ export function Splash({ onDone }) {
                   <motion.div
                     animate={{ x: ["-100%", "200%"] }}
                     transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/50 to-transparent skew-x-12"
+                    className="absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-foreground/50 to-transparent skew-x-12"
                   />
                 </motion.div>
               </div>
@@ -309,13 +309,13 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M0 140 Q 900 30, 1800 140"
-                  stroke="#6FA3EF"
+                  stroke="var(--brand-blue)"
                   strokeWidth="2.5"
                   strokeOpacity="0.85"
                 />
                 <path
                   d="M0 140 Q 900 30, 1800 140"
-                  stroke="#6FA3EF"
+                  stroke="var(--brand-blue)"
                   strokeWidth="8"
                   strokeOpacity="0.25"
                   className="blur-sm"
@@ -330,13 +330,13 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M-50 140 C 200 40, 450 120, 650 90"
-                  stroke="#6FA3EF"
+                  stroke="var(--brand-blue)"
                   strokeWidth="2"
                   strokeOpacity="0.65"
                 />
                 <path
                   d="M-50 160 C 220 70, 480 130, 680 85"
-                  stroke="#FFC107"
+                  stroke="var(--brand-yellow)"
                   strokeWidth="1.5"
                   strokeOpacity="0.45"
                 />
@@ -350,13 +350,13 @@ export function Splash({ onDone }) {
               >
                 <path
                   d="M750 140 C 500 40, 250 120, 50 90"
-                  stroke="#FF6F61"
+                  stroke="var(--brand-coral)"
                   strokeWidth="2"
                   strokeOpacity="0.65"
                 />
                 <path
                   d="M750 160 C 480 70, 220 130, 20 85"
-                  stroke="#6FA3EF"
+                  stroke="var(--brand-blue)"
                   strokeWidth="1.5"
                   strokeOpacity="0.5"
                 />
@@ -438,7 +438,7 @@ export function Splash({ onDone }) {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="absolute top-6 right-6 z-40 rounded-full px-4 py-1.5 text-xs font-mono text-white/40 hover:text-white/80 hover:bg-white/5 transition-all"
+            className="absolute top-6 right-6 z-40 rounded-full px-4 py-1.5 text-xs font-mono text-foreground/40 hover:text-foreground/80 hover:bg-foreground/5 transition-all"
           >
             Skip (Esc)
           </button>

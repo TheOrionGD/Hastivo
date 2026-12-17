@@ -119,7 +119,7 @@ export default function PrivacyPolicyPage() {
       </header>
 
       {/* Main Policy Content Container */}
-      <main className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-10 flex-1 flex flex-col">
+      <main className="w-full px-5 py-10 sm:px-8 lg:px-12 xl:px-16 flex-1 flex flex-col">
         {/* DISPLAY: Header & Version Dates */}
         <div className="border-b border-border pb-6 space-y-3">
           <div className="flex items-center gap-2 text-xs font-mono text-coral font-semibold uppercase tracking-wider">

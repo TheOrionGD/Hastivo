@@ -64,10 +64,10 @@ export function FeatureDocumentationModal({ feature, onBack, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: -10 }}
         transition={{ type: "spring", damping: 28, stiffness: 300 }}
-        className="relative z-10 w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl overflow-hidden border border-white/20 bg-surface/95 backdrop-blur-3xl shadow-2xl text-foreground"
+        className="relative z-10 w-full max-w-5xl max-h-[92vh] flex flex-col rounded-[2rem] overflow-hidden border border-white/20 bg-white/[0.06] backdrop-blur-2xl shadow-[0_8px_40px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.22)] text-foreground"
       >
         {/* Fixed Header Bar */}
-        <div className="p-6 border-b border-border/80 flex items-center justify-between shrink-0 bg-surface/50">
+        <div className="p-6 border-b border-white/15 flex items-center justify-between shrink-0 bg-white/[0.04]">
           <div className="flex items-center gap-3">
             <button
               type="button"

@@ -64,7 +64,8 @@ describe("localEndpointBridge", () => {
       }),
     );
     window.fetch = mockFetch;
-    (window as unknown as { __HASTIVO_FETCH_BRIDGED__?: boolean }).__HASTIVO_FETCH_BRIDGED__ = false;
+    (window as unknown as { __HASTIVO_FETCH_BRIDGED__?: boolean }).__HASTIVO_FETCH_BRIDGED__ =
+      false;
 
     installEndpointFetchBridge();
     await window.fetch("/api/v1/settings");

@@ -39,6 +39,12 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
     openTutorial,
   } = useTutorial();
   const [sessionUser, setSessionUser] = useState(() => sessionManager.getUser());
+
+  useEffect(() => {
+    if (!sessionUser && !sessionManager.getToken()) {
+      navigate({ to: "/login" });
+    }
+  }, [sessionUser, navigate]);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   useEffect(() => {
@@ -175,7 +181,7 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
               to="/hastivo/profile"
               className="flex items-center gap-2 p-1 pl-2 pr-3 rounded-2xl bg-surface/60 hover:bg-surface border border-border/70 transition-all"
             >
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue to-coral flex items-center justify-center text-[10px] font-bold text-white uppercase">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue to-coral flex items-center justify-center text-[10px] font-bold text-charcoal uppercase">
                 {sessionUser?.displayName?.[0] || sessionUser?.username?.[0] || "U"}
               </div>
               <span className="text-xs font-medium max-w-[100px] truncate">
@@ -195,7 +201,7 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
       </header>
 
       {/* Main Workspace Content */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 z-10">
+      <main className="flex-1 w-full px-5 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 z-10">
         {children}
       </main>
 

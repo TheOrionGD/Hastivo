@@ -25,6 +25,7 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import AvatarScene from "@/components/three/AvatarScene";
+import { Badge, ContributionGraph } from "@/components/ui/smoothui";
 
 export default function LanguageJourneyPage() {
   const navigate = useNavigate();
@@ -67,7 +68,11 @@ export default function LanguageJourneyPage() {
       title="Language Journey"
       subtitle="Track, visualize, and advance your Indian Sign Language proficiency"
     >
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-surface/60 p-4 backdrop-blur-xl">
+        <Badge variant="secondary">Daily Practice</Badge>
+        <ContributionGraph />
+      </div>
+      <div className="w-full space-y-8">
         {/* ══════════════════════════════════════════════════════════════ */}
         {/* 1. LEARNING JOURNEY OVERVIEW                                   */}
         {/* ══════════════════════════════════════════════════════════════ */}

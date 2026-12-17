@@ -21,7 +21,7 @@ export default function AIConfigurationPage() {
       title="AI Configuration & Models"
       subtitle="Inference Hyperparameters, Groq Bridge & Target Models"
     >
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="w-full space-y-6">
         <div className="p-4 rounded-2xl bg-blue/10 border border-blue/30 text-blue text-xs flex items-center gap-3">
           <ShieldCheck className="w-5 h-5 shrink-0" />
           <span>
