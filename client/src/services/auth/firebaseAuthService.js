@@ -132,7 +132,6 @@ export async function signUpWithFirebaseEmail({ email, password, fullName, usern
   }
 
   const idToken = await userCredential.user.getIdToken();
-  const fcmToken = await requestFCMToken();
 
   // Exchange and synchronize with backend
   const res = await fetch("/api/v1/auth/firebase", {
@@ -140,7 +139,6 @@ export async function signUpWithFirebaseEmail({ email, password, fullName, usern
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       idToken,
-      fcmToken,
       displayName: fullName,
       username,
       phone,
@@ -150,6 +148,7 @@ export async function signUpWithFirebaseEmail({ email, password, fullName, usern
   const data = await parseJsonResponse(res, "Failed to synchronize Firebase user with backend.");
 
   sessionManager.setSession(data.token, data.user);
+  void requestFCMToken();
   return data;
 }
 
@@ -158,20 +157,19 @@ export async function signInWithFirebaseEmail({ email, password }) {
   const { auth, authSdk } = await getFirebaseAuth();
   const userCredential = await authSdk.signInWithEmailAndPassword(auth, email, password);
   const idToken = await userCredential.user.getIdToken();
-  const fcmToken = await requestFCMToken();
 
   const res = await fetch("/api/v1/auth/firebase", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       idToken,
-      fcmToken,
     }),
   });
 
   const data = await parseJsonResponse(res, "Failed to authenticate session with backend.");
 
   sessionManager.setSession(data.token, data.user);
+  void requestFCMToken();
   return data;
 }
 

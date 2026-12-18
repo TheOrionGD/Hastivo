@@ -74,36 +74,6 @@ export const Footer: React.FC<FooterProps> = ({ onOpenEmailModal }) => {
                 Click to compose an encrypted message to our linguistics & engineering team
               </div>
             </button>
-
-            {/* Physical Lab Locations */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4 border-t border-[var(--border-subtle)] font-mono text-xs">
-              <div>
-                <div className="text-[var(--text-primary)] font-bold uppercase mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[var(--primary)]" />
-                  Bengaluru Lab
-                </div>
-                <div className="text-[var(--text-secondary)]">Karnataka, India</div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">HQ & Vision Research</div>
-              </div>
-
-              <div>
-                <div className="text-[var(--text-primary)] font-bold uppercase mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[var(--secondary)]" />
-                  Edinburgh Lab
-                </div>
-                <div className="text-[var(--text-secondary)]">Scotland, UK</div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">Inclusive UX Design</div>
-              </div>
-
-              <div>
-                <div className="text-[var(--text-primary)] font-bold uppercase mb-1 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  Portland Lab
-                </div>
-                <div className="text-[var(--text-secondary)]">Oregon, USA</div>
-                <div className="text-[11px] text-[var(--text-muted)] mt-1">Spatial 3D Kinematics</div>
-              </div>
-            </div>
           </div>
         </div>
 

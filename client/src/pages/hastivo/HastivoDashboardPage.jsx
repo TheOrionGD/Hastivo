@@ -60,22 +60,24 @@ export default function HastivoDashboardPage() {
 
   useEffect(() => {
     let active = true;
+    const token = sessionManager.getToken();
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
     // Fetch user profile and history
-    if (sessionManager.getToken()) {
-      fetch("/api/v1/auth/me")
+    if (token) {
+      fetch("/api/v1/auth/me", { headers })
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           if (active && data?.user) {
             setProfile(data.user);
-            sessionManager.setSession(sessionManager.getToken() || "", data.user);
+            sessionManager.setSession(token, data.user);
           }
         })
         .catch(() => {});
     }
 
     // Fetch recent translation history
-    fetch("/api/v1/conversations/history")
+    fetch("/api/v1/conversations/history", { headers })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (active && data?.history) {
@@ -141,105 +143,104 @@ export default function HastivoDashboardPage() {
           </div>
         }
       >
-        {/* Welcome Hero Banner with Staggered Fade & Depth Zoom */}
-        <section className="mb-10">
+        {/* Editorial Hero Header */}
+        <section className="mb-12 border-b border-border/40 pb-8">
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col md:flex-row md:items-end md:justify-between gap-6"
           >
-            <div className="flex items-center gap-2 mb-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-coral/15 text-coral text-xs font-semibold uppercase tracking-wider border border-coral/30">
-                {meta.greeting}
-              </span>
-              <span className="text-xs text-text-3">
-                • {meta.nativeName} ({meta.script} script)
-              </span>
+            <div>
+              <div className="flex items-center gap-2.5 mb-3 text-xs uppercase tracking-[0.18em] text-text-3">
+                <span className="text-coral font-semibold">{meta.greeting}</span>
+                <span>/</span>
+                <span>{meta.nativeName} · {meta.script}</span>
+              </div>
+
+              <AnimatedHeading
+                as="h1"
+                className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground leading-[1.05]"
+              >
+                <BottomUpLetters stagger={24}>{String(t.welcomeTitle || "Welcome back")}</BottomUpLetters>,{" "}
+                <span className="text-coral">{displayName}</span>.
+              </AnimatedHeading>
+
+              <p className="font-sans text-sm sm:text-base text-text-2 mt-3 max-w-xl leading-relaxed">
+                {meta.welcome}. Sign-language studio, video processing, real-time conversation, and assistive AI.
+              </p>
             </div>
 
-            <AnimatedHeading
-              as="h1"
-              className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground"
-            >
-              <BottomUpLetters stagger={28}>{String(t.welcomeTitle || "Welcome back")}</BottomUpLetters>,{" "}
-              <span className="text-coral">{displayName}</span>.
-            </AnimatedHeading>
-            <div className="mt-3 flex items-center gap-3">
-              <AiOrbFace size={28} />
-              <Badge variant="secondary">
+            <div className="flex items-center gap-2.5 self-start md:self-end shrink-0 rounded-full border border-border/50 px-3.5 py-1.5 backdrop-blur-md">
+              <AiOrbFace size={22} />
+              <span className="text-xs font-medium text-text-2">
                 AI {servicesStatus.hastivoAI === "operational" ? "Ready" : "Checking"}
-              </Badge>
+              </span>
             </div>
-            <p className="font-sans text-base sm:text-lg text-text-2 mt-2 max-w-2xl">
-              {meta.welcome}. Access your sign-language studio, prerecorded video processing,
-              real-time conversation, and assistive AI engine.
-            </p>
           </motion.div>
         </section>
 
-        {/* Featured Studio Modules Grid with Staggered 40ms Entrances */}
-        <section className="mb-12">
-          <div className="flex items-center justify-between mb-5">
-            <h2 className="font-heading text-2xl font-bold text-foreground">
+        {/* Minimalistic Editorial Bento Grid */}
+        <section className="mb-14">
+          <div className="flex items-baseline justify-between mb-6">
+            <h2 className="font-heading text-lg uppercase tracking-[0.14em] font-semibold text-text-2">
               {t.studioModulesTitle}
             </h2>
-            <span className="text-xs font-sans text-text-3">{t.studioSuiteBadge}</span>
+            <span className="text-xs font-sans text-text-3 tracking-wide">{t.studioSuiteBadge}</span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Video Processing Studio */}
-            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
-              <ShowcaseCard
-                title={t.videoStudioTitle || "Video Processing Studio"}
-                subtitle="Cloudinary & Temporal Pipeline"
-                description={
-                  t.videoStudioDesc ||
-                  "Bi-directional video parsing, speech extraction, and real-time gloss sequencing."
-                }
-                asset="spatial"
-                badge="Bi-Directional Video"
-                glow="coral"
-                to="/hastivo/video-studio"
-                actionLabel={t.startVideoPipeline || "Open Studio"}
-              />
-            </TiltCard>
+          <div className="grid grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-5">
+            {/* Video Processing Studio (Featured Wide Bento Tile) */}
+            <ShowcaseCard
+              className="md:col-span-6 lg:col-span-7"
+              title={t.videoStudioTitle || "Video Processing Studio"}
+              subtitle="Cloudinary & Temporal Pipeline"
+              description={
+                t.videoStudioDesc ||
+                "Bi-directional video parsing, speech extraction, and real-time gloss sequencing."
+              }
+              asset="spatial"
+              badge="Bi-Directional Video"
+              glow="coral"
+              to="/hastivo/video-studio"
+              actionLabel={t.startVideoPipeline || "Open Studio"}
+            />
 
             {/* Sign-to-Text Studio */}
-            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
-              <ShowcaseCard
-                title={t.signToTextTitle || "Sign-to-Text Studio"}
-                subtitle="MediaPipe 21-Point Edge Tracking"
-                description={
-                  t.signToTextDesc ||
-                  "Real-time webcam geometric hand vector recognition and continuous sentence synthesis."
-                }
-                asset="vision"
-                badge="Computer Vision"
-                glow="blue"
-                to="/hastivo/sign-to-text"
-                actionLabel={t.startCamera || "Launch Camera"}
-              />
-            </TiltCard>
+            <ShowcaseCard
+              className="md:col-span-6 lg:col-span-5"
+              title={t.signToTextTitle || "Sign-to-Text Studio"}
+              subtitle="MediaPipe 21-Point Edge Tracking"
+              description={
+                t.signToTextDesc ||
+                "Real-time webcam geometric hand vector recognition and continuous sentence synthesis."
+              }
+              asset="vision"
+              badge="Computer Vision"
+              glow="blue"
+              to="/hastivo/sign-to-text"
+              actionLabel={t.startCamera || "Launch Camera"}
+            />
 
             {/* Text-to-Sign Studio */}
-            <TiltCard maxTilt={6} glareOpacity={0.12} className="rounded-2xl">
-              <ShowcaseCard
-                title={t.textToSignTitle || "Text-to-Sign 3D Studio"}
-                subtitle="Three.js Rigged Avatar Bones"
-                description={
-                  t.textToSignDesc ||
-                  "Natural language translation into grammatically ordered ISL gloss sequences and 3D kinematics."
-                }
-                asset="avatar"
-                badge="3D Kinematics"
-                glow="yellow"
-                to="/hastivo/text-to-sign"
-                actionLabel={t.synthesizeSequence || "Animate Avatar"}
-              />
-            </TiltCard>
+            <ShowcaseCard
+              className="md:col-span-3 lg:col-span-4"
+              title={t.textToSignTitle || "Text-to-Sign 3D Studio"}
+              subtitle="Three.js Rigged Avatar Bones"
+              description={
+                t.textToSignDesc ||
+                "Natural language translation into grammatically ordered ISL gloss sequences and 3D kinematics."
+              }
+              asset="avatar"
+              badge="3D Kinematics"
+              glow="yellow"
+              to="/hastivo/text-to-sign"
+              actionLabel={t.synthesizeSequence || "Animate Avatar"}
+            />
 
             {/* Real-Time Conversation */}
             <ShowcaseCard
+              className="md:col-span-3 lg:col-span-4"
               title={t.conversationTitle || "Real-Time Conversation"}
               subtitle="Duplex WebSocket Room Relay"
               description={
@@ -255,6 +256,7 @@ export default function HastivoDashboardPage() {
 
             {/* Hastivo AI Chat */}
             <ShowcaseCard
+              className="md:col-span-3 lg:col-span-4"
               title="Hastivo AI Assistant"
               subtitle="Multimodal Neural Engine"
               description="Multimodal AI chat supporting Text, Live Sign, and Voice inputs through a unified conversation engine."
@@ -265,8 +267,9 @@ export default function HastivoDashboardPage() {
               actionLabel="Chat with AI"
             />
 
-            {/* Speech Studio */}
+            {/* Speech Studio (Full-Width Editorial Bento Strip) */}
             <ShowcaseCard
+              className="md:col-span-3 lg:col-span-12"
               title={t.speechTitle || "Speech Studio"}
               subtitle="Waveform Voice Synthesis"
               description={

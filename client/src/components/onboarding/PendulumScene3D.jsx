@@ -102,6 +102,7 @@ function SuspendedObject({ objectType, angle, finish, color, scale, spin, imageU
       <mesh ref={meshRef} position={[0, -3.6, 0]} scale={scale * 0.38} castShadow receiveShadow>
         {geometry}
         <meshPhysicalMaterial
+          key={texture ? texture.uuid : "default"}
           color={texture ? "#ffffff" : color}
           map={texture}
           {...materialProps}

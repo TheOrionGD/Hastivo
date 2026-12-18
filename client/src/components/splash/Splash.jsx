@@ -51,14 +51,29 @@ export function Splash({ onDone }) {
   const [open, setOpen] = useState(true);
   const reduced = usePrefersReducedMotion();
 
-  // Keyboard dismiss & timer
+  // Keyboard dismiss & timer (start countdown only after page/assets are ready and first frame paints)
   useEffect(() => {
-    const id = window.setTimeout(() => setOpen(false), reduced ? 600 : DURATION_MS);
+    let id;
+    let rafId;
+    const startTimer = () => {
+      rafId = window.requestAnimationFrame(() => {
+        id = window.setTimeout(() => setOpen(false), reduced ? 600 : DURATION_MS);
+      });
+    };
+
+    if (document.readyState === "complete") {
+      startTimer();
+    } else {
+      window.addEventListener("load", startTimer, { once: true });
+    }
+
     const onKey = (e) => (e.key === "Escape" || e.key === "Enter") && setOpen(false);
     window.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
-      window.clearTimeout(id);
+      window.removeEventListener("load", startTimer);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (id) window.clearTimeout(id);
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -72,18 +87,33 @@ export function Splash({ onDone }) {
           role="dialog"
           aria-label="Hastivo introduction"
           className="fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-background text-foreground select-none"
+          initial={{ opacity: 1 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.02, transition: { duration: 0.35, ease: EASE } }}
         >
           {/* ============================================================== */}
           {/* LAYER 1: Subtle Dotted World Map & Ambient Radial Lighting     */}
           {/* ============================================================== */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0.7, scale: 1.03 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.9, ease: EASE }}
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
             {/* Top Center Ambient Radial Glow */}
-            <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-blue/20 via-coral/15 to-transparent blur-[120px] pointer-events-none" />
+            <motion.div
+              initial={{ opacity: 0.5, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 1.0, ease: EASE }}
+              className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-gradient-to-b from-blue/25 via-coral/15 to-transparent blur-[120px] pointer-events-none"
+            />
 
             {/* Dotted Global Map Pattern Canvas */}
-            <svg
-              className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] max-w-none h-[500px] opacity-[0.16]"
+            <motion.svg
+              initial={{ opacity: 0.16 }}
+              animate={{ opacity: 0.24 }}
+              transition={{ duration: 0.9, ease: EASE }}
+              className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] max-w-none h-[500px]"
               viewBox="0 0 1000 450"
               fill="none"
             >
@@ -132,8 +162,8 @@ export function Splash({ onDone }) {
               <circle cx="510" cy="120" r="2.5" fill="var(--brand-blue)" />
               <circle cx="680" cy="210" r="3.5" fill="var(--brand-yellow)" /> {/* India Node */}
               <circle cx="840" cy="320" r="2.5" fill="var(--brand-blue)" />
-            </svg>
-          </div>
+            </motion.svg>
+          </motion.div>
 
           {/* Top spacer */}
           <div className="w-full pt-8" />
@@ -143,17 +173,17 @@ export function Splash({ onDone }) {
           {/* ============================================================== */}
           <div className="relative z-20 flex flex-col items-center text-center px-4 max-w-xl mx-auto my-auto">
             {/* Layer-by-Layer Animated Logo Construction */}
-            <div className="relative w-28 h-28 mb-5 flex items-center justify-center">
+            <div className="relative w-36 h-36 sm:w-44 sm:h-44 mb-6 flex items-center justify-center">
               {/* Layer 0: Ambient Backlight Glow */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: [0.4, 0.7, 0.4], scale: [0.9, 1.15, 0.9] }}
+                animate={{ opacity: [0.4, 0.75, 0.4], scale: [0.9, 1.15, 0.9] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute inset-0 rounded-full bg-gradient-to-tr from-coral/30 via-blue/35 to-yellow/20 blur-2xl pointer-events-none"
               />
 
               {/* Vector Logo Drawing One Layer After Another */}
-              <svg className="w-24 h-24 overflow-visible" viewBox="0 0 100 100" fill="none">
+              <svg className="w-32 h-32 sm:w-40 sm:h-40 overflow-visible" viewBox="0 0 100 100" fill="none">
                 <defs>
                   {/* Coral Gradient for Upper Hand Arc */}
                   <linearGradient id="coralArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -199,9 +229,9 @@ export function Splash({ onDone }) {
                   d="M26 62 C 23 38, 42 22, 63 26 C 69 27, 72 32, 67 36 C 53 44, 38 46, 32 60 C 30 65, 27 65, 26 62 Z"
                   fill="url(#coralArcGrad)"
                   filter="url(#glowEffect)"
-                  initial={{ opacity: 0, pathLength: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, pathLength: 1, scale: 1 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
+                  initial={{ opacity: 0.2, scale: 0.88 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.65, ease: EASE, delay: 0.05 }}
                 />
 
                 {/* Layer 2: Blue Lower Arc (Draws second) */}
@@ -209,9 +239,9 @@ export function Splash({ onDone }) {
                   d="M74 38 C 77 62, 58 78, 37 74 C 31 73, 28 68, 33 64 C 47 56, 62 54, 68 40 C 70 35, 73 35, 74 38 Z"
                   fill="url(#blueArcGrad)"
                   filter="url(#glowBlue)"
-                  initial={{ opacity: 0, pathLength: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, pathLength: 1, scale: 1 }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
+                  initial={{ opacity: 0.2, scale: 0.88 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.65, ease: EASE, delay: 0.2 }}
                 />
 
                 {/* Layer 3: Amber Center Sun Core (Pops up third) */}
@@ -220,9 +250,9 @@ export function Splash({ onDone }) {
                   cy="50"
                   r="7.5"
                   fill="url(#amberCoreGrad)"
-                  initial={{ scale: 0, opacity: 0 }}
+                  initial={{ scale: 0.4, opacity: 0.2 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.65 }}
+                  transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.35 }}
                   style={{
                     filter: "drop-shadow(0 0 8px color-mix(in oklab, var(--brand-yellow) 75%, transparent))",
                   }}

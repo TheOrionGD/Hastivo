@@ -1,0 +1,13 @@
+{
+  "include_50": {
+    "name": "INCLUDE-50 (Indian Sign Language)",
+    "url": "https://zenodo.org/records/4010759",
+    "license": "CC BY 4.0"
+  },
+  "isl_csltr": {
+    "name": "ISL-CSLTR (Indian Sign Language Continuous)",
+    "url": "https://data.mendeley.com/datasets/kcmpdxky7p/1",
+    "license": "CC BY 4.0"
+  },
+  "wlasl_metadata": "wlasl_v0.3.json"
+}

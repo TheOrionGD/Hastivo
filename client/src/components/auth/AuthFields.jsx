@@ -80,7 +80,7 @@ export function PasswordField({
         )}
       </div>
       <div className="relative">
-        <input
+        <Input
           id={id}
           type={visible ? "text" : "password"}
           className={`auth-input pr-24 ${locked ? "auth-input--locked" : ""}`}

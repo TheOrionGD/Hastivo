@@ -692,9 +692,13 @@ export const OnboardingPage: React.FC = () => {
           {/* Category & Tagline Badge */}
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: currentStep.illustrationTheme.accent }} />
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted,#62666D)] font-semibold">
-              {currentStep.category} &mdash; {currentStep.tagline}
-            </span>
+            <RevealText
+              key={`cat-${currentStep.id}`}
+              delay={20}
+              className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted,#62666D)] font-semibold"
+            >
+              {`${currentStep.category} — ${currentStep.tagline}`}
+            </RevealText>
           </div>
 
           {/* Heading with Cormorant Garamond */}
@@ -728,12 +732,20 @@ export const OnboardingPage: React.FC = () => {
                   key={idx}
                   className="p-3 border border-[var(--border,#D1CFCF)] bg-[var(--surface-elevated,#F5F6F8)] space-y-1"
                 >
-                  <span className="font-mono text-[11px] font-bold text-[var(--text-primary,#2E2E2E)] block">
+                  <RevealText
+                    key={`feat-label-${currentStep.id}-${idx}`}
+                    delay={140 + idx * 60}
+                    className="font-mono text-[11px] font-bold text-[var(--text-primary,#2E2E2E)] block"
+                  >
                     {feat.label}
-                  </span>
-                  <p className="text-xs text-[var(--text-secondary,#62666D)] leading-snug">
+                  </RevealText>
+                  <RevealText
+                    key={`feat-detail-${currentStep.id}-${idx}`}
+                    delay={180 + idx * 60}
+                    className="text-xs text-[var(--text-secondary,#62666D)] leading-snug block"
+                  >
                     {feat.detail}
-                  </p>
+                  </RevealText>
                 </div>
               ))}
             </div>
@@ -751,7 +763,9 @@ export const OnboardingPage: React.FC = () => {
                     className="w-1.5 h-1.5 rounded-full mt-2 shrink-0"
                     style={{ backgroundColor: currentStep.illustrationTheme.accent }}
                   />
-                  <span>{h}</span>
+                  <RevealText key={`highlight-${currentStep.id}-${i}`} delay={240 + i * 70}>
+                    {h}
+                  </RevealText>
                 </li>
               ))}
             </ul>

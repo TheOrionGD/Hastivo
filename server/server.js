@@ -333,7 +333,7 @@ if (process.env.ADMIN_BOOTSTRAP_EMAIL && process.env.ADMIN_BOOTSTRAP_PASSWORD) {
       reviews: 0,
       community: 0,
     },
-    unlockedFeatures: ['text-to-sign', 'sign-to-text', 'conversation', 'learn-isl', 'video-studio', 'reviews-post', 'community', 'create-group', 'ai-orb'],
+    unlockedFeatures: ['text-to-sign', 'sign-to-text', 'conversation', 'learn-isl', 'video-studio', 'floating-companion', 'reviews-post', 'community', 'create-group', 'ai-orb'],
     createdAt: new Date().toISOString(),
     lastActive: new Date().toISOString(),
   });
@@ -343,10 +343,12 @@ if (process.env.ADMIN_BOOTSTRAP_EMAIL && process.env.ADMIN_BOOTSTRAP_PASSWORD) {
 function getAuthenticatedUser(req) {
   const authHeader = req.headers.authorization;
   if (!authHeader) return null;
-  const token = authHeader.replace(/^Bearer\s+/, '');
+  const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+  if (!token) return null;
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    let user = usersDatabase.get(decoded.email?.toLowerCase());
+    const emailKey = decoded.email?.toLowerCase();
+    let user = emailKey ? usersDatabase.get(emailKey) : null;
     if (!user) {
       for (const u of usersDatabase.values()) {
         if (u.id === decoded.id || (decoded.firebaseUid && u.firebaseUid === decoded.firebaseUid)) {
@@ -354,6 +356,18 @@ function getAuthenticatedUser(req) {
           break;
         }
       }
+    }
+    if (!user && emailKey) {
+      // Rehydrate user from verified JWT payload if in-memory map was cleared (e.g. server restart)
+      user = {
+        id: decoded.id || decoded.uid || `usr_${Date.now()}`,
+        email: emailKey,
+        displayName: decoded.displayName || decoded.name || emailKey.split('@')[0],
+        role: decoded.role || 'citizen',
+        firebaseUid: decoded.firebaseUid || decoded.uid || null,
+        createdAt: new Date().toISOString(),
+      };
+      usersDatabase.set(emailKey, user);
     }
     if (user) {
       checkAndRestoreRestrictions(user);
@@ -4316,6 +4330,58 @@ app.post(['/api/v1/translation/sign-to-text', '/api/v1/recognize/landmarks'], as
     source: 'Hastivo-CV-Pipeline',
     message: 'No sign gestures recognized in the provided input frame.',
   });
+});
+
+// Open-Source Sign Language Gloss Dictionary (WLASL v0.3 + INCLUDE-50 / ISL-CSLTR manifest)
+app.get('/api/v1/translation/gloss-dictionary', (req, res) => {
+  try {
+    const mlDir = path.join(__dirname, '..', 'ml', 'datasets');
+    const glossesPath = path.join(mlDir, 'wlasl_glosses.json');
+    const manifestPath = path.join(mlDir, 'manifest.json');
+    const glosses = fs.existsSync(glossesPath)
+      ? JSON.parse(fs.readFileSync(glossesPath, 'utf-8'))
+      : [];
+    const manifest = fs.existsSync(manifestPath)
+      ? JSON.parse(fs.readFileSync(manifestPath, 'utf-8'))
+      : {};
+    const q = String(req.query.q || '').trim().toLowerCase();
+    const filtered = q ? glosses.filter((g) => g.toLowerCase().includes(q)) : glosses;
+    return res.json({
+      success: true,
+      count: filtered.length,
+      total: glosses.length,
+      glosses: filtered,
+      manifest,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to load gloss dictionary.' });
+  }
+});
+
+// Proxy 21x3 hand landmarks to the Python FastAPI ML inference service
+app.post('/api/v1/translation/predict-landmarks', async (req, res) => {
+  const { landmarks } = req.body || {};
+  if (!Array.isArray(landmarks) || landmarks.length !== 21) {
+    return res.status(400).json({
+      success: false,
+      message: 'Expected landmarks array with 21 [x, y, z] points.',
+    });
+  }
+  const mlUrl = process.env.ML_INFERENCE_URL || 'http://localhost:8000';
+  try {
+    const upstream = await fetch(`${mlUrl}/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ landmarks }),
+    });
+    const data = await upstream.json();
+    return res.status(upstream.status).json({ success: upstream.ok, ...data });
+  } catch (err) {
+    return res.status(503).json({
+      success: false,
+      message: 'ML inference service unavailable.',
+    });
+  }
 });
 
 // Groq AI Contextual Sentence Synthesizer for Captured ISL Signs

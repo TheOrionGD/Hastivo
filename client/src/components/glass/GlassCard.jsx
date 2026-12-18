@@ -51,7 +51,7 @@ export function GlassCard({
       style={{ transformStyle: "preserve-3d" }}
       onClick={onClick}
       className={cn(
-        "relative rounded-2xl bg-surface/75 backdrop-blur-xl border border-border/70 p-6 shadow-md transition-colors overflow-hidden",
+        "relative rounded-2xl bg-transparent backdrop-blur-xl border border-border/70 p-6 shadow-md transition-colors overflow-hidden",
         accent && accentStyles[accent],
         onClick && "cursor-pointer",
         className,

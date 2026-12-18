@@ -62,7 +62,7 @@ export function ShowcaseCard({
       whileHover={{ y: -6, scale: 1.015 }}
       transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-surface/90 p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
+        "group relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-transparent p-5 shadow-2xl backdrop-blur-2xl transition-all duration-300",
         glowColors[glow] || glowColors.coral,
         className,
       )}

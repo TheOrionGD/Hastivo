@@ -25,6 +25,7 @@ import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas
 import { BrandMark } from "@/components/common/BrandMark";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import { useLanguage } from "@/hooks/useLanguage";
+import { useHandLandmarker } from "@/hooks/useHandLandmarker";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
 import {
   AiLoader,
@@ -83,6 +84,23 @@ export default function SignToTextStudioPage() {
   const simulationIntervalRef = useRef(null);
   const lastSynthesizedRef = useRef("");
 
+  // Real-time MediaPipe 21-point HandLandmarker tracking
+  const { landmarks: liveLandmarks, status: trackerStatus, error: trackerError } = useHandLandmarker({
+    videoRef,
+    active: cameraActive,
+    onSignDetected: (signName, realScore) => {
+      setActiveSign(formatSignLabel(signName));
+      setConfidence(realScore);
+      setRecognizedTokens((prev) => {
+        const updated = [...prev, signName];
+        if (signName === "HASTIVO") {
+          triggerGroqSentenceFormation(updated);
+        }
+        return updated;
+      });
+    },
+  });
+
   // Start Camera Stream
   const startCamera = async () => {
     try {
@@ -102,9 +120,8 @@ export default function SignToTextStudioPage() {
         videoRef.current.play();
       }
       setCameraActive(true);
-
-      // Start continuous gesture classification simulation
-      startSignStream();
+      setActiveSign(null);
+      setConfidence(0);
     } catch (err) {
       console.warn("Camera start exception:", err);
       setCameraError("Camera permission denied or camera device unavailable.");
@@ -196,30 +213,9 @@ export default function SignToTextStudioPage() {
     }
   };
 
-  // Simulated live sign recognition stream
-  const startSignStream = () => {
-    let index = 0;
-    const demoSequence = ["HELLO", "FRIEND", "WATER", "WANT", "HASTIVO"];
-
-    simulationIntervalRef.current = setInterval(() => {
-      if (index < demoSequence.length) {
-        const nextSign = demoSequence[index];
-        setActiveSign(formatSignLabel(nextSign));
-        setConfidence(0.94 + Math.random() * 0.05);
-
-        setRecognizedTokens((prev) => {
-          const updated = [...prev, nextSign];
-          // Check for "HASTIVO" zero-click trigger sign
-          if (nextSign === "HASTIVO") {
-            triggerGroqSentenceFormation(updated);
-          }
-          return updated;
-        });
-
-        index++;
-      }
-    }, 2800);
-  };
+  // Live sign recognition stream placeholder removed: no simulated/mock tokens are emitted.
+  // Real-time 21-point hand tracking requires installing and wiring @mediapipe/tasks-vision (HandLandmarker)
+  // or streaming frames to a live backend inference endpoint.
 
   const formatSignLabel = (sign) => {
     return sign

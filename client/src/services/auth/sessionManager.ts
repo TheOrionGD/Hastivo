@@ -55,3 +55,26 @@ export const sessionManager = {
     };
   },
 };
+
+// Automatically attach Bearer token to all same-origin /api/v1/ requests
+if (typeof window !== "undefined" && typeof window.fetch === "function") {
+  const originalFetch = window.fetch.bind(window);
+  const patchedKey = "__hastivo_fetch_patched__";
+  if (!(window as any)[patchedKey]) {
+    (window as any)[patchedKey] = true;
+    window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+      if (url && url.startsWith("/api/v1/")) {
+        const token = sessionManager.getToken();
+        if (token) {
+          const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+          if (!headers.has("Authorization")) {
+            headers.set("Authorization", `Bearer ${token}`);
+          }
+          return originalFetch(input, { ...init, headers });
+        }
+      }
+      return originalFetch(input, init);
+    };
+  }
+}
