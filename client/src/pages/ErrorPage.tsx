@@ -8,12 +8,14 @@ import {
   RadioTower,
   Home,
   RotateCcw,
+  LogOut,
   LogIn,
   ArrowLeft,
   Terminal,
 } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { signOut, signOutFirebase } from "@/services/auth/authService";
 
 export interface ErrorPageProps {
   code?: string;
@@ -298,6 +300,22 @@ export default function ErrorPage({
               Navigate Back
             </button>
           </motion.div>
+
+          {(normalizedCode === "401" || normalizedCode === "403") && (
+            <div className="mt-4 flex justify-center">
+              <button
+                type="button"
+                onClick={async () => {
+                  await Promise.allSettled([signOut(), signOutFirebase()]);
+                  window.location.href = "/auth";
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-coral/40 bg-coral/10 hover:bg-coral/20 text-coral font-medium text-xs sm:text-sm transition-all cursor-pointer"
+              >
+                <LogOut size={15} />
+                Log out
+              </button>
+            </div>
+          )}
         </div>
       </main>
 

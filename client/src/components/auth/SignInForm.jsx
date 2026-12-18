@@ -26,7 +26,7 @@ export function SignInForm() {
     setLoading(true);
     try {
       await signIn({ email: email.trim(), password });
-      navigate({ to: "/get-started" });
+      navigate({ to: "/hastivo/dashboard" });
     } catch (err) {
       setFormError(friendlyError(err));
     } finally {
@@ -36,13 +36,7 @@ export function SignInForm() {
 
   return (
     <motion.div variants={stagger} initial="hidden" animate="show">
-      <motion.h2
-        variants={rise}
-        className="font-display text-5xl font-medium tracking-tight md:text-6xl"
-      >
-        Welcome Back.
-      </motion.h2>
-      <motion.p variants={rise} className="mt-4 text-lg text-text-2">
+      <motion.p variants={rise} className="text-lg text-text-2">
         Sign in to continue your communication experience.
       </motion.p>
 

@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { Mic, Languages, Users, Globe } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
-const DURATION_MS = 1800;
+const DURATION_MS = 3200;
 
 /**
  * Custom Sign/Ear Accessibility Icon matching the left symbol in the reference
@@ -201,7 +201,7 @@ export function Splash({ onDone }) {
                   filter="url(#glowEffect)"
                   initial={{ opacity: 0, pathLength: 0, scale: 0.8 }}
                   animate={{ opacity: 1, pathLength: 1, scale: 1 }}
-                  transition={{ duration: 1.2, ease: EASE, delay: 0.2 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
                 />
 
                 {/* Layer 2: Blue Lower Arc (Draws second) */}
@@ -211,7 +211,7 @@ export function Splash({ onDone }) {
                   filter="url(#glowBlue)"
                   initial={{ opacity: 0, pathLength: 0, scale: 0.8 }}
                   animate={{ opacity: 1, pathLength: 1, scale: 1 }}
-                  transition={{ duration: 1.2, ease: EASE, delay: 0.7 }}
+                  transition={{ duration: 0.7, ease: EASE, delay: 0.35 }}
                 />
 
                 {/* Layer 3: Amber Center Sun Core (Pops up third) */}
@@ -222,7 +222,7 @@ export function Splash({ onDone }) {
                   fill="url(#amberCoreGrad)"
                   initial={{ scale: 0, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.6, ease: [0.34, 1.56, 0.64, 1], delay: 1.4 }}
+                  transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1], delay: 0.65 }}
                   style={{
                     filter: "drop-shadow(0 0 8px color-mix(in oklab, var(--brand-yellow) 75%, transparent))",
                   }}
@@ -234,7 +234,7 @@ export function Splash({ onDone }) {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 1.6 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 0.8 }}
               className="flex items-baseline justify-center gap-1"
             >
               <h1 className="text-5xl sm:text-6xl font-sans font-semibold tracking-[-0.03em] text-foreground">
@@ -247,7 +247,7 @@ export function Splash({ onDone }) {
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 2.0 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 1.0 }}
               className="mt-3 text-sm sm:text-base font-sans tracking-wide text-text-2"
             >
               Vibrant Connections Through{" "}
@@ -263,7 +263,7 @@ export function Splash({ onDone }) {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: EASE, delay: 2.3 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 1.15 }}
               className="mt-8 w-72 sm:w-80 flex flex-col items-center"
             >
               {/* Outer Progress Track */}
@@ -367,7 +367,7 @@ export function Splash({ onDone }) {
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, ease: EASE, delay: 2.2 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 1.1 }}
               className="relative z-30 flex items-center justify-center gap-4 sm:gap-6 text-text-2"
             >
               {/* 1. Sign / Ear Accessibility */}
@@ -427,7 +427,7 @@ export function Splash({ onDone }) {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.65 }}
-              transition={{ duration: 0.8, delay: 2.5 }}
+              transition={{ duration: 0.6, delay: 1.3 }}
               className="relative z-30 mt-3 text-[10px] sm:text-[11px] font-mono tracking-[0.25em] text-text-2 uppercase"
             >
               HASTIVO &nbsp;•&nbsp; ACCESSIBLE &nbsp;•&nbsp; INCLUSIVE &nbsp;•&nbsp; GLOBAL

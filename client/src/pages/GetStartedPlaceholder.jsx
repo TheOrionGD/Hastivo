@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
@@ -107,6 +107,17 @@ export default function GetStartedPlaceholder() {
   const email = session?.user?.email || firebaseUser?.email;
   const signedIn = Boolean(session || firebaseUser);
 
+  useEffect(() => {
+    if (!signedIn) return;
+    try {
+      if (localStorage.getItem("hastivo-get-started-seen") === "1") {
+        navigate({ to: "/hastivo/dashboard", replace: true });
+      } else {
+        localStorage.setItem("hastivo-get-started-seen", "1");
+      }
+    } catch {}
+  }, [signedIn, navigate]);
+
   const handleSignOut = async () => {
     setSignOutError("");
     try {
@@ -163,7 +174,7 @@ export default function GetStartedPlaceholder() {
                 </div>
               ) : (
                 <Link
-                  to="/login"
+                  to="/auth"
                   className="rounded-full border border-white/15 px-4 py-1.5 text-xs font-medium text-white hover:bg-white/10"
                 >
                   Sign in

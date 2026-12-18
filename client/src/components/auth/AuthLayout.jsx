@@ -1,206 +1,125 @@
-import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowLeft, Globe, MessageCircle } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import { assetUrl } from "@/lib/localEndpointBridge";
 import { SMOOTHUI_EASE } from "@/lib/smoothui-transitions";
-import { AuroraCurtain, BorderBeam } from "@/components/ui/smoothui";
 
 const EASE = SMOOTHUI_EASE;
 
-function VisualPanel({ headline, support }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.section
-      aria-label="About Hastivo"
-      className="relative flex flex-col justify-between overflow-hidden p-6 sm:p-10 lg:p-12 text-foreground h-full bg-background-2/85 dark:bg-background/90 transition-colors duration-500"
-      initial={reduce ? false : { opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.9, ease: EASE }}
-    >
-      {/* 1. Architectural Background Art blended with the Landing Page palette */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.img
-          src={assetUrl("assets/showcase-ai/avatar-kinematics.png")}
-          alt="Hastivo Neural Sign Architecture"
-          className="w-full h-full object-cover object-center opacity-15 dark:opacity-35 contrast-[1.08]"
-          animate={
-            reduce
-              ? {}
-              : {
-                  scale: [1.02, 1.06, 1.02],
-                  y: [-4, 4, -4],
-                }
-          }
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-
-        {/* Theme-adaptive Landing Page Gradients */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to top, var(--background-2) 8%, color-mix(in oklab, var(--background-2) 72%, transparent) 55%, color-mix(in oklab, var(--background) 55%, transparent) 100%)",
-          }}
-        />
-        <div
-          className="absolute -top-24 -left-24 h-72 w-72 rounded-full blur-[90px] opacity-30"
-          style={{
-            background:
-              "radial-gradient(circle, color-mix(in oklab, var(--brand-coral) 45%, transparent), transparent 70%)",
-          }}
-        />
-        <div
-          className="absolute -bottom-24 -right-24 h-72 w-72 rounded-full blur-[90px] opacity-25"
-          style={{
-            background:
-              "radial-gradient(circle, color-mix(in oklab, var(--brand-blue) 40%, transparent), transparent 70%)",
-          }}
-        />
-
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full opacity-45"
-          viewBox="0 0 800 900"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d="M-40 640 C 200 480, 380 760, 560 560 S 760 380, 880 460"
-            fill="none"
-            stroke="var(--brand-coral)"
-            strokeWidth="1.5"
-            opacity="0.6"
-          />
-          <path
-            d="M-40 700 C 180 600, 420 840, 600 640 S 780 480, 880 560"
-            fill="none"
-            stroke="var(--brand-blue)"
-            strokeWidth="1.5"
-            opacity="0.5"
-          />
-        </svg>
-      </div>
-
-      {/* Top Header Badge */}
-      <div className="relative z-10 flex items-center justify-between">
-        <span className="inline-flex items-center gap-2 rounded-full border border-coral/35 bg-coral/10 px-3 py-1 text-xs font-mono font-semibold tracking-[0.15em] uppercase text-coral backdrop-blur-md">
-          <Sparkles size={12} />
-          Hastivo Portal
-        </span>
-        <span className="text-[10px] font-mono tracking-widest uppercase text-text-2 border border-border px-2.5 py-1 rounded-full bg-surface/80 backdrop-blur-md">
-          Client-First
-        </span>
-      </div>
-
-      {/* Middle Text Narrative */}
-      <div className="relative z-10 my-auto py-10 space-y-6">
-        <AnimatedHeading
-          as="h1"
-          className="font-display max-w-[12ch] text-[clamp(2.2rem,4.5vw,4.2rem)] font-medium leading-[1.02] tracking-[-0.03em]"
-        >
-          {headline}
-        </AnimatedHeading>
-        <p className="max-w-md text-base sm:text-lg text-text-2 font-normal leading-relaxed">
-          {support}
-        </p>
-
-        {/* Feature Highlights Grid */}
-        <div className="pt-6 border-t border-border grid grid-cols-2 gap-4">
-          <div>
-            <span className="font-display text-2xl font-bold text-foreground block">
-              7 Languages
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-text-3">
-              Regional Dialects
-            </span>
-          </div>
-          <div>
-            <span className="font-display text-2xl font-bold text-coral block">
-              Zero Special Gear
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-text-3">
-              Standard Devices
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom Trust Badge */}
-      <div className="relative z-10 pt-4 border-t border-border flex items-center justify-between font-mono text-xs text-text-2">
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-coral" />
-          <span>Biometric Volatile RAM Security</span>
-        </div>
-        <span>WCAG 2.2 AA</span>
-      </div>
-    </motion.section>
-  );
-}
-
 /**
- * Split composition shared by sign in, registration and recovery:
- * Uses the exact Hastivo Landing Page design system palette across both Light and Dark themes.
+ * Split-screen layout shared by sign in, registration and recovery:
+ * Left: Full-bleed tinted lifestyle/editorial image with an organic wavy right edge.
+ * Right: Centered brand mark, tagline, form content, and support footer.
  */
-export function AuthLayout({ headline, support, children, contained = true }) {
+export function AuthLayout({ headline, support, topLabel = "Welcome Back", children }) {
+  const reduce = useReducedMotion();
+
   return (
-    <div className="relative w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-10 py-12 md:py-16 overflow-hidden">
-      <AuroraCurtain
-        intensity={0.2}
-        bands={3}
-        colors={["var(--brand-coral)", "var(--brand-blue)"]}
-        className="pointer-events-none absolute inset-0"
-      />
-      {/* Floating System-Palette Container Card */}
-      <BorderBeam
-        radius={36}
-        duration={8}
-        borderWidth={1.5}
-        colorFrom="#FF6F61"
-        colorTo="#6FA3EF"
-        className="w-full rounded-[32px] md:rounded-[40px]"
+    <div className="relative h-[100svh] w-full grid grid-cols-1 lg:grid-cols-12 text-foreground overflow-hidden">
+      {/* Clip-path definition for organic S-curve edge (no white overlay layer) */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id="authWaveClip" clipPathUnits="objectBoundingBox">
+            <path d="M 0,0 L 0.9,0 C 1.02,0.22 0.82,0.45 0.92,0.7 C 0.98,0.85 0.95,0.94 0.9,1 L 0,1 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+
+      {/* LEFT PANEL: Full-bleed image clipped to wavy edge */}
+      <motion.section
+        aria-label="About Hastivo"
+        className="relative hidden lg:block lg:col-span-6 overflow-hidden"
+        style={{ clipPath: "url(#authWaveClip)" }}
+        initial={reduce ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.7, ease: EASE }}
       >
-        <div className="w-full rounded-[32px] md:rounded-[40px] border border-border bg-surface/90 dark:bg-background/90 shadow-[var(--shadow-ambient)] overflow-hidden backdrop-blur-3xl grid grid-cols-1 lg:grid-cols-12 min-h-[640px] lg:h-[720px] transition-colors duration-500">
-        {/* COLUMN 1: LEFT PANEL (Fixed, No Scrolling) */}
-        <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-border h-full relative overflow-hidden flex flex-col">
-          <VisualPanel headline={headline} support={support} />
+        <img
+          src={assetUrl("assets/showcase-ai/spatial-locus.png")}
+          alt="Hastivo communication"
+          className="h-full w-full object-cover object-center"
+        />
+        <div className="absolute inset-x-0 top-0 z-10 p-10 xl:p-12 pr-20 font-display text-3xl xl:text-4xl font-bold tracking-tight text-white pointer-events-none">
+          {topLabel}
+        </div>
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(10, 12, 16, 0.72) 0%, transparent 28%, rgba(10, 12, 16, 0.35) 55%, rgba(10, 12, 16, 0.88) 100%)",
+          }}
+        />
+        <div
+          className="absolute left-5 top-1/2 -translate-y-1/2 z-10 text-[10px] font-mono uppercase tracking-[0.15em] text-white/75 select-none pointer-events-none"
+          style={{ writingMode: "vertical-rl", textOrientation: "upright" }}
+        >
+          Communication Without Boundaries
+        </div>
+        {(headline || support) && (
+          <div className="absolute inset-x-0 bottom-0 z-10 p-10 xl:p-12 pr-20 text-white">
+            {headline && (
+              <h2 className="font-display text-3xl xl:text-4xl font-semibold leading-tight tracking-tight">
+                {headline}
+              </h2>
+            )}
+            {support && (
+              <p className="mt-3 max-w-md text-sm xl:text-base text-white/80 leading-relaxed">
+                {support}
+              </p>
+            )}
+          </div>
+        )}
+      </motion.section>
+
+      {/* RIGHT PANEL: Centered form + brand header + support footer */}
+      <section className="lg:col-span-6 flex flex-col justify-between h-[100svh] px-6 py-4 sm:px-10 md:px-14 overflow-y-auto no-scrollbar">
+        {/* Top utility bar */}
+        <div className="flex items-center justify-between w-full">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1.5 text-sm text-text-2 hover:text-foreground transition-colors"
+          >
+            <ArrowLeft size={16} />
+            <span>Home</span>
+          </Link>
+          <ThemeSwitch />
         </div>
 
-        {/* COLUMN 2: RIGHT PANEL (Data Entry, Independent Scrolling) */}
-        <section className="lg:col-span-6 relative flex flex-col h-full bg-background/85 dark:bg-background-2/75 backdrop-blur-2xl overflow-hidden transition-colors duration-500">
-          {/* Internal Sticky Header */}
-          <div className="shrink-0 flex items-center justify-between px-5 py-3 sm:px-6 sm:py-3.5 border-b border-border bg-surface/70 dark:bg-surface/50 backdrop-blur-md z-20 transition-colors duration-500">
-            <Link to="/" className="flex items-center gap-2.5" aria-label="Hastivo home">
-              <BrandMark size={26} />
-              <span className="font-display text-base font-medium tracking-tight text-foreground">
-                Hastivo
-              </span>
-            </Link>
-            <div className="flex items-center gap-4">
-              <Link
-                to="/"
-                className="link-action text-sm text-text-2 hover:text-foreground transition-colors"
-              >
-                <ArrowLeft size={16} /> Home
-              </Link>
-              <ThemeSwitch />
-            </div>
-          </div>
+        {/* Centered Form */}
+        <div className="mx-auto flex w-full max-w-md flex-col items-center py-2">
+          <div className="w-full">{children}</div>
+        </div>
 
-          {/* Column 2 Dedicated Scrollable Content Container */}
-          <div className="flex-1 overflow-y-auto p-6 sm:p-10 lg:p-12 no-scrollbar">
-            <div className="mx-auto flex w-full max-w-md flex-col justify-center py-2">
-              {children}
-            </div>
+        {/* Bottom Legal & Support Footer */}
+        <footer className="mx-auto w-full max-w-md pt-2 pb-1 text-center space-y-2">
+          <p className="text-xs text-text-3 leading-relaxed">
+            By creating an account or logging in, you agree to the current{" "}
+            <Link to="/terms" className="underline hover:text-foreground">
+              Terms of Service
+            </Link>{" "}
+            and{" "}
+            <Link to="/privacy" className="underline hover:text-foreground">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+          <div className="flex items-center justify-center gap-8 text-xs text-text-2">
+            <span className="inline-flex items-center gap-1.5">
+              <Globe size={14} />
+              <span>English</span>
+            </span>
+            <Link
+              to="/support"
+              className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors"
+            >
+              <MessageCircle size={14} />
+              <span>Get Support</span>
+            </Link>
           </div>
-        </section>
-      </div>
-      </BorderBeam>
+        </footer>
+      </section>
     </div>
   );
 }

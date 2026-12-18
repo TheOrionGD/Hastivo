@@ -42,7 +42,7 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
 
   useEffect(() => {
     if (!sessionUser && !sessionManager.getToken()) {
-      navigate({ to: "/login" });
+      navigate({ to: "/auth" });
     }
   }, [sessionUser, navigate]);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
@@ -54,14 +54,16 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
   // Fetch real unread notification count
   useEffect(() => {
     let active = true;
-    fetch("/api/v1/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (active && data?.user) {
-          setSessionUser(data.user);
-        }
-      })
-      .catch(() => {});
+    if (sessionManager.getToken()) {
+      fetch("/api/v1/auth/me")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (active && data?.user) {
+            setSessionUser(data.user);
+          }
+        })
+        .catch(() => {});
+    }
 
     fetch("/api/v1/conversations/history")
       .then((r) => (r.ok ? r.json() : null))
@@ -181,10 +183,13 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
               to="/hastivo/profile"
               className="flex items-center gap-2 p-1 pl-2 pr-3 rounded-2xl bg-surface/60 hover:bg-surface border border-border/70 transition-all"
             >
-              <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue to-coral flex items-center justify-center text-[10px] font-bold text-charcoal uppercase">
+              <div
+                suppressHydrationWarning
+                className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue to-coral flex items-center justify-center text-[10px] font-bold text-charcoal uppercase"
+              >
                 {sessionUser?.displayName?.[0] || sessionUser?.username?.[0] || "U"}
               </div>
-              <span className="text-xs font-medium max-w-[100px] truncate">
+              <span suppressHydrationWarning className="text-xs font-medium max-w-[100px] truncate">
                 {sessionUser?.displayName || sessionUser?.username || "User"}
               </span>
             </Link>

@@ -263,28 +263,6 @@ export function Onboarding({ onDone }) {
       className="onboarding-shell"
       data-onboarding-step={index + 1}
     >
-      <header className="onboarding-header py-2 px-4 min-h-0">
-        <div className="flex items-center gap-2">
-          <BrandMark size={22} />
-          <span className="font-display text-base font-medium">Hastivo</span>
-        </div>
-        <div className="flex items-center gap-2 sm:gap-4">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
-            onClick={toggle}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-            title="Change theme"
-          >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-          </Button>
-          <Button variant="ghost" className="h-8 text-xs text-text-2 px-2.5" onClick={onDone}>
-            Skip introduction <ArrowRight className="h-3.5 w-3.5" />
-          </Button>
-        </div>
-      </header>
-
       <div
         className="relative w-full flex-1 flex items-center overflow-hidden"
         style={{ overflow: "hidden", width: "100%" }}

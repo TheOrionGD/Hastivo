@@ -111,10 +111,7 @@ export function RegisterForm() {
 
   return (
     <motion.div variants={stagger} initial="hidden" animate="show">
-      <motion.h2 variants={rise} className="font-display text-5xl font-medium tracking-tight">
-        Create Your Account
-      </motion.h2>
-      <motion.p variants={rise} className="mt-4 text-lg text-text-2">
+      <motion.p variants={rise} className="text-lg text-text-2">
         Join the communication experience.
       </motion.p>
 

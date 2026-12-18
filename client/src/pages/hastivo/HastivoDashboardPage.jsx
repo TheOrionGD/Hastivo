@@ -62,15 +62,17 @@ export default function HastivoDashboardPage() {
     let active = true;
 
     // Fetch user profile and history
-    fetch("/api/v1/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (active && data?.user) {
-          setProfile(data.user);
-          sessionManager.setSession(sessionManager.getToken() || "", data.user);
-        }
-      })
-      .catch(() => {});
+    if (sessionManager.getToken()) {
+      fetch("/api/v1/auth/me")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (active && data?.user) {
+            setProfile(data.user);
+            sessionManager.setSession(sessionManager.getToken() || "", data.user);
+          }
+        })
+        .catch(() => {});
+    }
 
     // Fetch recent translation history
     fetch("/api/v1/conversations/history")
