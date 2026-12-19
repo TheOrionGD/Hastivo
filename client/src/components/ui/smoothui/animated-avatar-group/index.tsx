@@ -99,7 +99,7 @@ const AnimatedAvatarGroup = ({
           <motion.div
             animate={shouldReduceMotion ? { marginLeft, opacity: 1 } : { marginLeft, opacity: 1 }}
             className="relative"
-            key={avatar.src}
+            key={`${avatar.src}-${avatar.alt}-${index}`}
             style={{
               height: size,
               width: size,

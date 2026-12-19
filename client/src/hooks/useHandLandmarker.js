@@ -2,50 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { FilesetResolver, HandLandmarker } from "@mediapipe/tasks-vision";
 
 /**
- * Classifies 21 real MediaPipe hand landmarks into basic sign tokens
- * using finger-extension geometry (tip vs PIP y-coordinate).
- * Returns null when the hand pose does not match a known gesture.
- */
-function classifyHandLandmarks(landmarks) {
-  if (!landmarks || landmarks.length < 21) return null;
-
-  const isFingerExtended = (tipIdx, pipIdx) => landmarks[tipIdx].y < landmarks[pipIdx].y;
-  const thumbExtended = Math.abs(landmarks[4].x - landmarks[2].x) > Math.abs(landmarks[3].x - landmarks[2].x) * 0.9;
-
-  const index = isFingerExtended(8, 6);
-  const middle = isFingerExtended(12, 10);
-  const ring = isFingerExtended(16, 14);
-  const pinky = isFingerExtended(20, 18);
-
-  // Distance between thumb tip (4) and index tip (8) for pinch/OK
-  const dx = landmarks[4].x - landmarks[8].x;
-  const dy = landmarks[4].y - landmarks[8].y;
-  const pinchDist = Math.hypot(dx, dy);
-
-  if (index && middle && ring && pinky && thumbExtended) return "HELLO";
-  if (!index && !middle && !ring && !pinky && thumbExtended && landmarks[4].y < landmarks[3].y) return "HELP";
-  if (index && middle && !ring && !pinky) return "THANK_YOU";
-  if (index && !middle && !ring && pinky && thumbExtended) return "WELCOME";
-  if (pinchDist < 0.05 && middle && ring && pinky) return "WATER";
-  if (!index && !middle && !ring && !pinky && !thumbExtended) return "PLEASE";
-  if (index && !middle && !ring && !pinky) return "NAMASTE";
-
-  return null;
-}
-
-/**
  * Real-time MediaPipe HandLandmarker hook wired to a live <video> element.
+ * Streams live 21-point landmarks to the backend ISL classifier endpoint
+ * (/api/v1/recognize/landmarks) with no hardcoded client-side gesture rules.
  */
 export function useHandLandmarker({ videoRef, active, onSignDetected }) {
-  const [landmarks, setLandmarks] = useState([]);
+  const [landmarks, setLandmarks] = useState(null);
   const [status, setStatus] = useState("idle"); // idle | loading | ready | error
   const [error, setError] = useState(null);
 
   const landmarkerRef = useRef(null);
   const rafRef = useRef(null);
   const lastVideoTimeRef = useRef(-1);
-  const stableRef = useRef({ sign: null, count: 0, lastEmit: 0 });
   const onSignRef = useRef(onSignDetected);
+  const stableRef = useRef({ lastRequest: 0, inFlight: false, lastEmit: 0, sign: null });
   onSignRef.current = onSignDetected;
 
   useEffect(() => {
@@ -65,18 +35,26 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
         const vision = await FilesetResolver.forVisionTasks(
           "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
         );
-        const handLandmarker = await HandLandmarker.createFromOptions(vision, {
-          baseOptions: {
-            modelAssetPath:
-              "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
-            delegate: "GPU",
-          },
-          runningMode: "VIDEO",
-          numHands: 2,
-          minHandDetectionConfidence: 0.6,
-          minHandPresenceConfidence: 0.6,
-          minTrackingConfidence: 0.6,
-        });
+        const createLandmarker = (delegate) =>
+          HandLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath:
+                "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+              delegate,
+            },
+            runningMode: "VIDEO",
+            numHands: 2,
+            minHandDetectionConfidence: 0.6,
+            minHandPresenceConfidence: 0.6,
+            minTrackingConfidence: 0.6,
+          });
+
+        let handLandmarker;
+        try {
+          handLandmarker = await createLandmarker("GPU");
+        } catch {
+          handLandmarker = await createLandmarker("CPU");
+        }
 
         if (cancelled) {
           handLandmarker.close();
@@ -104,31 +82,46 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
         lastVideoTimeRef.current = video.currentTime;
         const result = landmarker.detectForVideo(video, performance.now());
         const hands = result.landmarks || [];
-        setLandmarks(hands);
+        // Flatten primary hand (21 {x, y, z} landmarks) for SpatialLandmarkCanvas
+        setLandmarks(hands[0] || null);
 
-        if (hands.length > 0) {
-          const gesture = classifyHandLandmarks(hands[0]);
-          const score = result.handednesses?.[0]?.[0]?.score ?? 0;
+        if (hands.length > 0 && hands[0]?.length >= 21) {
           const now = Date.now();
+          if (!stableRef.current.inFlight && now - stableRef.current.lastRequest > 900) {
+            stableRef.current.inFlight = true;
+            stableRef.current.lastRequest = now;
 
-          if (gesture) {
-            if (stableRef.current.sign === gesture) {
-              stableRef.current.count += 1;
-            } else {
-              stableRef.current.sign = gesture;
-              stableRef.current.count = 1;
-            }
+            fetch("/api/v1/recognize/landmarks", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ landmarks: hands[0] }),
+            })
+              .then((res) => (res.ok ? res.json() : null))
+              .then((data) => {
+                if (cancelled || !data) return;
+                const signs = data.recognizedSigns || data.detectedSigns || data.tokens || [];
+                const top = Array.isArray(signs) ? signs[0] : null;
+                const label = top?.label || top?.gloss || null;
+                const score = top?.confidence ?? 0;
 
-            // Require ~12 steady frames and 1.8s cooldown before emitting a real sign token
-            if (stableRef.current.count >= 12 && now - stableRef.current.lastEmit > 1800) {
-              stableRef.current.lastEmit = now;
-              stableRef.current.count = 0;
-              if (onSignRef.current) onSignRef.current(gesture, score);
-            }
-          } else {
-            stableRef.current.sign = null;
-            stableRef.current.count = 0;
+                if (label) {
+                  const emitNow = Date.now();
+                  if (stableRef.current.sign !== label || emitNow - stableRef.current.lastEmit > 1800) {
+                    stableRef.current.sign = label;
+                    stableRef.current.lastEmit = emitNow;
+                    if (onSignRef.current) onSignRef.current(label, score);
+                  }
+                }
+              })
+              .catch(() => {
+                // Backend CV service unreachable: emit nothing (zero mock fallback)
+              })
+              .finally(() => {
+                stableRef.current.inFlight = false;
+              });
           }
+        } else {
+          stableRef.current.sign = null;
         }
       }
 

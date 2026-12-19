@@ -58,11 +58,17 @@ export function SpatialLandmarkCanvas({
       const height = canvas.height;
       ctx.clearRect(0, 0, width, height);
 
-      // Default synthetic bimanual gesture points if camera feed is active but live model keypoints are buffering
-      const points =
-        Array.isArray(landmarks) && landmarks.length >= 21
-          ? landmarks
-          : getSyntheticSignPoints(width, height);
+      // Only render real live MediaPipe landmarks (no synthetic/fixed center hand)
+      const hasLiveLandmarks = Array.isArray(landmarks) && landmarks.length >= 21;
+      const points = hasLiveLandmarks
+        ? landmarks.map((pt) => {
+            const isNormalized = pt.x >= -0.5 && pt.x <= 1.5 && pt.y >= -0.5 && pt.y <= 1.5;
+            if (!isNormalized) return pt;
+            const px = (mirrored ? 1 - pt.x : pt.x) * width;
+            const py = pt.y * height;
+            return { x: px, y: py, z: pt.z };
+          })
+        : null;
 
       if (points && points.length > 0) {
         ctx.save();

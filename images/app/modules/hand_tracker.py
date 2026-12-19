@@ -3,6 +3,7 @@ Hastivo — MediaPipe Hand & Joint Tracking Module
 Supports both MediaPipe Tasks API (modern) and legacy Solutions API with robust graceful fallback.
 Extracts 21 3D landmarks per hand, joint angles, finger extensions, and bounding boxes.
 """
+from pathlib import Path
 import numpy as np
 from typing import List, Dict, Any, Tuple, Optional
 import cv2
@@ -33,6 +34,7 @@ class HandTracker:
         self.mp_available = HAS_MP
         self.max_num_hands = max_num_hands
         self.hands = None
+        self.landmarker = None
 
         if HAS_MP_SOLUTIONS:
             try:
@@ -45,6 +47,20 @@ class HandTracker:
                 )
             except Exception:
                 self.hands = None
+        elif HAS_MP_TASKS:
+            task_path = Path(__file__).resolve().parent.parent.parent.parent / "ml" / "models" / "hand_landmarker.task"
+            if task_path.exists():
+                try:
+                    base_options = mp.tasks.BaseOptions(model_asset_path=str(task_path))
+                    options = mp.tasks.vision.HandLandmarkerOptions(
+                        base_options=base_options,
+                        running_mode=mp.tasks.vision.RunningMode.IMAGE,
+                        num_hands=max_num_hands,
+                        min_hand_detection_confidence=min_detection_confidence,
+                    )
+                    self.landmarker = mp.tasks.vision.HandLandmarker.create_from_options(options)
+                except Exception:
+                    self.landmarker = None
 
     def calculate_finger_extensions(self, landmarks_3d: List[Dict[str, float]]) -> Dict[str, bool]:
         """
@@ -83,7 +99,47 @@ class HandTracker:
         Processes an RGB image frame and extracts 3D landmarks for all visible hands.
         """
         results_list = []
-        if self.hands is not None:
+        if self.landmarker is not None:
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
+            detection = self.landmarker.detect(mp_image)
+            if detection.hand_landmarks:
+                for idx, hand_lms in enumerate(detection.hand_landmarks):
+                    handedness = "Right"
+                    hand_conf = 0.0
+                    if detection.handedness and idx < len(detection.handedness) and len(detection.handedness[idx]) > 0:
+                        cls_info = detection.handedness[idx][0]
+                        handedness = cls_info.category_name
+                        hand_conf = round(float(cls_info.score), 3)
+
+                    landmarks = []
+                    xs, ys = [], []
+                    for lm_idx, lm in enumerate(hand_lms):
+                        landmarks.append({
+                            "id": lm_idx,
+                            "name": LANDMARK_NAMES[lm_idx],
+                            "x": round(float(lm.x), 4),
+                            "y": round(float(lm.y), 4),
+                            "z": round(float(lm.z), 4),
+                        })
+                        xs.append(lm.x)
+                        ys.append(lm.y)
+
+                    bbox = {
+                        "minX": round(float(min(xs)), 4),
+                        "minY": round(float(min(ys)), 4),
+                        "maxX": round(float(max(xs)), 4),
+                        "maxY": round(float(max(ys)), 4),
+                    }
+                    finger_states = self.calculate_finger_extensions(landmarks)
+                    results_list.append({
+                        "handIndex": idx,
+                        "handedness": handedness,
+                        "confidence": hand_conf,
+                        "landmarks": landmarks,
+                        "boundingBox": bbox,
+                        "fingerExtensions": finger_states,
+                    })
+        elif self.hands is not None:
             detection = self.hands.process(rgb_image)
             if detection.multi_hand_landmarks:
                 for idx, hand_lms in enumerate(detection.multi_hand_landmarks):
@@ -130,3 +186,5 @@ class HandTracker:
     def close(self):
         if self.hands is not None:
             self.hands.close()
+        if self.landmarker is not None:
+            self.landmarker.close()

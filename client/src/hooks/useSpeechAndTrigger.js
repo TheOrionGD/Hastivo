@@ -3,9 +3,9 @@ import { useState, useEffect, useRef, useCallback } from "react";
 /**
  * useSpeechAndTrigger
  * - Seamless Speech-to-Text via browser Web Speech API (webkitSpeechRecognition / SpeechRecognition)
- * - Automatic real-time zero-click trigger word detection for "Hastivo"
+ * - Automatic real-time zero-click trigger word detection for "convert"
  * - When "Hastivo" is detected anywhere in typed text or live speech transcript:
- *   1. Strips the trigger word "Hastivo" (case-insensitive)
+ *   1. Strips the trigger word "convert" (case-insensitive)
  *   2. Invokes onTrigger(cleanedPhrase) immediately with zero keypresses or clicks required
  */
 export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "en-IN" }) {
@@ -14,35 +14,38 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
   const [interimTranscript, setInterimTranscript] = useState("");
   const recognitionRef = useRef(null);
   const lastProcessedText = useRef("");
+  const finalTranscriptRef = useRef("");
   const triggerDebounceTimer = useRef(null);
+  const onTriggerRef = useRef(onTrigger);
 
-  // Check and extract phrase when "Hastivo" is detected
-  const inspectAndTrigger = useCallback(
-    (rawInput) => {
-      if (!rawInput) return false;
-      const text = String(rawInput);
-      const match = text.match(/\bhastivo\b/i);
+  useEffect(() => {
+    onTriggerRef.current = onTrigger;
+  }, [onTrigger]);
 
-      if (match) {
-        // Strip the trigger word "Hastivo" and trim residual spaces/punctuation
-        const cleaned = text
-          .replace(/\bhastivo\b/gi, "")
-          .replace(/\s+/g, " ")
-          .trim();
+  // Check and extract phrase when "convert" is detected
+  const inspectAndTrigger = useCallback((rawInput) => {
+    if (!rawInput) return false;
+    const text = String(rawInput);
+    const match = text.match(/\bconvert\b/i);
 
-        // Prevent duplicate trigger execution on same text
-        if (cleaned && cleaned !== lastProcessedText.current) {
-          lastProcessedText.current = cleaned;
-          if (onTrigger) {
-            onTrigger(cleaned);
-          }
-          return true;
+    if (match) {
+      // Strip the trigger word "convert" and trim residual spaces/punctuation
+      const cleaned = text
+        .replace(/\bconvert\b/gi, "")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      // Prevent duplicate trigger execution on same text
+      if (cleaned && cleaned !== lastProcessedText.current) {
+        lastProcessedText.current = cleaned;
+        if (onTriggerRef.current) {
+          onTriggerRef.current(cleaned);
         }
+        return true;
       }
-      return false;
-    },
-    [onTrigger],
-  );
+    }
+    return false;
+  }, []);
 
   // Initialize Speech Recognition instance
   useEffect(() => {
@@ -62,26 +65,39 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
 
       recognition.onresult = (event) => {
         let interim = "";
-        let final = "";
+        let newlyFinal = "";
 
         for (let i = event.resultIndex; i < event.results.length; ++i) {
           const transcriptPiece = event.results[i][0].transcript;
           if (event.results[i].isFinal) {
-            final += transcriptPiece;
+            newlyFinal += transcriptPiece + " ";
           } else {
             interim += transcriptPiece;
           }
         }
 
-        setInterimTranscript(interim);
+        if (newlyFinal) {
+          finalTranscriptRef.current = `${finalTranscriptRef.current} ${newlyFinal}`
+            .replace(/\s+/g, " ")
+            .trim();
+        }
 
-        const candidate = final || interim;
-        if (candidate) {
-          inspectAndTrigger(candidate);
+        const combined = `${finalTranscriptRef.current} ${interim}`.replace(/\s+/g, " ").trim();
+        setInterimTranscript(combined);
+
+        if (combined) {
+          const triggered = inspectAndTrigger(combined);
+          if (triggered) {
+            finalTranscriptRef.current = "";
+          }
         }
       };
 
       recognition.onerror = (err) => {
+        if (err.error === "aborted") {
+          setIsListening(false);
+          return;
+        }
         console.warn("[SPEECH] Speech recognition event error:", err.error);
         if (err.error !== "no-speech") {
           setIsListening(false);
@@ -90,7 +106,9 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
 
       recognition.onend = () => {
         setIsListening(false);
-        setInterimTranscript("");
+        if (finalTranscriptRef.current) {
+          setInterimTranscript(finalTranscriptRef.current);
+        }
       };
 
       recognitionRef.current = recognition;
@@ -107,7 +125,7 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
     };
   }, [language, inspectAndTrigger]);
 
-  // Monitor typed manual text for "Hastivo" with responsive debounce
+  // Monitor typed manual text for "convert" with responsive debounce
   useEffect(() => {
     if (!currentText) return;
     if (triggerDebounceTimer.current) {

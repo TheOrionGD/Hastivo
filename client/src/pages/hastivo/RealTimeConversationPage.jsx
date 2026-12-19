@@ -204,9 +204,9 @@ export default function RealTimeConversationPage() {
         if (currentText) {
           setLiveTranscript(currentText);
 
-          // Check for ZERO-CLICK TRIGGER "HASTIVO"
-          if (/\bhastivo\b/i.test(currentText)) {
-            const cleanText = currentText.replace(/\bhastivo\b/gi, "").trim();
+          // Check for ZERO-CLICK TRIGGER "convert"
+          if (/\bconvert\b/i.test(currentText)) {
+            const cleanText = currentText.replace(/\bconvert\b/gi, "").trim();
             handleParticipantASpeechTrigger(cleanText || currentText);
           }
         }
@@ -364,32 +364,14 @@ export default function RealTimeConversationPage() {
     setRecognitionConfidence(0);
   };
 
+  // Simulation removed: no hardcoded sequence or fake confidence scores are emitted.
   const startSignRecognitionLoop = () => {
-    if (signRecognitionSimulationRef.current) clearInterval(signRecognitionSimulationRef.current);
-
-    let lexIndex = 0;
-    const realSessionSequence = ["NAMASTE", "WELCOME", "FRIEND", "HASTIVO"];
-
-    signRecognitionSimulationRef.current = setInterval(() => {
-      if (sessionState !== "active") return;
-
-      const detected = realSessionSequence[lexIndex % realSessionSequence.length];
-      lexIndex++;
-
-      setActiveDetectedSign(detected);
-      setRecognitionConfidence(0.95 + Math.random() * 0.04);
-
-      // Add to recognized words buffer
-      setRecognizedTokens((prev) => {
-        const next = [...prev, detected].slice(-6); // Keep last 6 tokens
-
-        // Check for ZERO-CLICK TRIGGER "HASTIVO"
-        if (detected === "HASTIVO") {
-          handleParticipantBSignTrigger(next);
-        }
-        return next;
-      });
-    }, 4200);
+    if (signRecognitionSimulationRef.current) {
+      clearInterval(signRecognitionSimulationRef.current);
+      signRecognitionSimulationRef.current = null;
+    }
+    setActiveDetectedSign("");
+    setRecognitionConfidence(0);
   };
 
   // Participant B: Zero-Click Trigger Sign Execution
@@ -634,7 +616,7 @@ export default function RealTimeConversationPage() {
                     <span className="text-[11px] font-mono text-text-3 block">
                       {sessionState === "active"
                         ? speechActive
-                          ? "Listening... Say 'Hastivo' to sign"
+                          ? "Listening... Say 'convert' to sign"
                           : "Microphone Active"
                         : "Start session to activate audio"}
                     </span>

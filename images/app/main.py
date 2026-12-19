@@ -21,7 +21,7 @@ from .schemas import (
     VideoReconcileRequest
 )
 from .modules.hand_tracker import HandTracker, MP_AVAILABLE
-from .modules.gesture_classifier import classify_hand_gesture
+from .modules.gesture_classifier import classify_hand_gesture, get_classifier_status
 from .modules.continuous_recognition import ContinuousSignRecognizer
 from .modules.visualizer import draw_hand_skeleton_and_labels
 from .modules import isl_dataset_service
@@ -35,10 +35,10 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=vision_settings.cors_origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "x-session-id", "x-guest-id", "x-hastivo-client"],
 )
 
 @app.middleware("http")
@@ -64,8 +64,9 @@ continuous_recognizer = ContinuousSignRecognizer(window_size=30, stride=5)
 @app.get("/health")
 @app.get("/api/v1/health")
 def health_check():
+    clf_status = get_classifier_status()
     return {
-        "status": "healthy",
+        "status": "healthy" if (clf_status["modelLoaded"] or continuous_recognizer.weights_loaded) else "degraded",
         "service": vision_settings.SERVICE_NAME,
         "version": vision_settings.API_VERSION,
         "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -73,7 +74,10 @@ def health_check():
         "maxHands": vision_settings.MAX_NUM_HANDS,
         "minConfidence": vision_settings.MIN_DETECTION_CONFIDENCE,
         "islDatasetConfigured": isl_dataset_service.get_dataset_status()["isAvailable"],
-        "continuousRecognitionPipeline": "ONLINE",
+        "staticClassifierLoaded": clf_status["modelLoaded"],
+        "staticClassifierVersion": clf_status["modelVersion"],
+        "continuousModelLoaded": continuous_recognizer.weights_loaded,
+        "continuousRecognitionPipeline": "ONLINE" if continuous_recognizer.weights_loaded else "UNAVAILABLE_NO_WEIGHTS",
         "continuousVocabSize": len(continuous_recognizer.model.classifier[-1].weight),
     }
 

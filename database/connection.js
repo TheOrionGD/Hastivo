@@ -11,11 +11,11 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Load Database/.env or fallback to parent / backend .env
+// Load Database/.env or fallback to server/.env and root .env
 dotenv.config({ path: path.join(__dirname, '.env') });
-dotenv.config({ path: path.join(__dirname, '..', 'backend', '.env') });
+dotenv.config({ path: path.join(__dirname, '..', 'server', '.env') });
+dotenv.config({ path: path.join(__dirname, '..', '.env') });
 
-const MONGODB_URI = process.env.MONGODB_URI;
 const MONGODB_DB_NAME = process.env.MONGODB_DB_NAME || 'hastivo';
 
 let isConnected = false;
@@ -33,9 +33,9 @@ const connectionOptions = {
  * Connect to MongoDB instance with graceful reconnection logic.
  */
 export async function connectDatabase(customUri = null) {
-  const uri = customUri || MONGODB_URI;
+  const uri = customUri || process.env.MONGODB_URI;
 
-  if (!uri || uri.includes('<password>')) {
+  if (!uri || uri.includes('<password>') || uri.includes('<username>')) {
     console.warn('[Database] MONGODB_URI is not configured or contains placeholder. Database running in pending-string mode.');
     return { connected: false, status: 'NO_URI_CONFIGURED' };
   }
@@ -66,6 +66,21 @@ export async function disconnectDatabase() {
     isConnected = false;
     console.log('[Database] Disconnected from MongoDB.');
   }
+}
+
+/**
+ * Report current database connection state without exposing credentials.
+ */
+export function getDatabaseStatus() {
+  const states = { 0: 'disconnected', 1: 'connected', 2: 'connecting', 3: 'disconnecting' };
+  const readyState = mongoose.connection.readyState;
+  return {
+    connected: readyState === 1,
+    readyState,
+    status: states[readyState] || 'unknown',
+    dbName: mongoose.connection.name || MONGODB_DB_NAME,
+    host: mongoose.connection.host || null,
+  };
 }
 
 // Event listeners

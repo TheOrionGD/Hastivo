@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { Mic, Languages, Users, Globe } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
-const DURATION_MS = 3200;
+const DURATION_MS = 5000;
 
 /**
  * Custom Sign/Ear Accessibility Icon matching the left symbol in the reference

@@ -5,7 +5,136 @@
 
 export const AVATAR_GESTURE_DURATION = 14;
 export const AIM_JOINTS = ["LeftArm", "RightArm", "LeftForeArm", "RightForeArm"];
-export const OFFSET_JOINTS = ["LeftHand", "RightHand", "Head", "Spine2"];
+
+export const FINGER_NAMES = ["Thumb", "Index", "Middle", "Ring", "Pinky"];
+export const FINGER_JOINTS = ["Left", "Right"].flatMap((side) =>
+  FINGER_NAMES.flatMap((finger) => [1, 2, 3].map((seg) => `${side}Hand${finger}${seg}`)),
+);
+
+export const UPPER_BODY_JOINTS = [
+  "LeftShoulder",
+  "RightShoulder",
+  "Spine",
+  "Spine1",
+  "Spine2",
+  "Neck",
+  "Head",
+];
+
+export const OFFSET_JOINTS = [
+  "LeftHand",
+  "RightHand",
+  ...UPPER_BODY_JOINTS,
+  ...FINGER_JOINTS,
+];
+
+// Reusable anatomical finger curl definitions (radians around local Z/X flexion axis)
+// Each entry maps [Thumb, Index, Middle, Ring, Pinky] -> [seg1, seg2, seg3] curl magnitudes.
+export const HAND_SHAPES = {
+  REST: {
+    Thumb: [0.1, 0.15, 0.1],
+    Index: [0.22, 0.25, 0.18],
+    Middle: [0.26, 0.28, 0.2],
+    Ring: [0.3, 0.32, 0.22],
+    Pinky: [0.34, 0.35, 0.24],
+  },
+  OPEN: {
+    Thumb: [0.0, 0.0, 0.0],
+    Index: [0.02, 0.02, 0.02],
+    Middle: [0.02, 0.02, 0.02],
+    Ring: [0.02, 0.02, 0.02],
+    Pinky: [0.02, 0.02, 0.02],
+  },
+  FLAT: {
+    Thumb: [0.05, 0.05, 0.0],
+    Index: [0.0, 0.0, 0.0],
+    Middle: [0.0, 0.0, 0.0],
+    Ring: [0.0, 0.0, 0.0],
+    Pinky: [0.0, 0.0, 0.0],
+  },
+  FIST: {
+    Thumb: [0.55, 0.65, 0.45],
+    Index: [1.35, 1.45, 1.0],
+    Middle: [1.4, 1.5, 1.05],
+    Ring: [1.42, 1.5, 1.05],
+    Pinky: [1.45, 1.45, 1.0],
+  },
+  POINT: {
+    Thumb: [0.5, 0.55, 0.35],
+    Index: [0.0, 0.0, 0.0],
+    Middle: [1.35, 1.45, 1.0],
+    Ring: [1.4, 1.45, 1.0],
+    Pinky: [1.42, 1.45, 1.0],
+  },
+  THUMBS_UP: {
+    Thumb: [-0.15, -0.1, 0.0],
+    Index: [1.35, 1.45, 1.0],
+    Middle: [1.4, 1.5, 1.05],
+    Ring: [1.42, 1.5, 1.05],
+    Pinky: [1.45, 1.45, 1.0],
+  },
+  W_SHAPE: {
+    Thumb: [0.5, 0.6, 0.4],
+    Index: [0.0, 0.0, 0.0],
+    Middle: [0.0, 0.0, 0.0],
+    Ring: [0.0, 0.0, 0.0],
+    Pinky: [1.4, 1.45, 1.0],
+  },
+  F_SHAPE: {
+    Thumb: [0.45, 0.5, 0.3],
+    Index: [0.85, 0.95, 0.7],
+    Middle: [0.05, 0.05, 0.02],
+    Ring: [0.05, 0.05, 0.02],
+    Pinky: [0.05, 0.05, 0.02],
+  },
+  NAMASTE: {
+    Thumb: [0.0, 0.05, 0.0],
+    Index: [0.0, 0.0, 0.0],
+    Middle: [0.0, 0.0, 0.0],
+    Ring: [0.0, 0.0, 0.0],
+    Pinky: [0.0, 0.0, 0.0],
+  },
+  WAVE: {
+    Thumb: [0.05, 0.05, 0.0],
+    Index: [0.04, 0.05, 0.02],
+    Middle: [0.04, 0.05, 0.02],
+    Ring: [0.04, 0.05, 0.02],
+    Pinky: [0.04, 0.05, 0.02],
+  },
+};
+
+const ZERO_ROT = [0, 0, 0];
+
+function buildHandOffsets(side, shapeName = "REST") {
+  const shape = HAND_SHAPES[shapeName] || HAND_SHAPES.REST;
+  const sign = side === "Left" ? 1 : -1;
+  const result = {};
+  for (const finger of FINGER_NAMES) {
+    const curls = shape[finger] || [0, 0, 0];
+    for (let i = 0; i < 3; i++) {
+      const jointName = `${side}Hand${finger}${i + 1}`;
+      // Mixamo finger flexion curls around local Z for fingers and X/Z for thumb
+      if (finger === "Thumb") {
+        result[jointName] = [curls[i] * 0.4, 0, sign * curls[i] * 0.85];
+      } else {
+        result[jointName] = [0, 0, sign * curls[i]];
+      }
+    }
+  }
+  return result;
+}
+
+const DEFAULT_TOKEN_HANDSHAPES = {
+  SIGN_NAMASTE: ["NAMASTE", "NAMASTE"],
+  SIGN_HELLO: ["REST", "WAVE"],
+  SIGN_THANK_YOU: ["REST", "FLAT"],
+  SIGN_WELCOME: ["OPEN", "OPEN"],
+  SIGN_HELP: ["FLAT", "THUMBS_UP"],
+  SIGN_FRIEND: ["POINT", "POINT"],
+  SIGN_FAMILY: ["F_SHAPE", "F_SHAPE"],
+  SIGN_WATER: ["REST", "W_SHAPE"],
+  SIGN_EMERGENCY: ["OPEN", "OPEN"],
+};
 
 const mirror = ([x, y, z]) => [-x, y, z];
 
@@ -40,10 +169,17 @@ export const createSignPose = (left, right, offsets = {}) => {
     LeftForeArm: normalize([lx, ly, lz]),
     RightArm: normalize(right[0]),
     RightForeArm: normalize([rx, ry, rz]),
-    LeftHand: offsets.LeftHand || [0, 0, 0],
-    RightHand: offsets.RightHand || [0, 0, 0],
-    Head: offsets.Head || [0, 0, 0],
-    Spine2: offsets.Spine2 || [0, 0, 0],
+    LeftHand: offsets.LeftHand || ZERO_ROT,
+    RightHand: offsets.RightHand || ZERO_ROT,
+    LeftShoulder: offsets.LeftShoulder || ZERO_ROT,
+    RightShoulder: offsets.RightShoulder || ZERO_ROT,
+    Spine: offsets.Spine || ZERO_ROT,
+    Spine1: offsets.Spine1 || ZERO_ROT,
+    Spine2: offsets.Spine2 || ZERO_ROT,
+    Neck: offsets.Neck || ZERO_ROT,
+    Head: offsets.Head || ZERO_ROT,
+    ...buildHandOffsets("Left", offsets.leftHandShape || "REST"),
+    ...buildHandOffsets("Right", offsets.rightHandShape || "REST"),
   };
 };
 
@@ -353,8 +489,22 @@ export function sampleAvatarGesture(seconds, reduced = false) {
 }
 
 /**
- * Samples a specific ISL token gesture pose.
- * Smoothly transitions from REST -> TARGET_SIGN -> REST using smooth cubic hermite curve.
+ * Checks whether a gloss token has an explicit kinematic sign definition.
+ */
+export function isSupportedToken(token) {
+  if (!token) return false;
+  const normalizedKey = String(token)
+    .toUpperCase()
+    .trim()
+    .replace(/^SIGN_/, "");
+  return Boolean(ISL_KINEMATIC_POSES[`SIGN_${normalizedKey}`] || ISL_KINEMATIC_POSES[token]);
+}
+
+/**
+ * Samples a specific ISL token gesture pose with full finger articulation.
+ * Smoothly transitions from REST -> TARGET_SIGN -> REST using cubic hermite curve.
+ * Returns { unsupported: true, token, pose: REST } when a gesture is not defined
+ * instead of silently substituting the PRESENT pose.
  * @param {string} token - The gloss identifier or kinematicPose string.
  * @param {number} progress - 0.0 to 1.0 progress through this token's duration.
  */
@@ -363,26 +513,41 @@ export function sampleTokenSignPose(token, progress = 0.5) {
     .toUpperCase()
     .trim()
     .replace(/^SIGN_/, "");
-  const poseTarget =
-    ISL_KINEMATIC_POSES[`SIGN_${normalizedKey}`] || ISL_KINEMATIC_POSES[token] || PRESENT; // Safe default welcoming posture if custom token
+  const canonicalKey = `SIGN_${normalizedKey}`;
+  const poseTarget = ISL_KINEMATIC_POSES[canonicalKey] || ISL_KINEMATIC_POSES[token];
+
+  if (!poseTarget) {
+    return null;
+  }
+
+  // Apply registered hand shapes for this sign if present
+  const handPair = DEFAULT_TOKEN_HANDSHAPES[canonicalKey];
+  const leftHandOffsets = handPair ? buildHandOffsets("Left", handPair[0]) : null;
+  const rightHandOffsets = handPair ? buildHandOffsets("Right", handPair[1]) : null;
 
   // Attack-Sustain-Decay (Ease-in, hold, ease-out)
   let weight = 1.0;
   if (progress < 0.25) {
-    // Attack phase (0 -> 1)
     const p = progress / 0.25;
     weight = p * p * (3 - 2 * p);
   } else if (progress > 0.8) {
-    // Decay phase (1 -> 0)
     const p = (progress - 0.8) / 0.2;
     weight = 1.0 - p * p * (3 - 2 * p);
   }
 
   const out = {};
   for (const name of [...AIM_JOINTS, ...OFFSET_JOINTS]) {
-    const fromVal = REST[name];
-    const toVal = poseTarget[name] || REST[name];
-    const v = fromVal.map((val, axis) => val + (toVal[axis] - val) * weight);
+    const fromVal = REST[name] || ZERO_ROT;
+    const targetOverride =
+      (leftHandOffsets && leftHandOffsets[name]) ||
+      (rightHandOffsets && rightHandOffsets[name]) ||
+      poseTarget[name];
+    const toVal = targetOverride || REST[name] || ZERO_ROT;
+    const v = [
+      fromVal[0] + (toVal[0] - fromVal[0]) * weight,
+      fromVal[1] + (toVal[1] - fromVal[1]) * weight,
+      fromVal[2] + (toVal[2] - fromVal[2]) * weight,
+    ];
     out[name] = AIM_JOINTS.includes(name) ? normalize(v) : v;
   }
 

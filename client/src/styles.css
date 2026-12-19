@@ -54,37 +54,37 @@
 
 :root {
   --radius: 0.75rem;
-  --brand-coral: #ff6f61;
-  --brand-blue: #6fa3ef;
-  --brand-yellow: #ffc107;
-  --brand-charcoal: #2e2e2e;
-  --brand-grey: #d1cfcf;
+  --brand-coral: #FF6F61;
+  --brand-blue: #6FA3EF;
+  --brand-yellow: #FFC107;
+  --brand-charcoal: #2E2E2E;
+  --brand-grey: #D1CFCF;
 
-  --background: #ffffff;
-  --background-2: #f5f6f8;
-  --surface: #ffffff;
-  --elevated: #f5f6f8;
-  --foreground: #2e2e2e;
-  --text-2: #62666d;
+  --background: #FFFFFF;
+  --background-2: #F5F6F8;
+  --surface: #FFFFFF;
+  --elevated: #F5F6F8;
+  --foreground: #2E2E2E;
+  --text-2: #62666D;
   --text-3: #858990;
-  --border: #d1cfcf;
+  --border: #D1CFCF;
 
-  --video-overlay: linear-gradient(90deg, color-mix(in oklab, #ffffff 82%, transparent), color-mix(in oklab, #ffffff 45%, transparent));
-  --glass: color-mix(in oklab, #ffffff 62%, transparent);
-  --glass-border: color-mix(in oklab, #2e2e2e 10%, transparent);
-  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #2e2e2e 35%, transparent);
+  --video-overlay: linear-gradient(90deg, color-mix(in oklab, #FFFFFF 82%, transparent), color-mix(in oklab, #FFFFFF 45%, transparent));
+  --glass: color-mix(in oklab, #FFFFFF 62%, transparent);
+  --glass-border: color-mix(in oklab, #2E2E2E 10%, transparent);
+  --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #2E2E2E 35%, transparent);
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark {
-  --background: #17191e;
-  --background-2: #1e2229;
+  --background: #17191E;
+  --background-2: #1E2229;
   --surface: #242830;
-  --elevated: #2e333d;
-  --foreground: #ffffff;
-  --text-2: #c3c7ce;
-  --text-3: #969ca6;
-  --border: #41444b;
+  --elevated: #2E333D;
+  --foreground: #FFFFFF;
+  --text-2: #C3C7CE;
+  --text-3: #969CA6;
+  --border: #41444B;
 
   --video-overlay: color-mix(in oklab, #17191e 80%, transparent);
   --glass: color-mix(in oklab, #1e2229 55%, transparent);

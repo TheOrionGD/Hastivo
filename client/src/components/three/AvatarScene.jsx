@@ -8,7 +8,9 @@ import avatarAsset from "@/assets/hastivo-avatar.glb.asset.json";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import {
   AIM_JOINTS,
+  FINGER_JOINTS,
   OFFSET_JOINTS,
+  REST,
   sampleAvatarGesture,
   sampleTokenSignPose,
 } from "@/animations/avatarGestures";
@@ -24,15 +26,25 @@ const CANONICAL_JOINT_ALIASES = {
   rightlowerarm: "RightForeArm",
   lefthand: "LeftHand",
   righthand: "RightHand",
-  head: "Head",
+  leftshoulder: "LeftShoulder",
+  rightshoulder: "RightShoulder",
+  neck: "Neck",
+  spine: "Spine",
+  spine1: "Spine1",
   spine2: "Spine2",
   chest: "Spine2",
+  head: "Head",
 };
+
+// Dynamically register all 30 canonical finger bone aliases
+for (const jointName of FINGER_JOINTS) {
+  CANONICAL_JOINT_ALIASES[jointName.toLowerCase()] = jointName;
+}
 
 function resolveCanonicalJointName(boneName) {
   if (!boneName) return null;
   const cleaned = boneName
-    .replace(/^mixamorig[:_]?/i, "")
+    .replace(/^mixamorig\d*[:_]?/i, "")
     .replace(/[^a-zA-Z0-9]/g, "")
     .toLowerCase();
   return CANONICAL_JOINT_ALIASES[cleaned] || null;
@@ -71,12 +83,26 @@ function KinematicAvatar({
   modelType = "x-bot",
   activeToken = null,
   tokenProgress = 0,
+  sequence = null,
+  isPlaying = false,
+  playbackSpeed = 1,
+  currentTokenIndex = 0,
+  onTokenChange,
+  onSequenceComplete,
 }) {
   const root = useRef(null);
   const rig = useRef([]);
   const time = useRef(0);
   const ready = useRef(false);
+  const frameCountRef = useRef(0);
+  const seqRef = useRef({ index: 0, progress: 0, lastIndex: -1 });
   const [loadedScene, setLoadedScene] = useState(null);
+
+  useEffect(() => {
+    seqRef.current.index = currentTokenIndex;
+    seqRef.current.progress = 0;
+    seqRef.current.lastIndex = currentTokenIndex;
+  }, [currentTokenIndex, sequence]);
 
   const offset = useMemo(() => new THREE.Quaternion(), []);
   const euler = useMemo(() => new THREE.Euler(), []);
@@ -190,8 +216,8 @@ function KinematicAvatar({
     const refInv = loadedScene.scene.getWorldQuaternion(new THREE.Quaternion()).invert();
     const refMatInv = loadedScene.scene.matrixWorld.clone().invert();
 
-    loadedScene.scene.traverse((node) => {
-      if (!node.isBone) return;
+    const registerBone = (node) => {
+      if (!node || !node.name) return;
       const matched = resolveCanonicalJointName(node.name);
       if (!matched || mappedNames.has(matched)) return;
       mappedNames.add(matched);
@@ -213,7 +239,27 @@ function KinematicAvatar({
         }
       }
       joints.push(joint);
+    };
+
+    loadedScene.scene.traverse((node) => {
+      if (node.isBone) registerBone(node);
+      if (node.isSkinnedMesh && node.skeleton?.bones) {
+        for (const bone of node.skeleton.bones) {
+          registerBone(bone);
+        }
+      }
     });
+
+    if (stage.current) {
+      stage.current.dataset.mappedBones = String(joints.length);
+      stage.current.dataset.fingerBones = String(
+        joints.filter((j) => FINGER_JOINTS.includes(j.name)).length,
+      );
+    }
+
+    if (joints.length === 0) {
+      console.warn("[AvatarScene] No rig bones matched canonical joint names for", modelType);
+    }
 
     joints.sort((a, b) => names.indexOf(a.name) - names.indexOf(b.name));
     rig.current = joints;
@@ -246,15 +292,71 @@ function KinematicAvatar({
     const dt = Math.min(delta, 0.05);
     if (!reduced) time.current += dt;
     const t = time.current;
-    const pose = activeToken
-      ? sampleTokenSignPose(activeToken, tokenProgress)
+
+    let effectiveToken = activeToken;
+    let effectiveProgress = tokenProgress;
+
+    if (Array.isArray(sequence) && sequence.length > 0) {
+      if (isPlaying) {
+        const currentItem = sequence[seqRef.current.index];
+        const durationSec = Math.max(
+          0.3,
+          (typeof currentItem === "object" && currentItem?.durationMs
+            ? currentItem.durationMs
+            : 1000) /
+            1000 /
+            Math.max(0.25, playbackSpeed),
+        );
+        seqRef.current.progress += dt / durationSec;
+        if (seqRef.current.progress >= 1) {
+          seqRef.current.progress = 0;
+          const nextIdx = seqRef.current.index + 1;
+          if (nextIdx >= sequence.length) {
+            seqRef.current.index = 0;
+            seqRef.current.lastIndex = 0;
+            onSequenceComplete?.();
+          } else {
+            seqRef.current.index = nextIdx;
+            seqRef.current.lastIndex = nextIdx;
+            const nextItem = sequence[nextIdx];
+            onTokenChange?.(
+              nextIdx,
+              typeof nextItem === "object" ? nextItem.gloss || nextItem.label : nextItem,
+            );
+          }
+        }
+      }
+      const activeItem = sequence[seqRef.current.index];
+      effectiveToken =
+        typeof activeItem === "object" ? activeItem?.gloss || activeItem?.label : activeItem;
+      effectiveProgress = seqRef.current.progress;
+    }
+
+    const tokenPose = effectiveToken
+      ? sampleTokenSignPose(effectiveToken, effectiveProgress)
+      : null;
+    const isUnsupported = Boolean(effectiveToken && !tokenPose);
+    const pose = effectiveToken
+      ? tokenPose || REST
       : sampleAvatarGesture(t, reduced);
+
+    if (stage.current) {
+      frameCountRef.current += 1;
+      stage.current.dataset.frameCount = String(frameCountRef.current);
+      stage.current.dataset.activePose = effectiveToken
+        ? isUnsupported
+          ? "unsupported"
+          : String(effectiveToken)
+        : "ambient";
+      stage.current.dataset.tokenProgress = effectiveProgress.toFixed(3);
+    }
 
     root.current.updateMatrixWorld(true);
     loadedScene.scene.getWorldQuaternion(tmp.ref).invert();
 
     for (const joint of rig.current) {
       const { node, name, base } = joint;
+      if (!pose[name]) continue;
       if (joint.aim && joint.bindDir && joint.bindQuat && node.parent) {
         node.parent.updateWorldMatrix(true, false);
         node.parent.getWorldQuaternion(tmp.parent).premultiply(tmp.ref);
@@ -302,6 +404,12 @@ export default function AvatarScene({
   modelType = "x-bot",
   activeToken = null,
   tokenProgress = 0,
+  sequence = null,
+  isPlaying = false,
+  playbackSpeed = 1,
+  currentTokenIndex = 0,
+  onTokenChange,
+  onSequenceComplete,
 }) {
   const pointer = useRef({ x: 0, y: 0 });
   const stage = useRef(null);
@@ -359,6 +467,12 @@ export default function AvatarScene({
             modelType={modelType}
             activeToken={activeToken}
             tokenProgress={tokenProgress}
+            sequence={sequence}
+            isPlaying={isPlaying}
+            playbackSpeed={playbackSpeed}
+            currentTokenIndex={currentTokenIndex}
+            onTokenChange={onTokenChange}
+            onSequenceComplete={onSequenceComplete}
           />
         </Suspense>
       </Canvas>

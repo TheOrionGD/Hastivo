@@ -51,6 +51,7 @@ out/
 !*.env.example
 secretkeys.txt
 *secretkeys*
+LICENSE_KEYS.txt
 atlas-credentials.env
 credentials
 credentials.json

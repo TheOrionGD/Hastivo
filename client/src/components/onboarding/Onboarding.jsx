@@ -374,6 +374,19 @@ export function Onboarding({ onDone }) {
         </div>
       </div>
 
+      <footer className="relative z-20 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-black/40 px-6 py-4 text-xs text-white/60 backdrop-blur-md">
+        <span>© {new Date().getFullYear()} Hastivo · Indian Sign Language Communication</span>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            aria-label="Skip introduction"
+            onClick={onDone}
+            className="text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors cursor-pointer"
+          >
+            Skip to Home
+          </button>
+        </div>
+      </footer>
     </section>
   );
 }

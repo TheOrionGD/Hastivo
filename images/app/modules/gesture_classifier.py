@@ -1,190 +1,114 @@
 """
-Hastivo — ISL Static & Dynamic Gesture Classifier
-Analyzes hand landmark geometries, finger extension states, inter-finger distances, and orientations
-to classify ISL vocabulary signs with confidence scores.
+Hastivo — ISL Static & Two-Handed Gesture Classifier
+Uses the trained ISL landmark classifier (ml/models/sign_classifier.joblib) with
+shared wrist-relative, scale-invariant preprocessing.
+Never fabricates confidence scores: returns MODEL_UNAVAILABLE if weights are absent.
 """
+import json
+import sys
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import joblib
 import numpy as np
-from typing import List, Dict, Any, Optional
 
-def distance_2d(p1: Dict[str, float], p2: Dict[str, float]) -> float:
-    return float(np.sqrt((p1["x"] - p2["x"])**2 + (p1["y"] - p2["y"])**2))
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
+_ML_DIR = _REPO_ROOT / "ml"
+if str(_ML_DIR) not in sys.path:
+    sys.path.insert(0, str(_ML_DIR))
 
-def classify_hand_gesture(landmarks: List[Dict[str, float]], finger_states: Dict[str, bool]) -> Dict[str, Any]:
+from preprocessing import extract_two_hand_features  # noqa: E402
+
+_MODEL_PATH = _ML_DIR / "models" / "sign_classifier.joblib"
+_META_PATH = _ML_DIR / "models" / "model_metadata.json"
+
+_MODEL = None
+_META: Dict[str, Any] = {}
+
+
+def reload_classifier() -> bool:
+    global _MODEL, _META
+    if _MODEL_PATH.exists():
+        _MODEL = joblib.load(_MODEL_PATH)
+        _META = json.loads(_META_PATH.read_text(encoding="utf-8")) if _META_PATH.exists() else {}
+        return True
+    _MODEL = None
+    _META = {}
+    return False
+
+
+reload_classifier()
+
+
+def get_classifier_status() -> Dict[str, Any]:
+    return {
+        "modelLoaded": _MODEL is not None,
+        "modelVersion": _META.get("modelVersion", "unavailable"),
+        "numClasses": _META.get("numClasses", 0),
+        "heldOutAccuracy": _META.get("heldOutAccuracy"),
+    }
+
+
+def classify_hands_ml(hands: List[Dict[str, Any]], threshold: float = 0.35) -> Dict[str, Any]:
     """
-    Classifies a single hand posture into an ISL sign label with confidence.
+    Classify 1 or 2 hands using the trained ISL RandomForest landmark model.
     """
-    if len(landmarks) < 21:
-        return {"label": "UNKNOWN", "confidence": 0.0, "category": "none"}
-
-    thumb = finger_states.get("thumb", False)
-    index = finger_states.get("index", False)
-    middle = finger_states.get("middle", False)
-    ring = finger_states.get("ring", False)
-    pinky = finger_states.get("pinky", False)
-
-    num_extended = sum([index, middle, ring, pinky])
-
-    # Landmarks of interest
-    wrist = landmarks[0]
-    thumb_tip = landmarks[4]
-    index_tip = landmarks[8]
-    middle_tip = landmarks[12]
-    ring_tip = landmarks[16]
-    pinky_tip = landmarks[20]
-
-    # Distances
-    thumb_index_dist = distance_2d(thumb_tip, index_tip)
-    thumb_pinky_dist = distance_2d(thumb_tip, pinky_tip)
-
-    # 1. OPEN_PALM / HELLO: All 5 fingers extended
-    if thumb and index and middle and ring and pinky:
+    if _MODEL is None:
         return {
-            "label": "HELLO",
-            "confidence": 0.96,
-            "category": "greetings",
-            "description": "Open hand with all fingers extended upright",
+            "label": "MODEL_UNAVAILABLE",
+            "confidence": 0.0,
+            "category": "unavailable",
+            "modelLoaded": False,
+            "modelVersion": "unavailable",
+            "description": "Trained ISL classifier weights are not loaded.",
         }
 
-    # 2. NAMASTE (Single hand representation / prayer orientation)
-    if index and middle and ring and pinky and not thumb:
+    feat, presence = extract_two_hand_features(hands)
+    if not (presence["left"] or presence["right"]):
         return {
-            "label": "NAMASTE",
-            "confidence": 0.94,
-            "category": "greetings",
-            "description": "Fingers together upright in salute/respect",
+            "label": "INVALID_LANDMARKS",
+            "confidence": 0.0,
+            "category": "none",
+            "modelLoaded": True,
+            "modelVersion": _META.get("modelVersion", "unknown"),
+            "description": "Degenerate or incomplete hand landmarks.",
         }
 
-    # 3. WATER ('W' sign: index, middle, ring extended, thumb touching pinky)
-    if index and middle and ring and not pinky and thumb_pinky_dist < 0.12:
-        return {
-            "label": "WATER",
-            "confidence": 0.95,
-            "category": "daily_needs",
-            "description": "Three middle fingers extended forming 'W' sign for water",
-        }
+    probs = _MODEL.predict_proba(feat.reshape(1, -1))[0]
+    best_idx = int(np.argmax(probs))
+    best_conf = float(probs[best_idx])
+    best_label = str(_MODEL.classes_[best_idx])
 
-    # 4. YES (Fist with thumb up or all fingers curled except thumb)
-    if thumb and not index and not middle and not ring and not pinky:
-        # Check if thumb tip is above wrist
-        if thumb_tip["y"] < wrist["y"]:
-            return {
-                "label": "YES",
-                "confidence": 0.93,
-                "category": "affirmation",
-                "description": "Thumbs-up affirmative sign",
-            }
-
-    # 5. NO (Thumb, index, middle pinched or waving)
-    if thumb and index and middle and not ring and not pinky and thumb_index_dist < 0.10:
+    if best_conf < threshold:
         return {
-            "label": "NO",
-            "confidence": 0.91,
-            "category": "negation",
-            "description": "Index and middle tapping thumb in ISL 'No' sign",
-        }
-
-    # 6. 'I_LOVE_YOU' / 'HELP' gesture variant: Thumb, Index, Pinky extended
-    if thumb and index and not middle and not ring and pinky:
-        return {
-            "label": "HELP",
-            "confidence": 0.92,
-            "category": "emergency",
-            "description": "Thumb, index, and pinky extended in alert/signal",
-        }
-
-    # 7. VICTORY / TWO / PEACE: Index and Middle extended
-    if not thumb and index and middle and not ring and not pinky:
-        return {
-            "label": "TWO",
-            "confidence": 0.95,
-            "category": "number",
-            "description": "Two fingers extended in 'V' shape",
-        }
-
-    # 8. ONE: Only Index finger extended
-    if not thumb and index and not middle and not ring and not pinky:
-        return {
-            "label": "ONE",
-            "confidence": 0.95,
-            "category": "number",
-            "description": "Index finger extended upright",
-        }
-
-    # 9. THREE: Index, Middle, Ring extended
-    if not thumb and index and middle and ring and not pinky:
-        return {
-            "label": "THREE",
-            "confidence": 0.94,
-            "category": "number",
-            "description": "Three fingers extended upright",
-        }
-
-    # 10. FOUR: All 4 fingers extended, thumb curled
-    if not thumb and index and middle and ring and pinky:
-        return {
-            "label": "FOUR",
-            "confidence": 0.95,
-            "category": "number",
-            "description": "Four fingers extended, thumb folded",
-        }
-
-    # 11. THANK_YOU / PLEASE: Open flat hand tilted
-    if index and middle and ring and pinky and thumb:
-        return {
-            "label": "THANK_YOU",
-            "confidence": 0.88,
-            "category": "courtesy",
-            "description": "Flat palm facing forward / forward motion",
-        }
-
-    # 12. ISL LETTER 'L' (Thumb and Index extended at 90 degrees)
-    if thumb and index and not middle and not ring and not pinky and thumb_index_dist > 0.12:
-        return {
-            "label": "L",
-            "confidence": 0.94,
-            "category": "alphabet",
-            "description": "ISL fingerspelling letter 'L' (Thumb and index at right angle)",
-        }
-
-    # 13. ISL LETTER 'Y' (Thumb and Pinky extended, middle fingers curled)
-    if thumb and not index and not middle and not ring and pinky:
-        return {
-            "label": "Y",
-            "confidence": 0.93,
-            "category": "alphabet",
-            "description": "ISL fingerspelling letter 'Y' (Thumb and pinky horns)",
-        }
-
-    # 14. ISL LETTER 'B' / FOUR: Four fingers extended upright, thumb folded across palm
-    if not thumb and index and middle and ring and pinky:
-        return {
-            "label": "B",
-            "confidence": 0.92,
-            "category": "alphabet",
-            "description": "ISL letter 'B' / number 4 (Four vertical fingers)",
-        }
-
-    # 15. ISL LETTER 'C' / 'O': Curved hand shape with thumb near index
-    if thumb and index and middle and not ring and not pinky and 0.08 <= thumb_index_dist <= 0.16:
-        return {
-            "label": "C",
-            "confidence": 0.89,
-            "category": "alphabet",
-            "description": "ISL letter 'C' (Curved arc between thumb and index)",
-        }
-
-    # 16. FIST / REST / ISL LETTER 'A'
-    if not thumb and not index and not middle and not ring and not pinky:
-        return {
-            "label": "A",
-            "confidence": 0.90,
-            "category": "alphabet",
-            "description": "ISL letter 'A' / closed fist posture",
+            "label": "UNCERTAIN",
+            "confidence": round(best_conf, 4),
+            "category": "uncertain",
+            "modelLoaded": True,
+            "modelVersion": _META.get("modelVersion", "unknown"),
+            "topCandidate": best_label,
+            "description": f"Low-confidence prediction (top candidate: {best_label}).",
         }
 
     return {
-        "label": "GESTURING",
-        "confidence": 0.75,
-        "category": "in_motion",
-        "description": "Dynamic gesture transition in progress",
+        "label": best_label,
+        "confidence": round(best_conf, 4),
+        "category": "number" if best_label.isdigit() else "alphabet",
+        "modelLoaded": True,
+        "modelVersion": _META.get("modelVersion", "unknown"),
+        "handsUsed": [k for k, v in presence.items() if v],
+        "description": f"ISL {('number' if best_label.isdigit() else 'alphabet')} sign '{best_label}'",
     }
+
+
+def classify_hand_gesture(
+    landmarks: List[Dict[str, float]],
+    finger_states: Optional[Dict[str, bool]] = None,
+    handedness: str = "Right",
+) -> Dict[str, Any]:
+    """
+    Backward-compatible single-hand entry point delegating to the trained ML model.
+    """
+    if not landmarks or len(landmarks) < 21:
+        return {"label": "UNKNOWN", "confidence": 0.0, "category": "none", "modelLoaded": _MODEL is not None, "description": "Insufficient landmarks."}
+    return classify_hands_ml([{"handedness": handedness, "landmarks": landmarks}])

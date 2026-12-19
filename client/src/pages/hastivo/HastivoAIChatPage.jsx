@@ -124,6 +124,7 @@ export default function HastivoAIChatPage() {
   const loadConversations = async () => {
     try {
       const res = await fetch("/api/ai/conversations");
+      if (res.status === 401 || !res.ok) return;
       const data = await res.json();
       if (data?.success && data?.conversations) {
         setConversationsList(data.conversations);

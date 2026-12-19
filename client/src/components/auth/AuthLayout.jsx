@@ -74,7 +74,7 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
       </motion.section>
 
       {/* RIGHT PANEL: Centered form + brand header + support footer */}
-      <section className="lg:col-span-6 flex flex-col justify-between h-[100svh] px-6 py-4 sm:px-10 md:px-14 overflow-y-auto no-scrollbar">
+      <section className="lg:col-span-6 flex flex-col justify-between h-[100svh] px-6 py-4 sm:px-10 md:px-14 overflow-y-auto no-scrollbar bg-surface/90 dark:bg-background/90 text-foreground">
         {/* Top utility bar */}
         <div className="flex items-center justify-between w-full">
           <Link

@@ -7,18 +7,27 @@ import { useScrollStory } from "@/animations/useScrollStory";
 import { Onboarding } from "@/components/onboarding/Onboarding";
 import { ONBOARDING_SEEN } from "@/components/onboarding/onboardingContent";
 
-const SEEN = "hastivo-splash-seen";
+const SPLASH_SEEN = "hastivo-splash-seen";
 
 export default function LandingPage() {
-  const [phase, setPhase] = useState("checking");
+  const [phase, setPhase] = useState("splash");
 
   useEffect(() => {
     try {
-      setPhase(!window.sessionStorage.getItem(SEEN) ? "splash" : !window.sessionStorage.getItem(ONBOARDING_SEEN) ? "onboarding" : "landing");
+      if (window.sessionStorage.getItem(ONBOARDING_SEEN)) {
+        setPhase("landing");
+      } else if (window.sessionStorage.getItem(SPLASH_SEEN)) {
+        setPhase("onboarding");
+      }
     } catch {
-      setPhase("splash");
+      // stay on splash
     }
   }, []);
+
+  function finishSplash() {
+    try { window.sessionStorage.setItem(SPLASH_SEEN, "1"); } catch {}
+    setPhase("onboarding");
+  }
 
   function finishOnboarding() {
     try { window.sessionStorage.setItem(ONBOARDING_SEEN, "1"); } catch {}
@@ -26,11 +35,7 @@ export default function LandingPage() {
     setPhase("landing");
   }
 
-  if (phase === "checking") return <div className="min-h-svh" />;
-  if (phase === "splash") return <Splash onDone={() => {
-    try { window.sessionStorage.setItem(SEEN, "1"); } catch {}
-    setPhase("onboarding");
-  }} />;
+  if (phase === "splash") return <Splash onDone={finishSplash} />;
   if (phase === "onboarding") return <Onboarding onDone={finishOnboarding} />;
   return <LandingExperience />;
 }

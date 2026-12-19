@@ -81,7 +81,6 @@ export default function SignToTextStudioPage() {
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
-  const simulationIntervalRef = useRef(null);
   const lastSynthesizedRef = useRef("");
 
   // Real-time MediaPipe 21-point HandLandmarker tracking
@@ -130,10 +129,6 @@ export default function SignToTextStudioPage() {
 
   // Stop Camera & Release Resources
   const stopCamera = () => {
-    if (simulationIntervalRef.current) {
-      clearInterval(simulationIntervalRef.current);
-      simulationIntervalRef.current = null;
-    }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
@@ -204,10 +199,8 @@ export default function SignToTextStudioPage() {
         });
       }
     } catch (err) {
-      console.warn("Groq AI synthesis fallback:", err);
-      const fallback = rawTokens.join(" ") + ".";
-      setSynthesizedSentence(fallback);
-      if (autoDictate) dictateSentence(fallback);
+      console.warn("Groq AI synthesis unavailable:", err);
+      setSynthesizedSentence("");
     } finally {
       setIsSynthesizing(false);
     }
@@ -224,10 +217,10 @@ export default function SignToTextStudioPage() {
       .join(" ");
   };
 
-  // Manual trigger shortcut
+  // Manual trigger shortcut (confidence 0 indicates manual input, not model inference)
   const injectSign = (signName) => {
     setActiveSign(formatSignLabel(signName));
-    setConfidence(0.97);
+    setConfidence(0);
     setRecognizedTokens((prev) => {
       const updated = [...prev, signName];
       if (signName === "HASTIVO") {
@@ -415,7 +408,7 @@ export default function SignToTextStudioPage() {
                 </button>
               </div>
 
-              {/* Zero-Click "HASTIVO" Trigger Status */}
+              {/* Zero-Click "convert" Trigger Status */}
               <div
                 className={`p-3 rounded-2xl border transition-all flex items-center gap-3 ${
                   triggerPulse
@@ -426,47 +419,42 @@ export default function SignToTextStudioPage() {
                 <Zap className="w-4 h-4 text-coral shrink-0" />
                 <span className="text-xs font-mono">
                   Zero-click trigger sign:{" "}
-                  <span className="font-bold text-foreground">"HASTIVO"</span>
+                  <span className="font-bold text-foreground">"convert"</span>
                 </span>
                 <button
                   type="button"
-                  onClick={() => injectSign("HASTIVO")}
-                  className="px-2.5 py-1 rounded-lg bg-coral text-charcoal font-bold text-xs font-mono shadow cursor-pointer hover:bg-coral/90"
+                  onClick={() => triggerGroqSentenceFormation(recognizedTokens)}
+                  disabled={recognizedTokens.length === 0 || isSynthesizing}
+                  className="px-2.5 py-1 rounded-lg bg-coral text-charcoal font-bold text-xs font-mono shadow cursor-pointer hover:bg-coral/90 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Trigger Now
                 </button>
               </div>
             </div>
 
-            {/* Tokens Sequence Ribbon */}
+            {/* Live Captured Tokens Ribbon (no simulated/predefined buttons) */}
             <div className="space-y-2 pt-2 border-t border-white/10">
               <div className="flex items-center justify-between text-xs font-mono text-text-2">
-                <span>RAW CAPTURED SIGN SEQUENCE</span>
-                <span className="text-text-3">Click any sign to simulate gesture</span>
+                <span>LIVE CAPTURED SIGN SEQUENCE</span>
+                <span className="text-text-3">Detected from camera</span>
               </div>
 
-              <div className="flex flex-wrap gap-2">
-                {AVAILABLE_SIGNS.map((sign) => {
-                  const isSelected = recognizedTokens.includes(sign);
-                  const isTrigger = sign === "HASTIVO";
-                  return (
-                    <button
-                      key={sign}
-                      type="button"
-                      onClick={() => injectSign(sign)}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all cursor-pointer ${
-                        isTrigger
-                          ? "bg-gradient-to-r from-coral to-blue text-white shadow-md hover:opacity-90"
-                          : isSelected
-                            ? "bg-coral text-charcoal shadow-sm"
-                            : "bg-white/5 text-text-2 border border-white/5 hover:text-foreground"
-                      }`}
+              {recognizedTokens.length === 0 ? (
+                <p className="text-xs font-mono text-text-3">
+                  Waiting for live hand signs from the camera…
+                </p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  {recognizedTokens.map((sign, idx) => (
+                    <span
+                      key={`${sign}-${idx}`}
+                      className="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-coral text-charcoal shadow-sm"
                     >
                       {sign}
-                    </button>
-                  );
-                })}
-              </div>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* Actions & Readout */}

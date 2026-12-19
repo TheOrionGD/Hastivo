@@ -104,11 +104,12 @@ export default function TextToSignStudioPage() {
               : (signList.length - uncov.length) / Math.max(signList.length, 1),
         });
       } else {
-        // Fallback tokenization
-        const rawWords = textToProcess.trim().split(/\s+/);
-        setTokens(rawWords);
+        // Explicit unavailable state — never fabricate coverage or fake sequences
+        setTokens([]);
         setUnsupportedWords([]);
-        setGrammarDetails({ format: "Direct_Sequence", coverage: 0.85 });
+        setGrammarDetails({ format: "Unavailable", coverage: 0 });
+        setIsPlaying(false);
+        return;
       }
 
       // Initialize avatar playback
@@ -123,10 +124,11 @@ export default function TextToSignStudioPage() {
         route: `/hastivo/text-to-sign`,
       });
     } catch (err) {
-      console.warn("Translation dispatch fallback:", err);
-      const rawWords = textToProcess.trim().split(/\s+/);
-      setTokens(rawWords);
-      setIsPlaying(true);
+      console.warn("Translation service unavailable:", err);
+      setTokens([]);
+      setUnsupportedWords([]);
+      setGrammarDetails({ format: "Unavailable", coverage: 0 });
+      setIsPlaying(false);
       setCurrentWordIndex(0);
     } finally {
       setIsTranslating(false);
@@ -143,38 +145,18 @@ export default function TextToSignStudioPage() {
     },
   });
 
-  // Animation Playback Engine
-  useEffect(() => {
-    if (!isPlaying || tokens.length === 0) {
-      if (playbackTimerRef.current) clearInterval(playbackTimerRef.current);
-      return;
-    }
+  // Playback is driven natively inside AvatarScene's Three.js useFrame lifecycle.
+  // React state only updates when the discrete token index changes or the sequence completes.
+  const handleTokenChange = (nextIdx) => {
+    setCurrentWordIndex(nextIdx);
+    setTokenProgress(0);
+  };
 
-    const intervalMs = 30;
-    const baseWordDuration = 1000 / playbackSpeed;
-
-    playbackTimerRef.current = setInterval(() => {
-      setTokenProgress((prev) => {
-        const next = prev + intervalMs / baseWordDuration;
-        if (next >= 1.0) {
-          setCurrentWordIndex((prevIdx) => {
-            const nextIdx = prevIdx + 1;
-            if (nextIdx >= tokens.length) {
-              setIsPlaying(false);
-              return 0;
-            }
-            return nextIdx;
-          });
-          return 0;
-        }
-        return next;
-      });
-    }, intervalMs);
-
-    return () => {
-      if (playbackTimerRef.current) clearInterval(playbackTimerRef.current);
-    };
-  }, [isPlaying, tokens.length, playbackSpeed]);
+  const handleSequenceComplete = () => {
+    setCurrentWordIndex(0);
+    setTokenProgress(0);
+    setIsPlaying(false);
+  };
 
   const activeToken = tokens[currentWordIndex] || null;
 
@@ -319,7 +301,7 @@ export default function TextToSignStudioPage() {
                       rows={4}
                       value={inputText}
                       onChange={(e) => setInputText(e.target.value)}
-                      placeholder="Type or speak a sentence... Include 'Hastivo' to auto-translate."
+                      placeholder="Type or speak a sentence... Include 'convert' to auto-translate."
                       className="w-full rounded-2xl bg-black/20 border border-white/10 p-4 text-sm font-sans text-foreground placeholder:text-text-3 outline-none focus:border-coral/50 transition-all shadow-inner resize-none"
                     />
                     {interimTranscript && (
@@ -341,7 +323,7 @@ export default function TextToSignStudioPage() {
                       <Sparkles className="w-4 h-4 text-coral shrink-0" />
                       <span>
                         Zero-click trigger: end input with{" "}
-                        <span className="font-mono font-bold text-foreground">"Hastivo"</span>
+                        <span className="font-mono font-bold text-foreground">"convert"</span>
                       </span>
                     </div>
                     {isTranslating && (
@@ -419,8 +401,12 @@ export default function TextToSignStudioPage() {
                   <AvatarScene
                     className="h-full w-full"
                     modelType={selectedAvatar}
-                    activeToken={activeToken}
-                    tokenProgress={tokenProgress}
+                    sequence={tokens}
+                    isPlaying={isPlaying}
+                    playbackSpeed={playbackSpeed}
+                    currentTokenIndex={currentWordIndex}
+                    onTokenChange={handleTokenChange}
+                    onSequenceComplete={handleSequenceComplete}
                   />
                 </div>
 
@@ -441,8 +427,21 @@ export default function TextToSignStudioPage() {
                   <div className="rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/15 p-3.5 space-y-2">
                     <div className="flex items-center justify-between text-xs font-mono">
                       <span className="text-text-3">CURRENT SIGN:</span>
-                      <span className="text-coral font-bold text-sm tracking-wide">
-                        {activeToken || "STANDBY"}
+                      <span className="flex items-center gap-2">
+                        {activeToken && unsupportedWords.includes(activeToken) && (
+                          <span className="rounded-full bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-[10px] font-semibold text-amber-300 uppercase">
+                            No Gesture
+                          </span>
+                        )}
+                        <span
+                          className={`font-bold text-sm tracking-wide ${
+                            activeToken && unsupportedWords.includes(activeToken)
+                              ? "text-amber-300"
+                              : "text-coral"
+                          }`}
+                        >
+                          {activeToken || "STANDBY"}
+                        </span>
                       </span>
                     </div>
 

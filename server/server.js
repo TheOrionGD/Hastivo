@@ -25,6 +25,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+dotenv.config();
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import crypto from 'crypto';
@@ -76,6 +77,8 @@ import {
 } from './guestIpTrialService.js';
 import { detectPhoneNumber } from './phoneNumberPrivacyService.js';
 import { analyzePostSentiment } from './sentimentModerationService.js';
+import { env, validateProductionEnv } from './src/config/env.js';
+import { requestCorrelationMiddleware, centralizedErrorHandler } from './src/middleware/errorHandler.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -123,15 +126,14 @@ function executePythonSignToText(signs) {
 }
 
 const app = express();
-const PORT = process.env.PORT || 5000;
-const JWT_SECRET = process.env.JWT_SECRET || 'hastivo-secret-key-2026-production';
-if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'hastivo-secret-key-2026-production')) {
-  console.error('FATAL SECURITY ERROR: JWT_SECRET environment variable must be set to a unique, secure secret in production environments.');
-  process.exit(1);
-}
-const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:8000';
-const CV_SERVICE_URL = process.env.CV_SERVICE_URL || 'http://localhost:8001';
-const MICROSERVICE_URL = process.env.MICROSERVICE_URL || 'http://localhost:5002';
+const PORT = env.PORT;
+const JWT_SECRET = env.JWT_SECRET;
+validateProductionEnv();
+const AI_SERVICE_URL = env.AI_SERVICE_URL;
+const CV_SERVICE_URL = env.CV_SERVICE_URL;
+const MICROSERVICE_URL = env.MICROSERVICE_URL;
+
+app.use(requestCorrelationMiddleware);
 
 // Trust proxy configuration for accurate client IP extraction behind reverse proxies / CDN
 app.set('trust proxy', true);
@@ -937,7 +939,7 @@ app.post(['/api/v1/user/ip-activity/bulk-delete', '/api/user/ip-activity/bulk-de
 });
 
 // 3. Guest AI Endpoint (with backend limit enforcement)
-app.post(['/api/v1/guest/ai-chat', '/api/guest/ai-chat'], (req, res) => {
+app.post(['/api/v1/guest/ai-chat', '/api/guest/ai-chat'], async (req, res) => {
   const authUser = getAuthenticatedUser(req);
   const identifier = authUser?.id || req.ip || 'guest_default';
   const usage = getGuestUsage(identifier);
@@ -951,42 +953,114 @@ app.post(['/api/v1/guest/ai-chat', '/api/guest/ai-chat'], (req, res) => {
         remaining: 0,
       });
     }
-    usage.aiChatCount += 1;
   }
 
   const { prompt } = req.body || {};
-  if (!prompt || !prompt.trim()) {
+  if (!prompt || typeof prompt !== 'string' || !prompt.trim()) {
     return res.status(400).json({ success: false, message: 'Prompt message is required.' });
   }
 
-  const cleanPrompt = prompt.trim().toLowerCase();
-  let aiReply = "Hastivo AI specializes in Indian Sign Language (ISL) grammar and visual linguistics. In ISL, sentences typically adhere to a Subject-Object-Verb (SOV) syntactic structure with topic-comment spatial markers.";
+  try {
+    let reply = null;
+    let source = null;
+    const groqKey = process.env.GROQ_API_KEY;
+    const geminiKey = process.env.GEMINI_API_KEY;
 
-  if (cleanPrompt.includes("hello") || cleanPrompt.includes("namaste")) {
-    aiReply = "Namaste! In ISL, greeting is conveyed either through a flat-palm chest motion for 'Namaste' or an open-hand wave near temple level with a warm, welcoming facial expression.";
-  } else if (cleanPrompt.includes("grammar") || cleanPrompt.includes("sov")) {
-    aiReply = "Unlike English (SVO: 'I eat food'), ISL structure follows SOV ('I food eat') or Topic-Comment ('Food, I eat'). Non-manual features like head tilts, raised eyebrows, and mouth morphemes provide critical grammatical nuance.";
-  } else if (cleanPrompt.includes("landmark") || cleanPrompt.includes("camera") || cleanPrompt.includes("privacy")) {
-    aiReply = "Hastivo processes all camera video frames client-side using WebGL and MediaPipe. 21 skeletal hand coordinates are extracted in local volatile memory, and video frames are immediately cleared with zero WAN uploading.";
-  } else if (cleanPrompt.includes("limit") || cleanPrompt.includes("guest") || cleanPrompt.includes("upgrade")) {
-    aiReply = `As a guest citizen, you can try out all modules with generous demo allowances. Upgrading with your Google account retains all conversation transcripts and vocabulary bookmarks permanently!`;
+    if (groqKey) {
+      const groqModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+      const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${groqKey}`,
+        },
+        body: JSON.stringify({
+          model: groqModel,
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are Hastivo AI, an assistive Indian Sign Language (ISL) assistant. Give concise, accurate, helpful answers about ISL grammar, signs, and accessibility.',
+            },
+            { role: 'user', content: prompt.trim() },
+          ],
+          temperature: 0.4,
+          max_tokens: 400,
+        }),
+        signal: AbortSignal.timeout(12000),
+      });
+
+      if (groqRes.ok) {
+        const groqData = await groqRes.json();
+        reply = groqData?.choices?.[0]?.message?.content?.trim() || null;
+        if (reply) source = `Groq (${groqModel})`;
+      } else {
+        console.warn(`[GUEST-AI] Groq error HTTP ${groqRes.status} for model ${groqModel}`);
+      }
+    }
+
+    if (!reply && geminiKey) {
+      const geminiModel = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+      const gemRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: 'user',
+                parts: [
+                  {
+                    text: `You are Hastivo AI, an assistive Indian Sign Language (ISL) assistant. Answer concisely.\n\nUser: ${prompt.trim()}`,
+                  },
+                ],
+              },
+            ],
+          }),
+          signal: AbortSignal.timeout(12000),
+        }
+      );
+
+      if (gemRes.ok) {
+        const gemData = await gemRes.json();
+        reply = gemData?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+        if (reply) source = `Gemini (${geminiModel})`;
+      } else {
+        console.warn(`[GUEST-AI] Gemini error HTTP ${gemRes.status} for model ${geminiModel}`);
+      }
+    }
+
+    if (!reply) {
+      return res.status(503).json({
+        success: false,
+        error: 'AI_SERVICE_UNAVAILABLE',
+        message: 'Hastivo AI provider is currently unavailable or returned an empty response. No fabricated response was generated.',
+      });
+    }
+
+    if (!authUser || authUser.isGuest) {
+      usage.aiChatCount += 1;
+    }
+
+    return res.json({
+      success: true,
+      reply,
+      usage: {
+        used: usage.aiChatCount,
+        max: GUEST_LIMITS.aiChatMax,
+        remaining: Math.max(0, GUEST_LIMITS.aiChatMax - usage.aiChatCount),
+      },
+      source,
+    });
+  } catch (err) {
+    return res.status(503).json({
+      success: false,
+      error: 'AI_SERVICE_UNAVAILABLE',
+      message: 'Hastivo AI service is currently unreachable. In accordance with zero-placeholder policy, no fabricated reply was generated.',
+      retryAfterSeconds: 5,
+    });
   }
-
-  return res.json({
-    success: true,
-    reply: aiReply,
-    usage: {
-      used: usage.aiChatCount,
-      max: GUEST_LIMITS.aiChatMax,
-      remaining: Math.max(0, GUEST_LIMITS.aiChatMax - usage.aiChatCount),
-    },
-    suggestedPrompts: [
-      "How does ISL handle question words like 'Where' and 'Who'?",
-      "Explain the difference between SVO and SOV in sign language.",
-      "How does Hastivo guarantee zero-cloud camera privacy?",
-      "Can I export my conversation transcripts after upgrading?"
-    ]
-  });
 });
 
 // 4. Guest Community View Endpoint (Read-only for guests)
@@ -1289,7 +1363,7 @@ app.patch(['/api/v1/reviews/:id/status', '/api/reviews/:id/status'], async (req,
 // ══════════════════════════════════════════════════════════════════
 
 // GET /api/v1/community/feed
-app.get(['/api/v1/community/feed', '/api/community/feed', '/api/v1/guest/community'], async (req, res) => {
+app.get(['/api/v1/community/feed', '/api/community/feed'], async (req, res) => {
   const { template, category, search } = req.query || {};
   try {
     let query = {};
@@ -1762,10 +1836,10 @@ app.post(['/api/v1/community/groups/:groupId/invitations', '/api/community/group
     return res.status(500).json({ success: false, message: err.message });
   }
 
-  return res.status(201).json({
-    success: true,
-    message: 'Invitation sent (memory fallback).',
-    invitationId: `inv_mem_${Date.now()}`,
+  return res.status(503).json({
+    success: false,
+    error: 'DATABASE_UNAVAILABLE',
+    message: 'Database is unavailable. Invitation was not persisted.',
   });
 });
 
@@ -1867,7 +1941,11 @@ app.post(['/api/v1/community/invitations/:invitationId/accept', '/api/community/
     return res.status(500).json({ success: false, message: err.message });
   }
 
-  return res.json({ success: true, message: 'Invitation accepted (memory fallback).' });
+  return res.status(503).json({
+    success: false,
+    error: 'DATABASE_UNAVAILABLE',
+    message: 'Database is unavailable. Invitation acceptance was not persisted.',
+  });
 });
 
 // POST /api/v1/community/invitations/:invitationId/decline (RESPONDER: EXPLICIT DECLINE)
@@ -1904,7 +1982,11 @@ app.post(['/api/v1/community/invitations/:invitationId/decline', '/api/community
     return res.status(500).json({ success: false, message: err.message });
   }
 
-  return res.json({ success: true, message: 'Invitation declined (memory fallback).' });
+  return res.status(503).json({
+    success: false,
+    error: 'DATABASE_UNAVAILABLE',
+    message: 'Database is unavailable. Invitation decline was not persisted.',
+  });
 });
 
 // GET /api/v1/notifications (FETCH CENTRAL NOTIFICATIONS WITH INVITATION CARDS)
@@ -5458,14 +5540,6 @@ app.post(['/api/video/reconcile-transcript', '/api/v1/video/reconcile-transcript
   });
 });
 
-// GET /api/video/history
-app.get(['/api/video/history', '/api/v1/video/history'], (req, res) => {
-  const authUser = getAuthenticatedUser(req);
-  const userId = authUser?.id || 'usr_guest';
-  const history = videoHistoryDatabase.filter((h) => !h.userId || h.userId === userId || userId === 'usr_admin_root');
-  return res.json(history);
-});
-
 // GET /api/video/history/:id
 app.get(['/api/video/history/:id', '/api/v1/video/history/:id'], (req, res) => {
   const item = videoHistoryDatabase.find((h) => h.id === req.params.id);
@@ -5524,39 +5598,27 @@ app.delete('/api/v1/conversations/history', (req, res) => {
 
 // ══════════════════════════════════════════════════════════════════
 // 4C. Notification Center Proxy & Dispatches
-app.get(['/api/v1/notifications', '/api/v1/notifications/history'], async (req, res) => {
-  const authUser = getAuthenticatedUser(req);
+app.get('/api/v1/notifications/history', async (req, res) => {
   try {
     const microRes = await fetch(`${MICROSERVICE_URL}/api/v1/notifications/history`, { signal: AbortSignal.timeout(3000) });
     if (microRes.ok) {
       const data = await microRes.json();
       return res.json(data);
     }
-  } catch {}
-
-  // Fallback default notification stream
-  return res.json({
-    success: true,
-    count: 2,
-    notifications: [
-      {
-        id: 'notif_sys_1',
-        title: 'Video Processing Completed',
-        message: 'Your prerecorded ISL video conversion job has finished processing.',
-        time: '10 mins ago',
-        sentAt: new Date(Date.now() - 600000).toISOString(),
-        read: false,
-      },
-      {
-        id: 'notif_sys_2',
-        title: 'Community Post Reply',
-        message: 'An answer was posted on your ISL grammar question.',
-        time: '2 hours ago',
-        sentAt: new Date(Date.now() - 7200000).toISOString(),
-        read: true,
-      },
-    ],
-  });
+    return res.status(502).json({
+      success: false,
+      count: 0,
+      notifications: [],
+      message: `Notification microservice returned HTTP ${microRes.status}.`,
+    });
+  } catch (err) {
+    return res.status(503).json({
+      success: false,
+      count: 0,
+      notifications: [],
+      message: `Notification microservice unreachable: ${err?.message || 'connection error'}`,
+    });
+  }
 });
 
 app.post('/api/v1/notifications/mark-read', (req, res) => {
@@ -6076,6 +6138,8 @@ app.post(['/api/v1/license/verify', '/api/license/verify'], (req, res) => {
     features: ['all', 'full-privilege', 'payment-allowed']
   });
 });
+
+app.use(centralizedErrorHandler);
 
 // Unhandled Rejection & Exception Handlers to keep Gateway resilient in production
 process.on('unhandledRejection', (reason, promise) => {

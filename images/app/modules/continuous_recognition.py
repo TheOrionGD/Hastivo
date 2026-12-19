@@ -5,9 +5,16 @@ for word-level, phrase-level, and continuous sign recognition over landmark sequ
 """
 import os
 import json
+import sys
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Tuple
 import numpy as np
+
+_ML_DIR = Path(__file__).resolve().parent.parent.parent.parent / "ml"
+if str(_ML_DIR) not in sys.path:
+    sys.path.insert(0, str(_ML_DIR))
+
+from preprocessing import extract_two_hand_features  # noqa: E402
 
 try:
     import torch
@@ -135,31 +142,26 @@ class ContinuousSignRecognizer:
         self.model.eval()
 
         # Model weights path
+        self.weights_loaded = False
         weights_path = Path(__file__).resolve().parent.parent / "models" / "continuous_bilstm.pt"
-        if weights_path.exists():
+        if HAS_TORCH and torch is not None and weights_path.exists():
             try:
                 state_dict = torch.load(weights_path, map_location="cpu")
                 self.model.load_state_dict(state_dict)
+                self.weights_loaded = True
                 print(f"[+] Loaded trained continuous sign weights from {weights_path}")
             except Exception as e:
                 print(f"[!] Warning: Could not load trained weights: {e}")
+        else:
+            print(f"[!] Continuous BiLSTM weights not found at {weights_path}; continuous inference will report MODEL_UNAVAILABLE.")
 
     @staticmethod
     def extract_frame_feature(hands: List[Dict[str, Any]]) -> np.ndarray:
         """
-        Extracts 126-dimensional landmark feature vector from frame hand detections.
-        [Left Hand 21*3, Right Hand 21*3]. If a hand is missing, zero-padded.
+        Extracts 126-dimensional wrist-relative, scale-invariant landmark feature vector.
+        [Left Hand 21*3, Right Hand 21*3].
         """
-        feat = np.zeros(126, dtype=np.float32)
-        for h in hands:
-            handedness = h.get("handedness", "Right")
-            lms = h.get("landmarks", [])
-            offset = 0 if handedness.lower() == "left" else 63
-            for i, pt in enumerate(lms[:21]):
-                idx = offset + (i * 3)
-                feat[idx] = float(pt.get("x", 0.0))
-                feat[idx + 1] = float(pt.get("y", 0.0))
-                feat[idx + 2] = float(pt.get("z", 0.0))
+        feat, _ = extract_two_hand_features(hands)
         return feat
 
     def add_frame(self, frame_features: np.ndarray) -> Optional[Dict[str, Any]]:
@@ -176,7 +178,19 @@ class ContinuousSignRecognizer:
         # Compute hand motion kinetic energy to detect pauses
         motion_energy = float(np.mean(np.std(window_arr, axis=0)))
 
-        # Infer with model
+        if not self.weights_loaded:
+            if len(self.buffer) >= self.window_size + self.stride:
+                self.buffer = self.buffer[self.stride:]
+            return {
+                "detected": False,
+                "modelLoaded": False,
+                "status": "MODEL_UNAVAILABLE",
+                "motionEnergy": round(motion_energy, 4),
+                "isPause": motion_energy < 0.015,
+                "windowFrames": self.window_size,
+            }
+
+        # Infer with trained model
         if HAS_TORCH and torch is not None:
             with torch.no_grad():
                 x_tensor = torch.from_numpy(window_arr).unsqueeze(0) # [1, 30, 126]
@@ -219,7 +233,7 @@ class ContinuousSignRecognizer:
         Evaluates a complete recorded gesture sequence (multi-frame) and yields
         ordered recognized signs with timestamps, eliminating duplicate frame predictions.
         """
-        if not sequence_features or len(sequence_features) < 10:
+        if not self.weights_loaded or not sequence_features or len(sequence_features) < 10:
             return []
 
         seq_arr = np.array(sequence_features, dtype=np.float32)

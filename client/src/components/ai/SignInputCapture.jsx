@@ -18,23 +18,7 @@ import {
 } from "lucide-react";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
-
-const KNOWN_ISL_SIGNS = [
-  "NAMASTE",
-  "HELLO",
-  "THANK_YOU",
-  "PLEASE",
-  "HELP",
-  "WATER",
-  "FOOD",
-  "FRIEND",
-  "DOCTOR",
-  "HOSPITAL",
-  "EMERGENCY",
-  "WELCOME",
-  "LEARN",
-  "HASTIVO",
-];
+import { useHandLandmarker } from "@/hooks/useHandLandmarker";
 
 /**
  * SignInputCapture
@@ -66,7 +50,22 @@ export function SignInputCapture({
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
-  const recognitionIntervalRef = useRef(null);
+
+  // Real-time MediaPipe 21-point HandLandmarker tracking
+  const { landmarks: liveLandmarks } = useHandLandmarker({
+    videoRef,
+    active: cameraActive,
+    onSignDetected: (signName, realScore) => {
+      setActiveSign(signName);
+      setConfidence(Math.round((realScore || 0) * 100));
+      setCapturedGlosses((prev) => {
+        if (!prev.includes(signName) && signName !== "HASTIVO") {
+          return [...prev, signName];
+        }
+        return prev;
+      });
+    },
+  });
 
   // Enumerate cameras
   useEffect(() => {
@@ -97,7 +96,8 @@ export function SignInputCapture({
         videoRef.current.srcObject = stream;
       }
       setCameraActive(true);
-      startRecognitionStream();
+      setActiveSign("");
+      setConfidence(0);
     } catch (err) {
       console.warn("[SignInputCapture] Camera permission denied or error:", err);
       setCameraError("Camera access was denied. Please allow camera permissions to capture signs.");
@@ -107,10 +107,6 @@ export function SignInputCapture({
 
   // Stop Camera
   const stopCamera = () => {
-    if (recognitionIntervalRef.current) {
-      clearInterval(recognitionIntervalRef.current);
-      recognitionIntervalRef.current = null;
-    }
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
@@ -129,28 +125,6 @@ export function SignInputCapture({
     };
   }, []);
 
-  // Recognition Stream Simulator connected to authentic ISL poses
-  const startRecognitionStream = () => {
-    if (recognitionIntervalRef.current) clearInterval(recognitionIntervalRef.current);
-
-    let step = 0;
-    recognitionIntervalRef.current = setInterval(() => {
-      const detected = KNOWN_ISL_SIGNS[step % KNOWN_ISL_SIGNS.length];
-      const conf = Math.round(88 + Math.random() * 11);
-      setActiveSign(detected);
-      setConfidence(conf);
-
-      setCapturedGlosses((prev) => {
-        if (!prev.includes(detected) && detected !== "HASTIVO") {
-          return [...prev, detected];
-        }
-        return prev;
-      });
-
-      step++;
-    }, 3800);
-  };
-
   // Trigger Sentence Synthesis
   const handleSynthesizeSentence = async () => {
     if (capturedGlosses.length === 0) return;
@@ -164,12 +138,19 @@ export function SignInputCapture({
           targetLanguage,
         }),
       });
+      if (!resp.ok) {
+        setSynthesizedSentence("");
+        return;
+      }
       const data = await resp.json();
-      const sentence = data?.synthesizedSentence || `${capturedGlosses.join(" ")}.`;
-      setSynthesizedSentence(sentence);
+      if (data?.success && data?.synthesizedSentence) {
+        setSynthesizedSentence(data.synthesizedSentence);
+      } else {
+        setSynthesizedSentence("");
+      }
     } catch (err) {
-      const fallback = capturedGlosses.join(" ") + "!";
-      setSynthesizedSentence(fallback);
+      console.warn("Sentence synthesis unavailable:", err);
+      setSynthesizedSentence("");
     } finally {
       setIsSynthesizing(false);
     }

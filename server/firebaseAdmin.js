@@ -112,11 +112,12 @@ export async function verifyFirebaseIdToken(idToken) {
 export async function sendFCMNotification({ token, topic, tokens, title, body, data = {} }) {
   const { messaging } = initFirebaseAdmin();
   if (!messaging) {
-    console.log(`[FCM-MOCK] Notification dispatched (simulated): "${title}" - "${body}"`);
+    console.warn(`[FCM] Notification not dispatched (Firebase Admin Messaging unavailable): "${title}"`);
     return {
-      success: true,
-      simulated: true,
-      messageId: `mock_fcm_${Date.now()}`,
+      success: false,
+      simulated: false,
+      error: 'FIREBASE_MESSAGING_UNAVAILABLE',
+      message: 'Firebase Admin Messaging is not initialized with valid credentials. Notification was not sent.',
     };
   }
 

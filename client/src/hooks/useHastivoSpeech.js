@@ -50,14 +50,14 @@ export function useHastivoSpeech({ currentLanguage = "en", onTrigger, onTranscri
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }, []);
 
-  // Zero-Click "HASTIVO" trigger detector
+  // Zero-Click "convert" trigger detector
   const checkTrigger = useCallback(
     (text) => {
       if (!text) return;
-      const match = text.match(/\bhastivo\b/i);
+      const match = text.match(/\bconvert\b/i);
       if (match) {
         const cleaned = text
-          .replace(/\bhastivo\b/gi, "")
+          .replace(/\bconvert\b/gi, "")
           .replace(/\s+/g, " ")
           .trim();
         if (cleaned && cleaned !== lastTriggeredText.current) {

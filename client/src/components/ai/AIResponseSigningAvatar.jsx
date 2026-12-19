@@ -37,13 +37,21 @@ export function AIResponseSigningAvatar({
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1.0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [translationError, setTranslationError] = useState(null);
+  const [isTranslating, setIsTranslating] = useState(false);
 
   const timerRef = useRef(null);
 
-  // Extract or translate text to sign sequence
+  // Extract or translate text to sign sequence via real backend ISL pipeline
   useEffect(() => {
     if (glossSequence && glossSequence.length > 0) {
-      setTokens(glossSequence);
+      const normalized = glossSequence.map((item) =>
+        typeof item === "string"
+          ? { gloss: item, durationMs: 1400 }
+          : { gloss: item.gloss || String(item), durationMs: Number(item.durationMs) || 1400 }
+      );
+      setTokens(normalized);
+      setTranslationError(null);
       setCurrentIndex(0);
       setIsPlaying(true);
       return;
@@ -51,51 +59,99 @@ export function AIResponseSigningAvatar({
 
     if (!text || !text.trim()) {
       setTokens([]);
+      setTranslationError(null);
       setIsPlaying(false);
       return;
     }
 
-    // Convert text to clean words / supported tokens
-    const words = text
-      .replace(/[^\w\s]/gi, "")
-      .toUpperCase()
-      .split(/\s+/)
-      .filter(Boolean);
+    let cancelled = false;
+    setIsTranslating(true);
+    setTranslationError(null);
 
-    setTokens(words.slice(0, 15));
-    setCurrentIndex(0);
-    setIsPlaying(true);
-  }, [text, glossSequence]);
+    fetch("/api/v1/translation/text-to-sign", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: text.trim(),
+        targetSignLanguage,
+      }),
+    })
+      .then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        if (cancelled) return;
+        if (res.ok && data?.success) {
+          const rawTokens = Array.isArray(data.tokens) ? data.tokens : [];
+          const normalized =
+            rawTokens.length > 0
+              ? rawTokens.map((t) =>
+                  typeof t === "string"
+                    ? { gloss: t, durationMs: 1400 }
+                    : { gloss: t.gloss || String(t), durationMs: Number(t.durationMs) || 1400 }
+                )
+              : (data.islGlossSequence || []).map((g) => ({ gloss: g, durationMs: 1400 }));
+          setTokens(normalized);
+          setCurrentIndex(0);
+          setIsPlaying(normalized.length > 0);
+        } else {
+          setTokens([]);
+          setIsPlaying(false);
+          setTranslationError(
+            data?.message || "ISL translation service is currently unavailable."
+          );
+        }
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setTokens([]);
+        setIsPlaying(false);
+        setTranslationError("Unable to reach ISL translation backend.");
+      })
+      .finally(() => {
+        if (!cancelled) setIsTranslating(false);
+      });
 
-  // Handle animation timer loop
+    return () => {
+      cancelled = true;
+    };
+  }, [text, glossSequence, targetSignLanguage]);
+
+  // Notify parent when signing state changes
+  useEffect(() => {
+    if (onSigningStateChange) {
+      onSigningStateChange(isPlaying && tokens.length > 0);
+    }
+  }, [isPlaying, tokens.length, onSigningStateChange]);
+
+  // Handle animation timer loop using backend-provided per-token durationMs
   useEffect(() => {
     if (!isPlaying || tokens.length === 0) {
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (onSigningStateChange) onSigningStateChange(false);
+      if (timerRef.current) clearTimeout(timerRef.current);
       return;
     }
 
-    if (onSigningStateChange) onSigningStateChange(true);
+    const currentItem = tokens[currentIndex];
+    const baseDuration =
+      typeof currentItem === "object" && currentItem?.durationMs
+        ? Number(currentItem.durationMs)
+        : 1400;
+    const stepDuration = Math.max(150, Math.round(baseDuration / speed));
 
-    const stepDuration = Math.round(1400 / speed);
-
-    timerRef.current = setInterval(() => {
-      setCurrentIndex((prev) => {
-        if (prev + 1 >= tokens.length) {
-          setIsPlaying(false);
-          if (onSigningStateChange) onSigningStateChange(false);
-          return 0;
-        }
-        return prev + 1;
-      });
+    timerRef.current = setTimeout(() => {
+      if (currentIndex + 1 >= tokens.length) {
+        setIsPlaying(false);
+        setCurrentIndex(0);
+      } else {
+        setCurrentIndex((prev) => prev + 1);
+      }
     }, stepDuration);
 
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isPlaying, tokens, speed, onSigningStateChange]);
+  }, [isPlaying, tokens, speed, currentIndex]);
 
-  const activeToken = tokens[currentIndex] || "";
+  const activeTokenObj = tokens[currentIndex];
+  const activeToken = typeof activeTokenObj === "object" ? activeTokenObj?.gloss || "" : activeTokenObj || "";
 
   const togglePlayPause = () => {
     setIsPlaying((prev) => !prev);
@@ -173,10 +229,22 @@ export function AIResponseSigningAvatar({
       <div className="relative flex-1 min-h-[260px] w-full bg-gradient-to-b from-charcoal/90 to-surface/80 flex items-center justify-center overflow-hidden">
         <AvatarScene
           className="w-full h-full"
-          activeSign={activeToken}
+          activeToken={activeToken || null}
+          tokenProgress={isPlaying ? 0.5 : 0}
           modelType={modelType}
-          currentPose={ISL_KINEMATIC_POSES[activeToken] || null}
         />
+
+        {/* Translation status overlay */}
+        {isTranslating && (
+          <div className="absolute inset-x-3 bottom-3 px-3 py-1.5 rounded-xl bg-charcoal/85 backdrop-blur-md border border-border/20 text-[11px] font-mono text-text-2">
+            Translating to ISL gloss sequence...
+          </div>
+        )}
+        {!isTranslating && translationError && (
+          <div className="absolute inset-x-3 bottom-3 px-3 py-1.5 rounded-xl bg-red-950/85 backdrop-blur-md border border-red-500/40 text-[11px] font-mono text-red-200">
+            {translationError}
+          </div>
+        )}
 
         {/* Live Token Overlay */}
         {activeToken && (

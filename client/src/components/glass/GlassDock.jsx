@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
@@ -77,6 +77,13 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
   const mouseX = useMotionValue(Infinity);
   const { t } = useLanguage();
   const { xp, isFeatureUnlocked } = useXP();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const isLocked = (featureId) => mounted && !isFeatureUnlocked(featureId);
 
   const dockItems = [
     { id: "dashboard", label: t.dashboard, path: "/hastivo/dashboard", icon: LayoutDashboard },
@@ -85,21 +92,21 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
       label: t.textToSign,
       path: "/hastivo/text-to-sign",
       icon: Layers,
-      locked: !isFeatureUnlocked("text-to-sign"),
+      locked: isLocked("text-to-sign"),
     },
     {
       id: "sign-to-text",
       label: t.signToText,
       path: "/hastivo/sign-to-text",
       icon: Camera,
-      locked: !isFeatureUnlocked("sign-to-text"),
+      locked: isLocked("sign-to-text"),
     },
     {
       id: "conversation",
       label: t.conversation,
       path: "/hastivo/conversation",
       icon: Users,
-      locked: !isFeatureUnlocked("conversation"),
+      locked: isLocked("conversation"),
     },
     {
       id: "video-studio",
@@ -107,7 +114,7 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
       path: "/hastivo/video-studio",
       icon: Video,
       badge: "100 XP",
-      locked: !isFeatureUnlocked("video-studio"),
+      locked: isLocked("video-studio"),
     },
     {
       id: "companion",
@@ -115,7 +122,7 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
       path: "/hastivo/companion",
       icon: Tv,
       badge: "HUD",
-      locked: !isFeatureUnlocked("floating-companion"),
+      locked: isLocked("floating-companion"),
     },
     { id: "translation", label: t.translation, path: "/hastivo/translation", icon: Languages },
     { id: "speech", label: t.speech, path: "/hastivo/speech", icon: Mic },
@@ -126,25 +133,25 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
       path: "/hastivo/ai",
       icon: Bot,
       badge: "150 XP",
-      locked: !isFeatureUnlocked("ai-orb"),
+      locked: isLocked("ai-orb"),
     },
     {
       id: "community",
       label: t.community,
       path: "/hastivo/community",
       icon: Users,
-      locked: !isFeatureUnlocked("community"),
+      locked: isLocked("community"),
     },
     {
       id: "reviews",
       label: t.reviews,
       path: "/hastivo/reviews",
       icon: MessageSquare,
-      locked: !isFeatureUnlocked("reviews-post"),
+      locked: isLocked("reviews-post"),
     },
     { id: "history", label: t.history, path: "/hastivo/history", icon: History },
     { id: "profile", label: t.profile, path: "/hastivo/profile", icon: User },
-    { id: "xp", label: "XP & Percentile", path: "/hastivo/xp", icon: Award, badge: `${xp} XP` },
+    { id: "xp", label: "XP & Percentile", path: "/hastivo/xp", icon: Award, badge: `${mounted ? xp : 0} XP` },
     { id: "settings", label: t.settings, path: "/hastivo/settings", icon: Settings },
   ];
 

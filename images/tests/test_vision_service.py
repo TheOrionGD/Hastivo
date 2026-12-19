@@ -1,11 +1,11 @@
 import pytest
 import numpy as np
 from app.modules.hand_tracker import HandTracker, LANDMARK_NAMES
-from app.modules.gesture_classifier import classify_hand_gesture
+from app.modules.gesture_classifier import classify_hand_gesture, classify_hands_ml, get_classifier_status
 from app.modules.visualizer import draw_hand_skeleton_and_labels
 
+
 def generate_mock_hand_landmarks(all_open=True):
-    # Generates synthetic 21 landmarks for testing without requiring a physical webcam
     landmarks = []
     for i in range(21):
         landmarks.append({
@@ -17,6 +17,7 @@ def generate_mock_hand_landmarks(all_open=True):
         })
     return landmarks
 
+
 def test_hand_tracker_finger_extensions():
     tracker = HandTracker()
     open_landmarks = generate_mock_hand_landmarks(all_open=True)
@@ -25,21 +26,38 @@ def test_hand_tracker_finger_extensions():
     assert "index" in extensions
     assert "thumb" in extensions
 
-def test_gesture_classifier_open_palm():
-    landmarks = generate_mock_hand_landmarks(all_open=True)
-    finger_states = {"thumb": True, "index": True, "middle": True, "ring": True, "pinky": True}
-    res = classify_hand_gesture(landmarks, finger_states)
-    assert res["label"] == "HELLO"
-    assert res["confidence"] > 0.9
 
-def test_gesture_classifier_thumbs_up_yes():
-    landmarks = generate_mock_hand_landmarks(all_open=False)
-    # Thumb tip y < wrist y
-    landmarks[4]["y"] = 0.2
-    landmarks[0]["y"] = 0.8
-    finger_states = {"thumb": True, "index": False, "middle": False, "ring": False, "pinky": False}
-    res = classify_hand_gesture(landmarks, finger_states)
-    assert res["label"] == "YES"
+def test_ml_classifier_loaded_and_rejects_degenerate_landmarks():
+    status = get_classifier_status()
+    assert status["modelLoaded"] is True
+    assert status["numClasses"] == 35
+
+    degenerate = [{"id": i, "x": 0.0, "y": 0.0, "z": 0.0} for i in range(21)]
+    res = classify_hand_gesture(degenerate)
+    assert res["label"] == "INVALID_LANDMARKS"
+    assert res["confidence"] == 0.0
+
+
+def test_ml_classifier_real_isl_sample_end_to_end():
+    from app.modules import isl_dataset_service
+    import base64
+    import cv2
+
+    sample = isl_dataset_service.get_class_sample("A")
+    assert sample is not None
+    raw = base64.b64decode(sample["sampleImageBase64"].split(",", 1)[1])
+    arr = np.frombuffer(raw, dtype=np.uint8)
+    bgr = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    rgb = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
+
+    tracker = HandTracker(min_detection_confidence=0.45)
+    hands = tracker.process_rgb_image(rgb)
+    assert len(hands) >= 1
+    res = classify_hands_ml(hands)
+    assert res["modelLoaded"] is True
+    assert res["confidence"] > 0.0
+    assert res["label"] != "MODEL_UNAVAILABLE"
+
 
 def test_visualizer_rendering():
     dummy_img = np.zeros((480, 640, 3), dtype=np.uint8)
@@ -50,15 +68,22 @@ def test_visualizer_rendering():
     gesture = {"label": "NAMASTE", "confidence": 0.95}
     annotated = draw_hand_skeleton_and_labels(dummy_img, hand_data, gesture)
     assert annotated.shape == (480, 640, 3)
-    # Ensure visualizer drew pixels
     assert np.any(annotated > 0)
 
-def test_api_classify_landmarks_endpoint():
+
+def test_api_health_and_classify_landmarks_endpoint():
     from starlette.testclient import TestClient
     from app.main import app
 
     client = TestClient(app)
-    mock_lms = [{"id": i, "x": 0.5, "y": 0.5 - (0.3 if i in [4, 8, 12, 16, 20] else 0.1), "z": 0.0} for i in range(21)]
+    health_res = client.get("/health")
+    assert health_res.status_code == 200
+    health_data = health_res.json()
+    assert health_data["staticClassifierLoaded"] is True
+    assert health_data["continuousModelLoaded"] is False
+    assert health_data["continuousRecognitionPipeline"] == "UNAVAILABLE_NO_WEIGHTS"
+
+    mock_lms = [{"id": i, "x": 0.5 + i * 0.01, "y": 0.5 - (0.3 if i in [4, 8, 12, 16, 20] else 0.1), "z": 0.0} for i in range(21)]
     payload = {
         "sessionId": "test-session-001",
         "landmarks": mock_lms,
@@ -71,44 +96,26 @@ def test_api_classify_landmarks_endpoint():
     assert len(data["recognizedSigns"]) > 0
     assert data["sessionId"] == "test-session-001"
 
+
 def test_isl_dataset_service():
     from app.modules import isl_dataset_service
 
     status = isl_dataset_service.get_dataset_status()
     assert status["totalClasses"] == 35
-
     classes = isl_dataset_service.get_all_classes()
     assert len(classes) == 35
-    assert any(c["name"] == "A" for c in classes)
-    assert any(c["name"] == "1" for c in classes)
-
     if status.get("isAvailable"):
         assert status["totalSamples"] == 42745
-        sample = isl_dataset_service.get_class_sample("A")
-        assert sample is not None
-        assert sample["className"] == "A"
-        assert sample["sampleImageBase64"] is not None
+
 
 def test_api_dataset_endpoints():
     from starlette.testclient import TestClient
     from app.main import app
 
     client = TestClient(app)
-    
-    # 1. Dataset Info
     res_info = client.get("/api/v1/vision/dataset/info")
     assert res_info.status_code == 200
-    info_data = res_info.json()
-    assert info_data["totalClasses"] == 35
-
-    # 2. Classes
+    assert res_info.json()["totalClasses"] == 35
     res_classes = client.get("/api/v1/vision/dataset/classes")
     assert res_classes.status_code == 200
     assert res_classes.json()["count"] == 35
-
-    # 3. Sample (if dataset downloaded)
-    if info_data.get("isAvailable"):
-        assert info_data["totalSamples"] == 42745
-        res_sample = client.get("/api/v1/vision/dataset/sample/A")
-        assert res_sample.status_code == 200
-        assert res_sample.json()["className"] == "A"

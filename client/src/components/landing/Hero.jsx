@@ -19,18 +19,23 @@ export function Hero() {
           </p>
           <h1 id="hero-title" className="font-display text-mega font-medium">
             <span className="block overflow-visible pr-1">
-              <span data-line className="block">
+              <span data-line className="block" aria-label="Communication">
                 <ShineText baseColor="var(--foreground)" shineColor="var(--brand-coral)" duration={3}>
                   Communication
                 </ShineText>
               </span>
             </span>
-            <span className="block overflow-visible pr-1"><span data-line className="block text-text-3">Without</span></span>
+            <span className="block overflow-visible pr-1"><span data-line className="block text-text-3" aria-label="Without">Without</span></span>
             <span className="block overflow-visible pr-1"><span data-line className="block">Boundaries<span className="text-coral">.</span></span></span>
           </h1>
           <RevealText as="p" className="mt-10 max-w-xl text-lead text-text-2">
-            Speak or type, and watch your words turn into natural sign language—or sign to the camera and hear them spoken aloud.
+            Speak or type, and watch your words turn into natural sign language—turning speech into fluid 3D sign avatars, or sign to the camera and hear them spoken aloud.
           </RevealText>
+          <div className="mt-6 flex flex-wrap gap-3 text-xs font-medium text-text-2">
+            <span className="rounded-full border border-border bg-surface/70 px-3 py-1">Speech → 3D Sign</span>
+            <span className="rounded-full border border-border bg-surface/70 px-3 py-1">21-Point Tracking</span>
+            <span className="rounded-full border border-border bg-surface/70 px-3 py-1">7 Languages</span>
+          </div>
           <div data-reveal className="mt-10 flex flex-wrap items-center gap-8">
             <a href="#product" className="pill-action">
               Explore the Experience <ArrowDown size={18} />
@@ -40,7 +45,7 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <div className="col-span-12 h-[42vh] lg:col-span-5 lg:h-[68vh] flex items-center justify-center">
+        <div className="col-span-12 h-[220px] sm:h-[320px] lg:col-span-5 lg:h-[68vh] flex items-center justify-center">
           <img
             src="/assets/hero-editorial.jpg"
             alt="People communicating naturally with sign language and spoken words"

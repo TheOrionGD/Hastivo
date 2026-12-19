@@ -1,0 +1,14 @@
+{
+  "modelVersion": "isl-rf-126d-v1.0.0",
+  "language": "ISL",
+  "datasetSource": "data/isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet",
+  "featureDim": 126,
+  "numClasses": 35,
+  "totalExtractedSamples": 1372,
+  "skippedNoHand": 28,
+  "trainSamples": 1097,
+  "testSamples": 275,
+  "heldOutAccuracy": 0.9927,
+  "heldOutMacroF1": 0.9928,
+  "trainedAt": "2026-12-19T07:14:20.899901+00:00"
+}
