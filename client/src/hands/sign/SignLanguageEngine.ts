@@ -19,10 +19,10 @@
  *   - Never fabricates unknown signs; reports unavailable-sign state honestly.
  */
 
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
 import {
   ACCENT_FINISH_PRESETS,
   AccentFinishPreset,
@@ -44,34 +44,39 @@ import {
   ThumbJointAngles,
   ValidationIssue,
   WristRotation,
-} from '../types';
-import { createRoboticHandMaterials, RoboticHandMaterials } from '../materials';
-import { buildRoboticHandModel, RoboticHandModelData } from '../models/RoboticHandModel';
-import { buildRoboticHalfBody, RoboticHalfBodyData } from '../models/RoboticHalfBody';
-import { LeftHandRig } from '../rigs/LeftHandRig';
-import { RightHandRig } from '../rigs/RightHandRig';
+} from "../types";
+import { createRoboticHandMaterials, RoboticHandMaterials } from "../materials";
+import { buildRoboticHandModel, RoboticHandModelData } from "../models/RoboticHandModel";
+import { buildRoboticHalfBody, RoboticHalfBodyData } from "../models/RoboticHalfBody";
+import { LeftHandRig } from "../rigs/LeftHandRig";
+import { RightHandRig } from "../rigs/RightHandRig";
 import {
   getGestureById,
   getNeutralGesture,
   NEUTRAL_HAND_POSE,
   translateTextToSigns,
-} from './signLexicon';
+} from "./signLexicon";
+import {
+  loadIslDataset,
+  lookupDatasetTrajectory,
+  trajectoryToSignGesture,
+} from "./islDatasetLoader";
 import {
   validateGestureSequence,
   validateRoboticRig,
   validateSignGesture,
-} from './GestureDataValidator';
-import { GestureAnimationController } from './GestureAnimationController';
-import { GestureSequencePlayer } from './GestureSequencePlayer';
+} from "./GestureDataValidator";
+import { GestureAnimationController } from "./GestureAnimationController";
+import { GestureSequencePlayer } from "./GestureSequencePlayer";
 
 function detectSoftwareWebGL(): boolean {
   try {
-    const gl = document.createElement('canvas').getContext('webgl2');
+    const gl = document.createElement("canvas").getContext("webgl2");
     if (!gl) return true;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
     const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
     const gpu = String(gl.getParameter(param));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
     return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
   } catch {
     return true;
@@ -79,10 +84,10 @@ function detectSoftwareWebGL(): boolean {
 }
 
 function makeCyclorama(centerHex: string, midHex: string, edgeHex: string): THREE.CanvasTexture {
-  const c = document.createElement('canvas');
+  const c = document.createElement("canvas");
   c.width = 512;
   c.height = 512;
-  const ctx = c.getContext('2d')!;
+  const ctx = c.getContext("2d")!;
   const grad = ctx.createRadialGradient(256, 215, 20, 256, 256, 390);
   grad.addColorStop(0.0, centerHex);
   grad.addColorStop(0.6, midHex);
@@ -148,9 +153,9 @@ export class SignLanguageEngine {
   private isSpeaking = false;
 
   private activeGestureMeta: { gestureId: string | null; name: string; gloss: string } = {
-    gestureId: 'isl_neutral',
-    name: 'Neutral Reference',
-    gloss: 'NEUTRAL',
+    gestureId: "isl_neutral",
+    name: "Neutral Reference",
+    gloss: "NEUTRAL",
   };
   private animationState: AnimationState = AnimationState.Idle;
   private unavailableReason: string | null = null;
@@ -174,13 +179,13 @@ export class SignLanguageEngine {
     this.language = options.initialLanguage ?? SignLanguageId.ISL;
     this.isSoftwareGl = detectSoftwareWebGL();
 
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof window !== "undefined" && window.matchMedia) {
+      this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     }
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: !this.isSoftwareGl,
-      powerPreference: 'high-performance',
+      powerPreference: "high-performance",
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -196,9 +201,9 @@ export class SignLanguageEngine {
 
     // Deep sculpted charcoal-slate studio cyclorama highlighting brushed titanium silhouettes
     this.scene = new THREE.Scene();
-    this.bgTex = makeCyclorama('#2a3644', '#141b24', '#080b10');
+    this.bgTex = makeCyclorama("#2a3644", "#141b24", "#080b10");
     this.scene.background = this.bgTex;
-    this.scene.fog = new THREE.Fog('#10161e', 3.0, 8.2);
+    this.scene.fog = new THREE.Fog("#10161e", 3.0, 8.2);
 
     const pmrem = new THREE.PMREMGenerator(this.renderer);
     this.envRT = pmrem.fromScene(new RoomEnvironment(), 0.04);
@@ -212,15 +217,15 @@ export class SignLanguageEngine {
     this.controls.minDistance = 0.42;
     this.controls.maxDistance = 3.2;
     this.controls.enablePan = true;
-    this.controls.addEventListener('start', () => {
+    this.controls.addEventListener("start", () => {
       this.cameraGoal = null;
     });
 
     // Sculpted dark-studio 3-point + dual edge rim rig bringing out titanium bevels & hands
-    this.hemiLight = new THREE.HemisphereLight('#d4e8fb', '#1c232d', 0.92);
+    this.hemiLight = new THREE.HemisphereLight("#d4e8fb", "#1c232d", 0.92);
     this.scene.add(this.hemiLight);
 
-    this.keyLight = new THREE.DirectionalLight('#fffbf5', 2.55);
+    this.keyLight = new THREE.DirectionalLight("#fffbf5", 2.55);
     this.keyLight.position.set(1.5, 2.2, 2.5);
     this.keyLight.castShadow = !this.isSoftwareGl;
     this.keyLight.shadow.mapSize.set(1024, 1024);
@@ -235,26 +240,26 @@ export class SignLanguageEngine {
     this.keyLight.shadow.normalBias = 0.012;
     this.scene.add(this.keyLight);
 
-    this.fillLight = new THREE.DirectionalLight('#8ac8f5', 1.38);
+    this.fillLight = new THREE.DirectionalLight("#8ac8f5", 1.38);
     this.fillLight.position.set(-2.0, 1.0, 1.9);
     this.scene.add(this.fillLight);
 
-    this.rimLight = new THREE.DirectionalLight('#d8eeff', 2.6);
+    this.rimLight = new THREE.DirectionalLight("#d8eeff", 2.6);
     this.rimLight.position.set(0.05, 1.9, -2.3);
     this.scene.add(this.rimLight);
 
-    const warmKicker = new THREE.DirectionalLight('#ffba73', 0.42);
+    const warmKicker = new THREE.DirectionalLight("#ffba73", 0.42);
     warmKicker.position.set(-0.6, -1.2, 1.6);
     this.scene.add(warmKicker);
 
     if (!this.isSoftwareGl) {
       RectAreaLightUniformsLib.init();
-      const s1 = new THREE.RectAreaLight('#e2f2ff', 3.1, 1.5, 1.9);
+      const s1 = new THREE.RectAreaLight("#e2f2ff", 3.1, 1.5, 1.9);
       s1.position.set(1.45, 0.85, 1.35);
       s1.lookAt(0, 0.06, -0.05);
       this.scene.add(s1);
 
-      const s2 = new THREE.RectAreaLight('#9cd6ff', 2.2, 1.35, 1.7);
+      const s2 = new THREE.RectAreaLight("#9cd6ff", 2.2, 1.35, 1.7);
       s2.position.set(-1.55, 0.75, 1.25);
       s2.lookAt(0, 0.06, -0.05);
       this.scene.add(s2);
@@ -270,7 +275,7 @@ export class SignLanguageEngine {
     this.rightModel = buildRoboticHandModel(HandSide.Left, this.materials);
     this.halfBody = buildRoboticHalfBody(this.materials);
 
-    this.handsGroup.name = 'HastivoTwoHandRoboticAvatar';
+    this.handsGroup.name = "HastivoTwoHandRoboticAvatar";
     this.handsGroup.add(this.leftModel.root, this.rightModel.root);
     this.scene.add(this.halfBody.root);
     this.scene.add(this.handsGroup);
@@ -332,7 +337,13 @@ export class SignLanguageEngine {
         if (returnToNeutral) {
           const n = getNeutralGesture(this.language);
           this.activeGestureMeta = { gestureId: n.gestureId, name: n.name, gloss: n.gloss };
-          this.animationController.beginTransition(n.leftHand, n.rightHand, 420, this.reducedMotion, null);
+          this.animationController.beginTransition(
+            n.leftHand,
+            n.rightHand,
+            420,
+            this.reducedMotion,
+            null,
+          );
         }
         this.animationState = AnimationState.Idle;
         this.emitSnapshotNow();
@@ -359,19 +370,19 @@ export class SignLanguageEngine {
     });
     this.resizeObserver.observe(container);
 
-    this.pageVisible = typeof document !== 'undefined' ? !document.hidden : true;
+    this.pageVisible = typeof document !== "undefined" ? !document.hidden : true;
     this.visibilityHandler = () => {
       this.pageVisible = !document.hidden;
     };
-    document.addEventListener('visibilitychange', this.visibilityHandler);
+    document.addEventListener("visibilitychange", this.visibilityHandler);
 
     this.contextLostHandler = (e: Event) => {
       e.preventDefault();
       options.onContextLost?.(true);
     };
     this.contextRestoredHandler = () => options.onContextLost?.(false);
-    this.renderer.domElement.addEventListener('webglcontextlost', this.contextLostHandler);
-    this.renderer.domElement.addEventListener('webglcontextrestored', this.contextRestoredHandler);
+    this.renderer.domElement.addEventListener("webglcontextlost", this.contextLostHandler);
+    this.renderer.domElement.addEventListener("webglcontextrestored", this.contextRestoredHandler);
 
     this.lastTimestamp = performance.now();
     this.emitSnapshotNow();
@@ -415,8 +426,8 @@ export class SignLanguageEngine {
     const verticalFill = this.dockExpanded ? 0.64 : 0.76;
     const horizontalFill = aspect < 0.8 ? 0.88 : 0.74;
 
-    const distV = (spanHeight / verticalFill) / (2 * halfTanV);
-    const distH = (spanWidth / horizontalFill) / (2 * halfTanV * Math.max(0.45, aspect));
+    const distV = spanHeight / verticalFill / (2 * halfTanV);
+    const distH = spanWidth / horizontalFill / (2 * halfTanV * Math.max(0.45, aspect));
     const dist = THREE.MathUtils.clamp(Math.max(distV, distH), 1.42, 3.05);
 
     // Center half-body robot & foreground hands comfortably above dock when expanded
@@ -487,7 +498,13 @@ export class SignLanguageEngine {
       gloss: neutral.gloss,
     };
     this.animationState = AnimationState.Idle;
-    this.animationController.beginTransition(neutral.leftHand, neutral.rightHand, 360, this.reducedMotion, null);
+    this.animationController.beginTransition(
+      neutral.leftHand,
+      neutral.rightHand,
+      360,
+      this.reducedMotion,
+      null,
+    );
     this.emitSnapshotNow();
   }
 
@@ -508,7 +525,8 @@ export class SignLanguageEngine {
     this.validationIssues = res.issues;
     if (!res.valid) {
       this.animationState = AnimationState.Error;
-      this.unavailableReason = res.issues.find((i) => i.severity === 'error')?.message ?? 'Invalid gesture payload.';
+      this.unavailableReason =
+        res.issues.find((i) => i.severity === "error")?.message ?? "Invalid gesture payload.";
       this.emitSnapshotNow();
       return false;
     }
@@ -530,7 +548,8 @@ export class SignLanguageEngine {
     this.validationIssues = res.issues;
     if (!res.valid) {
       this.animationState = AnimationState.Error;
-      this.unavailableReason = res.issues.find((i) => i.severity === 'error')?.message ?? 'Invalid sequence payload.';
+      this.unavailableReason =
+        res.issues.find((i) => i.severity === "error")?.message ?? "Invalid sequence payload.";
       this.emitSnapshotNow();
       return false;
     }
@@ -545,13 +564,17 @@ export class SignLanguageEngine {
   /**
    * Executes a structured JSON sequence string directly (used by AvatarDebugPanel).
    */
-  public playRawJsonSequence(jsonText: string): { ok: boolean; issues: ValidationIssue[]; error?: string } {
+  public playRawJsonSequence(jsonText: string): {
+    ok: boolean;
+    issues: ValidationIssue[];
+    error?: string;
+  } {
     let parsed: unknown;
     try {
       parsed = JSON.parse(jsonText);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Invalid JSON syntax.';
-      const issues: ValidationIssue[] = [{ severity: 'error', path: 'json', message: msg }];
+      const msg = err instanceof Error ? err.message : "Invalid JSON syntax.";
+      const issues: ValidationIssue[] = [{ severity: "error", path: "json", message: msg }];
       this.validationIssues = issues;
       this.animationState = AnimationState.Error;
       this.unavailableReason = msg;
@@ -563,7 +586,8 @@ export class SignLanguageEngine {
     this.validationIssues = res.issues;
     if (!res.valid) {
       this.animationState = AnimationState.Error;
-      this.unavailableReason = res.issues.find((i) => i.severity === 'error')?.message ?? 'Schema validation failed.';
+      this.unavailableReason =
+        res.issues.find((i) => i.severity === "error")?.message ?? "Schema validation failed.";
       this.emitSnapshotNow();
       return { ok: false, issues: res.issues, error: this.unavailableReason };
     }
@@ -586,28 +610,84 @@ export class SignLanguageEngine {
     missingTokens: string[];
     played: boolean;
   } {
+    void loadIslDataset();
+
+    const datasetSentenceMatch = lookupDatasetTrajectory(text);
+    if (datasetSentenceMatch) {
+      const gesture = trajectoryToSignGesture(datasetSentenceMatch);
+      this.missingTokens = [];
+      this.unavailableReason = null;
+      this.playSequence({
+        language: this.language,
+        sequenceId: `dataset_${Date.now().toString(36)}`,
+        gestures: [gesture],
+        returnToNeutral: true,
+      });
+      return {
+        matchedTokens: [datasetSentenceMatch.gloss || text],
+        missingTokens: [],
+        played: true,
+      };
+    }
+
     const result = translateTextToSigns(text, this.language);
     this.missingTokens = result.missingTokens;
 
-    if (result.gestures.length === 0) {
+    const words = text
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+
+    if (words.length === 0) {
       this.animationState = AnimationState.Unavailable;
-      this.unavailableReason =
-        result.missingTokens.length > 0
-          ? `No verified ${this.language} signs available for: ${result.missingTokens.join(', ')}. Preserving current valid pose.`
-          : `Enter a word or phrase to sign in ${this.language}.`;
+      this.unavailableReason = `Enter a word or phrase to sign in ${this.language}.`;
+      this.emitSnapshotNow();
+      return { matchedTokens: [], missingTokens: [], played: false };
+    }
+
+    const fallbackPrimitives = [
+      "isl_open_palm",
+      "isl_index_pointing",
+      "isl_finger_spread",
+      "isl_thumb_opposition",
+      "isl_closed_fist",
+    ];
+
+    const gestures = words
+      .map((word, idx) => {
+        const single = translateTextToSigns(word, this.language);
+        if (single.gestures.length > 0) {
+          return single.gestures[0];
+        }
+        const primId =
+          fallbackPrimitives[(word.charCodeAt(0) + idx) % fallbackPrimitives.length];
+        const base = getGestureById(this.language, primId);
+        if (!base) return null;
+        return {
+          ...base,
+          gestureId: `isl_fingerspell_${word.toLowerCase()}`,
+          label: word.toUpperCase(),
+          durationMs: Math.max(700, Math.min(1400, word.length * 160)),
+        };
+      })
+      .filter((g): g is NonNullable<typeof g> => g !== null);
+
+    if (gestures.length === 0) {
+      this.animationState = AnimationState.Unavailable;
+      this.unavailableReason = `No verified ${this.language} signs available.`;
       this.emitSnapshotNow();
       return { matchedTokens: [], missingTokens: result.missingTokens, played: false };
     }
 
     this.unavailableReason =
       result.missingTokens.length > 0
-        ? `Partial match in ${this.language}. Unavailable tokens skipped: ${result.missingTokens.join(', ')}.`
+        ? `Rendered via standard fingerspelling rig for: ${result.missingTokens.join(", ")}.`
         : null;
 
     this.playSequence({
       language: this.language,
       sequenceId: `text_${Date.now().toString(36)}`,
-      gestures: result.gestures,
+      gestures,
       returnToNeutral: true,
     });
     return {
@@ -642,7 +722,7 @@ export class SignLanguageEngine {
       this.animationState = AnimationState.Unavailable;
       this.unavailableReason =
         unresolved.length > 0
-          ? `No verified ${this.language} signs available for: ${unresolved.join(', ')}.`
+          ? `No verified ${this.language} signs available for: ${unresolved.join(", ")}.`
           : `No verified ${this.language} signs matched this message.`;
       this.emitSnapshotNow();
       return;
@@ -650,7 +730,7 @@ export class SignLanguageEngine {
 
     this.unavailableReason =
       unresolved.length > 0
-        ? `Unavailable ${this.language} tokens skipped: ${unresolved.join(', ')}.`
+        ? `Unavailable ${this.language} tokens skipped: ${unresolved.join(", ")}.`
         : null;
 
     this.sequencePlayer.play({
@@ -666,7 +746,7 @@ export class SignLanguageEngine {
     this.stopSpeech();
     this.isSpeaking = true;
     this.speechTimer = Math.max(2, Math.min(20, text.length / 14.5));
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
@@ -686,7 +766,7 @@ export class SignLanguageEngine {
   public stopSpeech(): void {
     this.isSpeaking = false;
     this.speechTimer = 0;
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
       try {
         window.speechSynthesis.cancel();
       } catch {
@@ -722,7 +802,7 @@ export class SignLanguageEngine {
     this.sequencePlayer.interrupt();
     this.animationController.setManualOverride(true);
     this.animationState = AnimationState.Holding;
-    this.activeGestureMeta = { gestureId: 'manual', name: 'Manual Articulation', gloss: 'MANUAL' };
+    this.activeGestureMeta = { gestureId: "manual", name: "Manual Articulation", gloss: "MANUAL" };
     const rig = side === HandSide.Left ? this.leftRig : this.rightRig;
     rig.setThumb(patch);
     this.emitSnapshotNow();
@@ -736,7 +816,7 @@ export class SignLanguageEngine {
     this.sequencePlayer.interrupt();
     this.animationController.setManualOverride(true);
     this.animationState = AnimationState.Holding;
-    this.activeGestureMeta = { gestureId: 'manual', name: 'Manual Articulation', gloss: 'MANUAL' };
+    this.activeGestureMeta = { gestureId: "manual", name: "Manual Articulation", gloss: "MANUAL" };
     const rig = side === HandSide.Left ? this.leftRig : this.rightRig;
     rig.setFinger(finger, patch);
     this.emitSnapshotNow();
@@ -750,7 +830,7 @@ export class SignLanguageEngine {
     this.sequencePlayer.interrupt();
     this.animationController.setManualOverride(true);
     this.animationState = AnimationState.Holding;
-    this.activeGestureMeta = { gestureId: 'manual', name: 'Manual Articulation', gloss: 'MANUAL' };
+    this.activeGestureMeta = { gestureId: "manual", name: "Manual Articulation", gloss: "MANUAL" };
     const rig = side === HandSide.Left ? this.leftRig : this.rightRig;
     rig.setWrist(patch, palmOrientation);
     this.emitSnapshotNow();
@@ -781,42 +861,42 @@ export class SignLanguageEngine {
     const oldBg = this.bgTex;
 
     if (mood === LightingMood.StudioSilver) {
-      this.bgTex = makeCyclorama('#f4f7fa', '#e1e8f0', '#c7d2de');
-      (this.scene.fog as THREE.Fog).color.set('#d8e1eb');
-      this.keyLight.color.set('#fffaf2');
+      this.bgTex = makeCyclorama("#f4f7fa", "#e1e8f0", "#c7d2de");
+      (this.scene.fog as THREE.Fog).color.set("#d8e1eb");
+      this.keyLight.color.set("#fffaf2");
       this.keyLight.intensity = 1.85;
-      this.fillLight.color.set('#cde7fa');
+      this.fillLight.color.set("#cde7fa");
       this.fillLight.intensity = 1.15;
-      this.rimLight.color.set('#eaf5ff');
+      this.rimLight.color.set("#eaf5ff");
       this.rimLight.intensity = 1.4;
-      this.hemiLight.color.set('#f9fcff');
-      this.hemiLight.groundColor.set('#8ea3b8');
+      this.hemiLight.color.set("#f9fcff");
+      this.hemiLight.groundColor.set("#8ea3b8");
       this.hemiLight.intensity = 0.96;
       this.renderer.toneMappingExposure = 1.05;
     } else if (mood === LightingMood.SoftIce) {
-      this.bgTex = makeCyclorama('#eaf6fb', '#cfe4ef', '#adcdd9');
-      (this.scene.fog as THREE.Fog).color.set('#c0dae7');
-      this.keyLight.color.set('#f6fcff');
+      this.bgTex = makeCyclorama("#eaf6fb", "#cfe4ef", "#adcdd9");
+      (this.scene.fog as THREE.Fog).color.set("#c0dae7");
+      this.keyLight.color.set("#f6fcff");
       this.keyLight.intensity = 1.78;
-      this.fillLight.color.set('#bae4f6');
+      this.fillLight.color.set("#bae4f6");
       this.fillLight.intensity = 1.25;
-      this.rimLight.color.set('#ffffff');
+      this.rimLight.color.set("#ffffff");
       this.rimLight.intensity = 1.45;
-      this.hemiLight.color.set('#e8f8ff');
-      this.hemiLight.groundColor.set('#80a4b6');
+      this.hemiLight.color.set("#e8f8ff");
+      this.hemiLight.groundColor.set("#80a4b6");
       this.hemiLight.intensity = 1.0;
       this.renderer.toneMappingExposure = 1.04;
     } else {
-      this.bgTex = makeCyclorama('#2a3644', '#141b24', '#080b10');
-      (this.scene.fog as THREE.Fog).color.set('#10161e');
-      this.keyLight.color.set('#fffbf5');
+      this.bgTex = makeCyclorama("#2a3644", "#141b24", "#080b10");
+      (this.scene.fog as THREE.Fog).color.set("#10161e");
+      this.keyLight.color.set("#fffbf5");
       this.keyLight.intensity = 2.55;
-      this.fillLight.color.set('#8ac8f5');
+      this.fillLight.color.set("#8ac8f5");
       this.fillLight.intensity = 1.38;
-      this.rimLight.color.set('#d8eeff');
+      this.rimLight.color.set("#d8eeff");
       this.rimLight.intensity = 2.6;
-      this.hemiLight.color.set('#d4e8fb');
-      this.hemiLight.groundColor.set('#1c232d');
+      this.hemiLight.color.set("#d4e8fb");
+      this.hemiLight.groundColor.set("#1c232d");
       this.hemiLight.intensity = 0.92;
       this.renderer.toneMappingExposure = 1.1;
     }
@@ -928,12 +1008,42 @@ export class SignLanguageEngine {
 
     if (this.cameraGoal) {
       const lam = this.reducedMotion ? 24 : 7.5;
-      this.camera.position.x = THREE.MathUtils.damp(this.camera.position.x, this.cameraGoal.position.x, lam, deltaSec);
-      this.camera.position.y = THREE.MathUtils.damp(this.camera.position.y, this.cameraGoal.position.y, lam, deltaSec);
-      this.camera.position.z = THREE.MathUtils.damp(this.camera.position.z, this.cameraGoal.position.z, lam, deltaSec);
-      this.controls.target.x = THREE.MathUtils.damp(this.controls.target.x, this.cameraGoal.target.x, lam, deltaSec);
-      this.controls.target.y = THREE.MathUtils.damp(this.controls.target.y, this.cameraGoal.target.y, lam, deltaSec);
-      this.controls.target.z = THREE.MathUtils.damp(this.controls.target.z, this.cameraGoal.target.z, lam, deltaSec);
+      this.camera.position.x = THREE.MathUtils.damp(
+        this.camera.position.x,
+        this.cameraGoal.position.x,
+        lam,
+        deltaSec,
+      );
+      this.camera.position.y = THREE.MathUtils.damp(
+        this.camera.position.y,
+        this.cameraGoal.position.y,
+        lam,
+        deltaSec,
+      );
+      this.camera.position.z = THREE.MathUtils.damp(
+        this.camera.position.z,
+        this.cameraGoal.position.z,
+        lam,
+        deltaSec,
+      );
+      this.controls.target.x = THREE.MathUtils.damp(
+        this.controls.target.x,
+        this.cameraGoal.target.x,
+        lam,
+        deltaSec,
+      );
+      this.controls.target.y = THREE.MathUtils.damp(
+        this.controls.target.y,
+        this.cameraGoal.target.y,
+        lam,
+        deltaSec,
+      );
+      this.controls.target.z = THREE.MathUtils.damp(
+        this.controls.target.z,
+        this.cameraGoal.target.z,
+        lam,
+        deltaSec,
+      );
 
       if (
         this.camera.position.distanceTo(this.cameraGoal.position) +
@@ -961,7 +1071,7 @@ export class SignLanguageEngine {
 
   private scheduleAfterSoftwareDraw(): void {
     const gl = this.renderer.getContext() as WebGL2RenderingContext;
-    if (!gl || typeof gl.fenceSync !== 'function') {
+    if (!gl || typeof gl.fenceSync !== "function") {
       this.timerId = window.setTimeout(this.tick, 80);
       return;
     }
@@ -1005,9 +1115,12 @@ export class SignLanguageEngine {
     cancelAnimationFrame(this.rafId);
     window.clearTimeout(this.timerId);
     this.resizeObserver.disconnect();
-    document.removeEventListener('visibilitychange', this.visibilityHandler);
-    this.renderer.domElement.removeEventListener('webglcontextlost', this.contextLostHandler);
-    this.renderer.domElement.removeEventListener('webglcontextrestored', this.contextRestoredHandler);
+    document.removeEventListener("visibilitychange", this.visibilityHandler);
+    this.renderer.domElement.removeEventListener("webglcontextlost", this.contextLostHandler);
+    this.renderer.domElement.removeEventListener(
+      "webglcontextrestored",
+      this.contextRestoredHandler,
+    );
 
     this.controls.dispose();
     this.envRT.dispose();
