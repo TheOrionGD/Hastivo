@@ -4,8 +4,8 @@
  * exact true-to-reference tints without double-darkening multiplication.
  */
 
-import * as THREE from 'three';
-import { AccentFinishPreset } from './types';
+import * as THREE from "three";
+import { AccentFinishPreset } from "./types";
 
 function seededRand(seed: number): () => number {
   let s = seed % 2147483647;
@@ -27,24 +27,24 @@ function makeBrushedMetalMaps(
   size = 512,
   roughBase = 92,
 ) {
-  const colorCanvas = document.createElement('canvas');
+  const colorCanvas = document.createElement("canvas");
   colorCanvas.width = size;
   colorCanvas.height = size;
-  const cCtx = colorCanvas.getContext('2d')!;
+  const cCtx = colorCanvas.getContext("2d")!;
 
-  const bumpCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement("canvas");
   bumpCanvas.width = size;
   bumpCanvas.height = size;
-  const bCtx = bumpCanvas.getContext('2d')!;
+  const bCtx = bumpCanvas.getContext("2d")!;
 
-  const roughCanvas = document.createElement('canvas');
+  const roughCanvas = document.createElement("canvas");
   roughCanvas.width = size;
   roughCanvas.height = size;
-  const rCtx = roughCanvas.getContext('2d')!;
+  const rCtx = roughCanvas.getContext("2d")!;
 
-  cCtx.fillStyle = '#efefef';
+  cCtx.fillStyle = "#efefef";
   cCtx.fillRect(0, 0, size, size);
-  bCtx.fillStyle = '#808080';
+  bCtx.fillStyle = "#808080";
   bCtx.fillRect(0, 0, size, size);
   rCtx.fillStyle = `rgb(${roughBase},${roughBase},${roughBase})`;
   rCtx.fillRect(0, 0, size, size);
@@ -112,33 +112,33 @@ function makeBrushedMetalMaps(
 
 function makeCarbonWeaveMaps(maxAnisotropy: number) {
   const size = 128;
-  const colorCanvas = document.createElement('canvas');
+  const colorCanvas = document.createElement("canvas");
   colorCanvas.width = size;
   colorCanvas.height = size;
-  const cCtx = colorCanvas.getContext('2d')!;
+  const cCtx = colorCanvas.getContext("2d")!;
 
-  const bumpCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement("canvas");
   bumpCanvas.width = size;
   bumpCanvas.height = size;
-  const bCtx = bumpCanvas.getContext('2d')!;
+  const bCtx = bumpCanvas.getContext("2d")!;
 
-  cCtx.fillStyle = '#b0b6be';
+  cCtx.fillStyle = "#b0b6be";
   cCtx.fillRect(0, 0, size, size);
-  bCtx.fillStyle = '#606060';
+  bCtx.fillStyle = "#606060";
   bCtx.fillRect(0, 0, size, size);
 
   const cell = 8;
   for (let y = 0; y < size; y += cell) {
     for (let x = 0; x < size; x += cell) {
-      const diag = ((x / cell) + (y / cell)) % 2 === 0;
+      const diag = (x / cell + y / cell) % 2 === 0;
       const g = cCtx.createLinearGradient(x, y, diag ? x + cell : x, diag ? y : y + cell);
-      g.addColorStop(0, '#808892');
-      g.addColorStop(0.5, diag ? '#dce2ea' : '#b2b9c2');
-      g.addColorStop(1, '#68707a');
+      g.addColorStop(0, "#808892");
+      g.addColorStop(0.5, diag ? "#dce2ea" : "#b2b9c2");
+      g.addColorStop(1, "#68707a");
       cCtx.fillStyle = g;
       cCtx.fillRect(x, y, cell - 1, cell - 1);
 
-      bCtx.fillStyle = diag ? '#b4b4b4' : '#707070';
+      bCtx.fillStyle = diag ? "#b4b4b4" : "#707070";
       bCtx.fillRect(x, y, cell - 1, cell - 1);
     }
   }
@@ -161,14 +161,14 @@ function makeCarbonWeaveMaps(maxAnisotropy: number) {
 
 function makeGripPadBump(maxAnisotropy: number): THREE.CanvasTexture {
   const size = 128;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#6c6c6c';
+  const ctx = canvas.getContext("2d")!;
+  ctx.fillStyle = "#6c6c6c";
   ctx.fillRect(0, 0, size, size);
 
-  ctx.strokeStyle = '#ababab';
+  ctx.strokeStyle = "#ababab";
   ctx.lineWidth = 2;
   for (let i = -size; i < size * 2; i += 8) {
     ctx.beginPath();
@@ -176,7 +176,7 @@ function makeGripPadBump(maxAnisotropy: number): THREE.CanvasTexture {
     ctx.lineTo(i + size, size);
     ctx.stroke();
   }
-  ctx.strokeStyle = '#4e4e4e';
+  ctx.strokeStyle = "#4e4e4e";
   ctx.lineWidth = 1;
   for (let y = 0; y < size; y += 8) {
     ctx.beginPath();
@@ -195,17 +195,17 @@ function makeGripPadBump(maxAnisotropy: number): THREE.CanvasTexture {
 
 function makeGlowSpriteTexture(): THREE.CanvasTexture {
   const size = 128;
-  const canvas = document.createElement('canvas');
+  const canvas = document.createElement("canvas");
   canvas.width = size;
   canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
+  const ctx = canvas.getContext("2d")!;
   const half = size * 0.5;
   const grad = ctx.createRadialGradient(half, half, 0, half, half, half);
-  grad.addColorStop(0.0, 'rgba(255,255,255,1.0)');
-  grad.addColorStop(0.16, 'rgba(180,242,255,0.85)');
-  grad.addColorStop(0.42, 'rgba(30,175,255,0.34)');
-  grad.addColorStop(0.74, 'rgba(0,110,255,0.08)');
-  grad.addColorStop(1.0, 'rgba(0,80,255,0.0)');
+  grad.addColorStop(0.0, "rgba(255,255,255,1.0)");
+  grad.addColorStop(0.16, "rgba(180,242,255,0.85)");
+  grad.addColorStop(0.42, "rgba(30,175,255,0.34)");
+  grad.addColorStop(0.74, "rgba(0,110,255,0.08)");
+  grad.addColorStop(1.0, "rgba(0,80,255,0.0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
@@ -263,7 +263,7 @@ export function createRoboticHandMaterials(
 
   // Deeper machined gunmetal secondary armor, collar wings, and back carapace
   const shellInner = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#4a5562'),
+    color: new THREE.Color("#4a5562"),
     map: innerMaps.map,
     bumpMap: innerMaps.bumpMap,
     bumpScale: 0.0008,
@@ -283,7 +283,7 @@ export function createRoboticHandMaterials(
     bumpScale: 0.00065,
     roughnessMap: cyanMaps.roughnessMap,
     metalness: 0.84,
-    roughness: 0.90,
+    roughness: 0.9,
     clearcoat: 0.28,
     clearcoatRoughness: 0.28,
     envMapIntensity: 1.38,
@@ -301,7 +301,7 @@ export function createRoboticHandMaterials(
 
   // Satin carbon-black titanium structural skeleton & joints
   const graphite = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#28303b'),
+    color: new THREE.Color("#28303b"),
     map: graphiteMaps.map,
     bumpMap: graphiteMaps.bumpMap,
     bumpScale: 0.00085,
@@ -313,7 +313,7 @@ export function createRoboticHandMaterials(
 
   // Deep recessed mechanical dark chassis core
   const graphiteDark = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#131920'),
+    color: new THREE.Color("#131920"),
     metalness: 0.78,
     roughness: 0.44,
     envMapIntensity: 0.95,
@@ -321,7 +321,7 @@ export function createRoboticHandMaterials(
 
   // Woven carbon-fiber exoskeleton used across spine, neck, abdomen & inner limb joints
   const carbonWeave = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#242c37'),
+    color: new THREE.Color("#242c37"),
     map: carbonMaps.map,
     bumpMap: carbonMaps.bumpMap,
     bumpScale: 0.0014,
@@ -334,7 +334,7 @@ export function createRoboticHandMaterials(
 
   // High-polish titanium chrome axles, hydraulic dampers, and medallion bezels
   const chrome = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#dce4ec'),
+    color: new THREE.Color("#dce4ec"),
     metalness: 0.96,
     roughness: 0.14,
     envMapIntensity: 1.62,
@@ -342,7 +342,7 @@ export function createRoboticHandMaterials(
 
   // Dark matte charcoal elastomer grip pads
   const gripPad = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#20272f'),
+    color: new THREE.Color("#20272f"),
     bumpMap: gripBump,
     bumpScale: 0.0013,
     metalness: 0.08,
@@ -351,7 +351,7 @@ export function createRoboticHandMaterials(
 
   // Rich electric blue optical accents (eyes, ear arcs, chin slit, chest reactor) — calibrated to avoid white blowout
   const opticalAccent = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#2cb8ff'),
+    color: new THREE.Color("#2cb8ff"),
     emissive: new THREE.Color(initialPreset.glowHex),
     emissiveIntensity: 1.65,
     metalness: 0.08,
@@ -360,8 +360,8 @@ export function createRoboticHandMaterials(
 
   // Rich luminous warm amber orange vents — calibrated so vents read vivid orange instead of pale cream/white
   const amberGlow = new THREE.MeshStandardMaterial({
-    color: new THREE.Color('#ff8c26'),
-    emissive: new THREE.Color('#ff5e00'),
+    color: new THREE.Color("#ff8c26"),
+    emissive: new THREE.Color("#ff5e00"),
     emissiveIntensity: 1.55,
     metalness: 0.06,
     roughness: 0.22,
@@ -369,7 +369,7 @@ export function createRoboticHandMaterials(
 
   // Crisp glossy optical lens cover over eyes and chest reactor
   const lensGlass = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#cceeff'),
+    color: new THREE.Color("#cceeff"),
     metalness: 0.08,
     roughness: 0.06,
     transparent: true,
@@ -382,7 +382,7 @@ export function createRoboticHandMaterials(
 
   // Sleek dark obsidian-titanium visor faceplate matching the reference portrait
   const visorFace = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#222c38'),
+    color: new THREE.Color("#222c38"),
     map: innerMaps.map,
     bumpMap: innerMaps.bumpMap,
     bumpScale: 0.00035,
@@ -395,7 +395,7 @@ export function createRoboticHandMaterials(
 
   // Incandescent cyan-white pinpoint eye core
   const eyeCore = new THREE.MeshBasicMaterial({
-    color: new THREE.Color('#eafbff'),
+    color: new THREE.Color("#eafbff"),
   });
 
   // Soft additive radial halo radiating around pinpoint eyes, ear arcs, and chin slit

@@ -4,8 +4,8 @@
  * disturbing the hand's base reference tilt owned by HandTransformController.
  */
 
-import * as THREE from 'three';
-import { MECHANICAL_LIMITS, PalmOrientation, WristRotation } from '../types';
+import * as THREE from "three";
+import { MECHANICAL_LIMITS, PalmOrientation, WristRotation } from "../types";
 
 const RAD_TO_DEG = 180 / Math.PI;
 
@@ -83,14 +83,24 @@ export class WristController {
 
   public update(deltaSec: number, dampingLambda = 9): void {
     const orient = this.getOrientationOffsets(this.palmOrientation);
-    this.current.flex = THREE.MathUtils.damp(this.current.flex, this.target.flex, dampingLambda, deltaSec);
+    this.current.flex = THREE.MathUtils.damp(
+      this.current.flex,
+      this.target.flex,
+      dampingLambda,
+      deltaSec,
+    );
     this.current.deviation = THREE.MathUtils.damp(
       this.current.deviation,
       this.target.deviation,
       dampingLambda,
       deltaSec,
     );
-    this.current.twist = THREE.MathUtils.damp(this.current.twist, this.target.twist, dampingLambda, deltaSec);
+    this.current.twist = THREE.MathUtils.damp(
+      this.current.twist,
+      this.target.twist,
+      dampingLambda,
+      deltaSec,
+    );
     this.currentPitchOffset = THREE.MathUtils.damp(
       this.currentPitchOffset,
       orient.pitch,
@@ -119,7 +129,9 @@ export class WristController {
     return {
       flexDeg: Math.round((this.current.flex + this.currentPitchOffset) * RAD_TO_DEG),
       deviationDeg: Math.round(-this.thumbSideSign * this.current.deviation * RAD_TO_DEG),
-      twistDeg: Math.round((this.currentYawOffset - this.thumbSideSign * this.current.twist) * RAD_TO_DEG),
+      twistDeg: Math.round(
+        (this.currentYawOffset - this.thumbSideSign * this.current.twist) * RAD_TO_DEG,
+      ),
     };
   }
 }

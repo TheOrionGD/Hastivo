@@ -175,7 +175,7 @@ export class SignLanguageEngine {
   private readonly tmpRightWrist = new THREE.Vector3();
 
   constructor(container: HTMLElement, options: SignLanguageEngineOptions = {}) {
-    this.onSnapshot = options.onSnapshot;
+    this.onSnapshot = options.onSnapshot ?? (() => {});
     this.language = options.initialLanguage ?? SignLanguageId.ISL;
     this.isSoftwareGl = detectSoftwareWebGL();
 
@@ -267,7 +267,7 @@ export class SignLanguageEngine {
 
     // Build brushed gunmetal PBR materials, both foreground hands, and the merged half-body robot
     this.materials = createRoboticHandMaterials(
-      ACCENT_FINISH_PRESETS[0],
+      ACCENT_FINISH_PRESETS[0]!,
       this.renderer.capabilities.getMaxAnisotropy(),
     );
 
@@ -323,7 +323,7 @@ export class SignLanguageEngine {
           {
             gestureId: gesture.gestureId,
             category: gesture.category,
-            dominantHand: gesture.dominantHand,
+            ...(gesture.dominantHand ? { dominantHand: gesture.dominantHand } : {}),
             requiresBothHands: gesture.requiresBothHands,
           },
         );
@@ -660,7 +660,7 @@ export class SignLanguageEngine {
           return single.gestures[0];
         }
         const primId =
-          fallbackPrimitives[(word.charCodeAt(0) + idx) % fallbackPrimitives.length];
+          fallbackPrimitives[(word.charCodeAt(0) + idx) % fallbackPrimitives.length]!;
         const base = getGestureById(this.language, primId);
         if (!base) return null;
         return {

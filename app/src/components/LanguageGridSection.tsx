@@ -209,11 +209,11 @@ export const LanguageGridSection: React.FC = () => {
         </ScrollCardReveal>
 
         {/* Selected Language Deep-Dive Interactive Matrix Card */}
-        <div className="bg-[var(--surface)] border border-[var(--border)] p-8 md:p-12 shadow-sm">
-          <div className="grid grid-cols-12 gap-8 items-start">
+        <div className="bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-8 md:p-12 shadow-sm">
+          <div className="grid grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Left Column: Script Preview & Live Translation */}
             <div className="col-span-12 lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="px-3 py-1 bg-[var(--primary)] text-white font-mono text-xs uppercase tracking-widest font-bold">
                   {activeLang.code.toUpperCase()} • {activeLang.name}
                 </span>

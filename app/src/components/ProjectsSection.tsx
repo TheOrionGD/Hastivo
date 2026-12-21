@@ -202,12 +202,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           {/* Right Column: Progressive Pinned Journey Card Stage */}
           <div
             ref={rightColumnRef}
-            className="col-span-12 lg:col-span-7 relative h-[420px] sm:h-[490px] md:h-[540px] flex items-center justify-center overflow-hidden"
+            className="col-span-12 lg:col-span-7 relative min-h-[480px] sm:h-[490px] md:h-[540px] flex items-center justify-center overflow-hidden"
           >
             {BREAKTHROUGH_PROJECTS.map((project, idx) => (
               <div
                 key={project.id}
-                className="pinned-journey-card absolute inset-0 w-full h-full flex flex-col justify-between p-6 sm:p-8 md:p-10 border border-[var(--border)] bg-[var(--surface)] shadow-2xl transition-colors rounded-none"
+                className="pinned-journey-card absolute inset-0 w-full h-full flex flex-col justify-between p-4 sm:p-8 md:p-10 border border-[var(--border)] bg-[var(--surface)] shadow-2xl transition-colors rounded-none overflow-y-auto sm:overflow-visible"
                 style={{
                   zIndex: idx === activeStep ? 10 : 5,
                   pointerEvents: idx === activeStep ? 'auto' : 'none',
@@ -215,7 +215,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               >
                 {/* Card Top: Number, Category & Organization */}
                 <div>
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-[var(--border-subtle)] font-mono text-xs text-[var(--text-muted)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[var(--border-subtle)] font-mono text-xs text-[var(--text-muted)]">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-1 bg-[var(--primary)] text-white font-bold text-xs uppercase tracking-wider">
                         MILESTONE {project.number}

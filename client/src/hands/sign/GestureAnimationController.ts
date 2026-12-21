@@ -11,14 +11,14 @@ import {
   SignGesture,
   ThumbJointAngles,
   WristRotation,
-} from '../types';
-import { LeftHandRig } from '../rigs/LeftHandRig';
-import { RightHandRig } from '../rigs/RightHandRig';
+} from "../types";
+import { LeftHandRig } from "../rigs/LeftHandRig";
+import { RightHandRig } from "../rigs/RightHandRig";
 
 export interface ActiveGestureMotionMeta {
   gestureId: string;
-  category: SignGesture['category'];
-  dominantHand?: 'left' | 'right' | 'both';
+  category: SignGesture["category"];
+  dominantHand?: "left" | "right" | "both";
   requiresBothHands: boolean;
 }
 
@@ -136,7 +136,11 @@ function addMotionDelta(pose: HandPoseSpec, d: MotionDelta): HandPoseSpec {
     palmOrientation: pose.palmOrientation,
     wristRotation: {
       flex: clamp(pose.wristRotation.flex + d.flex, LW.flexMin, LW.flexMax),
-      deviation: clamp(pose.wristRotation.deviation + d.deviation, LW.deviationMin, LW.deviationMax),
+      deviation: clamp(
+        pose.wristRotation.deviation + d.deviation,
+        LW.deviationMin,
+        LW.deviationMax,
+      ),
       twist: clamp(pose.wristRotation.twist + d.twist, LW.twistMin, LW.twistMax),
     },
     positionOffset: {
@@ -150,17 +154,17 @@ function addMotionDelta(pose: HandPoseSpec, d: MotionDelta): HandPoseSpec {
 
 function computeGestureMotion(
   meta: ActiveGestureMotionMeta | null,
-  side: 'left' | 'right',
+  side: "left" | "right",
   motionTimeSec: number,
   arc: number,
   reducedMotion: boolean,
 ): MotionDelta {
   if (reducedMotion) return ZERO_DELTA;
 
-  const isRight = side === 'right';
+  const isRight = side === "right";
   const sign = isRight ? 1 : -1;
-  const id = meta?.gestureId ?? '';
-  const isNeutral = !meta || id.endsWith('_neutral');
+  const id = meta?.gestureId ?? "";
+  const isNeutral = !meta || id.endsWith("_neutral");
 
   // Subtle calm rest sway when idle in neutral so palms do not look dead-locked
   if (isNeutral) {
@@ -174,8 +178,8 @@ function computeGestureMotion(
     };
   }
 
-  const dom = meta.dominantHand ?? (meta.requiresBothHands ? 'both' : 'right');
-  const isActive = dom === 'both' || dom === side;
+  const dom = meta.dominantHand ?? (meta.requiresBothHands ? "both" : "right");
+  const isActive = dom === "both" || dom === side;
 
   // Non-dominant hand gracefully softens lower & slightly back while dominant hand signs
   if (!isActive) {
@@ -193,11 +197,11 @@ function computeGestureMotion(
   const arcX = -sign * 0.014 * arc;
   const arcY = 0.026 * arc;
   const arcZ = 0.024 * arc;
-  const arcFlex = -0.10 * arc;
+  const arcFlex = -0.1 * arc;
   const arcTwist = 0.08 * arc;
 
   // Sign-specific dynamic palm & wrist choreography synced with conversion
-  if (id.endsWith('_hello')) {
+  if (id.endsWith("_hello")) {
     const wave = Math.sin(motionTimeSec * 4.4);
     return {
       x: arcX + sign * (0.018 + wave * 0.032),
@@ -209,7 +213,7 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_yes')) {
+  if (id.endsWith("_yes")) {
     const nod = Math.sin(motionTimeSec * 5.0);
     return {
       x: arcX - sign * 0.015,
@@ -221,7 +225,7 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_no')) {
+  if (id.endsWith("_no")) {
     const shake = Math.sin(motionTimeSec * 5.2);
     return {
       x: arcX + shake * 0.032,
@@ -233,7 +237,7 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_thank_you')) {
+  if (id.endsWith("_thank_you")) {
     const glide = (Math.sin(motionTimeSec * 2.6) + 1) * 0.5;
     return {
       x: arcX - sign * 0.016,
@@ -245,19 +249,19 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_please')) {
+  if (id.endsWith("_please")) {
     const a = motionTimeSec * 3.1;
     return {
       x: arcX + Math.cos(a) * 0.024 * sign,
-      y: arcY + 0.014 + Math.sin(a) * 0.020,
-      z: arcZ + 0.040,
+      y: arcY + 0.014 + Math.sin(a) * 0.02,
+      z: arcZ + 0.04,
       flex: arcFlex + Math.sin(a) * 0.08,
       deviation: Math.cos(a) * 0.08,
-      twist: Math.cos(a) * 0.10,
+      twist: Math.cos(a) * 0.1,
     };
   }
 
-  if (id.endsWith('_welcome')) {
+  if (id.endsWith("_welcome")) {
     const sweep = Math.sin(motionTimeSec * 2.4);
     return {
       x: arcX - sign * (0.015 + sweep * 0.026),
@@ -265,15 +269,15 @@ function computeGestureMotion(
       z: arcZ + 0.036 + sweep * 0.018,
       flex: arcFlex + 0.06 - sweep * 0.09,
       deviation: sweep * 0.08,
-      twist: 0.10,
+      twist: 0.1,
     };
   }
 
-  if (id.endsWith('_namaste')) {
+  if (id.endsWith("_namaste")) {
     const bow = Math.sin(motionTimeSec * 2.2);
     return {
       x: arcX - sign * 0.022,
-      y: arcY + 0.010 - Math.abs(bow) * 0.006,
+      y: arcY + 0.01 - Math.abs(bow) * 0.006,
       z: arcZ + 0.026 + bow * 0.008,
       flex: arcFlex + 0.04 + bow * 0.06,
       deviation: 0.03,
@@ -281,7 +285,7 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_help')) {
+  if (id.endsWith("_help")) {
     const lift = (Math.sin(motionTimeSec * 2.8) + 1) * 0.5;
     return {
       x: arcX - sign * 0.012,
@@ -293,10 +297,10 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_friend')) {
+  if (id.endsWith("_friend")) {
     const bounce = Math.sin(motionTimeSec * 3.8);
     return {
-      x: arcX - sign * (0.020 + bounce * 0.008),
+      x: arcX - sign * (0.02 + bounce * 0.008),
       y: arcY + 0.016 + bounce * 0.016,
       z: arcZ + 0.036,
       flex: arcFlex + bounce * 0.12,
@@ -305,19 +309,19 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_i_love_you')) {
+  if (id.endsWith("_i_love_you")) {
     const sway = Math.sin(motionTimeSec * 2.6);
     return {
       x: arcX + sway * 0.022,
-      y: arcY + 0.030 + Math.abs(sway) * 0.010,
-      z: arcZ + 0.050,
+      y: arcY + 0.03 + Math.abs(sway) * 0.01,
+      z: arcZ + 0.05,
       flex: arcFlex - 0.06,
-      deviation: sway * 0.10,
-      twist: sway * 0.10,
+      deviation: sway * 0.1,
+      twist: sway * 0.1,
     };
   }
 
-  if (meta.category === 'number') {
+  if (meta.category === "number") {
     const stepMap: Record<string, number> = {
       one: 0,
       two: 1,
@@ -325,7 +329,7 @@ function computeGestureMotion(
       four: 3,
       five: 4,
     };
-    const key = id.split('_').pop() ?? 'one';
+    const key = id.split("_").pop() ?? "one";
     const step = stepMap[key] ?? 0;
     const pulse = Math.sin(motionTimeSec * 2.5);
     return {
@@ -338,7 +342,7 @@ function computeGestureMotion(
     };
   }
 
-  if (id.endsWith('_index_pointing')) {
+  if (id.endsWith("_index_pointing")) {
     const pointPulse = Math.sin(motionTimeSec * 3.0);
     return {
       x: arcX - sign * 0.018 + pointPulse * 0.008,
@@ -354,8 +358,8 @@ function computeGestureMotion(
   const poise = Math.sin(motionTimeSec * 2.1);
   return {
     x: arcX - sign * 0.014 + poise * 0.008 * sign,
-    y: arcY + 0.020 + poise * 0.012,
-    z: arcZ + 0.038 + poise * 0.010,
+    y: arcY + 0.02 + poise * 0.012,
+    z: arcZ + 0.038 + poise * 0.01,
     flex: arcFlex + poise * 0.09,
     deviation: poise * 0.06,
     twist: arcTwist + poise * 0.09,
@@ -461,14 +465,14 @@ export class GestureAnimationController {
 
       const leftDelta = computeGestureMotion(
         this.activeMeta,
-        'left',
+        "left",
         this.motionTimeSec,
         arc,
         reducedMotion,
       );
       const rightDelta = computeGestureMotion(
         this.activeMeta,
-        'right',
+        "right",
         this.motionTimeSec,
         arc,
         reducedMotion,

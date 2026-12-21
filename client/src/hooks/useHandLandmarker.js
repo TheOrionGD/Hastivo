@@ -39,7 +39,7 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
         setError(null);
         setBackendError(null);
         const vision = await FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm",
         );
         const createLandmarker = (delegate) =>
           HandLandmarker.createFromOptions(vision, {
@@ -84,7 +84,12 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
       const video = videoRef.current;
       const landmarker = landmarkerRef.current;
 
-      if (video && landmarker && video.readyState >= 2 && video.currentTime !== lastVideoTimeRef.current) {
+      if (
+        video &&
+        landmarker &&
+        video.readyState >= 2 &&
+        video.currentTime !== lastVideoTimeRef.current
+      ) {
         lastVideoTimeRef.current = video.currentTime;
         const result = landmarker.detectForVideo(video, performance.now());
         const hands = result.landmarks || [];
@@ -99,7 +104,8 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
             const reqStart = performance.now();
 
             const handsPayload = hands.map((lm, i) => ({
-              handedness: results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Right" : "Left"),
+              handedness:
+                results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Right" : "Left"),
               landmarks: lm.map((p) => [p.x, p.y, p.z]),
             }));
 
@@ -123,7 +129,10 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
 
                 if (label) {
                   const emitNow = Date.now();
-                  if (stableRef.current.sign !== label || emitNow - stableRef.current.lastEmit > 1500) {
+                  if (
+                    stableRef.current.sign !== label ||
+                    emitNow - stableRef.current.lastEmit > 1500
+                  ) {
                     stableRef.current.sign = label;
                     stableRef.current.lastEmit = emitNow;
                     if (onSignRef.current) onSignRef.current(label, score);

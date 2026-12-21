@@ -19,8 +19,8 @@
  *     both signing hands.
  */
 
-import * as THREE from 'three';
-import { RoboticHandMaterials } from '../materials';
+import * as THREE from "three";
+import { RoboticHandMaterials } from "../materials";
 
 export interface RoboticHalfBodyData {
   root: THREE.Group;
@@ -49,7 +49,7 @@ const _invQ = new THREE.Quaternion();
 const _shQ = new THREE.Quaternion();
 const _elQ = new THREE.Quaternion();
 
-const UPPER_ARM_LEN = 0.240;
+const UPPER_ARM_LEN = 0.24;
 const FOREARM_LEN = 0.212;
 
 function makeHexShape(wBottom: number, wMid: number, wTop: number, h: number): THREE.Shape {
@@ -76,10 +76,10 @@ interface TorsoStation {
 const TORSO_STATIONS: TorsoStation[] = [
   { y: -0.186, rx: 0.048, rzf: 0.036, rzb: 0.036, sq: 2.0 },
   { y: -0.145, rx: 0.064, rzf: 0.046, rzb: 0.044, sq: 2.1 },
-  { y: -0.095, rx: 0.080, rzf: 0.056, rzb: 0.052, sq: 2.22 },
-  { y: -0.038, rx: 0.102, rzf: 0.068, rzb: 0.060, sq: 2.34 },
-  { y: 0.025, rx: 0.132, rzf: 0.084, rzb: 0.070, sq: 2.52 },
-  { y: 0.088, rx: 0.150, rzf: 0.090, rzb: 0.076, sq: 2.58 },
+  { y: -0.095, rx: 0.08, rzf: 0.056, rzb: 0.052, sq: 2.22 },
+  { y: -0.038, rx: 0.102, rzf: 0.068, rzb: 0.06, sq: 2.34 },
+  { y: 0.025, rx: 0.132, rzf: 0.084, rzb: 0.07, sq: 2.52 },
+  { y: 0.088, rx: 0.15, rzf: 0.09, rzb: 0.076, sq: 2.58 },
   { y: 0.142, rx: 0.142, rzf: 0.076, rzb: 0.069, sq: 2.48 },
   { y: 0.174, rx: 0.096, rzf: 0.058, rzb: 0.056, sq: 2.25 },
   { y: 0.188, rx: 0.058, rzf: 0.044, rzb: 0.044, sq: 2.05 },
@@ -126,7 +126,8 @@ function evalTorsoBase(y: number, theta: number, out: THREE.Vector3): THREE.Vect
   z -= Math.pow(front, 4) * smoothBand(y, -0.02, 0.02) * (1 - smoothBand(y, 0.08, 0.115)) * 0.006;
 
   // Sculpted trapezius shoulder crest flare
-  const trapMask = Math.pow(Math.abs(sTh), 1.4) * smoothBand(y, 0.11, 0.155) * (1 - smoothBand(y, 0.172, 0.188));
+  const trapMask =
+    Math.pow(Math.abs(sTh), 1.4) * smoothBand(y, 0.11, 0.155) * (1 - smoothBand(y, 0.172, 0.188));
   x += Math.sign(sTh) * trapMask * 0.012;
 
   return out.set(x, y, z);
@@ -200,8 +201,8 @@ function buildTorsoPatchGeometry(
   }
 
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
   return geo;
@@ -314,8 +315,8 @@ function buildSolidShellGeo(
   }
 
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
   return geo;
@@ -335,7 +336,7 @@ function buildPauldronDomeGeo(side: -1 | 1): THREE.BufferGeometry {
       const rLat = 0.056 + Math.sin(v * Math.PI) * 0.008;
       const bevel = Math.sin(u * Math.PI) * Math.pow(v, 1.5) * 0.005;
       const x = side * (Math.cos(elev) * Math.cos(az) * rLat + bevel * 0.4);
-      const y = Math.sin(elev) * 0.060 + 0.012 + bevel;
+      const y = Math.sin(elev) * 0.06 + 0.012 + bevel;
       const z = Math.cos(elev) * Math.sin(az) * 0.068;
       return out.set(x, y, z);
     },
@@ -346,8 +347,8 @@ function buildPauldronDomeGeo(side: -1 | 1): THREE.BufferGeometry {
 function buildCollarWingGeo(side: -1 | 1): THREE.BufferGeometry {
   // Symmetric sculpted watertight high V-collar blade cradling side & back of cervical spine
   // Keeps front throat open for chin guard & warm-amber throat glint
-  const thStart = side === 1 ? 0.56 : -2.60;
-  const thEnd = side === 1 ? 2.60 : -0.56;
+  const thStart = side === 1 ? 0.56 : -2.6;
+  const thEnd = side === 1 ? 2.6 : -0.56;
   return buildSolidShellGeo(
     18,
     10,
@@ -360,7 +361,7 @@ function buildCollarWingGeo(side: -1 | 1): THREE.BufferGeometry {
       const y = yBase + v * h;
       const flare = Math.pow(v, 1.15) * 0.019;
       const rX = 0.056 + flare + Math.sin(fromFront * Math.PI) * 0.006;
-      const rZ = 0.050 + flare * 0.85;
+      const rZ = 0.05 + flare * 0.85;
       return out.set(Math.sin(th) * rX, y, Math.cos(th) * rZ);
     },
     0.0065,
@@ -378,18 +379,18 @@ interface HeadStation {
 
 // Anatomical humanoid helmet silhouette: pointed V-chin -> sculpted jaw -> high brow -> domed cranium
 const HEAD_STATIONS: HeadStation[] = [
-  { t: 0.000, rx: 0.000, rzf: 0.000, rzb: 0.000 },
+  { t: 0.0, rx: 0.0, rzf: 0.0, rzb: 0.0 },
   { t: 0.025, rx: 0.011, rzf: 0.017, rzb: 0.012 },
-  { t: 0.065, rx: 0.019, rzf: 0.030, rzb: 0.023 },
-  { t: 0.140, rx: 0.030, rzf: 0.044, rzb: 0.036 },
-  { t: 0.250, rx: 0.042, rzf: 0.056, rzb: 0.050 },
-  { t: 0.390, rx: 0.053, rzf: 0.065, rzb: 0.064 },
-  { t: 0.540, rx: 0.062, rzf: 0.072, rzb: 0.077 },
-  { t: 0.690, rx: 0.067, rzf: 0.074, rzb: 0.086 },
-  { t: 0.820, rx: 0.064, rzf: 0.066, rzb: 0.084 },
-  { t: 0.920, rx: 0.049, rzf: 0.048, rzb: 0.065 },
+  { t: 0.065, rx: 0.019, rzf: 0.03, rzb: 0.023 },
+  { t: 0.14, rx: 0.03, rzf: 0.044, rzb: 0.036 },
+  { t: 0.25, rx: 0.042, rzf: 0.056, rzb: 0.05 },
+  { t: 0.39, rx: 0.053, rzf: 0.065, rzb: 0.064 },
+  { t: 0.54, rx: 0.062, rzf: 0.072, rzb: 0.077 },
+  { t: 0.69, rx: 0.067, rzf: 0.074, rzb: 0.086 },
+  { t: 0.82, rx: 0.064, rzf: 0.066, rzb: 0.084 },
+  { t: 0.92, rx: 0.049, rzf: 0.048, rzb: 0.065 },
   { t: 0.975, rx: 0.025, rzf: 0.024, rzb: 0.034 },
-  { t: 1.000, rx: 0.000, rzf: 0.000, rzb: 0.000 },
+  { t: 1.0, rx: 0.0, rzf: 0.0, rzb: 0.0 },
 ];
 
 function smoothBand(x: number, e0: number, e1: number): number {
@@ -418,12 +419,12 @@ function sampleHeadRadii(tRaw: number): { rx: number; rzf: number; rzb: number }
 function visorHalfAngle(t: number): number {
   const u = THREE.MathUtils.clamp((t - 0.145) / (0.815 - 0.145), 0, 1);
   const pts: Array<[number, number]> = [
-    [0.00, 0.22],
+    [0.0, 0.22],
     [0.18, 0.44],
     [0.42, 0.66],
-    [0.68, 0.80],
+    [0.68, 0.8],
     [0.86, 0.72],
-    [1.00, 0.38],
+    [1.0, 0.38],
   ];
   let idx = 0;
   while (idx < pts.length - 2 && pts[idx + 1][0] < u) idx++;
@@ -444,15 +445,15 @@ function evalHeadBase(t: number, theta: number, out: THREE.Vector3): THREE.Vecto
   let z = rz * ct;
 
   const front = Math.max(0, ct);
-  const midMask = smoothBand(t, 0.08, 0.28) * (1 - smoothBand(t, 0.80, 0.96));
+  const midMask = smoothBand(t, 0.08, 0.28) * (1 - smoothBand(t, 0.8, 0.96));
 
   // Subtle central brow-to-nose spine ridge so studio key light splits cleanly down the visor
-  const ridge = Math.pow(front, 5) * smoothBand(t, 0.26, 0.44) * (1 - smoothBand(t, 0.72, 0.90));
-  z += ridge * 0.0020;
+  const ridge = Math.pow(front, 5) * smoothBand(t, 0.26, 0.44) * (1 - smoothBand(t, 0.72, 0.9));
+  z += ridge * 0.002;
 
   // Sculpted angular cheekbone fullness just under temples
   const cheek = Math.sin(Math.min(1, Math.abs(theta) / 1.0) * Math.PI) * front;
-  const cheekBand = smoothBand(t, 0.28, 0.44) * (1 - smoothBand(t, 0.56, 0.70));
+  const cheekBand = smoothBand(t, 0.28, 0.44) * (1 - smoothBand(t, 0.56, 0.7));
   x += Math.sign(st) * cheek * cheekBand * 0.0022;
   z += cheek * cheekBand * 0.0018;
 
@@ -537,8 +538,8 @@ function buildHeadPatchGeometry(
   }
 
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
   return geo;
@@ -559,7 +560,7 @@ function makeSurfaceTube(
 export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHalfBodyData {
   const geos: THREE.BufferGeometry[] = [];
   const root = new THREE.Group();
-  root.name = 'Hastivo_HalfBodyRobot';
+  root.name = "Hastivo_HalfBodyRobot";
 
   // Framed cleanly behind foreground signing hands so forearms rise smoothly at ~42° upward
   const basePosY = -0.06;
@@ -568,10 +569,10 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
   // Dynamic glow materials/handles cloned only for subtle alive breathing pulse
   const reactorGlowMat = materials.opticalAccent;
-  const coreLight = new THREE.PointLight('#0ea5ff', 0.52, 0.52, 2);
-  const amberLightLeft = new THREE.PointLight('#ff6e00', 0.28, 0.38, 2);
-  const amberLightRight = new THREE.PointLight('#ff6e00', 0.28, 0.38, 2);
-  const eyeLight = new THREE.PointLight('#22b8ff', 0.09, 0.28, 2);
+  const coreLight = new THREE.PointLight("#0ea5ff", 0.52, 0.52, 2);
+  const amberLightLeft = new THREE.PointLight("#ff6e00", 0.28, 0.38, 2);
+  const amberLightRight = new THREE.PointLight("#ff6e00", 0.28, 0.38, 2);
+  const eyeLight = new THREE.PointLight("#22b8ff", 0.09, 0.28, 2);
 
   // =========================================================================
   // 1. RECONSTRUCTED TAPERED CARBON-WEAVE ABDOMEN & PISTON WAIST
@@ -620,7 +621,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   ([-1, 1] as const).forEach((s) => {
     const spinePts: Array<[number, number, number]> = [
       [-0.138, s * 0.24, 0.0038],
-      [-0.095, s * 0.21, 0.0040],
+      [-0.095, s * 0.21, 0.004],
       [-0.048, s * 0.19, 0.0038],
     ];
     const spineGeo = makeTorsoSurfaceTube(spinePts, 0.0024, 16, 6, false);
@@ -656,14 +657,14 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     const wVentPts: Array<[number, number, number]> = [
       [-0.125, s * 0.64, 0.0042],
       [-0.088, s * 0.62, 0.0046],
-      [-0.052, s * 0.60, 0.0044],
+      [-0.052, s * 0.6, 0.0044],
     ];
-    const wVentGeo = makeTorsoSurfaceTube(wVentPts, 0.0020, 12, 6, false);
+    const wVentGeo = makeTorsoSurfaceTube(wVentPts, 0.002, 12, 6, false);
     geos.push(wVentGeo);
     waistGroup.add(new THREE.Mesh(wVentGeo, materials.amberGlow));
 
     const piston = new THREE.Mesh(waistPistonGeo, materials.chrome);
-    piston.position.set(s * 0.058, -0.100, 0.036);
+    piston.position.set(s * 0.058, -0.1, 0.036);
     piston.rotation.z = s * 0.18;
     waistGroup.add(piston);
 
@@ -678,7 +679,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   waistCapGeo.scale(1.18, 1, 0.78);
   geos.push(waistCapGeo);
   const waistCap = new THREE.Mesh(waistCapGeo, materials.graphiteDark);
-  waistCap.position.set(0, -0.190, 0);
+  waistCap.position.set(0, -0.19, 0);
   waistGroup.add(waistCap);
 
   const waistTrimGeo = new THREE.TorusGeometry(0.049, 0.0034, 10, 32);
@@ -686,7 +687,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   waistTrimGeo.scale(1.18, 1, 0.78);
   geos.push(waistTrimGeo);
   const waistTrim = new THREE.Mesh(waistTrimGeo, materials.chrome);
-  waistTrim.position.set(0, -0.180, 0);
+  waistTrim.position.set(0, -0.18, 0);
   waistGroup.add(waistTrim);
 
   // =========================================================================
@@ -706,11 +707,11 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
       return [-span, span];
     },
     (y, theta, uNorm, vNorm) => {
-      const edgeU = smoothBand(uNorm, 0, 0.10) * (1 - smoothBand(uNorm, 0.90, 1.0));
-      const edgeV = smoothBand(vNorm, 0, 0.10) * (1 - smoothBand(vNorm, 0.88, 1.0));
+      const edgeU = smoothBand(uNorm, 0, 0.1) * (1 - smoothBand(uNorm, 0.9, 1.0));
+      const edgeV = smoothBand(vNorm, 0, 0.1) * (1 - smoothBand(vNorm, 0.88, 1.0));
       // Smooth recessed hexagonal thoracic reactor aperture in lower-mid chest
       const inY = smoothBand(y, -0.018, 0.008) * (1 - smoothBand(y, 0.072, 0.098));
-      const maxTh = 0.42 + smoothBand(y, -0.018, 0.045) * 0.10 - smoothBand(y, 0.055, 0.095) * 0.08;
+      const maxTh = 0.42 + smoothBand(y, -0.018, 0.045) * 0.1 - smoothBand(y, 0.055, 0.095) * 0.08;
       const inTh = 1 - smoothBand(Math.abs(theta), maxTh - 0.12, maxTh);
       const cavityRecess = inY * inTh;
       const raisedArmor = 0.0085 * edgeU * edgeV;
@@ -724,13 +725,13 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   torsoGroup.add(frontCarapace);
 
   // Crisp angled outer chamfer seam lines framing the pectoral plates
-  const boltGeo = new THREE.CylinderGeometry(0.0030, 0.0030, 0.006, 6);
+  const boltGeo = new THREE.CylinderGeometry(0.003, 0.003, 0.006, 6);
   boltGeo.rotateX(Math.PI / 2);
   geos.push(boltGeo);
 
   ([-1, 1] as const).forEach((s) => {
     const chestSeamPts: Array<[number, number, number]> = [
-      [0.155, s * 0.44, 0.0080],
+      [0.155, s * 0.44, 0.008],
       [0.122, s * 0.62, 0.0084],
       [0.072, s * 0.66, 0.0082],
       [0.016, s * 0.56, 0.0074],
@@ -759,12 +760,12 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     24,
     [-0.032, 0.168],
     (y) => {
-      const span = 0.90 + smoothBand(y, -0.032, 0.08) * 0.30;
+      const span = 0.9 + smoothBand(y, -0.032, 0.08) * 0.3;
       return [Math.PI - span, Math.PI + span];
     },
     (_y, _th, uNorm, vNorm) => {
-      const edgeU = smoothBand(uNorm, 0, 0.10) * (1 - smoothBand(uNorm, 0.90, 1.0));
-      const edgeV = smoothBand(vNorm, 0, 0.10) * (1 - smoothBand(vNorm, 0.88, 1.0));
+      const edgeU = smoothBand(uNorm, 0, 0.1) * (1 - smoothBand(uNorm, 0.9, 1.0));
+      const edgeV = smoothBand(vNorm, 0, 0.1) * (1 - smoothBand(vNorm, 0.88, 1.0));
       return -0.001 + 0.0085 * edgeU * edgeV;
     },
   );
@@ -776,7 +777,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
   const spineFinGeo = new THREE.BoxGeometry(0.036, 0.015, 0.016);
   geos.push(spineFinGeo);
-  [0.140, 0.104, 0.068, 0.032].forEach((yy, idx) => {
+  [0.14, 0.104, 0.068, 0.032].forEach((yy, idx) => {
     const finPos = evalTorsoOffset(yy, Math.PI, 0.009, new THREE.Vector3());
     const fin = new THREE.Mesh(spineFinGeo, idx === 0 ? materials.chrome : materials.graphite);
     fin.position.copy(finPos);
@@ -784,7 +785,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     torsoGroup.add(fin);
   });
 
-  const backCoreGeo = new THREE.CylinderGeometry(0.014, 0.016, 0.010, 6);
+  const backCoreGeo = new THREE.CylinderGeometry(0.014, 0.016, 0.01, 6);
   backCoreGeo.rotateX(Math.PI / 2);
   geos.push(backCoreGeo);
   const backCorePos = evalTorsoOffset(0.118, Math.PI, 0.012, new THREE.Vector3());
@@ -823,7 +824,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   medOuter.position.z = 0.0035;
   medGroup.add(medOuter);
 
-  const medRingGeo = new THREE.TorusGeometry(0.019, 0.0030, 10, 28);
+  const medRingGeo = new THREE.TorusGeometry(0.019, 0.003, 10, 28);
   geos.push(medRingGeo);
   const medRing = new THREE.Mesh(medRingGeo, materials.shellInner);
   medRing.position.z = 0.0052;
@@ -843,7 +844,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   medGroup.add(medGlow);
 
   // 2d. Recessed thoracic hex reactor housing + electric-blue core + soft radial glow halo
-  const cavityShape = makeHexShape(0.080, 0.118, 0.094, 0.090);
+  const cavityShape = makeHexShape(0.08, 0.118, 0.094, 0.09);
   const cavityGeo = new THREE.ExtrudeGeometry(cavityShape, {
     depth: 0.016,
     bevelEnabled: true,
@@ -873,7 +874,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     bevelSize: 0.003,
     bevelThickness: 0.0025,
   });
-  bezelHexGeo.translate(0, -0.028, 0.010);
+  bezelHexGeo.translate(0, -0.028, 0.01);
   geos.push(bezelHexGeo);
   reactorGroup.add(new THREE.Mesh(bezelHexGeo, materials.chrome));
 
@@ -894,7 +895,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   mainLensGeo.rotateX(Math.PI / 2);
   geos.push(mainLensGeo);
   const mainLens = new THREE.Mesh(mainLensGeo, reactorGlowMat);
-  mainLens.position.set(0, 0, 0.020);
+  mainLens.position.set(0, 0, 0.02);
   reactorGroup.add(mainLens);
 
   const mainCoreDotGeo = new THREE.SphereGeometry(0.0052, 14, 10);
@@ -919,7 +920,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
   // Glossy curved protective dome over reactor core
   const reactorGlassGeo = new THREE.SphereGeometry(0.019, 20, 14);
-  reactorGlassGeo.scale(1.22, 1.0, 0.40);
+  reactorGlassGeo.scale(1.22, 1.0, 0.4);
   geos.push(reactorGlassGeo);
   const reactorGlass = new THREE.Mesh(reactorGlassGeo, materials.lensGlass);
   reactorGlass.position.set(0, 0, 0.023);
@@ -935,16 +936,16 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   });
 
   // Layered warm-amber internal radiator ribs inside the lower thoracic cavity
-  const amberRibGeo = new THREE.BoxGeometry(0.0052, 0.040, 0.008);
+  const amberRibGeo = new THREE.BoxGeometry(0.0052, 0.04, 0.008);
   geos.push(amberRibGeo);
   ([-1, 1] as const).forEach((s) => {
     const rOuter = new THREE.Mesh(amberRibGeo, materials.amberGlow);
-    rOuter.position.set(s * 0.046, -0.028, 0.010);
+    rOuter.position.set(s * 0.046, -0.028, 0.01);
     rOuter.rotation.z = s * 0.44;
     reactorGroup.add(rOuter);
 
     const rInner = new THREE.Mesh(amberRibGeo, materials.amberGlow);
-    rInner.position.set(s * 0.036, -0.036, 0.010);
+    rInner.position.set(s * 0.036, -0.036, 0.01);
     rInner.rotation.z = s * 0.44;
     rInner.scale.y = 0.72;
     reactorGroup.add(rInner);
@@ -971,7 +972,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   sideVentShroudGeo.translate(0, -0.028, -0.006);
   geos.push(sideVentShroudGeo);
 
-  const sideVentCoreGeo = new THREE.BoxGeometry(0.018, 0.042, 0.010);
+  const sideVentCoreGeo = new THREE.BoxGeometry(0.018, 0.042, 0.01);
   geos.push(sideVentCoreGeo);
   const louverGeo = new THREE.BoxGeometry(0.024, 0.0028, 0.014);
   geos.push(louverGeo);
@@ -1052,7 +1053,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   const neckRingGeo = new THREE.TorusGeometry(0.039, 0.0034, 8, 24);
   neckRingGeo.rotateX(Math.PI / 2);
   geos.push(neckRingGeo);
-  [0.022, 0.050, 0.078].forEach((ny, idx) => {
+  [0.022, 0.05, 0.078].forEach((ny, idx) => {
     const r = new THREE.Mesh(neckRingGeo, materials.graphiteDark);
     r.position.set(0, ny, 0);
     r.scale.setScalar(1 - idx * 0.07);
@@ -1062,7 +1063,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   // Symmetric watertight curved high-collar armor blades cradling the sides & nape
   const pistonRodGeo = new THREE.CylinderGeometry(0.0042, 0.0042, 0.114, 12);
   geos.push(pistonRodGeo);
-  const pistonCollarGeo = new THREE.CylinderGeometry(0.0072, 0.0072, 0.030, 12);
+  const pistonCollarGeo = new THREE.CylinderGeometry(0.0072, 0.0072, 0.03, 12);
   geos.push(pistonCollarGeo);
 
   ([-1, 1] as const).forEach((s) => {
@@ -1076,8 +1077,8 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
     // Sculpted chrome-titanium upper rim tracing each collar blade edge
     const rimPts: THREE.Vector3[] = [];
-    const thStart = s === 1 ? 0.56 : -2.60;
-    const thEnd = s === 1 ? 2.60 : -0.56;
+    const thStart = s === 1 ? 0.56 : -2.6;
+    const thEnd = s === 1 ? 2.6 : -0.56;
     for (let i = 0; i <= 14; i++) {
       const u = i / 14;
       const th = thStart + (thEnd - thStart) * u;
@@ -1085,10 +1086,18 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
       const h = 0.036 + Math.pow(Math.sin(fromFront * Math.PI * 0.72), 0.85) * 0.044;
       const yBase = 0.002 + (1 - fromFront) * 0.006;
       const rX = 0.056 + 0.019 + Math.sin(fromFront * Math.PI) * 0.006 - 0.002;
-      const rZ = 0.050 + 0.019 * 0.85 - 0.002;
-      rimPts.push(new THREE.Vector3(Math.sin(th) * rX, yBase + h + 0.001, Math.cos(th) * rZ - 0.004));
+      const rZ = 0.05 + 0.019 * 0.85 - 0.002;
+      rimPts.push(
+        new THREE.Vector3(Math.sin(th) * rX, yBase + h + 0.001, Math.cos(th) * rZ - 0.004),
+      );
     }
-    const rimGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rimPts, false), 22, 0.0032, 8, false);
+    const rimGeo = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(rimPts, false),
+      22,
+      0.0032,
+      8,
+      false,
+    );
     geos.push(rimGeo);
     neckGroup.add(new THREE.Mesh(rimGeo, materials.shell));
 
@@ -1100,11 +1109,19 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
       const th = thStart + (thEnd - thStart) * u;
       const h = 0.036 + Math.pow(Math.sin(fromFront * Math.PI * 0.72), 0.85) * 0.044;
       const yBase = 0.002 + (1 - fromFront) * 0.006;
-      const rX = 0.056 + 0.010 + Math.sin(fromFront * Math.PI) * 0.006;
-      const rZ = 0.050 + 0.0085;
-      cVentPts.push(new THREE.Vector3(Math.sin(th) * rX, yBase + h * 0.56, Math.cos(th) * rZ - 0.004));
+      const rX = 0.056 + 0.01 + Math.sin(fromFront * Math.PI) * 0.006;
+      const rZ = 0.05 + 0.0085;
+      cVentPts.push(
+        new THREE.Vector3(Math.sin(th) * rX, yBase + h * 0.56, Math.cos(th) * rZ - 0.004),
+      );
     }
-    const cVentGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cVentPts, false), 12, 0.0018, 6, false);
+    const cVentGeo = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(cVentPts, false),
+      12,
+      0.0018,
+      6,
+      false,
+    );
     geos.push(cVentGeo);
     neckGroup.add(new THREE.Mesh(cVentGeo, materials.amberGlow));
 
@@ -1114,7 +1131,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     neckGroup.add(rod);
 
     const col = new THREE.Mesh(pistonCollarGeo, materials.graphiteDark);
-    col.position.set(s * 0.032, 0.030, 0.022);
+    col.position.set(s * 0.032, 0.03, 0.022);
     col.rotation.z = s * -0.14;
     neckGroup.add(col);
   });
@@ -1130,7 +1147,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   //    chin guard, eyes & ear pods lock flush with zero gaps or floating parts)
   // =========================================================================
   const headPivot = new THREE.Group();
-  headPivot.name = 'HalfBodyRobot_HeadPivot';
+  headPivot.name = "HalfBodyRobot_HeadPivot";
   headPivot.position.set(0, 0.076, 0.008);
   neckPivot.add(headPivot);
 
@@ -1211,7 +1228,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   ([-1, 1] as const).forEach((s) => {
     const seamPts: Array<[number, number, number]> = [
       [0.73, s * 0.72, 0.0003],
-      [0.80, s * 0.86, 0.0003],
+      [0.8, s * 0.86, 0.0003],
       [0.87, s * 0.98, 0.0003],
       [0.92, s * 1.18, 0.0003],
       [0.88, s * 1.56, 0.0003],
@@ -1285,7 +1302,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     },
     (_t, _th, uNorm, vNorm) => {
       const uFade = Math.sin(uNorm * Math.PI);
-      const vFade = smoothBand(vNorm, 0, 0.20) * (1 - smoothBand(vNorm, 0.78, 1.0));
+      const vFade = smoothBand(vNorm, 0, 0.2) * (1 - smoothBand(vNorm, 0.78, 1.0));
       return 0.0006 + uFade * vFade * 0.0032;
     },
   );
@@ -1296,18 +1313,18 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   headPivot.add(chinGuard);
 
   // Dark horizontal slot + glowing electric-blue chin slit + micro cyan halo
-  const chinPos = evalHeadOffset(0.088, 0, 0.0040, new THREE.Vector3());
+  const chinPos = evalHeadOffset(0.088, 0, 0.004, new THREE.Vector3());
   const chinNorm = evalHeadNormal(0.088, 0, new THREE.Vector3());
   const chinSlotGroup = new THREE.Group();
   chinSlotGroup.position.copy(chinPos);
   chinSlotGroup.quaternion.setFromUnitVectors(FWD_Z, chinNorm);
   headPivot.add(chinSlotGroup);
 
-  const chinBezelGeo = new THREE.BoxGeometry(0.020, 0.0046, 0.0022);
+  const chinBezelGeo = new THREE.BoxGeometry(0.02, 0.0046, 0.0022);
   geos.push(chinBezelGeo);
   chinSlotGroup.add(new THREE.Mesh(chinBezelGeo, materials.graphiteDark));
 
-  const chinLedGeo = new THREE.BoxGeometry(0.012, 0.0020, 0.0026);
+  const chinLedGeo = new THREE.BoxGeometry(0.012, 0.002, 0.0026);
   geos.push(chinLedGeo);
   const chinLed = new THREE.Mesh(chinLedGeo, reactorGlowMat);
   chinLed.position.z = 0.0004;
@@ -1320,7 +1337,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   chinSlotGroup.add(chinHalo);
 
   // 4g. Mechanical jaw struts & subtle central warm-amber throat glint under chin
-  const jawStrutGeo = new THREE.CylinderGeometry(0.0032, 0.0040, 0.056, 10);
+  const jawStrutGeo = new THREE.CylinderGeometry(0.0032, 0.004, 0.056, 10);
   geos.push(jawStrutGeo);
   ([-1, 1] as const).forEach((s) => {
     const jStrut = new THREE.Mesh(jawStrutGeo, materials.graphiteDark);
@@ -1365,7 +1382,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     eyeGroup.add(recess);
 
     const iris = new THREE.Mesh(eyeIrisGeo, reactorGlowMat);
-    iris.scale.set(1.05, 0.90, 0.36);
+    iris.scale.set(1.05, 0.9, 0.36);
     iris.position.z = 0.0004;
     eyeGroup.add(iris);
 
@@ -1455,7 +1472,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
   const jointBallGeo = new THREE.SphereGeometry(0.043, 24, 20);
   geos.push(jointBallGeo);
-  const shRingGeo = new THREE.TorusGeometry(0.026, 0.0040, 10, 28);
+  const shRingGeo = new THREE.TorusGeometry(0.026, 0.004, 10, 28);
   shRingGeo.rotateY(Math.PI / 2);
   geos.push(shRingGeo);
   const shCapRingGeo = new THREE.TorusGeometry(0.015, 0.0022, 8, 24);
@@ -1467,15 +1484,24 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   bicepCoreGeo.translate(0, -UPPER_ARM_LEN * 0.5, 0);
   geos.push(bicepCoreGeo);
 
-  const bicepShellGeo = new THREE.CylinderGeometry(0.036, 0.031, UPPER_ARM_LEN * 0.72, 28, 1, false, -Math.PI * 0.65, Math.PI * 1.3);
+  const bicepShellGeo = new THREE.CylinderGeometry(
+    0.036,
+    0.031,
+    UPPER_ARM_LEN * 0.72,
+    28,
+    1,
+    false,
+    -Math.PI * 0.65,
+    Math.PI * 1.3,
+  );
   bicepShellGeo.translate(0, -UPPER_ARM_LEN * 0.49, 0);
   geos.push(bicepShellGeo);
 
-  const bicepRodGeo = new THREE.CylinderGeometry(0.0040, 0.0040, UPPER_ARM_LEN * 0.76, 10);
+  const bicepRodGeo = new THREE.CylinderGeometry(0.004, 0.004, UPPER_ARM_LEN * 0.76, 10);
   bicepRodGeo.translate(0, -UPPER_ARM_LEN * 0.48, 0);
   geos.push(bicepRodGeo);
 
-  const bicepAmberGeo = new THREE.BoxGeometry(0.010, 0.056, 0.014);
+  const bicepAmberGeo = new THREE.BoxGeometry(0.01, 0.056, 0.014);
   geos.push(bicepAmberGeo);
 
   // Elbow hinge assembly
@@ -1489,16 +1515,16 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
   geos.push(elbowCollarGeo);
 
   // Fixed-length forearm bone along -Y (0 .. -FOREARM_LEN) tapering seamlessly into scaled wrist socket ball
-  const forearmCoreGeo = new THREE.CylinderGeometry(0.028, 0.0150, FOREARM_LEN, 24);
+  const forearmCoreGeo = new THREE.CylinderGeometry(0.028, 0.015, FOREARM_LEN, 24);
   forearmCoreGeo.translate(0, -FOREARM_LEN * 0.5, 0);
   geos.push(forearmCoreGeo);
 
   const forearmShellProfile = [
-    new THREE.Vector2(0.0170, -0.180),
-    new THREE.Vector2(0.024, -0.160),
+    new THREE.Vector2(0.017, -0.18),
+    new THREE.Vector2(0.024, -0.16),
     new THREE.Vector2(0.031, -0.118),
     new THREE.Vector2(0.036, -0.056),
-    new THREE.Vector2(0.0355, -0.020),
+    new THREE.Vector2(0.0355, -0.02),
     new THREE.Vector2(0.026, 0.0),
   ];
   const forearmShellGeo = new THREE.LatheGeometry(forearmShellProfile, 32);
@@ -1545,7 +1571,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
 
     // Shoulder IK ball pivot (rigidly owns upperArm)
     const shoulderPivot = new THREE.Group();
-    shoulderPivot.name = side === -1 ? 'Robot_LeftShoulderPivot' : 'Robot_RightShoulderPivot';
+    shoulderPivot.name = side === -1 ? "Robot_LeftShoulderPivot" : "Robot_RightShoulderPivot";
     shoulderPivot.position.set(side * 0.188, 0.118, -0.004);
     torsoGroup.add(shoulderPivot);
 
@@ -1568,12 +1594,12 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     shoulderPivot.add(bRod);
 
     const bGlow = new THREE.Mesh(bicepAmberGeo, materials.amberGlow);
-    bGlow.position.set(side * -0.020, -0.068, 0.024);
+    bGlow.position.set(side * -0.02, -0.068, 0.024);
     shoulderPivot.add(bGlow);
 
     // Elbow IK hinge pivot at exact distal tip of rigid upper arm
     const elbowPivot = new THREE.Group();
-    elbowPivot.name = side === -1 ? 'Robot_LeftElbowPivot' : 'Robot_RightElbowPivot';
+    elbowPivot.name = side === -1 ? "Robot_LeftElbowPivot" : "Robot_RightElbowPivot";
     elbowPivot.position.set(0, -UPPER_ARM_LEN, 0);
     shoulderPivot.add(elbowPivot);
 
@@ -1643,9 +1669,7 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
     // Adaptive pole vector: gently opens elbows outward when hands move near midline
     // (Namaste / Help / Friend / Please) so forearms stay completely clear of the torso
     const inwardPull = THREE.MathUtils.clamp((0.16 - arm.side * _wLocal.x) / 0.16, 0, 1);
-    _pole
-      .set(arm.side * (0.28 + inwardPull * 0.24), -0.88, 0.38 - inwardPull * 0.12)
-      .normalize();
+    _pole.set(arm.side * (0.28 + inwardPull * 0.24), -0.88, 0.38 - inwardPull * 0.12).normalize();
     const dot = _pole.dot(_u);
     _v.copy(_pole).addScaledVector(_u, -dot);
     if (_v.lengthSq() < 1e-5) {
@@ -1700,8 +1724,12 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
       // Gentle torso counter-tilt & pitch responding to average live hand displacement
       const avgHandX = (leftWristWorld.x + rightWristWorld.x) * 0.5;
       const avgHandY = (leftWristWorld.y + rightWristWorld.y) * 0.5 + 0.12;
-      const headYaw = Math.sin(timeSec * 0.46) * 0.036 + THREE.MathUtils.clamp(avgHandX * 0.35, -0.06, 0.06);
-      const headPitch = 0.03 + Math.sin(timeSec * 0.8) * 0.014 - THREE.MathUtils.clamp(avgHandY * 0.25, -0.04, 0.05);
+      const headYaw =
+        Math.sin(timeSec * 0.46) * 0.036 + THREE.MathUtils.clamp(avgHandX * 0.35, -0.06, 0.06);
+      const headPitch =
+        0.03 +
+        Math.sin(timeSec * 0.8) * 0.014 -
+        THREE.MathUtils.clamp(avgHandY * 0.25, -0.04, 0.05);
 
       root.position.y = basePosY + breath * 0.0038;
       torsoGroup.rotation.x = THREE.MathUtils.clamp(-avgHandY * 0.18, -0.045, 0.045);
@@ -1713,8 +1741,8 @@ export function buildRoboticHalfBody(materials: RoboticHandMaterials): RoboticHa
       headPivot.rotation.set(headPitch * 0.65, headYaw * 0.65, 0);
 
       coreLight.intensity = 0.48 + pulse * 0.16;
-      amberLightLeft.intensity = 0.24 + (1 - pulse) * 0.10;
-      amberLightRight.intensity = 0.24 + (1 - pulse) * 0.10;
+      amberLightLeft.intensity = 0.24 + (1 - pulse) * 0.1;
+      amberLightRight.intensity = 0.24 + (1 - pulse) * 0.1;
       eyeLight.intensity = 0.08 + pulse * 0.04;
     }
 

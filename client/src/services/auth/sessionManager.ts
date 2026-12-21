@@ -67,7 +67,9 @@ if (typeof window !== "undefined" && typeof window.fetch === "function") {
       if (url && url.startsWith("/api/v1/")) {
         const token = sessionManager.getToken();
         if (token) {
-          const headers = new Headers(init?.headers || (input instanceof Request ? input.headers : undefined));
+          const headers = new Headers(
+            init?.headers || (input instanceof Request ? input.headers : undefined),
+          );
           if (!headers.has("Authorization")) {
             headers.set("Authorization", `Bearer ${token}`);
           }

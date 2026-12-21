@@ -7,8 +7,8 @@
  * gesture animations never drift the hands away from the mirrored reference pose.
  */
 
-import * as THREE from 'three';
-import { HandSide, HandTransformConfig, MECHANICAL_LIMITS } from '../types';
+import * as THREE from "three";
+import { HandSide, HandTransformConfig, MECHANICAL_LIMITS } from "../types";
 
 export class HandTransformController {
   private readonly side: HandSide;
@@ -66,28 +66,48 @@ export class HandTransformController {
     // Right hand (+X): negative Z rotates +Y (fingers) outward to RIGHT (+X)
     const mirrorSign = this.side === HandSide.Left ? 1 : -1;
     const tiltRad = THREE.MathUtils.degToRad(this.config.outwardTiltDeg) * mirrorSign;
-    const facingYaw = this.config.palmFacing === 'backward' ? Math.PI : 0;
+    const facingYaw = this.config.palmFacing === "backward" ? Math.PI : 0;
 
     return new THREE.Euler(
       THREE.MathUtils.degToRad(this.config.rotXDeg),
       THREE.MathUtils.degToRad(this.config.rotYDeg) + facingYaw,
       THREE.MathUtils.degToRad(this.config.rotZDeg) + tiltRad,
-      'XYZ',
+      "XYZ",
     );
   }
 
   public update(deltaSec: number, dampingLambda = 10): void {
     const goalRot = this.computeGoalEuler();
 
-    this.currentPos.x = THREE.MathUtils.damp(this.currentPos.x, this.config.posX, dampingLambda, deltaSec);
-    this.currentPos.y = THREE.MathUtils.damp(this.currentPos.y, this.config.posY, dampingLambda, deltaSec);
-    this.currentPos.z = THREE.MathUtils.damp(this.currentPos.z, this.config.posZ, dampingLambda, deltaSec);
+    this.currentPos.x = THREE.MathUtils.damp(
+      this.currentPos.x,
+      this.config.posX,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentPos.y = THREE.MathUtils.damp(
+      this.currentPos.y,
+      this.config.posY,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentPos.z = THREE.MathUtils.damp(
+      this.currentPos.z,
+      this.config.posZ,
+      dampingLambda,
+      deltaSec,
+    );
 
     this.currentRot.x = THREE.MathUtils.damp(this.currentRot.x, goalRot.x, dampingLambda, deltaSec);
     this.currentRot.y = THREE.MathUtils.damp(this.currentRot.y, goalRot.y, dampingLambda, deltaSec);
     this.currentRot.z = THREE.MathUtils.damp(this.currentRot.z, goalRot.z, dampingLambda, deltaSec);
 
-    this.currentScale = THREE.MathUtils.damp(this.currentScale, this.config.scale, dampingLambda, deltaSec);
+    this.currentScale = THREE.MathUtils.damp(
+      this.currentScale,
+      this.config.scale,
+      dampingLambda,
+      deltaSec,
+    );
 
     const offsetLambda = Math.max(7.5, dampingLambda - 1.5);
     this.currentOffset.x = THREE.MathUtils.damp(

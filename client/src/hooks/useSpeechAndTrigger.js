@@ -22,14 +22,14 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
     onTriggerRef.current = onTrigger;
   }, [onTrigger]);
 
-  // Check and extract phrase when "convert" is detected
+  // Check and extract phrase when sentence ends (. ! ?) or "convert" is detected
   const inspectAndTrigger = useCallback((rawInput) => {
     if (!rawInput) return false;
-    const text = String(rawInput);
-    const match = text.match(/\bconvert\b/i);
+    const text = String(rawInput).trim();
+    const hasSentenceEnd = /[.!?]$/.test(text);
+    const hasConvert = /\bconvert\b/i.test(text);
 
-    if (match) {
-      // Strip the trigger word "convert" and trim residual spaces/punctuation
+    if (hasSentenceEnd || hasConvert) {
       const cleaned = text
         .replace(/\bconvert\b/gi, "")
         .replace(/\s+/g, " ")

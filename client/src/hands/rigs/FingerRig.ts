@@ -4,14 +4,9 @@
  * exponential damping on every joint (including explicit MCP/PIP/DIP/IP overrides).
  */
 
-import * as THREE from 'three';
-import {
-  FingerJointAngles,
-  FingerName,
-  MECHANICAL_LIMITS,
-  ThumbJointAngles,
-} from '../types';
-import { RoboticDigitRig } from '../models/RoboticHandModel';
+import * as THREE from "three";
+import { FingerJointAngles, FingerName, MECHANICAL_LIMITS, ThumbJointAngles } from "../types";
+import { RoboticDigitRig } from "../models/RoboticHandModel";
 
 const RAD_TO_DEG = 180 / Math.PI;
 
@@ -28,11 +23,7 @@ export class FingerRig {
 
   private target: FingerJointAngles;
 
-  constructor(
-    digit: RoboticDigitRig,
-    thumbSideSign: number,
-    initial: FingerJointAngles,
-  ) {
+  constructor(digit: RoboticDigitRig, thumbSideSign: number, initial: FingerJointAngles) {
     this.digit = digit;
     this.thumbSideSign = thumbSideSign;
     this.restBaseZ = digit.baseGroup.rotation.z;
@@ -60,9 +51,9 @@ export class FingerRig {
     if (next.spread !== undefined) {
       this.target.spread = THREE.MathUtils.clamp(next.spread, -1, 1);
     }
-    if ('mcpRad' in next) this.target.mcpRad = next.mcpRad;
-    if ('pipRad' in next) this.target.pipRad = next.pipRad;
-    if ('dipRad' in next) this.target.dipRad = next.dipRad;
+    if ("mcpRad" in next) this.target.mcpRad = next.mcpRad;
+    if ("pipRad" in next) this.target.pipRad = next.pipRad;
+    if ("dipRad" in next) this.target.dipRad = next.dipRad;
   }
 
   public applyImmediate(next: FingerJointAngles): void {
@@ -106,8 +97,18 @@ export class FingerRig {
       L.dipMax,
     );
 
-    this.currentCurl = THREE.MathUtils.damp(this.currentCurl, this.target.curl, dampingLambda, deltaSec);
-    this.currentSpread = THREE.MathUtils.damp(this.currentSpread, this.target.spread, dampingLambda, deltaSec);
+    this.currentCurl = THREE.MathUtils.damp(
+      this.currentCurl,
+      this.target.curl,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentSpread = THREE.MathUtils.damp(
+      this.currentSpread,
+      this.target.spread,
+      dampingLambda,
+      deltaSec,
+    );
     this.currentMcp = THREE.MathUtils.damp(this.currentMcp, goalMcp, dampingLambda, deltaSec);
     this.currentPip = THREE.MathUtils.damp(this.currentPip, goalPip, dampingLambda, deltaSec);
     this.currentDip = THREE.MathUtils.damp(this.currentDip, goalDip, dampingLambda, deltaSec);
@@ -117,9 +118,17 @@ export class FingerRig {
 
   private writeTransforms(): void {
     const L = MECHANICAL_LIMITS.finger;
-    this.digit.proximalPivot.rotation.x = THREE.MathUtils.clamp(this.currentMcp, L.mcpMin, L.mcpMax);
+    this.digit.proximalPivot.rotation.x = THREE.MathUtils.clamp(
+      this.currentMcp,
+      L.mcpMin,
+      L.mcpMax,
+    );
     if (this.digit.middlePivot) {
-      this.digit.middlePivot.rotation.x = THREE.MathUtils.clamp(this.currentPip, L.pipMin, L.pipMax);
+      this.digit.middlePivot.rotation.x = THREE.MathUtils.clamp(
+        this.currentPip,
+        L.pipMin,
+        L.pipMax,
+      );
     }
     this.digit.distalPivot.rotation.x = THREE.MathUtils.clamp(this.currentDip, L.dipMin, L.dipMax);
 
@@ -163,11 +172,7 @@ export class ThumbRig {
 
   private target: ThumbJointAngles;
 
-  constructor(
-    digit: RoboticDigitRig,
-    thumbSideSign: number,
-    initial: ThumbJointAngles,
-  ) {
+  constructor(digit: RoboticDigitRig, thumbSideSign: number, initial: ThumbJointAngles) {
     this.digit = digit;
     this.thumbSideSign = thumbSideSign;
     this.restX = digit.baseGroup.rotation.x;
@@ -200,8 +205,8 @@ export class ThumbRig {
     if (next.rotation !== undefined) {
       this.target.rotation = THREE.MathUtils.clamp(next.rotation, -1, 1);
     }
-    if ('mcpRad' in next) this.target.mcpRad = next.mcpRad;
-    if ('ipRad' in next) this.target.ipRad = next.ipRad;
+    if ("mcpRad" in next) this.target.mcpRad = next.mcpRad;
+    if ("ipRad" in next) this.target.ipRad = next.ipRad;
   }
 
   public applyImmediate(next: ThumbJointAngles): void {
@@ -211,20 +216,56 @@ export class ThumbRig {
     this.currentCurl = this.target.curl;
     this.currentSpread = this.target.spread;
     this.currentRot = this.target.rotation;
-    this.currentMcp = THREE.MathUtils.clamp(this.target.mcpRad ?? this.currentCurl * 0.94, L.mcpMin, L.mcpMax);
-    this.currentIp = THREE.MathUtils.clamp(this.target.ipRad ?? this.currentCurl * 1.12, L.ipMin, L.ipMax);
+    this.currentMcp = THREE.MathUtils.clamp(
+      this.target.mcpRad ?? this.currentCurl * 0.94,
+      L.mcpMin,
+      L.mcpMax,
+    );
+    this.currentIp = THREE.MathUtils.clamp(
+      this.target.ipRad ?? this.currentCurl * 1.12,
+      L.ipMin,
+      L.ipMax,
+    );
     this.writeTransforms();
   }
 
   public update(deltaSec: number, dampingLambda = 11): void {
     const L = MECHANICAL_LIMITS.thumb;
-    const goalMcp = THREE.MathUtils.clamp(this.target.mcpRad ?? this.target.curl * 0.94, L.mcpMin, L.mcpMax);
-    const goalIp = THREE.MathUtils.clamp(this.target.ipRad ?? this.target.curl * 1.12, L.ipMin, L.ipMax);
+    const goalMcp = THREE.MathUtils.clamp(
+      this.target.mcpRad ?? this.target.curl * 0.94,
+      L.mcpMin,
+      L.mcpMax,
+    );
+    const goalIp = THREE.MathUtils.clamp(
+      this.target.ipRad ?? this.target.curl * 1.12,
+      L.ipMin,
+      L.ipMax,
+    );
 
-    this.currentOpp = THREE.MathUtils.damp(this.currentOpp, this.target.opposition, dampingLambda, deltaSec);
-    this.currentCurl = THREE.MathUtils.damp(this.currentCurl, this.target.curl, dampingLambda, deltaSec);
-    this.currentSpread = THREE.MathUtils.damp(this.currentSpread, this.target.spread, dampingLambda, deltaSec);
-    this.currentRot = THREE.MathUtils.damp(this.currentRot, this.target.rotation, dampingLambda, deltaSec);
+    this.currentOpp = THREE.MathUtils.damp(
+      this.currentOpp,
+      this.target.opposition,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentCurl = THREE.MathUtils.damp(
+      this.currentCurl,
+      this.target.curl,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentSpread = THREE.MathUtils.damp(
+      this.currentSpread,
+      this.target.spread,
+      dampingLambda,
+      deltaSec,
+    );
+    this.currentRot = THREE.MathUtils.damp(
+      this.currentRot,
+      this.target.rotation,
+      dampingLambda,
+      deltaSec,
+    );
     this.currentMcp = THREE.MathUtils.damp(this.currentMcp, goalMcp, dampingLambda, deltaSec);
     this.currentIp = THREE.MathUtils.damp(this.currentIp, goalIp, dampingLambda, deltaSec);
 
@@ -242,7 +283,11 @@ export class ThumbRig {
     this.digit.baseGroup.rotation.z =
       this.restZ + this.thumbSideSign * (opp * 0.72 - this.currentSpread * L.spreadMax);
 
-    this.digit.proximalPivot.rotation.x = THREE.MathUtils.clamp(this.currentMcp, L.mcpMin, L.mcpMax);
+    this.digit.proximalPivot.rotation.x = THREE.MathUtils.clamp(
+      this.currentMcp,
+      L.mcpMin,
+      L.mcpMax,
+    );
     this.digit.distalPivot.rotation.x = THREE.MathUtils.clamp(this.currentIp, L.ipMin, L.ipMax);
   }
 

@@ -492,26 +492,25 @@ export default function SignToTextStudioPage() {
                 </button>
               </div>
 
-              {/* Zero-Click "convert" Trigger Status */}
+              {/* Manual Send Action */}
               <div
-                className={`p-3 rounded-2xl border transition-all flex items-center gap-3 ${
+                className={`p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                   triggerPulse
                     ? "bg-coral/20 border-coral text-coral scale-[1.02]"
                     : "bg-surface/50 border-white/5 text-text-2"
                 }`}
               >
-                <Zap className="w-4 h-4 text-coral shrink-0" />
-                <span className="text-xs font-mono">
-                  Zero-click trigger sign:{" "}
-                  <span className="font-bold text-foreground">"convert"</span>
-                </span>
+                <div className="flex items-center gap-2 text-xs font-mono">
+                  <Zap className="w-4 h-4 text-coral shrink-0" />
+                  <span>Capture signs and press Send to convert</span>
+                </div>
                 <button
                   type="button"
                   onClick={() => triggerGroqSentenceFormation(recognizedTokens)}
                   disabled={recognizedTokens.length === 0 || isSynthesizing}
-                  className="px-2.5 py-1 rounded-lg bg-coral text-charcoal font-bold text-xs font-mono shadow cursor-pointer hover:bg-coral/90 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="px-4 py-1.5 rounded-lg bg-coral text-charcoal font-bold text-xs font-mono shadow cursor-pointer hover:bg-coral/90 disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
                 >
-                  Trigger Now
+                  {isSynthesizing ? "Sending…" : "Send"}
                 </button>
               </div>
             </div>

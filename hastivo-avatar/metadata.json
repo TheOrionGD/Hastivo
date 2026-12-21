@@ -1,6 +1,0 @@
-{
-  "name": "Hastivo Avatar",
-  "description": "Dual 3D robotic sign-language hand avatar for Hastivo with ten independently articulated mechanical fingers, mirrored diagonal 5-degree staging, validated ISL/ASL gesture sequencing, and developer gesture inspector.",
-  "requestFramePermissions": ["microphone"],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

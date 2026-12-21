@@ -19,14 +19,17 @@ export const MOTION_CATEGORIES = Object.freeze({
 
 export function validateMotionAsset(asset) {
   const errors = [];
-  if (!asset || typeof asset !== "object") return { valid: false, errors: ["INVALID_ASSET_OBJECT"] };
+  if (!asset || typeof asset !== "object")
+    return { valid: false, errors: ["INVALID_ASSET_OBJECT"] };
   if (!asset.assetId && !asset.gloss) errors.push("MISSING_ASSET_ID");
   if (!asset.gloss || typeof asset.gloss !== "string") errors.push("MISSING_GLOSS");
   if (!asset.language) errors.push("MISSING_LANGUAGE");
-  if (typeof asset.durationMs !== "number" || asset.durationMs <= 0) errors.push("INVALID_DURATION_MS");
+  if (typeof asset.durationMs !== "number" || asset.durationMs <= 0)
+    errors.push("INVALID_DURATION_MS");
   if (!asset.provenance || !asset.provenance.source) errors.push("MISSING_PROVENANCE");
   if (!asset.provenance?.licence && !asset.provenance?.license) errors.push("MISSING_LICENSE");
-  if (!Array.isArray(asset.keyframes) || asset.keyframes.length === 0) errors.push("EMPTY_KEYFRAMES");
+  if (!Array.isArray(asset.keyframes) || asset.keyframes.length === 0)
+    errors.push("EMPTY_KEYFRAMES");
   if (
     asset.validationStatus &&
     !Object.values(MOTION_CATEGORIES).includes(asset.validationStatus)
@@ -82,7 +85,9 @@ export function registerExperimentalPoseTrajectory(asset) {
 }
 
 export function resolveSignMotion(gloss, { allowExperimental = false } = {}) {
-  const key = String(gloss || "").trim().toUpperCase();
+  const key = String(gloss || "")
+    .trim()
+    .toUpperCase();
   if (!key) {
     return {
       supported: false,

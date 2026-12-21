@@ -102,7 +102,7 @@ export const BrandsSection: React.FC = () => {
           end="bottom 55%"
           stagger={0.06}
           itemSelector=".source-card-item"
-          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--divider)]"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--divider)]"
         >
           {realSourcesData.map((source) => (
             <div key={source.id} className="source-card-item">
@@ -110,37 +110,47 @@ export const BrandsSection: React.FC = () => {
                 onClick={() => setSelectedSource(source)}
                 maxTilt={5}
                 scaleHover={1.02}
-                className="p-8 sm:p-10 border-r border-b border-[var(--divider)] bg-[var(--surface)] hover:bg-[var(--surface-elevated)] transition-all flex flex-col justify-between items-center text-center group min-h-[260px] relative cursor-pointer h-full"
+                className="p-6 sm:p-8 border-r border-b border-[var(--divider)] bg-[var(--surface)]/80 hover:bg-[var(--surface-elevated)] backdrop-blur-sm transition-all duration-300 flex flex-col justify-between items-center text-center group min-h-[280px] relative cursor-pointer h-full overflow-hidden"
                 title={`${source.name} — Sourced from ${source.institution}`}
               >
-                {/* Category chip top */}
+                {/* Top hover accent line */}
+                <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--primary)] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+
+                {/* Category chip & Details action */}
                 <div className="w-full flex items-center justify-between text-[10px] font-mono text-[var(--text-muted)] mb-4">
                   <AnimatedBadge variant="neutral" className="text-[9px] py-0.5">
                     {source.category}
                   </AnimatedBadge>
-                  <span className="flex items-center gap-1 opacity-0 group-hover:opacity-100 text-[var(--primary)] transition-all">
+                  <span className="flex items-center gap-1 opacity-0 group-hover:opacity-100 text-[var(--primary)] transition-all translate-x-1 group-hover:translate-x-0">
                     Details <ArrowUpRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
 
-                {/* Central Authority Image Logo */}
+                {/* Central Authority Image Logo in framed container */}
                 <div className="my-auto py-2 flex items-center justify-center">
-                  <img
-                    src={source.logo}
-                    alt={source.name}
-                    className="w-16 h-16 sm:w-20 sm:h-20 object-contain transition-transform duration-300 group-hover:scale-110 filter brightness-90 group-hover:brightness-100"
-                    loading="lazy"
-                  />
+                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border border-[var(--divider)] bg-[var(--surface-elevated)]/60 group-hover:border-[var(--primary)]/40 flex items-center justify-center p-2.5 transition-all duration-300 shadow-sm group-hover:shadow-md">
+                    <img
+                      src={source.logo}
+                      alt={source.name}
+                      className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110 filter brightness-95 group-hover:brightness-110"
+                      loading="lazy"
+                    />
+                  </div>
                 </div>
 
-                {/* Bottom title & institution */}
-                <div className="w-full mt-4 text-center">
+                {/* Bottom title, institution & metric badge */}
+                <div className="w-full mt-4 text-center space-y-1.5">
                   <h3 className="font-felix text-sm sm:text-base text-[var(--text-primary)] group-hover:text-[var(--primary)] transition-colors uppercase leading-tight line-clamp-1">
                     {source.name}
                   </h3>
-                  <p className="font-mono text-[11px] text-[var(--text-muted)] mt-1 truncate">
+                  <p className="font-mono text-[11px] text-[var(--text-muted)] truncate">
                     {source.institution}
                   </p>
+                  <div className="pt-1">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-[var(--surface-elevated)] border border-[var(--divider)] text-[var(--text-secondary)]">
+                      {source.badge}
+                    </span>
+                  </div>
                 </div>
               </TiltCard>
             </div>
@@ -162,7 +172,7 @@ export const BrandsSection: React.FC = () => {
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0.95, y: 20 }}
                 onClick={(e) => e.stopPropagation()}
-                className="max-w-2xl w-full bg-[var(--surface)] border border-[var(--border)] p-8 shadow-2xl relative"
+                className="max-w-2xl w-full bg-[var(--surface)] border border-[var(--border)] p-5 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto"
               >
                 <div className="flex items-start justify-between mb-6">
                   <div>
@@ -210,7 +220,7 @@ export const BrandsSection: React.FC = () => {
                 </div>
 
                 {/* Specific specs list */}
-                <div className="mb-6 grid grid-cols-2 gap-2 text-xs font-mono">
+                <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
                   {selectedSource.specs.map((spec, i) => (
                     <div key={i} className="p-2 bg-[var(--surface-elevated)] border border-[var(--border-subtle)]">
                       <span className="text-[var(--text-muted)] block text-[10px] uppercase">{spec.label}</span>

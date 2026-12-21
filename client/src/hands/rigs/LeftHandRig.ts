@@ -13,11 +13,11 @@ import {
   PalmOrientation,
   ThumbJointAngles,
   WristRotation,
-} from '../types';
-import { RoboticHandModelData } from '../models/RoboticHandModel';
-import { FingerRig, ThumbRig } from './FingerRig';
-import { WristController } from './WristController';
-import { HandTransformController } from './HandTransformController';
+} from "../types";
+import { RoboticHandModelData } from "../models/RoboticHandModel";
+import { FingerRig, ThumbRig } from "./FingerRig";
+import { WristController } from "./WristController";
+import { HandTransformController } from "./HandTransformController";
 
 export class BaseHandRig {
   public readonly side: HandSide;
@@ -41,7 +41,11 @@ export class BaseHandRig {
       transformConfig,
     );
     this.wrist = new WristController(model.wristPivot, model.thumbSideSign);
-    this.thumb = new ThumbRig(model.digits[FingerName.Thumb], model.thumbSideSign, initialPose.fingers.thumb);
+    this.thumb = new ThumbRig(
+      model.digits[FingerName.Thumb],
+      model.thumbSideSign,
+      initialPose.fingers.thumb,
+    );
     this.fingers = {
       [FingerName.Index]: new FingerRig(
         model.digits[FingerName.Index],
@@ -87,7 +91,10 @@ export class BaseHandRig {
     this.thumb.setTarget(next);
   }
 
-  public setFinger(name: Exclude<FingerName, FingerName.Thumb>, next: Partial<FingerJointAngles>): void {
+  public setFinger(
+    name: Exclude<FingerName, FingerName.Thumb>,
+    next: Partial<FingerJointAngles>,
+  ): void {
     this.fingers[name].setTarget(next);
   }
 

@@ -3,9 +3,9 @@
  * Three.js WebGL stage. Never uses fixed bottom-line positioning or clips wrists.
  */
 
-import React, { useEffect, useRef } from 'react';
-import { SignLanguageEngine } from './sign/SignLanguageEngine';
-import { SignEngineSnapshot, SignLanguageId } from './types';
+import React, { useEffect, useRef } from "react";
+import { SignLanguageEngine } from "./sign/SignLanguageEngine";
+import { SignEngineSnapshot, SignLanguageId } from "./types";
 
 export interface RoboticAvatarStageProps {
   initialLanguage?: SignLanguageId;
@@ -41,7 +41,6 @@ export const RoboticAvatarStage: React.FC<RoboticAvatarStageProps> = ({
       engine.dispose();
     };
     // Initialize WebGL renderer strictly once per mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

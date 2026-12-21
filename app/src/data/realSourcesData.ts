@@ -37,6 +37,48 @@ export const realSourcesData: RealSourceItem[] = [
     repoPath: "data/isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet"
   },
   {
+    id: "isl-fingerspelling-dataset",
+    name: "ISL Continuous Fingerspelling Corpus",
+    badge: "1,308 Video Clips",
+    institution: "kirandevraj / ISL-Fingerspelling",
+    category: "Fingerspelling Corpus",
+    sampleCount: "1,308 Continuous .mp4 Sequences",
+    logo: "./assets/source-logos/huggingface.svg",
+    description:
+      "Continuous Indian Sign Language fingerspelling video corpus used to train and evaluate the BiLSTM-CTC continuous fingerspelling recognition model.",
+    specs: [
+      { label: "Corpus Volume", val: "1,308 .mp4 Videos" },
+      { label: "Model", val: "BiLSTM-CTC (126d)" },
+      { label: "Test Beam5 CER", val: "0.2473" },
+      { label: "Resource Origin", val: "data/isl/raw/isl_fingerspelling" }
+    ],
+    license: "Open Research",
+    sourceStatus: "External Verified Resource",
+    website: "https://github.com/kirandevraj/ISL-Fingerspelling",
+    repoPath: "data/isl/raw/isl_fingerspelling/"
+  },
+  {
+    id: "isl-csltr-sentence",
+    name: "ISL-CSLTR Continuous Sentence Dataset",
+    badge: "687 Sentence Videos",
+    institution: "ISL-CSLTR Benchmark",
+    category: "Sentence Corpus",
+    sampleCount: "687 Sentence Videos + .npz Poses",
+    logo: "./assets/source-logos/iitk-github.svg",
+    description:
+      "Continuous Indian Sign Language sentence-level video and extracted 3D pose (.npz) dataset used for temporal sentence recognition.",
+    specs: [
+      { label: "Corpus Volume", val: "687 Sequences" },
+      { label: "Pose Format", val: "MediaPipe .npz" },
+      { label: "Classes", val: "99 Sentence Classes" },
+      { label: "Resource Origin", val: "data/isl/sentence" }
+    ],
+    license: "Open Research",
+    sourceStatus: "External Verified Resource",
+    website: "https://data.mendeley.com/datasets/kcmpdxky7p/1",
+    repoPath: "data/isl/sentence/"
+  },
+  {
     id: "isltranslate-iitk",
     name: "ISLTranslate Continuous Corpus",
     badge: "31,222 Sentence Pairs",
@@ -119,27 +161,6 @@ export const realSourcesData: RealSourceItem[] = [
     sourceStatus: "Validated Open Standard",
     website: "https://ai.google.dev/edge/mediapipe",
     repoPath: "frontend/public/hand_landmarker.task"
-  },
-  {
-    id: "mixamo-rig-standard",
-    name: "Adobe Mixamo Skeletal Rig Hierarchy",
-    badge: "65-Bone Skeletal Rig",
-    institution: "Adobe Research & Mixamo Animation Lab",
-    category: "3D Animation Standard",
-    sampleCount: "65 Skeletal Bones / Multi-Axis Quaternions",
-    logo: "./assets/source-logos/mixamo.svg",
-    description:
-      "Industry standard humanoid skeletal hierarchy established by Adobe Mixamo, governing the 65-bone joint and 15 finger-joint orientation quaternions used for real-time 3D signing avatar animations.",
-    specs: [
-      { label: "Bone Rig Count", val: "65 Standard Bones" },
-      { label: "Hand Articulation", val: "15 Joints / Hand" },
-      { label: "Render Engine", val: "Three.js WebGL" },
-      { label: "Resource Origin", val: "Adobe Mixamo Standard" }
-    ],
-    license: "Royalty-Free Standard Rig",
-    sourceStatus: "Validated Open Standard",
-    website: "https://www.mixamo.com/",
-    repoPath: "frontend/public/models/v-bot_x_y-bot.glb"
   },
   {
     id: "w3c-wai-standards",

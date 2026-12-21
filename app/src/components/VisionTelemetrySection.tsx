@@ -289,7 +289,7 @@ export const VisionTelemetrySection: React.FC = () => {
           {/* Left Column: Interactive Telemetry HUD Canvas */}
           <div className="vision-card-item col-span-12 lg:col-span-7 bg-[var(--surface-elevated)] border border-[var(--border)] relative overflow-hidden shadow-2xl">
             {/* HUD Top Bar */}
-            <div className="px-5 py-3 border-b border-[var(--divider)] flex items-center justify-between text-xs font-mono bg-[var(--surface)]">
+            <div className="px-3 sm:px-5 py-3 border-b border-[var(--divider)] flex flex-wrap items-center justify-between gap-2 text-xs font-mono bg-[var(--surface)]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[var(--primary)] animate-ping" />
                 <span className="text-[var(--text-primary)] font-semibold">

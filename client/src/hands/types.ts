@@ -4,53 +4,53 @@
  */
 
 export enum HandSide {
-  Left = 'left',
-  Right = 'right',
+  Left = "left",
+  Right = "right",
 }
 
 export enum FingerName {
-  Thumb = 'thumb',
-  Index = 'index',
-  Middle = 'middle',
-  Ring = 'ring',
-  Little = 'little',
+  Thumb = "thumb",
+  Index = "index",
+  Middle = "middle",
+  Ring = "ring",
+  Little = "little",
 }
 
 export enum SignLanguageId {
-  ISL = 'ISL',
-  ASL = 'ASL',
+  ISL = "ISL",
+  ASL = "ASL",
 }
 
 export enum PalmOrientation {
-  Forward = 'forward',
-  Backward = 'backward',
-  Inward = 'inward',
-  Outward = 'outward',
-  Up = 'up',
-  Down = 'down',
+  Forward = "forward",
+  Backward = "backward",
+  Inward = "inward",
+  Outward = "outward",
+  Up = "up",
+  Down = "down",
 }
 
 export enum AnimationState {
-  Idle = 'idle',
-  Transitioning = 'transitioning',
-  Holding = 'holding',
-  Interrupted = 'interrupted',
-  Unavailable = 'unavailable',
-  Error = 'error',
+  Idle = "idle",
+  Transitioning = "transitioning",
+  Holding = "holding",
+  Interrupted = "interrupted",
+  Unavailable = "unavailable",
+  Error = "error",
 }
 
 export enum CameraView {
-  Front = 'front',
-  ThreeQuarter = 'three_quarter',
-  Dorsal = 'dorsal',
-  LeftHand = 'left_hand',
-  RightHand = 'right_hand',
+  Front = "front",
+  ThreeQuarter = "three_quarter",
+  Dorsal = "dorsal",
+  LeftHand = "left_hand",
+  RightHand = "right_hand",
 }
 
 export enum LightingMood {
-  StudioSilver = 'studio_silver',
-  SoftIce = 'soft_ice',
-  CoolSlate = 'cool_slate',
+  StudioSilver = "studio_silver",
+  SoftIce = "soft_ice",
+  CoolSlate = "cool_slate",
 }
 
 export interface FingerJointAngles {
@@ -106,7 +106,7 @@ export interface SignGesture {
   language: SignLanguageId;
   name: string;
   gloss: string;
-  category: 'calibration' | 'greeting' | 'courtesy' | 'common' | 'number';
+  category: "calibration" | "greeting" | "courtesy" | "common" | "number";
   description: string;
   /** Duration to hold the target sign pose in milliseconds. */
   duration: number;
@@ -115,7 +115,7 @@ export interface SignGesture {
   /** Whether both hands are required to execute this sign faithfully. */
   requiresBothHands: boolean;
   /** Dominant hand for single-handed signs (non-dominant relaxes or holds neutral). */
-  dominantHand?: 'left' | 'right' | 'both';
+  dominantHand?: "left" | "right" | "both";
   /** Structured pose data for the left robotic hand. */
   leftHand: HandPoseSpec;
   /** Structured pose data for the right robotic hand. */
@@ -148,7 +148,7 @@ export interface HandTransformConfig {
   scale: number;
   /** Configurable outward diagonal inclination (reference default: ~5°). */
   outwardTiltDeg: number;
-  palmFacing: 'forward' | 'backward';
+  palmFacing: "forward" | "backward";
 }
 
 export interface DualHandTransformConfig {
@@ -172,7 +172,7 @@ export const DEFAULT_DUAL_HAND_TRANSFORM: DualHandTransformConfig = {
     rotZDeg: 0,
     scale: 0.78,
     outwardTiltDeg: -10,
-    palmFacing: 'forward',
+    palmFacing: "forward",
   },
   right: {
     posX: 0.178,
@@ -183,7 +183,7 @@ export const DEFAULT_DUAL_HAND_TRANSFORM: DualHandTransformConfig = {
     rotZDeg: 0,
     scale: 0.78,
     outwardTiltDeg: -10,
-    palmFacing: 'forward',
+    palmFacing: "forward",
   },
 };
 
@@ -198,28 +198,28 @@ export interface AccentFinishPreset {
 
 export const ACCENT_FINISH_PRESETS: AccentFinishPreset[] = [
   {
-    id: 'gunmetal_amber',
-    label: 'Gunmetal Core',
-    shellHex: '#636e7a',
-    panelHex: '#334250',
-    trimHex: '#435566',
-    glowHex: '#0ea5ff',
+    id: "gunmetal_amber",
+    label: "Gunmetal Core",
+    shellHex: "#636e7a",
+    panelHex: "#334250",
+    trimHex: "#435566",
+    glowHex: "#0ea5ff",
   },
   {
-    id: 'titanium_ice',
-    label: 'Titanium Ice',
-    shellHex: '#8d9aa8',
-    panelHex: '#495b6b',
-    trimHex: '#64798c',
-    glowHex: '#38bdf8',
+    id: "titanium_ice",
+    label: "Titanium Ice",
+    shellHex: "#8d9aa8",
+    panelHex: "#495b6b",
+    trimHex: "#64798c",
+    glowHex: "#38bdf8",
   },
   {
-    id: 'obsidian_cyan',
-    label: 'Obsidian Cyan',
-    shellHex: '#46505c',
-    panelHex: '#25323e',
-    trimHex: '#334556',
-    glowHex: '#00d2ff',
+    id: "obsidian_cyan",
+    label: "Obsidian Cyan",
+    shellHex: "#46505c",
+    panelHex: "#25323e",
+    trimHex: "#334556",
+    glowHex: "#00d2ff",
   },
 ];
 
@@ -268,7 +268,7 @@ export const MECHANICAL_LIMITS = {
 } as const;
 
 export interface ValidationIssue {
-  severity: 'error' | 'warning';
+  severity: "error" | "warning";
   path: string;
   message: string;
 }
@@ -293,7 +293,14 @@ export interface RigValidationSummary {
 
 export interface JointTelemetry {
   wrist: { flexDeg: number; deviationDeg: number; twistDeg: number };
-  thumb: { opposition: number; curl: number; spread: number; rotation: number; mcpDeg: number; ipDeg: number };
+  thumb: {
+    opposition: number;
+    curl: number;
+    spread: number;
+    rotation: number;
+    mcpDeg: number;
+    ipDeg: number;
+  };
   index: { curl: number; spread: number; mcpDeg: number; pipDeg: number; dipDeg: number };
   middle: { curl: number; spread: number; mcpDeg: number; pipDeg: number; dipDeg: number };
   ring: { curl: number; spread: number; mcpDeg: number; pipDeg: number; dipDeg: number };

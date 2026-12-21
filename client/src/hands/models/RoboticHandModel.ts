@@ -17,9 +17,9 @@
  *   Finger splay away from palm center: rotation.z scaled by thumbSideSign
  */
 
-import * as THREE from 'three';
-import { FingerName, HandSide } from '../types';
-import { RoboticHandMaterials } from '../materials';
+import * as THREE from "three";
+import { FingerName, HandSide } from "../types";
+import { RoboticHandMaterials } from "../materials";
 
 export interface RoboticDigitRig {
   name: FingerName;
@@ -89,7 +89,7 @@ function createPalmSilhouetteShape(thumbSideSign: number): THREE.Shape {
     [0.034 * s, 0.0],
     [-0.033 * s, 0.0],
     [-0.048 * s, 0.022], // hypothenar base (pinky side)
-    [-0.056 * s, 0.070], // ulnar edge (pinky side)
+    [-0.056 * s, 0.07], // ulnar edge (pinky side)
     [-0.054 * s, 0.106], // pinky knuckle shoulder
     [-0.027 * s, 0.115], // ring knuckle
     [0.002 * s, 0.119], // middle knuckle peak
@@ -141,7 +141,7 @@ function buildHingeDrum(
   g.add(pin);
 
   // Pale cyan anodized collar rings flanking the bearing drum
-  const ringGeo = new THREE.CylinderGeometry(radius * 0.80, radius * 0.80, 0.0024, 18);
+  const ringGeo = new THREE.CylinderGeometry(radius * 0.8, radius * 0.8, 0.0024, 18);
   ringGeo.rotateZ(Math.PI / 2);
   geos.push(ringGeo);
   ([-1, 1] as const).forEach((side) => {
@@ -168,8 +168,8 @@ function buildMechanicalSegment(
   const coreGeo = beveledPlate(
     widthBase * 0.72,
     widthTip * 0.68,
-    length * 0.90,
-    thick * 0.70,
+    length * 0.9,
+    thick * 0.7,
     0.0012,
     0.0012,
     0.0022,
@@ -198,10 +198,10 @@ function buildMechanicalSegment(
 
   // 3. Silver-white chamfered outer dorsal protective armor shell (-Z)
   const dorsalGeo = beveledPlate(
-    widthBase * 0.90,
+    widthBase * 0.9,
     widthTip * (isDistal ? 0.86 : 0.88),
     isDistal ? length * 0.92 : length * 0.74,
-    thick * 0.40,
+    thick * 0.4,
     0.0014,
     0.0015,
     isDistal ? widthTip * 0.42 : 0.003,
@@ -232,7 +232,7 @@ function buildMechanicalSegment(
   const palmPlateGeo = beveledPlate(
     widthBase * 0.86,
     widthTip * (isDistal ? 0.82 : 0.84),
-    isDistal ? length * 0.90 : length * 0.72,
+    isDistal ? length * 0.9 : length * 0.72,
     thick * 0.36,
     0.0013,
     0.0013,
@@ -248,12 +248,12 @@ function buildMechanicalSegment(
   // 6. Tactile matte elastomer palmar grip pad (+Z)
   const padGeo = beveledPlate(
     widthBase * 0.62,
-    widthTip * (isDistal ? 0.64 : 0.60),
+    widthTip * (isDistal ? 0.64 : 0.6),
     isDistal ? length * 0.58 : length * 0.46,
     0.0025,
     0.001,
     0.001,
-    isDistal ? widthTip * 0.30 : 0.0025,
+    isDistal ? widthTip * 0.3 : 0.0025,
   );
   geos.push(padGeo);
   const grip = new THREE.Mesh(padGeo, materials.gripPad);
@@ -262,17 +262,17 @@ function buildMechanicalSegment(
 
   // Pale cyan mechanical panel strip on mid/proximal palmar bevel; fingertip crown dome on distal
   if (!isDistal) {
-    const stripGeo = new THREE.BoxGeometry(widthBase * 0.50, 0.0026, 0.0019);
+    const stripGeo = new THREE.BoxGeometry(widthBase * 0.5, 0.0026, 0.0019);
     geos.push(stripGeo);
     const strip = new THREE.Mesh(stripGeo, materials.cyanTrim);
     strip.position.set(0, length * 0.155, thick * 0.505);
     seg.add(strip);
   } else {
     const capGeo = new THREE.SphereGeometry(widthTip * 0.45, 16, 12);
-    capGeo.scale(1.02, 0.90, (thick * 0.56) / Math.max(0.001, widthTip * 0.45));
+    capGeo.scale(1.02, 0.9, (thick * 0.56) / Math.max(0.001, widthTip * 0.45));
     geos.push(capGeo);
     const cap = new THREE.Mesh(capGeo, materials.shell);
-    cap.position.set(0, length * 0.90, 0);
+    cap.position.set(0, length * 0.9, 0);
     cap.castShadow = true;
     seg.add(cap);
 
@@ -293,7 +293,7 @@ function buildWristAssembly(
   geos: THREE.BufferGeometry[],
 ): THREE.Group {
   const wrist = new THREE.Group();
-  wrist.name = 'WristHousing';
+  wrist.name = "WristHousing";
 
   // Sleek, plain straight-tapered brushed-titanium wrist sleeve (y = -0.088 .. -0.020)
   const cuffProfile = [
@@ -303,7 +303,7 @@ function buildWristAssembly(
     new THREE.Vector2(0.0318, -0.054),
     new THREE.Vector2(0.0306, -0.036),
     new THREE.Vector2(0.0282, -0.024),
-    new THREE.Vector2(0.0240, -0.020),
+    new THREE.Vector2(0.024, -0.02),
   ];
   const cuffGeo = new THREE.LatheGeometry(cuffProfile, 48);
   cuffGeo.scale(1.06, 1, 0.78);
@@ -316,7 +316,7 @@ function buildWristAssembly(
   // Tight chamfered dark lower socket bezel hugging the rotary ball joint cleanly
   const lowerBezelGeo = new THREE.TorusGeometry(0.0252, 0.0028, 12, 36);
   lowerBezelGeo.rotateX(Math.PI / 2);
-  lowerBezelGeo.scale(1.06, 1, 0.80);
+  lowerBezelGeo.scale(1.06, 1, 0.8);
   geos.push(lowerBezelGeo);
   const lowerBezel = new THREE.Mesh(lowerBezelGeo, materials.graphiteDark);
   lowerBezel.position.set(0, -0.086, 0);
@@ -341,10 +341,10 @@ function buildWristAssembly(
 
   // Tapered sculpted dark titanium inner wrist gimbal neck bridging sleeve to palm base (y = -0.030 .. 0.002)
   const neckProfile = [
-    new THREE.Vector2(0.0245, -0.030),
-    new THREE.Vector2(0.0240, -0.020),
-    new THREE.Vector2(0.0222, -0.010),
-    new THREE.Vector2(0.0200, -0.002),
+    new THREE.Vector2(0.0245, -0.03),
+    new THREE.Vector2(0.024, -0.02),
+    new THREE.Vector2(0.0222, -0.01),
+    new THREE.Vector2(0.02, -0.002),
     new THREE.Vector2(0.0001, 0.002),
   ];
   const neckGeo = new THREE.LatheGeometry(neckProfile, 36);
@@ -368,18 +368,18 @@ function buildPalmAssembly(
   geos: THREE.BufferGeometry[],
 ): THREE.Group {
   const palm = new THREE.Group();
-  palm.name = 'PalmAssembly';
+  palm.name = "PalmAssembly";
 
   // 1. Dark graphite inner structural chassis
   const shape = createPalmSilhouetteShape(thumbSideSign);
   const coreGeo = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.020,
+    depth: 0.02,
     bevelEnabled: true,
     bevelSegments: 2,
     bevelSize: 0.002,
     bevelThickness: 0.0025,
   });
-  coreGeo.translate(0, 0, -0.010);
+  coreGeo.translate(0, 0, -0.01);
   geos.push(coreGeo);
   const core = new THREE.Mesh(coreGeo, materials.graphite);
   core.castShadow = true;
@@ -403,19 +403,19 @@ function buildPalmAssembly(
   palm.add(dCyan);
 
   // 4 visible chrome linear dorsal tendon pistons running cleanly outside back plate up to knuckles (-Z)
-  const tendonGeo = new THREE.CylinderGeometry(0.0020, 0.0020, 0.089, 10);
+  const tendonGeo = new THREE.CylinderGeometry(0.002, 0.002, 0.089, 10);
   geos.push(tendonGeo);
   const sleeveGeo = new THREE.CylinderGeometry(0.0034, 0.0034, 0.029, 10);
   geos.push(sleeveGeo);
-  [-0.040, -0.014, 0.014, 0.041].forEach((xVal, idx) => {
+  [-0.04, -0.014, 0.014, 0.041].forEach((xVal, idx) => {
     const tRod = new THREE.Mesh(tendonGeo, materials.chrome);
     tRod.position.set(thumbSideSign * xVal * 0.88, 0.058, -0.0218);
-    tRod.rotation.z = thumbSideSign * (idx - 1.5) * -0.10;
+    tRod.rotation.z = thumbSideSign * (idx - 1.5) * -0.1;
     palm.add(tRod);
 
     const tSleeve = new THREE.Mesh(sleeveGeo, materials.graphiteDark);
     tSleeve.position.set(thumbSideSign * xVal * 0.72, 0.024, -0.0215);
-    tSleeve.rotation.z = thumbSideSign * (idx - 1.5) * -0.10;
+    tSleeve.rotation.z = thumbSideSign * (idx - 1.5) * -0.1;
     palm.add(tSleeve);
   });
 
@@ -444,7 +444,7 @@ function buildPalmAssembly(
   });
 
   // Prominent dark graphite knuckle guard bridge across the upper dorsal ridge (-Z)
-  const kBarGeo = beveledPlate(0.109, 0.107, 0.016, 0.010, 0.0022, 0.0022, 0.004);
+  const kBarGeo = beveledPlate(0.109, 0.107, 0.016, 0.01, 0.0022, 0.0022, 0.004);
   geos.push(kBarGeo);
   const kBar = new THREE.Mesh(kBarGeo, materials.graphiteDark);
   kBar.position.set(0, 0.104, -0.014);
@@ -525,7 +525,7 @@ export function buildRoboticHandModel(
     const pipDrum = buildHingeDrum(w1 * 0.52, w1 * 1.04, materials, geos);
     middlePivot.add(pipDrum);
 
-    const midSeg = buildMechanicalSegment(lenM, w1, w2, thick * 0.90, false, materials, geos);
+    const midSeg = buildMechanicalSegment(lenM, w1, w2, thick * 0.9, false, materials, geos);
     middlePivot.add(midSeg);
 
     const distalPivot = new THREE.Group();
@@ -537,7 +537,7 @@ export function buildRoboticHandModel(
     const dipDrum = buildHingeDrum(w2 * 0.48, w2 * 1.04, materials, geos);
     distalPivot.add(dipDrum);
 
-    const distSeg = buildMechanicalSegment(lenD, w2, w3, thick * 0.80, true, materials, geos);
+    const distSeg = buildMechanicalSegment(lenD, w2, w3, thick * 0.8, true, materials, geos);
     distalPivot.add(distSeg);
 
     const tipNode = new THREE.Object3D();
@@ -565,13 +565,13 @@ export function buildRoboticHandModel(
     thumbSideSign * 0.0435,
     0.112,
     -thumbSideSign * 0.112,
-    [0.043, 0.030, 0.025],
-    [0.0168, 0.0154, 0.0138, 0.0120],
+    [0.043, 0.03, 0.025],
+    [0.0168, 0.0154, 0.0138, 0.012],
     0.0172,
   );
   const middle = buildFinger(
     FingerName.Middle,
-    thumbSideSign * 0.0150,
+    thumbSideSign * 0.015,
     0.119,
     -thumbSideSign * 0.018,
     [0.049, 0.034, 0.029],
@@ -585,7 +585,7 @@ export function buildRoboticHandModel(
     thumbSideSign * 0.058,
     [0.045, 0.031, 0.027],
     [0.0165, 0.0152, 0.0136, 0.0118],
-    0.0170,
+    0.017,
   );
   const little = buildFinger(
     FingerName.Little,
@@ -593,8 +593,8 @@ export function buildRoboticHandModel(
     0.1045,
     thumbSideSign * 0.145,
     [0.036, 0.025, 0.021],
-    [0.0142, 0.0130, 0.0116, 0.0102],
-    0.0150,
+    [0.0142, 0.013, 0.0116, 0.0102],
+    0.015,
   );
 
   // Opposable 2-segment robotic thumb with inward-facing palmar pad & clean palm socket
@@ -644,7 +644,7 @@ export function buildRoboticHandModel(
   thumbProx.add(thumbDist);
   debugJoints.push(thumbDist);
 
-  const tIpDrum = buildHingeDrum(0.0102, 0.020, materials, geos);
+  const tIpDrum = buildHingeDrum(0.0102, 0.02, materials, geos);
   thumbDist.add(tIpDrum);
 
   const tDistSeg = buildMechanicalSegment(tDistLen, 0.0182, 0.0158, 0.0162, true, materials, geos);
