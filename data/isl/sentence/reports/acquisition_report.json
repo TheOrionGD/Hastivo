@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-19T13:38:22.962715+00:00",
+  "iSignExcluded": true,
+  "primaryDataset": "isl_csltr",
+  "acquiredDatasets": [
+    "isl_csltr"
+  ],
+  "pendingDatasets": [
+    {
+      "id": "ish_news",
+      "status": "ACCESS_REQUEST_REQUIRED",
+      "reason": "Corresponding-author Data Availability request"
+    },
+    {
+      "id": "fdmse_isl",
+      "status": "ACCESS_REQUEST_REQUIRED",
+      "reason": "Institutional email approval (separate isolated-sign task; excluded from sentence manifests)"
+    }
+  ]
+}

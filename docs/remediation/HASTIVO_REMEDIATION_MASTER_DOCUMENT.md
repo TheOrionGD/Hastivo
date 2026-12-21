@@ -119,3 +119,32 @@ SmoothUI (`client/src/components/ui/smoothui/`) is integrated directly into real
 4. **Remaining External Dependencies:**
    - Authorize production server IP in Brevo (`app.brevo.com/security/authorised_ips`) for live email delivery.
    - Continuous multi-sign ISL BiLSTM (`continuous_bilstm.pt`) requires a labeled continuous ISL video/pose dataset before enabling `continuousRecognitionPipeline: ONLINE`.
+
+---
+
+## 9. Phase 2 Independent Verification & Final Engineering Assessment
+
+### 9.1 Git Checkpoint & Independent Discrepancies Found & Fixed
+- **Git Checkpoint:** Committed Phase 1 baseline on branch `theoriongd` (`a5b7f9b`, 66 files).
+- **Discrepancy 1 (`server/server.js`):** Independent audit revealed `app.use(express.json())` had no request body size limit and `isAllowedOrigin()` permitted `custom.includes('*')`. **Fixed:** Set `express.json({ limit: '5mb' })` and removed wildcard `'*'` from `isAllowedOrigin()`.
+- **Discrepancy 2 (`GuestLayout.jsx` & `AdminLayout.jsx`):** Live browser E2E testing caught a critical CSS flex-layout defect where two `.aurora-glow` (`w-[600px]` / `w-[650px]`) elements lacked `absolute pointer-events-none`, crushing `<main className="flex-1 min-w-0">` to `0px` width on `/guest/translate` and making inputs/buttons unclickable. **Fixed:** Added `pointer-events-none absolute` in `GuestLayout.jsx` and `absolute` in `AdminLayout.jsx`.
+
+### 9.2 Independent ISL Model Accuracy Investigation (`ml/audit_isl_dataset.py`)
+- **Dataset Provenance & Duplicates:** `data/isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet` contains `42,745` rows (`42,744` unique MD5 image hashes, `1` exact duplicate) across 35 balanced classes (`1,200–1,447` samples/class).
+- **Signer-Independence Limitation:** The parquet schema contains only `['image', 'label']` with **no `signer_id` column** (`hasSignerMetadata: false`). Therefore, signer-independent splitting cannot be guaranteed from dataset metadata alone.
+- **Independent Evaluation (`seed=999`, 525 unseen rows → 511 valid extractions, 14 skipped):**
+  - **Accuracy:** `0.9941` | **Macro F1:** `0.9936` | **Mean Max Confidence:** `0.9342` | **Misclassifications:** `3 / 511`.
+- **Scope:** Validated for static 35-class ISL digits (`1–9`) and alphabet (`A–Z`) only. Not a full continuous ISL sentence translation model; real-world webcam accuracy under varied lighting/occlusion/unseen signers will be lower than clean-background dataset accuracy.
+
+### 9.3 Continuous ISL Pipeline Infrastructure (`ml/train_continuous_bilstm.py`)
+- Implemented genuine PyTorch BiLSTM training/validation/checkpointing pipeline (`ml/train_continuous_bilstm.py`) using shared 126-dim `ml/preprocessing.py` and `BiLSTMSignSequenceModel`.
+- Verified that executing without a labeled continuous ISL sequence dataset exits cleanly with `[EXTERNAL_DATASET_REQUIRED]` (both `ml/datasets/continuous_isl_sequences.jsonl` and `data/bridgeconn_isl/samples/` are absent on disk). Zero fake sequences or placeholder weights were created.
+
+### 9.4 78-Route Browser E2E Verification (`testing/e2e_all_routes.mjs`)
+- **Route Coverage:** **78 / 78 routes** (`100%`) across Public/Core, Auth, Guest (`/guest/*`), Authenticated (`/hastivo/*`), Admin (`/admin/*`), Research (`/research/*`), Legal, and Error/Recovery pages loaded with `HTTP < 500`, `0` uncaught `pageerror`s, and non-empty rendered DOM.
+- **Interactive Journeys:** Guest Universal Translation (`/guest/translate`) verified end-to-end (`HELLO` / `WELCOME` / `FRIEND` gloss output rendered after clicking `Translate`); Auth form & `/system-status` verified; Mobile viewport (`390×844`) verified with zero horizontal overflow.
+
+### 9.5 Production Blockers (Honest Assessment)
+1. **Continuous ISL Dataset Missing:** `continuous_bilstm.pt` requires an external labeled continuous ISL pose/video dataset (`bridgeconn_isl/samples/` or `ISLTranslate` holistic poses).
+2. **Brevo Server IP Authorization:** Live Brevo API calls return `unrecognised IP address` until the deployment host IP is authorized in Brevo (`app.brevo.com/security/authorised_ips`).
+3. **Local `.env` & Firebase Admin Provisioning (Verified):** All required keys (`MONGODB_URI`, `JWT_SECRET`, `GROQ_API_KEY`, `CLOUDINARY_*`, `BREVO_*`, `FIREBASE_*`, `ALLOWED_ORIGINS`) are populated in git-ignored `.env` files (`server/.env`, `services/.env`, `models/.env`, `images/.env`, `database/.env`), and `server/firebaseAdmin.js` (`initFirebaseAdmin()`) initialized cleanly against `hastivo-firebase-adminsdk-fbsvc-1faab8f5a2.json`. For remote/production deployment, rotate and provision fresh production-scoped secrets on the target host.

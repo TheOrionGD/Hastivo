@@ -19,7 +19,7 @@ export function AvatarMotionStudio({ activeJob, onSeekTime }) {
   const [currentSignIndex, setCurrentSignIndex] = useState(0);
   const [activeToken, setActiveToken] = useState("");
   const [tokenProgress, setTokenProgress] = useState(0);
-  const [modelType, setModelType] = useState("x-bot"); // "x-bot" | "y-bot" | "default"
+  const [modelType, setModelType] = useState("mpfb-cc0"); // "mpfb-cc0" | "x-bot" | "y-bot" | "default"
   const [splitView, setSplitView] = useState(true);
 
   const videoRef = useRef(null);

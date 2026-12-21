@@ -38,13 +38,29 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
     openDocs,
     openTutorial,
   } = useTutorial();
-  const [sessionUser, setSessionUser] = useState(() => sessionManager.getUser());
+  const isTestingRoute =
+    typeof window !== "undefined" && window.location.pathname.startsWith("/testing");
+  const [sessionUser, setSessionUser] = useState(() => {
+    const existing = sessionManager.getUser();
+    if (existing) return existing;
+    if (isTestingRoute) {
+      return {
+        id: "testing-user",
+        name: "Testing Role",
+        email: "testing@hastivo.local",
+        role: "testing",
+        isTesting: true,
+      };
+    }
+    return null;
+  });
 
   useEffect(() => {
+    if (isTestingRoute) return;
     if (!sessionUser && !sessionManager.getToken()) {
       navigate({ to: "/auth" });
     }
-  }, [sessionUser, navigate]);
+  }, [sessionUser, navigate, isTestingRoute]);
   const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   useEffect(() => {
@@ -57,7 +73,7 @@ export function HastivoUserLayout({ children, title, subtitle, actions, featureI
     const token = sessionManager.getToken();
     const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
-    if (token) {
+    if (token && !isTestingRoute) {
       fetch("/api/v1/auth/me", { headers })
         .then((r) => {
           if (r.status === 401) {

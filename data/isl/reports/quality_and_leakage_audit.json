@@ -1,0 +1,118 @@
+{
+  "dataset": "isl_fingerspelling",
+  "totalSegments": 1308,
+  "uniqueSourceVideos": 499,
+  "signerDistribution": {
+    "signer_00": 544,
+    "signer_01": 266,
+    "signer_02": 498
+  },
+  "splitCounts": {
+    "train": 696,
+    "val": 114,
+    "test": 498
+  },
+  "leakageChecks": {
+    "signerOverlapTrainTest": [],
+    "videoOverlapTrainVal": [],
+    "videoOverlapTrainTest": [],
+    "videoOverlapValTest": [],
+    "leakageFree": true
+  },
+  "missingVideos": 0,
+  "missingPoseFiles": 1013,
+  "uniqueGlossTokens": 38,
+  "top20CharCounts": [
+    [
+      "A",
+      2588
+    ],
+    [
+      "R",
+      1045
+    ],
+    [
+      "I",
+      1038
+    ],
+    [
+      "N",
+      978
+    ],
+    [
+      "<SPACE>",
+      917
+    ],
+    [
+      "H",
+      857
+    ],
+    [
+      "S",
+      762
+    ],
+    [
+      "E",
+      747
+    ],
+    [
+      "M",
+      578
+    ],
+    [
+      "L",
+      576
+    ],
+    [
+      "T",
+      567
+    ],
+    [
+      "D",
+      564
+    ],
+    [
+      "O",
+      484
+    ],
+    [
+      "U",
+      421
+    ],
+    [
+      "K",
+      391
+    ],
+    [
+      "G",
+      294
+    ],
+    [
+      "B",
+      292
+    ],
+    [
+      "P",
+      289
+    ],
+    [
+      "Y",
+      254
+    ],
+    [
+      "V",
+      237
+    ]
+  ],
+  "segmentCharLength": {
+    "min": 2,
+    "max": 28,
+    "mean": 11.23
+  },
+  "poseFrameStats": {
+    "minFrames": 9,
+    "maxFrames": 105,
+    "meanFrames": 34.71,
+    "meanMissingHandRatio": 0.0023
+  }
+}

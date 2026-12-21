@@ -1,0 +1,124 @@
+{
+  "generatedAt": "2026-12-19T15:02:14.773808+00:00",
+  "experiments": [
+    {
+      "name": "D_hand_only_wide256_aug",
+      "usePose": false,
+      "hiddenDim": 256,
+      "augment": true,
+      "inputDim": 126,
+      "valCER": 0.1483
+    }
+  ],
+  "selectedBest": "D_hand_only_wide256_aug",
+  "unseenSignerTestGreedy": {
+    "cer": 0.2523,
+    "totalEdits": 600,
+    "totalChars": 2378,
+    "samples": 214,
+    "meanBatchLatencyMs": 136.83,
+    "perSigner": {
+      "signer_02": {
+        "samples": 214,
+        "cer": 0.2523
+      }
+    },
+    "samplePredictions": [
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg000",
+        "signer": "signer_02",
+        "ref": "amit shah",
+        "hyp": "anit shah"
+      },
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg001",
+        "signer": "signer_02",
+        "ref": "satya pal malik",
+        "hyp": "sbatya pal malij"
+      },
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg002",
+        "signer": "signer_02",
+        "ref": "al-badr",
+        "hyp": "alabadir"
+      },
+      {
+        "sample_id": "isl_fs:08KXlG3cqsE_seg000",
+        "signer": "signer_02",
+        "ref": "vidisha baliyan",
+        "hyp": "vidisha baliyan"
+      },
+      {
+        "sample_id": "isl_fs:08KXlG3cqsE_seg001",
+        "signer": "signer_02",
+        "ref": "deepa malik",
+        "hyp": "didepanalli"
+      },
+      {
+        "sample_id": "isl_fs:0QeGPMBwdwE_seg000",
+        "signer": "signer_02",
+        "ref": "harsh vardhan",
+        "hyp": "harh  vardchan"
+      },
+      {
+        "sample_id": "isl_fs:0pcBPGh4zRg_seg000",
+        "signer": "signer_02",
+        "ref": "manohar ajgaonkar",
+        "hyp": "nan ohar ajgavnjar"
+      },
+      {
+        "sample_id": "isl_fs:0pcBPGh4zRg_seg001",
+        "signer": "signer_02",
+        "ref": "savio messias",
+        "hyp": "savio mesi as"
+      },
+      {
+        "sample_id": "isl_fs:0tAnNTbFYl4_seg000",
+        "signer": "signer_02",
+        "ref": "islamabad",
+        "hyp": "icsamaba"
+      },
+      {
+        "sample_id": "isl_fs:0tAnNTbFYl4_seg001",
+        "signer": "signer_02",
+        "ref": "kyrgystan",
+        "hyp": "iyrgystan"
+      },
+      {
+        "sample_id": "isl_fs:1Iz-3J1C_7g_seg000",
+        "signer": "signer_02",
+        "ref": "nirav modi",
+        "hyp": "erlv nod"
+      },
+      {
+        "sample_id": "isl_fs:1fwC-OTCSx8_seg000",
+        "signer": "signer_02",
+        "ref": "zafar farooqui",
+        "hyp": "mafar farl ui"
+      },
+      {
+        "sample_id": "isl_fs:2KoaQCJSzuI_seg000",
+        "signer": "signer_02",
+        "ref": "m.g.gaikwad",
+        "hyp": "mo.gagaiqwa"
+      },
+      {
+        "sample_id": "isl_fs:2KoaQCJSzuI_seg001",
+        "signer": "signer_02",
+        "ref": "devendra fadnavis",
+        "hyp": "deendra eadnalis"
+      },
+      {
+        "sample_id": "isl_fs:2PD6WQLA63s_seg000",
+        "signer": "signer_02",
+        "ref": "birju sala",
+        "hyp": "birj.sala"
+      }
+    ]
+  },
+  "unseenSignerTestBeam5": {
+    "cer": 0.2473,
+    "totalEdits": 588,
+    "totalChars": 2378
+  }
+}

@@ -8,8 +8,8 @@ export async function sendBrevoEmail({
   subject,
   htmlContent,
   textContent,
-  senderEmail = process.env.BREVO_SENDER || process.env.BREVO_SENDER_EMAIL || 'notifications@hastivo.isl',
-  senderName = 'Hastivo Assistive ISL Platform',
+  senderEmail = process.env.BREVO_SENDER || process.env.BREVO_SENDER_EMAIL || 'godfrey.cs23@krct.ac.in',
+  senderName = process.env.BREVO_SENDER_NAME || 'TheOrionGD',
 }) {
   const apiKey = process.env.BREVO_API_KEY;
 

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-19T13:38:22.963156+00:00",
+  "datasets": [
+    {
+      "id": "isl_csltr",
+      "status": "INSUFFICIENT_DATA",
+      "notes": "Primary CC BY 4.0 sentence dataset; awaiting manual browser download."
+    },
+    {
+      "id": "ish_news",
+      "status": "INSUFFICIENT_DATA",
+      "notes": "Requires author Data Availability request."
+    },
+    {
+      "id": "fdmse_isl",
+      "status": "INCOMPATIBLE",
+      "notes": "Isolated-sign dataset (2,002 signs); incompatible with continuous sentence training."
+    }
+  ]
+}

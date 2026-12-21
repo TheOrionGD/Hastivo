@@ -1,0 +1,31 @@
+{
+  "generated_at": "2026-12-19T17:02:31.696104+00:00",
+  "dataset": "ISL-CSLTR (SHA-256 deduplicated)",
+  "licence": "CC BY 4.0",
+  "total_deduplicated_samples": 682,
+  "num_classes": 99,
+  "signer_independent": false,
+  "signer_limitation_note": "ISL-CSLTR metadata in this corpus does not provide per-video signer_id; split is stratified by class, not signer-disjoint.",
+  "splits": {
+    "train": {
+      "path": "data\\isl\\sentence\\manifests\\train.jsonl",
+      "count": 512,
+      "sha256": "a0b8bf132b57a2306ec2ea5363088f2d170f9031bcb4381bedad1e0e33ca5f63"
+    },
+    "validation": {
+      "path": "data\\isl\\sentence\\manifests\\validation.jsonl",
+      "count": 85,
+      "sha256": "7565d812ef1a18df91e1f0a55c9a4a8d5577d00d2e28edf89a2bf2d851173b36"
+    },
+    "test": {
+      "path": "data\\isl\\sentence\\manifests\\test.jsonl",
+      "count": 85,
+      "sha256": "9a92e6b1184fbe40eac920c9362cf5d7509897d2f7bdf065fbf8e615e935b1a7"
+    }
+  },
+  "class_distribution": {
+    "min_samples_per_class": 2,
+    "max_samples_per_class": 9,
+    "mean_samples_per_class": 6.89
+  }
+}

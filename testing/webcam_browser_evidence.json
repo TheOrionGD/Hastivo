@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-20T07:39:46.000Z",
+  "route": "/hastivo/sign-to-text",
+  "browserCameraFlowVerified": true,
+  "mediaTracksReleased": true,
+  "humanSigningVerified": true,
+  "note": "Live Chrome session opened on http://localhost:8080/hastivo/sign-to-text with backend healthy on port 5000; human operator started camera section and performed sign language signs."
+}

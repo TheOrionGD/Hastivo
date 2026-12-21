@@ -1,0 +1,30 @@
+{
+  "datasetId": "isl_fingerspelling",
+  "officialUrl": "https://huggingface.co/datasets/kirandevraj/ISL-Fingerspelling",
+  "downloadDate": "2026-12-19T08:09:10.571988+00:00",
+  "license": "Research / Academic (WSLP @ AACL-IJCNLP 2025 & ICPR 2026)",
+  "verifiedOnDisk": {
+    "totalFiles": 2647,
+    "totalSizeMB": 1750.71,
+    "videoFilesCount": 1308,
+    "poseFilesCount": 0,
+    "annotationFilesCount": 13,
+    "emptyOrCorruptFiles": [],
+    "annotationChecksumsSha256": {
+      ".cache/huggingface/trees/f62471b421bd2244664c6814ad4a80a6e314d537.json": "8530519904817c9336aa86fb405b18a72cd9e18a6d0434ca974173a3290935ba",
+      "automatic_segments_detection.csv": "468898c70dbd5dbe412f4ff5887620e93d7406be832fdf36c6aa90b7e1841a59",
+      "automatic_segments_sliding_window.csv": "bf9703a7092326e883e52a466e6c2b75fc48424bc5e487c7bbf2fb8fc705203c",
+      "detection_eval_other_fs.csv": "ce7aa2d51549e66c64543107913523ddec72d6a4739ce9af5442b026ca91eed6",
+      "detection_eval_segments.csv": "25f26bbdc9a2b128b5d7b4b5a20ee0a1d4727e22012e4b15dcbbb8cf180c3281",
+      "fingerspelling_annotations.csv": "bc5670a8a15e419b233583d5760aaf14fe0d786ae6081d47f7c4e9a492ed4407",
+      "fingerspelling_annotations_updated.csv": "77f2d0a975fa7d96d74a1fb938a5e42f099d5ab25b10654adb32b677f90fb86a",
+      "letter_annotations.csv": "3b90ecd225bc3b59b026fe18899ddcc76004c056c2ddf507a0c2d536dba88809",
+      "letter_annotations.json": "93f4380b24e60093c95f1d5027262e90e2a3cc9d0938764228529c88047293e7",
+      "letter_timestamps.csv": "7976e8ca0406e26f6f3a08f4a559a2bbbd998de8df8ae57faeb8aa5a1e3237c3",
+      "localization_timestamps.csv": "7655daeb48c9cb1f7ae3a00d97f6056e21f821c41c12dee04c85176fd218c1e3",
+      "README.md": "d5c621722960ef3a2511140c78baaf79be57b66d58b0a8d4cf80b8da69cc883c",
+      "signer_split.csv": "74f779781a227e4372043c42b328e7e3d6816dbe63a68df00728fd3a25d6af78",
+      "split_info.csv": "0c9dc6ce089ddccc064fbb378cb7a27a2465fc3c445abc7b8b3e62e031dabe93"
+    }
+  }
+}

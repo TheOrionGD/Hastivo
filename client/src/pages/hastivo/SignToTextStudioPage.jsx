@@ -69,6 +69,8 @@ export default function SignToTextStudioPage() {
 
   const [cameraActive, setCameraActive] = useState(false);
   const [cameraError, setCameraError] = useState(null);
+  const [availableCameras, setAvailableCameras] = useState([]);
+  const [selectedDeviceId, setSelectedDeviceId] = useState("");
   const [activeSign, setActiveSign] = useState("");
   const [confidence, setConfidence] = useState(0);
   const [recognizedTokens, setRecognizedTokens] = useState([]);
@@ -84,7 +86,14 @@ export default function SignToTextStudioPage() {
   const lastSynthesizedRef = useRef("");
 
   // Real-time MediaPipe 21-point HandLandmarker tracking
-  const { landmarks: liveLandmarks, status: trackerStatus, error: trackerError } = useHandLandmarker({
+  const {
+    landmarks: liveLandmarks,
+    allHands,
+    status: trackerStatus,
+    error: trackerError,
+    backendError,
+    inferenceLatencyMs,
+  } = useHandLandmarker({
     videoRef,
     active: cameraActive,
     onSignDetected: (signName, realScore) => {
@@ -100,30 +109,81 @@ export default function SignToTextStudioPage() {
     },
   });
 
+  // Enumerate video input devices & listen for hardware connect/disconnect
+  const refreshCameras = async () => {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const videoInputs = devices.filter((d) => d.kind === "videoinput");
+      setAvailableCameras(videoInputs);
+      if (videoInputs.length > 0 && !selectedDeviceId) {
+        setSelectedDeviceId(videoInputs[0].deviceId);
+      }
+    } catch {
+      // Ignore enumeration errors before permission
+    }
+  };
+
+  useEffect(() => {
+    refreshCameras();
+    const md = navigator.mediaDevices;
+    if (md?.addEventListener) {
+      md.addEventListener("devicechange", refreshCameras);
+      return () => md.removeEventListener("devicechange", refreshCameras);
+    }
+  }, []);
+
   // Start Camera Stream
-  const startCamera = async () => {
+  const startCamera = async (deviceIdOverride) => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraError("Browser does not support navigator.mediaDevices.getUserMedia.");
+      return;
+    }
     try {
       setCameraError(null);
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          width: { ideal: 1920 },
-          height: { ideal: 1080 },
-          aspectRatio: 16 / 9,
-          facingMode: "user",
-        },
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
+        streamRef.current = null;
+      }
+      const targetId = typeof deviceIdOverride === "string" ? deviceIdOverride : selectedDeviceId;
+      const videoConstraints = targetId
+        ? { deviceId: { exact: targetId }, width: { ideal: 1280 }, height: { ideal: 720 } }
+        : { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" };
+
+      const stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints });
+      stream.getVideoTracks().forEach((track) => {
+        track.onended = () => {
+          setCameraError("Camera device disconnected.");
+          stopCamera();
+        };
       });
 
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.play();
+        await videoRef.current.play();
       }
       setCameraActive(true);
       setActiveSign(null);
       setConfidence(0);
+      await refreshCameras();
     } catch (err) {
       console.warn("Camera start exception:", err);
-      setCameraError("Camera permission denied or camera device unavailable.");
+      const msg =
+        err?.name === "NotAllowedError"
+          ? "Camera permission denied. Please allow camera access in browser settings."
+          : err?.name === "NotFoundError"
+            ? "No physical camera device found."
+            : "Camera permission denied or camera device unavailable.";
+      setCameraError(msg);
+      setCameraActive(false);
+    }
+  };
+
+  const handleCameraChange = async (newId) => {
+    setSelectedDeviceId(newId);
+    if (cameraActive) {
+      await startCamera(newId);
     }
   };
 
@@ -253,7 +313,17 @@ export default function SignToTextStudioPage() {
 
             {/* Interactive MediaPipe Skeletal Landmark Mesh */}
             {cameraActive && (
-              <SpatialLandmarkCanvas activeSign={activeSign} confidence={confidence} />
+              <SpatialLandmarkCanvas
+                landmarks={liveLandmarks}
+                activeSign={activeSign}
+                confidence={confidence}
+              />
+            )}
+
+            {(trackerError || backendError) && cameraActive && (
+              <div className="absolute top-4 right-4 z-30 max-w-xs rounded-xl bg-red-950/90 border border-red-400/40 px-3 py-2 text-xs text-red-100">
+                {trackerError || `Recognition backend error: ${backendError}`}
+              </div>
             )}
 
             {/* Inactive Camera Poster / Placeholder */}
@@ -274,12 +344,26 @@ export default function SignToTextStudioPage() {
                   Launch the 16:9 landscape camera to track ISL finger kinematics, recognize
                   continuous signs, and auto-dictate with Groq AI.
                 </p>
-                <div className="mt-6">
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  {availableCameras.length > 0 && (
+                    <select
+                      aria-label="Select camera device"
+                      value={selectedDeviceId}
+                      onChange={(e) => handleCameraChange(e.target.value)}
+                      className="rounded-xl border border-white/20 bg-black/60 px-3 py-2.5 text-xs text-white"
+                    >
+                      {availableCameras.map((cam, idx) => (
+                        <option key={cam.deviceId || idx} value={cam.deviceId}>
+                          {cam.label || `Camera ${idx + 1}`}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                   <GlassButton
                     variant="primary"
                     magnetic={true}
                     className="px-6 py-3 bg-coral text-charcoal font-semibold text-sm shadow-lg shadow-coral/25"
-                    onClick={startCamera}
+                    onClick={() => startCamera()}
                   >
                     <Play className="w-4 h-4 mr-2" />
                     <span>{t.startCamera}</span>

@@ -1,0 +1,11 @@
+{
+  "totalRoutesTested": 78,
+  "passedRoutes": 78,
+  "failedRoutes": 0,
+  "translationJourney": {
+    "passed": true,
+    "details": "Submitted text and verified ISL gloss output in DOM"
+  },
+  "mobileNoHorizontalOverflow": true,
+  "failedDetails": []
+}

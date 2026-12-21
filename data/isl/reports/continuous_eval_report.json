@@ -1,0 +1,776 @@
+{
+  "generatedAt": "2026-12-19T08:29:04.259727+00:00",
+  "dataset": "kirandevraj/ISL-Fingerspelling",
+  "splitStrategy": "signer_independent_test (signer_split.csv) + video_grouped_val",
+  "selectedBestModel": "bilstm_ctc",
+  "bilstm": {
+    "bestValCER": 0.7419,
+    "unseenSignerTest": {
+      "cer": 0.7222,
+      "totalEdits": 130,
+      "totalChars": 180,
+      "samples": 15,
+      "meanBatchLatencyMs": 32.11,
+      "perSigner": {
+        "signer_02": {
+          "samples": 15,
+          "cer": 0.7222
+        }
+      },
+      "samplePredictions": [
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg000",
+          "signer": "signer_02",
+          "ref": "amit shah",
+          "hyp": "paddekha"
+        },
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg001",
+          "signer": "signer_02",
+          "ref": "satya pal malik",
+          "hyp": "satpadpad"
+        },
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg002",
+          "signer": "signer_02",
+          "ref": "al-badr",
+          "hyp": "depsaisa"
+        },
+        {
+          "sample_id": "isl_fs:08KXlG3cqsE_seg000",
+          "signer": "signer_02",
+          "ref": "vidisha baliyan",
+          "hyp": "dihadpr"
+        },
+        {
+          "sample_id": "isl_fs:08KXlG3cqsE_seg001",
+          "signer": "signer_02",
+          "ref": "deepa malik",
+          "hyp": "deiprapad"
+        },
+        {
+          "sample_id": "isl_fs:0QeGPMBwdwE_seg000",
+          "signer": "signer_02",
+          "ref": "harsh vardhan",
+          "hyp": "chahhaha"
+        },
+        {
+          "sample_id": "isl_fs:0pcBPGh4zRg_seg000",
+          "signer": "signer_02",
+          "ref": "manohar ajgaonkar",
+          "hyp": "sasa ha has"
+        },
+        {
+          "sample_id": "isl_fs:0pcBPGh4zRg_seg001",
+          "signer": "signer_02",
+          "ref": "savio messias",
+          "hyp": "sa has"
+        },
+        {
+          "sample_id": "isl_fs:0tAnNTbFYl4_seg000",
+          "signer": "signer_02",
+          "ref": "islamabad",
+          "hyp": "hana"
+        },
+        {
+          "sample_id": "isl_fs:0tAnNTbFYl4_seg001",
+          "signer": "signer_02",
+          "ref": "kyrgystan",
+          "hyp": "e a ha"
+        },
+        {
+          "sample_id": "isl_fs:1Iz-3J1C_7g_seg000",
+          "signer": "signer_02",
+          "ref": "nirav modi",
+          "hyp": "cha ai"
+        },
+        {
+          "sample_id": "isl_fs:1fwC-OTCSx8_seg000",
+          "signer": "signer_02",
+          "ref": "zafar farooqui",
+          "hyp": "dradaas"
+        },
+        {
+          "sample_id": "isl_fs:2KoaQCJSzuI_seg000",
+          "signer": "signer_02",
+          "ref": "m.g.gaikwad",
+          "hyp": "maaaka"
+        },
+        {
+          "sample_id": "isl_fs:2KoaQCJSzuI_seg001",
+          "signer": "signer_02",
+          "ref": "devendra fadnavis",
+          "hyp": "diaecaas"
+        },
+        {
+          "sample_id": "isl_fs:2PD6WQLA63s_seg000",
+          "signer": "signer_02",
+          "ref": "birju sala",
+          "hyp": "sai ha"
+        }
+      ]
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "trainLoss": 6.95,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 2,
+        "trainLoss": 4.0159,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 3,
+        "trainLoss": 3.6751,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 4,
+        "trainLoss": 3.4199,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 5,
+        "trainLoss": 3.3005,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 6,
+        "trainLoss": 3.2385,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 7,
+        "trainLoss": 3.2141,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 8,
+        "trainLoss": 3.2106,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 9,
+        "trainLoss": 3.1728,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 10,
+        "trainLoss": 3.1459,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 11,
+        "trainLoss": 3.2401,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 12,
+        "trainLoss": 3.1804,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 13,
+        "trainLoss": 3.1479,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 14,
+        "trainLoss": 3.175,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 15,
+        "trainLoss": 3.1261,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 16,
+        "trainLoss": 3.1288,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 17,
+        "trainLoss": 3.1188,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 18,
+        "trainLoss": 3.1426,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 19,
+        "trainLoss": 3.1259,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 20,
+        "trainLoss": 3.0788,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 21,
+        "trainLoss": 3.0998,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 22,
+        "trainLoss": 3.0254,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 23,
+        "trainLoss": 3.0671,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 24,
+        "trainLoss": 3.0972,
+        "valCer": 0.9602
+      },
+      {
+        "epoch": 25,
+        "trainLoss": 2.9998,
+        "valCer": 0.9583
+      },
+      {
+        "epoch": 26,
+        "trainLoss": 3.0507,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 27,
+        "trainLoss": 2.9421,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 28,
+        "trainLoss": 2.9927,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 29,
+        "trainLoss": 2.9733,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 30,
+        "trainLoss": 2.9299,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 31,
+        "trainLoss": 2.9659,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 32,
+        "trainLoss": 2.9063,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 33,
+        "trainLoss": 2.928,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 34,
+        "trainLoss": 2.9229,
+        "valCer": 0.9545
+      },
+      {
+        "epoch": 35,
+        "trainLoss": 2.9109,
+        "valCer": 0.9545
+      },
+      {
+        "epoch": 36,
+        "trainLoss": 2.879,
+        "valCer": 0.9564
+      },
+      {
+        "epoch": 37,
+        "trainLoss": 2.9038,
+        "valCer": 0.9545
+      },
+      {
+        "epoch": 38,
+        "trainLoss": 2.8705,
+        "valCer": 0.9545
+      },
+      {
+        "epoch": 39,
+        "trainLoss": 2.8889,
+        "valCer": 0.9279
+      },
+      {
+        "epoch": 40,
+        "trainLoss": 2.8139,
+        "valCer": 0.9032
+      },
+      {
+        "epoch": 41,
+        "trainLoss": 2.8184,
+        "valCer": 0.9184
+      },
+      {
+        "epoch": 42,
+        "trainLoss": 2.7551,
+        "valCer": 0.9127
+      },
+      {
+        "epoch": 43,
+        "trainLoss": 2.7712,
+        "valCer": 0.907
+      },
+      {
+        "epoch": 44,
+        "trainLoss": 2.7488,
+        "valCer": 0.9146
+      },
+      {
+        "epoch": 45,
+        "trainLoss": 2.7218,
+        "valCer": 0.8918
+      },
+      {
+        "epoch": 46,
+        "trainLoss": 2.7253,
+        "valCer": 0.9146
+      },
+      {
+        "epoch": 47,
+        "trainLoss": 2.6412,
+        "valCer": 0.9013
+      },
+      {
+        "epoch": 48,
+        "trainLoss": 2.6431,
+        "valCer": 0.9089
+      },
+      {
+        "epoch": 49,
+        "trainLoss": 2.5775,
+        "valCer": 0.8975
+      },
+      {
+        "epoch": 50,
+        "trainLoss": 2.6089,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 51,
+        "trainLoss": 2.5318,
+        "valCer": 0.926
+      },
+      {
+        "epoch": 52,
+        "trainLoss": 2.5298,
+        "valCer": 0.8843
+      },
+      {
+        "epoch": 53,
+        "trainLoss": 2.5473,
+        "valCer": 0.9241
+      },
+      {
+        "epoch": 54,
+        "trainLoss": 2.5443,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 55,
+        "trainLoss": 2.3873,
+        "valCer": 0.8918
+      },
+      {
+        "epoch": 56,
+        "trainLoss": 2.4346,
+        "valCer": 0.9412
+      },
+      {
+        "epoch": 57,
+        "trainLoss": 2.3297,
+        "valCer": 0.9336
+      },
+      {
+        "epoch": 58,
+        "trainLoss": 2.2993,
+        "valCer": 0.9393
+      },
+      {
+        "epoch": 59,
+        "trainLoss": 2.2395,
+        "valCer": 0.8975
+      },
+      {
+        "epoch": 60,
+        "trainLoss": 2.1537,
+        "valCer": 0.8596
+      },
+      {
+        "epoch": 61,
+        "trainLoss": 2.1335,
+        "valCer": 0.907
+      },
+      {
+        "epoch": 62,
+        "trainLoss": 2.0267,
+        "valCer": 0.8634
+      },
+      {
+        "epoch": 63,
+        "trainLoss": 2.0404,
+        "valCer": 0.8805
+      },
+      {
+        "epoch": 64,
+        "trainLoss": 1.9491,
+        "valCer": 0.833
+      },
+      {
+        "epoch": 65,
+        "trainLoss": 1.8492,
+        "valCer": 0.8577
+      },
+      {
+        "epoch": 66,
+        "trainLoss": 1.8313,
+        "valCer": 0.8159
+      },
+      {
+        "epoch": 67,
+        "trainLoss": 1.7006,
+        "valCer": 0.8577
+      },
+      {
+        "epoch": 68,
+        "trainLoss": 1.6509,
+        "valCer": 0.8065
+      },
+      {
+        "epoch": 69,
+        "trainLoss": 1.5341,
+        "valCer": 0.852
+      },
+      {
+        "epoch": 70,
+        "trainLoss": 1.5698,
+        "valCer": 0.8008
+      },
+      {
+        "epoch": 71,
+        "trainLoss": 1.4264,
+        "valCer": 0.814
+      },
+      {
+        "epoch": 72,
+        "trainLoss": 1.3937,
+        "valCer": 0.759
+      },
+      {
+        "epoch": 73,
+        "trainLoss": 1.3263,
+        "valCer": 0.7894
+      },
+      {
+        "epoch": 74,
+        "trainLoss": 1.2718,
+        "valCer": 0.7419
+      },
+      {
+        "epoch": 75,
+        "trainLoss": 1.1907,
+        "valCer": 0.7951
+      },
+      {
+        "epoch": 76,
+        "trainLoss": 1.1202,
+        "valCer": 0.7685
+      },
+      {
+        "epoch": 77,
+        "trainLoss": 1.0835,
+        "valCer": 0.7951
+      },
+      {
+        "epoch": 78,
+        "trainLoss": 1.0244,
+        "valCer": 0.7609
+      },
+      {
+        "epoch": 79,
+        "trainLoss": 0.9444,
+        "valCer": 0.7647
+      },
+      {
+        "epoch": 80,
+        "trainLoss": 0.9049,
+        "valCer": 0.7989
+      }
+    ]
+  },
+  "transformer": {
+    "bestValCER": 0.7685,
+    "unseenSignerTest": {
+      "cer": 0.7611,
+      "totalEdits": 137,
+      "totalChars": 180,
+      "samples": 15,
+      "meanBatchLatencyMs": 32.13,
+      "perSigner": {
+        "signer_02": {
+          "samples": 15,
+          "cer": 0.7611
+        }
+      },
+      "samplePredictions": [
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg000",
+          "signer": "signer_02",
+          "ref": "amit shah",
+          "hyp": "iaiaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg001",
+          "signer": "signer_02",
+          "ref": "satya pal malik",
+          "hyp": "iaiaiaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:0-OkQwU0Yl0_seg002",
+          "signer": "signer_02",
+          "ref": "al-badr",
+          "hyp": "iaiai"
+        },
+        {
+          "sample_id": "isl_fs:08KXlG3cqsE_seg000",
+          "signer": "signer_02",
+          "ref": "vidisha baliyan",
+          "hyp": "iaiaiaiai"
+        },
+        {
+          "sample_id": "isl_fs:08KXlG3cqsE_seg001",
+          "signer": "signer_02",
+          "ref": "deepa malik",
+          "hyp": "iaiaia"
+        },
+        {
+          "sample_id": "isl_fs:0QeGPMBwdwE_seg000",
+          "signer": "signer_02",
+          "ref": "harsh vardhan",
+          "hyp": "iaiaia"
+        },
+        {
+          "sample_id": "isl_fs:0pcBPGh4zRg_seg000",
+          "signer": "signer_02",
+          "ref": "manohar ajgaonkar",
+          "hyp": "iaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:0pcBPGh4zRg_seg001",
+          "signer": "signer_02",
+          "ref": "savio messias",
+          "hyp": "iaiaiai"
+        },
+        {
+          "sample_id": "isl_fs:0tAnNTbFYl4_seg000",
+          "signer": "signer_02",
+          "ref": "islamabad",
+          "hyp": "iai"
+        },
+        {
+          "sample_id": "isl_fs:0tAnNTbFYl4_seg001",
+          "signer": "signer_02",
+          "ref": "kyrgystan",
+          "hyp": "iaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:1Iz-3J1C_7g_seg000",
+          "signer": "signer_02",
+          "ref": "nirav modi",
+          "hyp": "iu"
+        },
+        {
+          "sample_id": "isl_fs:1fwC-OTCSx8_seg000",
+          "signer": "signer_02",
+          "ref": "zafar farooqui",
+          "hyp": "iaiai"
+        },
+        {
+          "sample_id": "isl_fs:2KoaQCJSzuI_seg000",
+          "signer": "signer_02",
+          "ref": "m.g.gaikwad",
+          "hyp": "iaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:2KoaQCJSzuI_seg001",
+          "signer": "signer_02",
+          "ref": "devendra fadnavis",
+          "hyp": "iaiaiaia"
+        },
+        {
+          "sample_id": "isl_fs:2PD6WQLA63s_seg000",
+          "signer": "signer_02",
+          "ref": "birju sala",
+          "hyp": "iaiai"
+        }
+      ]
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "trainLoss": 8.6785,
+        "valCer": 0.9943
+      },
+      {
+        "epoch": 2,
+        "trainLoss": 4.9229,
+        "valCer": 0.888
+      },
+      {
+        "epoch": 3,
+        "trainLoss": 6.9438,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 4,
+        "trainLoss": 7.1731,
+        "valCer": 0.8387
+      },
+      {
+        "epoch": 5,
+        "trainLoss": 5.2727,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 6,
+        "trainLoss": 6.1133,
+        "valCer": 0.8577
+      },
+      {
+        "epoch": 7,
+        "trainLoss": 5.3518,
+        "valCer": 0.7685
+      },
+      {
+        "epoch": 8,
+        "trainLoss": 5.0882,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 9,
+        "trainLoss": 4.6017,
+        "valCer": 0.9222
+      },
+      {
+        "epoch": 10,
+        "trainLoss": 4.4593,
+        "valCer": 0.8899
+      },
+      {
+        "epoch": 11,
+        "trainLoss": 4.6635,
+        "valCer": 0.907
+      },
+      {
+        "epoch": 12,
+        "trainLoss": 4.3164,
+        "valCer": 0.9146
+      },
+      {
+        "epoch": 13,
+        "trainLoss": 4.4733,
+        "valCer": 0.926
+      },
+      {
+        "epoch": 14,
+        "trainLoss": 3.9103,
+        "valCer": 0.907
+      },
+      {
+        "epoch": 15,
+        "trainLoss": 3.7146,
+        "valCer": 0.9051
+      },
+      {
+        "epoch": 16,
+        "trainLoss": 3.7473,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 17,
+        "trainLoss": 3.3002,
+        "valCer": 0.9583
+      },
+      {
+        "epoch": 18,
+        "trainLoss": 3.098,
+        "valCer": 1.0
+      },
+      {
+        "epoch": 19,
+        "trainLoss": 3.1254,
+        "valCer": 0.9981
+      },
+      {
+        "epoch": 20,
+        "trainLoss": 3.0801,
+        "valCer": 0.9924
+      },
+      {
+        "epoch": 21,
+        "trainLoss": 2.822,
+        "valCer": 0.9962
+      },
+      {
+        "epoch": 22,
+        "trainLoss": 2.8695,
+        "valCer": 0.9981
+      },
+      {
+        "epoch": 23,
+        "trainLoss": 2.7063,
+        "valCer": 0.9981
+      },
+      {
+        "epoch": 24,
+        "trainLoss": 2.6928,
+        "valCer": 0.9943
+      },
+      {
+        "epoch": 25,
+        "trainLoss": 2.5261,
+        "valCer": 0.9848
+      },
+      {
+        "epoch": 26,
+        "trainLoss": 2.4404,
+        "valCer": 0.9677
+      },
+      {
+        "epoch": 27,
+        "trainLoss": 2.3828,
+        "valCer": 0.9279
+      },
+      {
+        "epoch": 28,
+        "trainLoss": 2.2607,
+        "valCer": 0.9298
+      },
+      {
+        "epoch": 29,
+        "trainLoss": 2.1044,
+        "valCer": 0.8918
+      },
+      {
+        "epoch": 30,
+        "trainLoss": 2.0226,
+        "valCer": 0.8994
+      }
+    ]
+  }
+}

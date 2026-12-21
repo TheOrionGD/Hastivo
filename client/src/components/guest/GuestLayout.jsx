@@ -70,10 +70,10 @@ export function GuestLayout({
   };
 
   return (
-    <div className="min-h-[100svh] bg-background text-foreground flex flex-col md:flex-row relative overflow-hidden font-body selection:bg-coral selection:text-charcoal">
+    <div className="min-h-[100svh] bg-background text-foreground flex flex-col md:flex-row relative overflow-x-hidden font-body selection:bg-coral selection:text-charcoal">
       {/* Ambient Aurora Transmission Effect */}
-      <div className="aurora-glow -top-32 -left-32 w-[600px] h-[600px]" />
-      <div className="aurora-glow -bottom-40 -right-40 w-[650px] h-[650px] animation-delay-4000" />
+      <div className="aurora-glow pointer-events-none absolute -top-32 -left-32 w-[600px] h-[600px]" />
+      <div className="aurora-glow pointer-events-none absolute -bottom-40 -right-40 w-[650px] h-[650px] animation-delay-4000" />
 
       {/* Cinematic Logo-to-Sidebar Morphing Container */}
       <aside className="hidden md:flex flex-col w-72 border-r border-border/80 bg-background/80 backdrop-blur-xl z-30 shrink-0 select-none">

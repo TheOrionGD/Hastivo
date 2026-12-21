@@ -1,0 +1,493 @@
+{
+  "phase": "Phase 2",
+  "dataset_manifest": {
+    "generated_at": "2026-12-19T17:02:31.696104+00:00",
+    "dataset": "ISL-CSLTR (SHA-256 deduplicated)",
+    "licence": "CC BY 4.0",
+    "total_deduplicated_samples": 682,
+    "num_classes": 99,
+    "signer_independent": false,
+    "signer_limitation_note": "ISL-CSLTR metadata in this corpus does not provide per-video signer_id; split is stratified by class, not signer-disjoint.",
+    "splits": {
+      "train": {
+        "path": "data\\isl\\sentence\\manifests\\train.jsonl",
+        "count": 512,
+        "sha256": "a0b8bf132b57a2306ec2ea5363088f2d170f9031bcb4381bedad1e0e33ca5f63"
+      },
+      "validation": {
+        "path": "data\\isl\\sentence\\manifests\\validation.jsonl",
+        "count": 85,
+        "sha256": "7565d812ef1a18df91e1f0a55c9a4a8d5577d00d2e28edf89a2bf2d851173b36"
+      },
+      "test": {
+        "path": "data\\isl\\sentence\\manifests\\test.jsonl",
+        "count": 85,
+        "sha256": "9a92e6b1184fbe40eac920c9362cf5d7509897d2f7bdf065fbf8e615e935b1a7"
+      }
+    },
+    "class_distribution": {
+      "min_samples_per_class": 2,
+      "max_samples_per_class": 9,
+      "mean_samples_per_class": 6.89
+    }
+  },
+  "experiments": [
+    {
+      "name": "baseline_bilstm_126d",
+      "input_dim": 126,
+      "param_count": 721635,
+      "model_memory_mb": 2.753,
+      "best_val_acc": 0.2941,
+      "test_top1_acc": 0.2588,
+      "test_top3_acc": 0.3647,
+      "test_top5_acc": 0.4824,
+      "macro_precision": 0.1765,
+      "macro_recall": 0.2118,
+      "macro_f1": 0.1804,
+      "temperature": 1.6,
+      "ece": 0.102,
+      "ood_reject_rate_at_0_25": 0.85,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 1.809,
+      "arch": "BiLSTMSignSequenceModel"
+    },
+    {
+      "name": "tcn_attn_126d",
+      "input_dim": 126,
+      "param_count": 729508,
+      "model_memory_mb": 2.783,
+      "best_val_acc": 0.3765,
+      "test_top1_acc": 0.3882,
+      "test_top3_acc": 0.5176,
+      "test_top5_acc": 0.5647,
+      "macro_precision": 0.2751,
+      "macro_recall": 0.3133,
+      "macro_f1": 0.2787,
+      "temperature": 1.2,
+      "ece": 0.1034,
+      "ood_reject_rate_at_0_25": 0.5,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 1.578,
+      "arch": "TemporalConvSignModel"
+    },
+    {
+      "name": "transformer_126d",
+      "input_dim": 126,
+      "param_count": 310756,
+      "model_memory_mb": 1.185,
+      "best_val_acc": 0.3412,
+      "test_top1_acc": 0.3412,
+      "test_top3_acc": 0.5176,
+      "test_top5_acc": 0.6,
+      "macro_precision": 0.2724,
+      "macro_recall": 0.3049,
+      "macro_f1": 0.2724,
+      "temperature": 1.2,
+      "ece": 0.0854,
+      "ood_reject_rate_at_0_25": 0.475,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 0.674,
+      "arch": "TransformerTemporalModel"
+    },
+    {
+      "name": "bilstm_attn_195d",
+      "input_dim": 195,
+      "param_count": 763492,
+      "model_memory_mb": 2.912,
+      "best_val_acc": 0.3412,
+      "test_top1_acc": 0.3529,
+      "test_top3_acc": 0.5765,
+      "test_top5_acc": 0.6353,
+      "macro_precision": 0.2386,
+      "macro_recall": 0.2784,
+      "macro_f1": 0.2413,
+      "temperature": 1.4,
+      "ece": 0.144,
+      "ood_reject_rate_at_0_25": 0.975,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 2.129,
+      "arch": "BiLSTMAttentionModel"
+    },
+    {
+      "name": "tcn_attn_195d",
+      "input_dim": 195,
+      "param_count": 742756,
+      "model_memory_mb": 2.833,
+      "best_val_acc": 0.4235,
+      "test_top1_acc": 0.4118,
+      "test_top3_acc": 0.6235,
+      "test_top5_acc": 0.6941,
+      "macro_precision": 0.3153,
+      "macro_recall": 0.3494,
+      "macro_f1": 0.3193,
+      "temperature": 1.3,
+      "ece": 0.1291,
+      "ood_reject_rate_at_0_25": 0.5,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 1.507,
+      "arch": "TemporalConvSignModel"
+    },
+    {
+      "name": "transformer_195d",
+      "input_dim": 195,
+      "param_count": 319588,
+      "model_memory_mb": 1.219,
+      "best_val_acc": 0.4118,
+      "test_top1_acc": 0.4118,
+      "test_top3_acc": 0.6471,
+      "test_top5_acc": 0.7176,
+      "macro_precision": 0.281,
+      "macro_recall": 0.3372,
+      "macro_f1": 0.2919,
+      "temperature": 1.2,
+      "ece": 0.1235,
+      "ood_reject_rate_at_0_25": 1.0,
+      "ood_reject_rate_at_0_70": 1.0,
+      "false_recognition_rate_ood_0_70": 0.0,
+      "latency_ms_per_seq": 0.74,
+      "arch": "TransformerTemporalModel"
+    }
+  ],
+  "best_overall_model": {
+    "name": "tcn_attn_195d",
+    "input_dim": 195,
+    "param_count": 742756,
+    "model_memory_mb": 2.833,
+    "best_val_acc": 0.4235,
+    "test_top1_acc": 0.4118,
+    "test_top3_acc": 0.6235,
+    "test_top5_acc": 0.6941,
+    "macro_precision": 0.3153,
+    "macro_recall": 0.3494,
+    "macro_f1": 0.3193,
+    "temperature": 1.3,
+    "ece": 0.1291,
+    "ood_reject_rate_at_0_25": 0.5,
+    "ood_reject_rate_at_0_70": 1.0,
+    "false_recognition_rate_ood_0_70": 0.0,
+    "latency_ms_per_seq": 1.507,
+    "arch": "TemporalConvSignModel"
+  },
+  "best_deployable_126d_model": {
+    "name": "tcn_attn_126d",
+    "input_dim": 126,
+    "param_count": 729508,
+    "model_memory_mb": 2.783,
+    "best_val_acc": 0.3765,
+    "test_top1_acc": 0.3882,
+    "test_top3_acc": 0.5176,
+    "test_top5_acc": 0.5647,
+    "macro_precision": 0.2751,
+    "macro_recall": 0.3133,
+    "macro_f1": 0.2787,
+    "temperature": 1.2,
+    "ece": 0.1034,
+    "ood_reject_rate_at_0_25": 0.5,
+    "ood_reject_rate_at_0_70": 1.0,
+    "false_recognition_rate_ood_0_70": 0.0,
+    "latency_ms_per_seq": 1.578,
+    "arch": "TemporalConvSignModel"
+  },
+  "per_class_metrics_test": {
+    "This place is beautiful": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "bring water for me": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "can i help you": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "congratulations": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "could you please talk slower": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "do me a favour": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "do not be stubborn": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "do not hurt me": {
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "do not make me angry": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "do not worry": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "do you need something": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "go and sleep": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "had your food": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "he came by train": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "he is on the way": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "he she is my friend": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "he would be coming today": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "help me": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "hi how are you": {
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "how can i help you": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i am afraid of that": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "i am crying": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i am feeling bored": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i am feeling cold": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i am fine. thank you sir": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i am hungry": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i am sitting in the class": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "i am so sorry to hear that": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i am suffering from fever": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i am very happy": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i can not help you there": {
+      "precision": 0.3333,
+      "recall": 1.0
+    },
+    "i do not agree": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i do not like it": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i do not mean it": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i enjoyed a lot": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i got hurt": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "i like you i love you": {
+      "precision": 0.5,
+      "recall": 0.5
+    },
+    "i need water": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "i promise": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "i really appreciate it": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "it does not make any difference to me": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "it was nice chatting with you": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "let him take time": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "nice to meet you": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "now onwards he will never hurt you": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "pour some more water into the glass": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "prepare the bed": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "serve the food": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "shall we go outside": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "speak softly": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "tell me truth": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "thank you so much": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "that is so kind of you": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "try to understand": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "turn on light turn off light": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "we are all with you": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "wear the shirt": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "what are you doing": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "what did you tell him": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "what do you want to become": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "what happened": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "what is your phone number": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "what you want": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "when will the train leave": {
+      "precision": 1.0,
+      "recall": 0.5
+    },
+    "where are you from": {
+      "precision": 0.3333,
+      "recall": 1.0
+    },
+    "who are you": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "why are you angry": {
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "why are you disappointed": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "you are bad": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "you are good": {
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "you can do it": {
+      "precision": 0.5,
+      "recall": 1.0
+    },
+    "you need a medicine, take this one": {
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "confusion_matrix_shape": [
+    83,
+    83
+  ],
+  "production_threshold": 0.7,
+  "threshold_met": false,
+  "generated_at": "2026-12-19T17:18:20.024514+00:00"
+}

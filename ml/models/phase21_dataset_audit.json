@@ -1,0 +1,2170 @@
+{
+  "generated_at": "2026-12-20T06:31:05.427896+00:00",
+  "dataset": "ISL-CSLTR (SHA-256 deduplicated)",
+  "num_classes": 99,
+  "total_deduplicated_sequences": 682,
+  "split_counts": {
+    "train": 512,
+    "validation": 85,
+    "test": 85
+  },
+  "classes_missing_in_val": 29,
+  "classes_missing_in_test": 27,
+  "classes_below_target_25": 99,
+  "total_additional_sequences_needed_for_25_per_class": 1793,
+  "total_additional_sequences_needed_for_30_per_class": 2288,
+  "target_min_signers": 10,
+  "distinct_known_signers": 0,
+  "signer_independent_possible": false,
+  "per_class": {
+    "He is going into the room": {
+      "class_id": 0,
+      "label": "He is going into the room",
+      "total": 7,
+      "train": 6,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 38,
+      "median_frames": 57.0,
+      "max_frames": 73,
+      "mean_missing_hand": 0.1872,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "This place is beautiful": {
+      "class_id": 1,
+      "label": "This place is beautiful",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 49.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.3469,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "are you free today": {
+      "class_id": 2,
+      "label": "are you free today",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 13,
+      "median_frames": 41.0,
+      "max_frames": 59,
+      "mean_missing_hand": 0.1959,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "are you hiding something": {
+      "class_id": 3,
+      "label": "are you hiding something",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 43.0,
+      "max_frames": 53,
+      "mean_missing_hand": 0.267,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "bring water for me": {
+      "class_id": 4,
+      "label": "bring water for me",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 46.0,
+      "max_frames": 58,
+      "mean_missing_hand": 0.335,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "can i help you": {
+      "class_id": 5,
+      "label": "can i help you",
+      "total": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 47.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.2264,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 17,
+      "shortage_for_30": 22,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(8<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "can you repeat that please": {
+      "class_id": 6,
+      "label": "can you repeat that please",
+      "total": 7,
+      "train": 6,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 13,
+      "median_frames": 50.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.3163,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "comb your hair": {
+      "class_id": 7,
+      "label": "comb your hair",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 49.0,
+      "max_frames": 70,
+      "mean_missing_hand": 0.2194,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "congratulations": {
+      "class_id": 8,
+      "label": "congratulations",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 31.0,
+      "max_frames": 45,
+      "mean_missing_hand": 0.3841,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.38)"
+      ]
+    },
+    "could you please talk slower": {
+      "class_id": 9,
+      "label": "could you please talk slower",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 58.0,
+      "max_frames": 71,
+      "mean_missing_hand": 0.1934,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do me a favour": {
+      "class_id": 10,
+      "label": "do me a favour",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 44.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.3621,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.36)"
+      ]
+    },
+    "do not abuse him": {
+      "class_id": 11,
+      "label": "do not abuse him",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 71.5,
+      "max_frames": 91,
+      "mean_missing_hand": 0.1898,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do not be stubborn": {
+      "class_id": 12,
+      "label": "do not be stubborn",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 59.5,
+      "max_frames": 79,
+      "mean_missing_hand": 0.2277,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do not hurt me": {
+      "class_id": 13,
+      "label": "do not hurt me",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 45.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.2317,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do not make me angry": {
+      "class_id": 14,
+      "label": "do not make me angry",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 48.0,
+      "max_frames": 54,
+      "mean_missing_hand": 0.2339,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do not take it to the heart": {
+      "class_id": 15,
+      "label": "do not take it to the heart",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 57.0,
+      "max_frames": 61,
+      "mean_missing_hand": 0.2549,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do not worry": {
+      "class_id": 16,
+      "label": "do not worry",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 49.0,
+      "max_frames": 53,
+      "mean_missing_hand": 0.181,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "do you need something": {
+      "class_id": 17,
+      "label": "do you need something",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 57.0,
+      "max_frames": 79,
+      "mean_missing_hand": 0.2544,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "go and sleep": {
+      "class_id": 18,
+      "label": "go and sleep",
+      "total": 8,
+      "train": 6,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 45.0,
+      "max_frames": 72,
+      "mean_missing_hand": 0.3243,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 17,
+      "shortage_for_30": 22,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(8<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "had your food": {
+      "class_id": 19,
+      "label": "had your food",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 45.0,
+      "max_frames": 51,
+      "mean_missing_hand": 0.2803,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "he came by train": {
+      "class_id": 20,
+      "label": "he came by train",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 53.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.3933,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.39)"
+      ]
+    },
+    "he is on the way": {
+      "class_id": 21,
+      "label": "he is on the way",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 44.5,
+      "max_frames": 59,
+      "mean_missing_hand": 0.2464,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "he she is my friend": {
+      "class_id": 22,
+      "label": "he she is my friend",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 39.0,
+      "max_frames": 47,
+      "mean_missing_hand": 0.365,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.37)"
+      ]
+    },
+    "he would be coming today": {
+      "class_id": 23,
+      "label": "he would be coming today",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 55.0,
+      "max_frames": 79,
+      "mean_missing_hand": 0.2426,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "help me": {
+      "class_id": 24,
+      "label": "help me",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 38.0,
+      "max_frames": 52,
+      "mean_missing_hand": 0.3756,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.38)"
+      ]
+    },
+    "hi how are you": {
+      "class_id": 25,
+      "label": "hi how are you",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 38,
+      "median_frames": 52.0,
+      "max_frames": 78,
+      "mean_missing_hand": 0.3718,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.37)"
+      ]
+    },
+    "how are things": {
+      "class_id": 26,
+      "label": "how are things",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 13,
+      "median_frames": 79.0,
+      "max_frames": 95,
+      "mean_missing_hand": 0.1735,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "how can i help you": {
+      "class_id": 27,
+      "label": "how can i help you",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 13,
+      "median_frames": 46.0,
+      "max_frames": 68,
+      "mean_missing_hand": 0.2898,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "how can i trust you": {
+      "class_id": 28,
+      "label": "how can i trust you",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 57.0,
+      "max_frames": 78,
+      "mean_missing_hand": 0.2061,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "how dare you": {
+      "class_id": 29,
+      "label": "how dare you",
+      "total": 7,
+      "train": 6,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 45.0,
+      "max_frames": 50,
+      "mean_missing_hand": 0.2273,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "how old are you": {
+      "class_id": 30,
+      "label": "how old are you",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 44.0,
+      "max_frames": 56,
+      "mean_missing_hand": 0.2132,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am (age)": {
+      "class_id": 31,
+      "label": "i am (age)",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 34.5,
+      "max_frames": 43,
+      "mean_missing_hand": 0.2891,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am afraid of that": {
+      "class_id": 32,
+      "label": "i am afraid of that",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 59.0,
+      "max_frames": 76,
+      "mean_missing_hand": 0.1841,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am crying": {
+      "class_id": 33,
+      "label": "i am crying",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 41.0,
+      "max_frames": 56,
+      "mean_missing_hand": 0.3492,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am feeling bored": {
+      "class_id": 34,
+      "label": "i am feeling bored",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 37,
+      "median_frames": 50.0,
+      "max_frames": 61,
+      "mean_missing_hand": 0.2908,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am feeling cold": {
+      "class_id": 35,
+      "label": "i am feeling cold",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 39.0,
+      "max_frames": 42,
+      "mean_missing_hand": 0.2824,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am fine. thank you sir": {
+      "class_id": 36,
+      "label": "i am fine. thank you sir",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 55.0,
+      "max_frames": 69,
+      "mean_missing_hand": 0.1415,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am hungry": {
+      "class_id": 37,
+      "label": "i am hungry",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 52.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.2573,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am in dilemma what to do": {
+      "class_id": 38,
+      "label": "i am in dilemma what to do",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 38,
+      "median_frames": 77.0,
+      "max_frames": 96,
+      "mean_missing_hand": 0.2566,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am not really sure": {
+      "class_id": 39,
+      "label": "i am not really sure",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 41.0,
+      "max_frames": 52,
+      "mean_missing_hand": 0.2221,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am really grateful": {
+      "class_id": 40,
+      "label": "i am really grateful",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 55.0,
+      "max_frames": 67,
+      "mean_missing_hand": 0.1521,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am sitting in the class": {
+      "class_id": 41,
+      "label": "i am sitting in the class",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 80.0,
+      "max_frames": 89,
+      "mean_missing_hand": 0.1572,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am so sorry to hear that": {
+      "class_id": 42,
+      "label": "i am so sorry to hear that",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 57.0,
+      "max_frames": 66,
+      "mean_missing_hand": 0.2051,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am suffering from fever": {
+      "class_id": 43,
+      "label": "i am suffering from fever",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 49.0,
+      "max_frames": 51,
+      "mean_missing_hand": 0.2302,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am tired": {
+      "class_id": 44,
+      "label": "i am tired",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 37,
+      "median_frames": 48.0,
+      "max_frames": 58,
+      "mean_missing_hand": 0.336,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i am very happy": {
+      "class_id": 45,
+      "label": "i am very happy",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 41.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.1507,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i can not help you there": {
+      "class_id": 46,
+      "label": "i can not help you there",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 50.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.2604,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i do not agree": {
+      "class_id": 47,
+      "label": "i do not agree",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 51.0,
+      "max_frames": 65,
+      "mean_missing_hand": 0.1685,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i do not like it": {
+      "class_id": 48,
+      "label": "i do not like it",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 44,
+      "median_frames": 53.0,
+      "max_frames": 2250,
+      "mean_missing_hand": 0.2308,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i do not mean it": {
+      "class_id": 49,
+      "label": "i do not mean it",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 54.0,
+      "max_frames": 87,
+      "mean_missing_hand": 0.226,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i enjoyed a lot": {
+      "class_id": 50,
+      "label": "i enjoyed a lot",
+      "total": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 44.5,
+      "max_frames": 56,
+      "mean_missing_hand": 0.3516,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 17,
+      "shortage_for_30": 22,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(8<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.35)"
+      ]
+    },
+    "i got hurt": {
+      "class_id": 51,
+      "label": "i got hurt",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 48.0,
+      "max_frames": 60,
+      "mean_missing_hand": 0.1655,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i like you i love you": {
+      "class_id": 52,
+      "label": "i like you i love you",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 38,
+      "median_frames": 38.0,
+      "max_frames": 49,
+      "mean_missing_hand": 0.2667,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i need water": {
+      "class_id": 53,
+      "label": "i need water",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 53.0,
+      "max_frames": 67,
+      "mean_missing_hand": 0.3208,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i promise": {
+      "class_id": 54,
+      "label": "i promise",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 46.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.2365,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i really appreciate it": {
+      "class_id": 55,
+      "label": "i really appreciate it",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 47.0,
+      "max_frames": 58,
+      "mean_missing_hand": 0.1993,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i somehow got to know about it": {
+      "class_id": 56,
+      "label": "i somehow got to know about it",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 58.0,
+      "max_frames": 75,
+      "mean_missing_hand": 0.2222,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "i was stopped by some one": {
+      "class_id": 57,
+      "label": "i was stopped by some one",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 38,
+      "median_frames": 59.0,
+      "max_frames": 65,
+      "mean_missing_hand": 0.2214,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "it does not make any difference to me": {
+      "class_id": 58,
+      "label": "it does not make any difference to me",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 61.0,
+      "max_frames": 78,
+      "mean_missing_hand": 0.1809,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "it was nice chatting with you": {
+      "class_id": 59,
+      "label": "it was nice chatting with you",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 64.0,
+      "max_frames": 68,
+      "mean_missing_hand": 0.1627,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "let him take time": {
+      "class_id": 60,
+      "label": "let him take time",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 38,
+      "median_frames": 45.0,
+      "max_frames": 59,
+      "mean_missing_hand": 0.1967,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "my name is xxxxxxxx": {
+      "class_id": 61,
+      "label": "my name is xxxxxxxx",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 36.0,
+      "max_frames": 44,
+      "mean_missing_hand": 0.3124,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "nice to meet you": {
+      "class_id": 62,
+      "label": "nice to meet you",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 56.0,
+      "max_frames": 64,
+      "mean_missing_hand": 0.2569,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "now onwards he will never hurt you": {
+      "class_id": 63,
+      "label": "now onwards he will never hurt you",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 50,
+      "median_frames": 75.0,
+      "max_frames": 90,
+      "mean_missing_hand": 0.1901,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "pour some more water into the glass": {
+      "class_id": 64,
+      "label": "pour some more water into the glass",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 48.0,
+      "max_frames": 50,
+      "mean_missing_hand": 0.2372,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "prepare the bed": {
+      "class_id": 65,
+      "label": "prepare the bed",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 55.0,
+      "max_frames": 73,
+      "mean_missing_hand": 0.3139,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "serve the food": {
+      "class_id": 66,
+      "label": "serve the food",
+      "total": 9,
+      "train": 7,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 60.0,
+      "max_frames": 83,
+      "mean_missing_hand": 0.2487,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 16,
+      "shortage_for_30": 21,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(9<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "shall we go outside": {
+      "class_id": 67,
+      "label": "shall we go outside",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 49.0,
+      "max_frames": 61,
+      "mean_missing_hand": 0.2259,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "speak softly": {
+      "class_id": 68,
+      "label": "speak softly",
+      "total": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 41.5,
+      "max_frames": 51,
+      "mean_missing_hand": 0.2616,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 17,
+      "shortage_for_30": 22,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(8<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "take care of yourself": {
+      "class_id": 69,
+      "label": "take care of yourself",
+      "total": 7,
+      "train": 6,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 51.0,
+      "max_frames": 65,
+      "mean_missing_hand": 0.176,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "tell me truth": {
+      "class_id": 70,
+      "label": "tell me truth",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 38.5,
+      "max_frames": 42,
+      "mean_missing_hand": 0.3012,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "thank you so much": {
+      "class_id": 71,
+      "label": "thank you so much",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 41.0,
+      "max_frames": 54,
+      "mean_missing_hand": 0.4501,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.45)"
+      ]
+    },
+    "that is so kind of you": {
+      "class_id": 72,
+      "label": "that is so kind of you",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 44.0,
+      "max_frames": 58,
+      "mean_missing_hand": 0.1819,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "try to understand": {
+      "class_id": 73,
+      "label": "try to understand",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 65.0,
+      "max_frames": 73,
+      "mean_missing_hand": 0.1432,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "turn on light turn off light": {
+      "class_id": 74,
+      "label": "turn on light turn off light",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 37.0,
+      "max_frames": 47,
+      "mean_missing_hand": 0.3973,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.40)"
+      ]
+    },
+    "we are all with you": {
+      "class_id": 75,
+      "label": "we are all with you",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 43.0,
+      "max_frames": 57,
+      "mean_missing_hand": 0.4925,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.49)"
+      ]
+    },
+    "wear the shirt": {
+      "class_id": 76,
+      "label": "wear the shirt",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 41.0,
+      "max_frames": 55,
+      "mean_missing_hand": 0.4261,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.43)"
+      ]
+    },
+    "what are you doing": {
+      "class_id": 77,
+      "label": "what are you doing",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 47.0,
+      "max_frames": 56,
+      "mean_missing_hand": 0.2248,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what did you tell him": {
+      "class_id": 78,
+      "label": "what did you tell him",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 41.0,
+      "max_frames": 53,
+      "mean_missing_hand": 0.2113,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what do you do": {
+      "class_id": 79,
+      "label": "what do you do",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 45.0,
+      "max_frames": 50,
+      "mean_missing_hand": 0.166,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what do you think": {
+      "class_id": 80,
+      "label": "what do you think",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 13,
+      "median_frames": 43.0,
+      "max_frames": 50,
+      "mean_missing_hand": 0.2879,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what do you want to become": {
+      "class_id": 81,
+      "label": "what do you want to become",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 48.0,
+      "max_frames": 57,
+      "mean_missing_hand": 0.2439,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what happened": {
+      "class_id": 82,
+      "label": "what happened",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 31,
+      "median_frames": 45.0,
+      "max_frames": 47,
+      "mean_missing_hand": 0.3003,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what have you planned for your career": {
+      "class_id": 83,
+      "label": "what have you planned for your career",
+      "total": 2,
+      "train": 2,
+      "validation": 0,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 37.5,
+      "max_frames": 50,
+      "mean_missing_hand": 0.09,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 23,
+      "shortage_for_30": 28,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(2<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what is your phone number": {
+      "class_id": 84,
+      "label": "what is your phone number",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 58.0,
+      "max_frames": 74,
+      "mean_missing_hand": 0.2047,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "what you want": {
+      "class_id": 85,
+      "label": "what you want",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 47.0,
+      "max_frames": 53,
+      "mean_missing_hand": 0.3639,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.36)"
+      ]
+    },
+    "when will the train leave": {
+      "class_id": 86,
+      "label": "when will the train leave",
+      "total": 7,
+      "train": 5,
+      "validation": 0,
+      "test": 2,
+      "min_frames": 25,
+      "median_frames": 55.0,
+      "max_frames": 61,
+      "mean_missing_hand": 0.2646,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "where are you from": {
+      "class_id": 87,
+      "label": "where are you from",
+      "total": 6,
+      "train": 5,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 48.0,
+      "max_frames": 48,
+      "mean_missing_hand": 0.2484,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "which collegeschool are you from": {
+      "class_id": 88,
+      "label": "which collegeschool are you from",
+      "total": 7,
+      "train": 6,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 71.0,
+      "max_frames": 96,
+      "mean_missing_hand": 0.2227,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "who are you": {
+      "class_id": 89,
+      "label": "who are you",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 38.0,
+      "max_frames": 53,
+      "mean_missing_hand": 0.4121,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.41)"
+      ]
+    },
+    "why are you angry": {
+      "class_id": 90,
+      "label": "why are you angry",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 44.0,
+      "max_frames": 50,
+      "mean_missing_hand": 0.2646,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "why are you crying": {
+      "class_id": 91,
+      "label": "why are you crying",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 25,
+      "median_frames": 50.0,
+      "max_frames": 58,
+      "mean_missing_hand": 0.2733,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "why are you disappointed": {
+      "class_id": 92,
+      "label": "why are you disappointed",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 38,
+      "median_frames": 50.0,
+      "max_frames": 62,
+      "mean_missing_hand": 0.2808,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "you are bad": {
+      "class_id": 93,
+      "label": "you are bad",
+      "total": 8,
+      "train": 6,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 37.5,
+      "max_frames": 51,
+      "mean_missing_hand": 0.332,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 17,
+      "shortage_for_30": 22,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(8<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "you are good": {
+      "class_id": 94,
+      "label": "you are good",
+      "total": 7,
+      "train": 6,
+      "validation": 0,
+      "test": 1,
+      "min_frames": 13,
+      "median_frames": 35.0,
+      "max_frames": 38,
+      "mean_missing_hand": 0.2752,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_VALIDATION",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "you are welcome": {
+      "class_id": 95,
+      "label": "you are welcome",
+      "total": 7,
+      "train": 5,
+      "validation": 2,
+      "test": 0,
+      "min_frames": 13,
+      "median_frames": 33.0,
+      "max_frames": 42,
+      "mean_missing_hand": 0.3738,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID",
+        "HIGH_MISSING_HAND(0.37)"
+      ]
+    },
+    "you can do it": {
+      "class_id": 96,
+      "label": "you can do it",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 44.0,
+      "max_frames": 49,
+      "mean_missing_hand": 0.226,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "you do anything, i do not care": {
+      "class_id": 97,
+      "label": "you do anything, i do not care",
+      "total": 6,
+      "train": 5,
+      "validation": 1,
+      "test": 0,
+      "min_frames": 38,
+      "median_frames": 71.0,
+      "max_frames": 93,
+      "mean_missing_hand": 0.1609,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 19,
+      "shortage_for_30": 24,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(6<25)",
+        "MISSING_IN_TEST",
+        "MISSING_SIGNER_ID"
+      ]
+    },
+    "you need a medicine, take this one": {
+      "class_id": 98,
+      "label": "you need a medicine, take this one",
+      "total": 7,
+      "train": 5,
+      "validation": 1,
+      "test": 1,
+      "min_frames": 25,
+      "median_frames": 58.0,
+      "max_frames": 78,
+      "mean_missing_hand": 0.1625,
+      "signers": [
+        "UNSPECIFIED"
+      ],
+      "shortage_for_25": 18,
+      "shortage_for_30": 23,
+      "issues": [
+        "INSUFFICIENT_SAMPLES(7<25)",
+        "MISSING_SIGNER_ID"
+      ]
+    }
+  }
+}

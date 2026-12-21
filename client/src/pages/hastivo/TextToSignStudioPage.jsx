@@ -23,12 +23,13 @@ import {
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { SignLanguageId } from "@/hands/types";
+import { getGestureById, translateTextToSigns } from "@/hands/sign/signLexicon";
 import AvatarScene from "@/components/three/AvatarScene";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useSpeechAndTrigger } from "@/hooks/useSpeechAndTrigger";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
-import { ISL_KINEMATIC_POSES } from "@/animations/avatarGestures";
 import { AiOrbFace, Badge, TiltCard } from "@/components/ui/smoothui";
 
 export default function TextToSignStudioPage() {
@@ -90,10 +91,10 @@ export default function TextToSignStudioPage() {
         setTokens(signList);
 
         // Identify unsupported words if coverage < 1.0
-        const supportedKeys = Object.keys(ISL_KINEMATIC_POSES).map((k) => k.replace(/^SIGN_/, ""));
-        const uncov = signList.filter(
-          (t) => !supportedKeys.includes(String(t).toUpperCase()) && !ISL_KINEMATIC_POSES[t],
-        );
+        const uncov = signList.filter((t) => {
+          const res = translateTextToSigns(String(t), SignLanguageId.ISL);
+          return res.sequence.gestures.length === 0;
+        });
         setUnsupportedWords(uncov);
 
         setGrammarDetails({
@@ -104,11 +105,18 @@ export default function TextToSignStudioPage() {
               : (signList.length - uncov.length) / Math.max(signList.length, 1),
         });
       } else {
-        // Explicit unavailable state — never fabricate coverage or fake sequences
-        setTokens([]);
-        setUnsupportedWords([]);
-        setGrammarDetails({ format: "Unavailable", coverage: 0 });
-        setIsPlaying(false);
+        const local = translateTextToSigns(textToProcess, SignLanguageId.ISL);
+        const localTokens = local.sequence.gestures.map((g) => g.label.toUpperCase());
+        const total = localTokens.length + local.missingWords.length;
+        setTokens(localTokens);
+        setUnsupportedWords(local.missingWords);
+        setGrammarDetails({
+          format: "ISL_LEXICON",
+          coverage: total > 0 ? localTokens.length / total : 0,
+        });
+        setCurrentWordIndex(0);
+        setTokenProgress(0);
+        setIsPlaying(localTokens.length > 0);
         return;
       }
 
@@ -124,12 +132,19 @@ export default function TextToSignStudioPage() {
         route: `/hastivo/text-to-sign`,
       });
     } catch (err) {
-      console.warn("Translation service unavailable:", err);
-      setTokens([]);
-      setUnsupportedWords([]);
-      setGrammarDetails({ format: "Unavailable", coverage: 0 });
-      setIsPlaying(false);
+      console.warn("Translation service unavailable, using local ISL lexicon:", err);
+      const local = translateTextToSigns(textToProcess, SignLanguageId.ISL);
+      const localTokens = local.sequence.gestures.map((g) => g.label.toUpperCase());
+      const total = localTokens.length + local.missingWords.length;
+      setTokens(localTokens);
+      setUnsupportedWords(local.missingWords);
+      setGrammarDetails({
+        format: "ISL_LEXICON",
+        coverage: total > 0 ? localTokens.length / total : 0,
+      });
       setCurrentWordIndex(0);
+      setTokenProgress(0);
+      setIsPlaying(localTokens.length > 0);
     } finally {
       setIsTranslating(false);
     }

@@ -1,0 +1,137 @@
+{
+  "samples": 12,
+  "bilstm": {
+    "finalCER": 0.0397,
+    "history": [
+      {
+        "epoch": 20,
+        "loss": 2.9783,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 40,
+        "loss": 2.5822,
+        "trainCER": 0.881
+      },
+      {
+        "epoch": 60,
+        "loss": 1.9428,
+        "trainCER": 0.8175
+      },
+      {
+        "epoch": 80,
+        "loss": 1.0449,
+        "trainCER": 0.5159
+      },
+      {
+        "epoch": 100,
+        "loss": 0.4093,
+        "trainCER": 0.1667
+      },
+      {
+        "epoch": 120,
+        "loss": 0.1084,
+        "trainCER": 0.0397
+      }
+    ],
+    "samplePredictions": [
+      {
+        "sample_id": "isl_fs:7X_1RpjBKHI_seg000",
+        "signer": "signer_00",
+        "ref": "khadki",
+        "hyp": "khadki"
+      },
+      {
+        "sample_id": "isl_fs:89DRLAodtpQ_seg001",
+        "signer": "signer_01",
+        "ref": "clyde chambliss",
+        "hyp": "clyde chambliss"
+      },
+      {
+        "sample_id": "isl_fs:8E-llRXuhl0_seg000",
+        "signer": "signer_00",
+        "ref": "diwakar raote",
+        "hyp": "diwakar raote"
+      },
+      {
+        "sample_id": "isl_fs:8iNmxQUPGFI_seg000",
+        "signer": "signer_00",
+        "ref": "swine flu",
+        "hyp": "swin flu"
+      },
+      {
+        "sample_id": "isl_fs:7ubnq-tlGO0_seg000",
+        "signer": "signer_01",
+        "ref": "hanoi",
+        "hyp": "hanoi"
+      }
+    ]
+  },
+  "transformer": {
+    "finalCER": 1.0,
+    "history": [
+      {
+        "epoch": 20,
+        "loss": 3.1631,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 40,
+        "loss": 3.1345,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 60,
+        "loss": 3.1399,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 80,
+        "loss": 3.1189,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 100,
+        "loss": 3.141,
+        "trainCER": 1.0
+      },
+      {
+        "epoch": 120,
+        "loss": 3.1299,
+        "trainCER": 1.0
+      }
+    ],
+    "samplePredictions": [
+      {
+        "sample_id": "isl_fs:7X_1RpjBKHI_seg001",
+        "signer": "signer_00",
+        "ref": "mh khadki",
+        "hyp": ""
+      },
+      {
+        "sample_id": "isl_fs:7b-RTo6o-wk_seg000",
+        "signer": "signer_00",
+        "ref": "padma shri",
+        "hyp": ""
+      },
+      {
+        "sample_id": "isl_fs:89DRLAodtpQ_seg000",
+        "signer": "signer_01",
+        "ref": "kayivey",
+        "hyp": ""
+      },
+      {
+        "sample_id": "isl_fs:89DRLAodtpQ_seg002",
+        "signer": "signer_01",
+        "ref": "savita",
+        "hyp": ""
+      },
+      {
+        "sample_id": "isl_fs:7ubnq-tlGO0_seg000",
+        "signer": "signer_01",
+        "ref": "hanoi",
+        "hyp": ""
+      }
+    ]
+  }
+}

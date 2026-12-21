@@ -54,6 +54,7 @@ import {
   VideoJob as MongoVideoJob,
   GuestUsage as MongoGuestUsage,
   IpGuestTrial as MongoIpGuestTrial,
+  PilotEvaluation as MongoPilotEvaluation,
 } from '../database/index.js';
 import {
   calculateJEEPercentile,
@@ -187,12 +188,12 @@ function isAllowedOrigin(origin) {
   if (!origin) return true;
   if (process.env.ALLOWED_ORIGINS) {
     const custom = process.env.ALLOWED_ORIGINS.split(',').map((s) => s.trim()).filter(Boolean);
-    if (custom.includes(origin) || custom.includes('*')) return true;
+    if (custom.includes(origin)) return true;
   }
   return ALLOWED_ORIGIN_PATTERNS.some((re) => re.test(origin));
 }
 
-app.use(express.json());
+app.use(express.json({ limit: '5mb' }));
 app.use((req, res, next) => {
   const origin = req.headers.origin;
   if (origin && isAllowedOrigin(origin)) {
@@ -3832,9 +3833,9 @@ app.get(['/api/v1/settings', '/api/settings', '/api/settings/language', '/api/v1
       return res.json({ success: true, settings: prefs });
     }
 
-    // Memory fallback
-    if (!inMemoryUserPreferences.has(effectiveUserId)) {
-      inMemoryUserPreferences.set(effectiveUserId, {
+    let prefs = inMemoryUserPreferences.get(effectiveUserId);
+    if (!prefs) {
+      prefs = {
         userId: effectiveUserId,
         uiLanguage: 'en',
         preferredSpokenLanguage: 'en',
@@ -3843,22 +3844,10 @@ app.get(['/api/v1/settings', '/api/settings', '/api/settings/language', '/api/v1
         regionalDialect: 'Standard ISL',
         theme: 'dark',
         accentColor: 'coral',
-        selectedCameraId: '',
-        selectedMicId: '',
-        avatarSpeed: 1.0,
-        ttsSpeed: 1.0,
-        highContrastMode: false,
-        captionSize: 'medium',
-        reducedMotion: false,
-        visualAlerts: true,
-        contextAwareTranslation: true,
-        defaultAvatarRig: 'x-bot',
-        historyRetentionDays: 90,
-        defaultLandingPage: '/hastivo/text-to-sign',
-        rememberLastMode: true,
-      });
+      };
+      inMemoryUserPreferences.set(effectiveUserId, prefs);
     }
-    return res.json({ success: true, settings: inMemoryUserPreferences.get(effectiveUserId) });
+    return res.json({ success: true, settings: prefs, fallback: 'in-memory' });
   } catch (err) {
     return res.status(500).json({ success: false, message: err.message });
   }
@@ -3882,11 +3871,11 @@ const handleSettingsUpdate = async (req, res) => {
       return res.json({ success: true, settings: updated });
     }
 
-    // Memory fallback
-    const current = inMemoryUserPreferences.get(effectiveUserId) || { userId: effectiveUserId };
-    const merged = { ...current, ...updates, updatedAt: new Date().toISOString() };
-    inMemoryUserPreferences.set(effectiveUserId, merged);
-    return res.json({ success: true, settings: merged });
+    return res.status(503).json({
+      success: false,
+      error: 'DATABASE_UNAVAILABLE',
+      message: 'MongoDB is not connected; user preferences cannot be persisted.'
+    });
   } catch (err) {
     return res.status(500).json({ success: false, message: err.message });
   }
@@ -4298,7 +4287,7 @@ app.post('/api/v1/translation/continuous-stream', async (req, res) => {
 
 // Sign-to-Text Recognition Endpoints (Genuine Computer Vision & AI Service Bridge)
 app.post(['/api/v1/translation/sign-to-text', '/api/v1/recognize/landmarks'], async (req, res) => {
-  const { landmarks, signs } = req.body || {};
+  const { landmarks, hands, signs } = req.body || {};
 
   // Backend guest usage quota check
   const authUser = getAuthenticatedUser(req);
@@ -4320,12 +4309,12 @@ app.post(['/api/v1/translation/sign-to-text', '/api/v1/recognize/landmarks'], as
   let detectedSigns = Array.isArray(signs) ? signs : [];
 
   // 1. Process Landmarks via Computer Vision Service HTTP
-  if (Array.isArray(landmarks) && landmarks.length >= 21) {
+  if ((Array.isArray(hands) && hands.length > 0) || (Array.isArray(landmarks) && landmarks.length >= 21)) {
     try {
       const cvRes = await fetch(`${CV_SERVICE_URL}/api/v1/vision/classify-landmarks`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ landmarks, handedness: 'Right' }),
+        body: JSON.stringify({ landmarks, hands, handedness: 'Right' }),
         signal: AbortSignal.timeout(3000),
       });
 
@@ -5105,7 +5094,7 @@ app.post(['/api/video/upload', '/api/v1/video/upload'], async (req, res) => {
           }
         } catch {}
 
-        const extractedText = ocrResult?.fullExtractedText || req.body?.speechTranscription || 'Welcome to Hastivo assistive sign platform';
+        const extractedText = (ocrResult?.fullExtractedText || req.body?.speechTranscription || '').trim();
 
         job.stage = 'Mapping linguistic grammar to ISL avatar gestures...';
         job.progress = 80;
@@ -6137,6 +6126,142 @@ app.post(['/api/v1/license/verify', '/api/license/verify'], (req, res) => {
     signature: 'AUTHORITATIVE_HASTIVO_RSA_SIGNATURE_OK',
     features: ['all', 'full-privilege', 'payment-allowed']
   });
+});
+
+// Blocker 6 — Anonymous ISL Pilot Evaluation Instrumentation (zero PII, consent-gated)
+app.post('/api/v1/pilot/evaluations', async (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ success: false, error: 'DATABASE_UNAVAILABLE' });
+  }
+  const {
+    sessionCode,
+    participantRole,
+    consentConfirmed,
+    recordingConsent = false,
+    scenario,
+    taskCompleted = false,
+    avatarMotionQualityRating = null,
+    comprehensionRating = null,
+    linguisticAccuracyRating = null,
+    recognitionCorrections = [],
+    translationCorrections = [],
+    errorReports = [],
+    feedbackNotes = '',
+  } = req.body || {};
+
+  if (consentConfirmed !== true) {
+    return res.status(400).json({
+      success: false,
+      error: 'CONSENT_REQUIRED',
+      message: 'Explicit informed consent is required before submitting pilot evaluation data.',
+    });
+  }
+  if (!sessionCode || !participantRole || !scenario) {
+    return res.status(400).json({
+      success: false,
+      error: 'MISSING_REQUIRED_FIELDS',
+      message: 'sessionCode, participantRole, and scenario are required.',
+    });
+  }
+
+  try {
+    const doc = await MongoPilotEvaluation.create({
+      sessionCode: String(sessionCode).slice(0, 64),
+      participantRole,
+      consentConfirmed: true,
+      recordingConsent: Boolean(recordingConsent),
+      scenario,
+      taskCompleted: Boolean(taskCompleted),
+      avatarMotionQualityRating,
+      comprehensionRating,
+      linguisticAccuracyRating,
+      recognitionCorrections: Array.isArray(recognitionCorrections) ? recognitionCorrections.slice(0, 50) : [],
+      translationCorrections: Array.isArray(translationCorrections) ? translationCorrections.slice(0, 50) : [],
+      errorReports: Array.isArray(errorReports) ? errorReports.slice(0, 50) : [],
+      feedbackNotes: String(feedbackNotes || '').slice(0, 1500),
+    });
+    return res.status(201).json({
+      success: true,
+      evaluationId: doc._id,
+      sessionCode: doc.sessionCode,
+      createdAt: doc.createdAt,
+    });
+  } catch (err) {
+    return res.status(400).json({
+      success: false,
+      error: 'VALIDATION_ERROR',
+      message: err?.message || 'Invalid pilot evaluation payload.',
+    });
+  }
+});
+
+app.get('/api/v1/pilot/evaluations/summary', async (req, res) => {
+  const authUser = getAuthenticatedUser(req);
+  if (!authUser || authUser.role !== 'admin') {
+    return res.status(403).json({
+      success: false,
+      error: 'ADMIN_ACCESS_REQUIRED',
+      message: 'Pilot evaluation summaries are restricted to authorized study administrators.',
+    });
+  }
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ success: false, error: 'DATABASE_UNAVAILABLE' });
+  }
+  try {
+    const docs = await MongoPilotEvaluation.find().lean();
+    const total = docs.length;
+    const interpreters = docs.filter((d) => d.participantRole === 'QUALIFIED_ISL_INTERPRETER').length;
+    const deafParticipants = docs.filter((d) => d.participantRole === 'DEAF_HOH_PARTICIPANT').length;
+    const avg = (arr) => (arr.length ? Number((arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2)) : null);
+    const motionRatings = docs.map((d) => d.avatarMotionQualityRating).filter((v) => typeof v === 'number');
+    const compRatings = docs.map((d) => d.comprehensionRating).filter((v) => typeof v === 'number');
+    const lingRatings = docs.map((d) => d.linguisticAccuracyRating).filter((v) => typeof v === 'number');
+    const completed = docs.filter((d) => d.taskCompleted).length;
+
+    return res.json({
+      success: true,
+      status: interpreters >= 2 && deafParticipants >= 5 ? 'PILOT_THRESHOLD_MET' : 'PENDING_HUMAN_EVALUATION',
+      totalEvaluations: total,
+      qualifiedInterpreters: interpreters,
+      deafHohParticipants: deafParticipants,
+      taskCompletionRate: total ? Number((completed / total).toFixed(3)) : null,
+      meanAvatarMotionQuality: avg(motionRatings),
+      meanComprehension: avg(compRatings),
+      meanLinguisticAccuracy: avg(lingRatings),
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err?.message || 'Summary query failed' });
+  }
+});
+
+// Participant withdrawal / data deletion endpoint (Blocker 6 privacy & retention)
+app.delete('/api/v1/pilot/evaluations/:sessionCode', async (req, res) => {
+  if (mongoose.connection.readyState !== 1) {
+    return res.status(503).json({ success: false, error: 'DATABASE_UNAVAILABLE' });
+  }
+  const sessionCode = String(req.params.sessionCode || '').trim().slice(0, 64);
+  if (!sessionCode) {
+    return res.status(400).json({ success: false, error: 'INVALID_SESSION_CODE' });
+  }
+  const authUser = getAuthenticatedUser(req);
+  const confirmWithdrawal = req.body?.confirmWithdrawal === true || req.query?.confirmWithdrawal === 'true';
+  if (!confirmWithdrawal && (!authUser || authUser.role !== 'admin')) {
+    return res.status(400).json({
+      success: false,
+      error: 'WITHDRAWAL_CONFIRMATION_REQUIRED',
+      message: 'Provide confirmWithdrawal=true or admin authorization to delete pilot records.',
+    });
+  }
+  try {
+    const result = await MongoPilotEvaluation.deleteMany({ sessionCode });
+    return res.json({
+      success: true,
+      sessionCode,
+      deletedCount: result.deletedCount || 0,
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err?.message || 'Withdrawal deletion failed' });
+  }
 });
 
 app.use(centralizedErrorHandler);

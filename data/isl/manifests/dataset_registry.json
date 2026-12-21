@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-19T08:09:09.904146+00:00",
+  "datasets": [
+    {
+      "id": "isl_fingerspelling",
+      "name": "ISL-Fingerspelling",
+      "officialUrl": "https://huggingface.co/datasets/kirandevraj/ISL-Fingerspelling",
+      "projectPage": "https://kirandevraj.github.io/ISL-Fingerspelling/",
+      "language": "ISL",
+      "type": "continuous_fingerspelling",
+      "access": "DIRECT_PUBLIC_DOWNLOAD",
+      "license": "Research / Academic (see Hugging Face dataset card; WSLP @ AACL-IJCNLP 2025 & ICPR 2026)",
+      "commercialUse": "Not explicitly granted; treat as research-only unless author grants commercial license",
+      "publisherReportedCounts": {
+        "segments": 1308,
+        "durationMin": 70.85,
+        "characters": 14685,
+        "signers": 3
+      }
+    },
+    {
+      "id": "isign",
+      "name": "iSign (Exploration-Lab)",
+      "officialUrl": "https://huggingface.co/datasets/Exploration-Lab/iSign",
+      "language": "ISL",
+      "type": "continuous_sentence_and_pose",
+      "access": "DIRECT_PUBLIC_DOWNLOAD (228.14 GB full media; CSV metadata ~10 MB)",
+      "license": "CC-BY-NC 4.0",
+      "commercialUse": "Prohibited (Non-Commercial)",
+      "publisherReportedCounts": {
+        "videos": 127105,
+        "poseArchiveGB": 170.23,
+        "videoArchiveGB": 57.9
+      }
+    },
+    {
+      "id": "fdmse_isl",
+      "name": "FDMSE-ISL (RKMVERI)",
+      "officialUrl": "https://cs.rkmvu.ac.in/~isl/isl-dataset/",
+      "language": "ISL",
+      "type": "isolated_multiview",
+      "access": "REQUIRES_ACADEMIC_APPROVAL (email soumitra.samanta@gm.rkmvu.ac.in / suvajit.patra.cs20@gm.rkmvu.ac.in)",
+      "license": "Academic / Research Use Only upon request",
+      "commercialUse": "Prohibited",
+      "publisherReportedCounts": {
+        "signs": 2002,
+        "videos": 40033,
+        "signers": 20
+      }
+    },
+    {
+      "id": "isl_cslrt",
+      "name": "ISL-CSLTR (SASTRA / Mendeley Data)",
+      "officialUrl": "https://data.mendeley.com/datasets/kcmpdxky7p/1",
+      "language": "ISL",
+      "type": "continuous_sentence",
+      "access": "MANUAL_BROWSER_DOWNLOAD_RECOMMENDED (Mendeley Data blocks automated non-browser clients with HTTP 403)",
+      "license": "CC BY 4.0 (Mendeley Data)",
+      "commercialUse": "Permitted with attribution under CC BY 4.0",
+      "publisherReportedCounts": {
+        "videos": 700,
+        "sentences": 100,
+        "signers": 7
+      }
+    },
+    {
+      "id": "ish_news",
+      "name": "ISH-NEWS (Scientific Reports 2026)",
+      "officialUrl": "https://www.nature.com/articles/s41598-026-60893-0",
+      "language": "ISL",
+      "type": "continuous_sentence",
+      "access": "REQUIRES_AUTHOR_DATA_AVAILABILITY_REQUEST",
+      "license": "Research / Publisher Data Availability terms",
+      "commercialUse": "Restricted",
+      "publisherReportedCounts": {
+        "sentenceVideos": 4222,
+        "vocabularyWords": 6500
+      }
+    }
+  ]
+}

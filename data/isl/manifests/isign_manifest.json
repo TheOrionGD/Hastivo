@@ -1,0 +1,17 @@
+{
+  "datasetId": "isign",
+  "officialUrl": "https://huggingface.co/datasets/Exploration-Lab/iSign",
+  "downloadDate": "2026-12-19T08:09:10.622151+00:00",
+  "license": "CC-BY-NC 4.0 (Non-Commercial Research)",
+  "verifiedOnDisk": {
+    "totalFiles": 4,
+    "totalSizeMB": 0.0,
+    "videoFilesCount": 0,
+    "poseFilesCount": 0,
+    "annotationFilesCount": 0,
+    "emptyOrCorruptFiles": [],
+    "annotationChecksumsSha256": {
+      "README.md": "e9e02d04f28f02c289a0289ebf03d1ee468e583e8f087f76b4411f4eab04664c"
+    }
+  }
+}

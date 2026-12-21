@@ -64,7 +64,9 @@ continuous_recognizer = ContinuousSignRecognizer(window_size=30, stride=5)
 @app.get("/health")
 @app.get("/api/v1/health")
 def health_check():
+    from pathlib import Path
     clf_status = get_classifier_status()
+    fs_ckpt = Path(__file__).resolve().parent / "models" / "continuous_fs_ctc.pt"
     return {
         "status": "healthy" if (clf_status["modelLoaded"] or continuous_recognizer.weights_loaded) else "degraded",
         "service": vision_settings.SERVICE_NAME,
@@ -76,9 +78,11 @@ def health_check():
         "islDatasetConfigured": isl_dataset_service.get_dataset_status()["isAvailable"],
         "staticClassifierLoaded": clf_status["modelLoaded"],
         "staticClassifierVersion": clf_status["modelVersion"],
+        "continuousFingerspellingLoaded": fs_ckpt.exists(),
         "continuousModelLoaded": continuous_recognizer.weights_loaded,
+        "continuousModelArch": continuous_recognizer.arch,
         "continuousRecognitionPipeline": "ONLINE" if continuous_recognizer.weights_loaded else "UNAVAILABLE_NO_WEIGHTS",
-        "continuousVocabSize": len(continuous_recognizer.model.classifier[-1].weight),
+        "continuousVocabSize": len(continuous_recognizer.vocab),
     }
 
 @app.post("/api/v1/vision/continuous-frame")
@@ -100,10 +104,19 @@ def api_continuous_sequence(req: ContinuousSequenceRequest):
     """
     Decodes full dynamic multi-frame continuous sequence into ordered recognized sign sequence.
     """
-    tokens = continuous_recognizer.process_continuous_sequence(req.frameLandmarks)
+    import time
+    t0 = time.perf_counter()
+    try:
+        tokens = continuous_recognizer.process_continuous_sequence(req.frameLandmarks)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc))
     return {
         "status": "success",
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "latencyMs": round((time.perf_counter() - t0) * 1000.0, 3),
+        "arch": continuous_recognizer.arch,
         "count": len(tokens),
         "recognizedTokens": tokens
     }

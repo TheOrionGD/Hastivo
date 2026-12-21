@@ -241,7 +241,7 @@ export function AdminLayout({ children, title, subtitle, actions }) {
       className="min-h-screen bg-background text-foreground flex flex-col md:flex-row relative selection:bg-coral selection:text-charcoal font-sans"
     >
       {/* Ambient Spatial Lighting */}
-      <div className="aurora-glow -top-32 -left-32 w-[550px] h-[550px] pointer-events-none opacity-40" />
+      <div className="aurora-glow absolute -top-32 -left-32 w-[550px] h-[550px] pointer-events-none opacity-40" />
 
       {/* Admin Sidebar Navigation */}
       <aside className="w-full md:w-72 bg-surface/85 backdrop-blur-2xl border-r border-border/80 flex flex-col shrink-0 z-30 select-none">

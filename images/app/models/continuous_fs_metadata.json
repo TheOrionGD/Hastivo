@@ -1,0 +1,12 @@
+{
+  "modelVersion": "isl-fs-bilstm_ctc-v1.0.0",
+  "architecture": "bilstm_ctc",
+  "dataset": "kirandevraj/ISL-Fingerspelling",
+  "inputDim": 258,
+  "vocabSize": 39,
+  "trainSamples": 24,
+  "valSamples": 45,
+  "testSamples": 15,
+  "unseenSignerTestCER": 0.7222,
+  "trainedAt": "2026-12-19T08:29:04.258598+00:00"
+}

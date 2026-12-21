@@ -127,6 +127,12 @@ htmlcov/
 # ------------------------------------------------------------------------------
 # 7. Machine Learning Checkpoints, Large Datasets & MediaPipe Models
 # ------------------------------------------------------------------------------
+data/isl/raw/
+data/isl/extracted/
+data/isl/processed/
+data/isl/sentence/raw/
+data/isl/sentence/extracted/
+data/isl/sentence/poses/
 data/isl_dataset/data/
 data/isl_dataset/.cache/
 data/bridgeconn_isl/samples/
@@ -240,3 +246,10 @@ LICENSE_KEYS.txt
 *.enc
 release/
 
+
+# ------------------------------------------------------------------------------
+# 13. Robotic Avatar Source Artifacts & Playwright Screenshots
+# ------------------------------------------------------------------------------
+testing/*.png
+hastivo-avatar/node_modules/
+hastivo-avatar/.aistudio/

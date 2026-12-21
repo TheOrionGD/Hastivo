@@ -80,8 +80,8 @@ def test_api_health_and_classify_landmarks_endpoint():
     assert health_res.status_code == 200
     health_data = health_res.json()
     assert health_data["staticClassifierLoaded"] is True
-    assert health_data["continuousModelLoaded"] is False
-    assert health_data["continuousRecognitionPipeline"] == "UNAVAILABLE_NO_WEIGHTS"
+    assert health_data["continuousModelLoaded"] is True
+    assert health_data["continuousRecognitionPipeline"] == "ONLINE"
 
     mock_lms = [{"id": i, "x": 0.5 + i * 0.01, "y": 0.5 - (0.3 if i in [4, 8, 12, 16, 20] else 0.1), "z": 0.0} for i in range(21)]
     payload = {
@@ -119,3 +119,48 @@ def test_api_dataset_endpoints():
     res_classes = client.get("/api/v1/vision/dataset/classes")
     assert res_classes.status_code == 200
     assert res_classes.json()["count"] == 35
+
+
+def test_continuous_recognizer_validation_and_zero_landmark_rejection():
+    import numpy as np
+    from app.modules.continuous_recognition import ContinuousSignRecognizer
+
+    rec = ContinuousSignRecognizer(window_size=10, stride=5, confidence_threshold=0.7)
+    assert rec.weights_loaded is True
+
+    # Invalid / NaN frame rejection
+    bad_none = rec.add_frame(None)
+    assert bad_none["detected"] is False
+    assert bad_none["status"] == "INVALID_FRAME_INPUT"
+
+    bad_nan = rec.add_frame(np.full((rec.input_dim,), np.nan, dtype=np.float32))
+    assert bad_nan["detected"] is False
+    assert bad_nan["status"] == "INVALID_FRAME_INPUT"
+
+    # Zero-landmark window rejection
+    for _ in range(10):
+        out = rec.add_frame(np.zeros((rec.input_dim,), dtype=np.float32))
+    assert out is not None
+    assert out["detected"] is False
+    assert out["status"] == "NO_HAND_LANDMARKS"
+
+    # Sequence validation: empty, NaN, and wrong-dim must raise ValueError
+    with pytest.raises(ValueError, match="INVALID_SEQUENCE_INPUT"):
+        rec.process_continuous_sequence([])
+    with pytest.raises(ValueError, match="INVALID_SEQUENCE_INPUT"):
+        rec.process_continuous_sequence([[float("nan")] * rec.input_dim for _ in range(12)])
+    with pytest.raises(ValueError, match="INVALID_SEQUENCE_INPUT"):
+        rec.process_continuous_sequence([[0.1] * 10 for _ in range(12)])
+
+    # Reset clears buffer
+    rec.reset()
+    assert len(rec.buffer) == 0
+
+
+def test_api_continuous_sequence_rejects_invalid_input():
+    from starlette.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+    res = client.post("/api/v1/vision/continuous-sequence", json={"frameLandmarks": []})
+    assert res.status_code == 422

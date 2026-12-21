@@ -5,7 +5,7 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { TypewriterText, NumberFlow, BorderBeam } from "@/components/ui/smoothui";
 
-const BG_VIDEO_SRC = "https://res.cloudinary.com/b4qngi2o/video/upload/v1793781030/bg.mp4";
+const BG_VIDEO_SRC = "";
 
 /**
  * XPMilestoneCelebrationModal

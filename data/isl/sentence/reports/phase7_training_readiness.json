@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-19T13:38:22.963346+00:00",
+  "continuousSentenceModel": "continuous_bilstm.pt",
+  "modelStatus": "UNAVAILABLE_NO_WEIGHTS",
+  "tasks": {
+    "TaskA_VideoPoseToGloss": {
+      "readiness": "BLOCKED_MISSING_DATA",
+      "metrics": [
+        "WER",
+        "edit_distance"
+      ]
+    },
+    "TaskB_GlossToEnglish": {
+      "readiness": "BLOCKED_MISSING_DATA",
+      "metrics": [
+        "BLEU",
+        "chrF"
+      ]
+    },
+    "TaskC_DirectPoseToEnglish": {
+      "readiness": "BLOCKED_MISSING_DATA",
+      "metrics": [
+        "BLEU-1..4",
+        "chrF",
+        "METEOR"
+      ]
+    }
+  }
+}

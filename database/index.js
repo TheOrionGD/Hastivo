@@ -34,3 +34,6 @@ export { VideoJob } from './models/VideoJob.js';
 export { GuestUsage } from './models/GuestUsage.js';
 export { IpGuestTrial } from './models/IpGuestTrial.js';
 
+// Blocker 6 — Anonymous ISL Pilot Evaluation Model
+export { PilotEvaluation } from './models/PilotEvaluation.js';
+

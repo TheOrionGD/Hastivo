@@ -1,0 +1,8 @@
+{
+  "invalidInputCheck": "INVALID_INPUT",
+  "missingHandCheck": "ok",
+  "realSequenceStatus": "ok",
+  "framesProcessed": 30,
+  "inferenceLatencyMs": 48.26,
+  "modelVersion": "isl-fs-bilstm_ctc-v1.0.0"
+}

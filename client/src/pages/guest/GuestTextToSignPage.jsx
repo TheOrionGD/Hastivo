@@ -36,7 +36,7 @@ export default function GuestTextToSignPage() {
   const [usageRemaining, setUsageRemaining] = useState(2);
   const [resetCountdown, setResetCountdown] = useState("");
   const [limitReached, setLimitReached] = useState(false);
-  const [selectedAvatar, setSelectedAvatar] = useState("x-bot");
+  const [selectedAvatar, setSelectedAvatar] = useState("mpfb-cc0");
 
   // FETCH: Guest 24h rolling usage limits
   useEffect(() => {
@@ -176,7 +176,14 @@ export default function GuestTextToSignPage() {
 
               {/* 3D WebGL Avatar Canvas */}
               <div className="relative w-full h-full z-10">
-                <AvatarStage className="w-full h-full" modelType={selectedAvatar} />
+                <AvatarStage
+                  className="w-full h-full"
+                  modelType={selectedAvatar}
+                  sequence={glossSequence}
+                  isPlaying={isPlaying}
+                  currentTokenIndex={currentWordIndex}
+                  playbackSpeed={playbackSpeed}
+                />
               </div>
 
               {/* Avatar Selector Switcher */}

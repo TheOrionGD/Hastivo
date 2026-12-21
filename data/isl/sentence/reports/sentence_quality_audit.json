@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-12-19T13:38:22.962754+00:00",
+  "status": "VALIDATED",
+  "totalRecords": 687,
+  "corruptVideos": 0,
+  "missingVideos": 0,
+  "duplicateVideoHashes": 0,
+  "missingTranscripts": 687,
+  "missingGlossSequences": 687,
+  "missingSignerIds": 687
+}

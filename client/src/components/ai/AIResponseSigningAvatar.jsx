@@ -14,7 +14,6 @@ import {
 } from "lucide-react";
 import AvatarScene from "@/components/three/AvatarScene";
 import { GlassButton } from "@/components/glass/GlassControls";
-import { ISL_KINEMATIC_POSES } from "@/animations/avatarGestures";
 
 /**
  * AIResponseSigningAvatar
@@ -27,7 +26,7 @@ import { ISL_KINEMATIC_POSES } from "@/animations/avatarGestures";
 export function AIResponseSigningAvatar({
   text = "",
   glossSequence = [],
-  modelType = "x-bot",
+  modelType = "mpfb-cc0",
   targetSignLanguage = "ISL",
   onSigningStateChange,
   className = "",

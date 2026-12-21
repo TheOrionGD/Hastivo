@@ -87,6 +87,27 @@ import { Route as ResearchAccessibilityRouteImport } from './routes/research/acc
 import { Route as ResearchArchitectureRouteImport } from './routes/research/architecture'
 import { Route as ResearchCorpusRouteImport } from './routes/research/corpus'
 import { Route as ResearchGrammarRouteImport } from './routes/research/grammar'
+import { Route as TestingActivityRouteImport } from './routes/testing/activity'
+import { Route as TestingAiRouteImport } from './routes/testing/ai'
+import { Route as TestingAvatarRouteImport } from './routes/testing/avatar'
+import { Route as TestingCommunityRouteImport } from './routes/testing/community'
+import { Route as TestingCompanionRouteImport } from './routes/testing/companion'
+import { Route as TestingConversationRouteImport } from './routes/testing/conversation'
+import { Route as TestingDashboardRouteImport } from './routes/testing/dashboard'
+import { Route as TestingExplorerRouteImport } from './routes/testing/explorer'
+import { Route as TestingHistoryRouteImport } from './routes/testing/history'
+import { Route as TestingNotificationsRouteImport } from './routes/testing/notifications'
+import { Route as TestingPrivacyRouteImport } from './routes/testing/privacy'
+import { Route as TestingProfileRouteImport } from './routes/testing/profile'
+import { Route as TestingReviewsRouteImport } from './routes/testing/reviews'
+import { Route as TestingSavedRouteImport } from './routes/testing/saved'
+import { Route as TestingSettingsRouteImport } from './routes/testing/settings'
+import { Route as TestingSignToTextRouteImport } from './routes/testing/sign-to-text'
+import { Route as TestingSpeechRouteImport } from './routes/testing/speech'
+import { Route as TestingTextToSignRouteImport } from './routes/testing/text-to-sign'
+import { Route as TestingTranslationRouteImport } from './routes/testing/translation'
+import { Route as TestingVideoStudioRouteImport } from './routes/testing/video-studio'
+import { Route as TestingXpRouteImport } from './routes/testing/xp'
 import { Route as CommunityInvitationsInvitationIdRouteImport } from './routes/community/invitations/$invitationId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -479,6 +500,111 @@ const ResearchGrammarRoute = ResearchGrammarRouteImport.update({
   path: '/research/grammar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestingActivityRoute = TestingActivityRouteImport.update({
+  id: '/testing/activity',
+  path: '/testing/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingAiRoute = TestingAiRouteImport.update({
+  id: '/testing/ai',
+  path: '/testing/ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingAvatarRoute = TestingAvatarRouteImport.update({
+  id: '/testing/avatar',
+  path: '/testing/avatar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingCommunityRoute = TestingCommunityRouteImport.update({
+  id: '/testing/community',
+  path: '/testing/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingCompanionRoute = TestingCompanionRouteImport.update({
+  id: '/testing/companion',
+  path: '/testing/companion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingConversationRoute = TestingConversationRouteImport.update({
+  id: '/testing/conversation',
+  path: '/testing/conversation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingDashboardRoute = TestingDashboardRouteImport.update({
+  id: '/testing/dashboard',
+  path: '/testing/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingExplorerRoute = TestingExplorerRouteImport.update({
+  id: '/testing/explorer',
+  path: '/testing/explorer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingHistoryRoute = TestingHistoryRouteImport.update({
+  id: '/testing/history',
+  path: '/testing/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingNotificationsRoute = TestingNotificationsRouteImport.update({
+  id: '/testing/notifications',
+  path: '/testing/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingPrivacyRoute = TestingPrivacyRouteImport.update({
+  id: '/testing/privacy',
+  path: '/testing/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingProfileRoute = TestingProfileRouteImport.update({
+  id: '/testing/profile',
+  path: '/testing/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingReviewsRoute = TestingReviewsRouteImport.update({
+  id: '/testing/reviews',
+  path: '/testing/reviews',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingSavedRoute = TestingSavedRouteImport.update({
+  id: '/testing/saved',
+  path: '/testing/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingSettingsRoute = TestingSettingsRouteImport.update({
+  id: '/testing/settings',
+  path: '/testing/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingSignToTextRoute = TestingSignToTextRouteImport.update({
+  id: '/testing/sign-to-text',
+  path: '/testing/sign-to-text',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingSpeechRoute = TestingSpeechRouteImport.update({
+  id: '/testing/speech',
+  path: '/testing/speech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingTextToSignRoute = TestingTextToSignRouteImport.update({
+  id: '/testing/text-to-sign',
+  path: '/testing/text-to-sign',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingTranslationRoute = TestingTranslationRouteImport.update({
+  id: '/testing/translation',
+  path: '/testing/translation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingVideoStudioRoute = TestingVideoStudioRouteImport.update({
+  id: '/testing/video-studio',
+  path: '/testing/video-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingXpRoute = TestingXpRouteImport.update({
+  id: '/testing/xp',
+  path: '/testing/xp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CommunityInvitationsInvitationIdRoute =
   CommunityInvitationsInvitationIdRouteImport.update({
     id: '/invitations/$invitationId',
@@ -565,6 +691,27 @@ export interface FileRoutesByFullPath {
   '/research/architecture': typeof ResearchArchitectureRoute
   '/research/corpus': typeof ResearchCorpusRoute
   '/research/grammar': typeof ResearchGrammarRoute
+  '/testing/activity': typeof TestingActivityRoute
+  '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar': typeof TestingAvatarRoute
+  '/testing/community': typeof TestingCommunityRoute
+  '/testing/companion': typeof TestingCompanionRoute
+  '/testing/conversation': typeof TestingConversationRoute
+  '/testing/dashboard': typeof TestingDashboardRoute
+  '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/history': typeof TestingHistoryRoute
+  '/testing/notifications': typeof TestingNotificationsRoute
+  '/testing/privacy': typeof TestingPrivacyRoute
+  '/testing/profile': typeof TestingProfileRoute
+  '/testing/reviews': typeof TestingReviewsRoute
+  '/testing/saved': typeof TestingSavedRoute
+  '/testing/settings': typeof TestingSettingsRoute
+  '/testing/sign-to-text': typeof TestingSignToTextRoute
+  '/testing/speech': typeof TestingSpeechRoute
+  '/testing/text-to-sign': typeof TestingTextToSignRoute
+  '/testing/translation': typeof TestingTranslationRoute
+  '/testing/video-studio': typeof TestingVideoStudioRoute
+  '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
 }
 export interface FileRoutesByTo {
@@ -646,6 +793,27 @@ export interface FileRoutesByTo {
   '/research/architecture': typeof ResearchArchitectureRoute
   '/research/corpus': typeof ResearchCorpusRoute
   '/research/grammar': typeof ResearchGrammarRoute
+  '/testing/activity': typeof TestingActivityRoute
+  '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar': typeof TestingAvatarRoute
+  '/testing/community': typeof TestingCommunityRoute
+  '/testing/companion': typeof TestingCompanionRoute
+  '/testing/conversation': typeof TestingConversationRoute
+  '/testing/dashboard': typeof TestingDashboardRoute
+  '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/history': typeof TestingHistoryRoute
+  '/testing/notifications': typeof TestingNotificationsRoute
+  '/testing/privacy': typeof TestingPrivacyRoute
+  '/testing/profile': typeof TestingProfileRoute
+  '/testing/reviews': typeof TestingReviewsRoute
+  '/testing/saved': typeof TestingSavedRoute
+  '/testing/settings': typeof TestingSettingsRoute
+  '/testing/sign-to-text': typeof TestingSignToTextRoute
+  '/testing/speech': typeof TestingSpeechRoute
+  '/testing/text-to-sign': typeof TestingTextToSignRoute
+  '/testing/translation': typeof TestingTranslationRoute
+  '/testing/video-studio': typeof TestingVideoStudioRoute
+  '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
 }
 export interface FileRoutesById {
@@ -728,6 +896,27 @@ export interface FileRoutesById {
   '/research/architecture': typeof ResearchArchitectureRoute
   '/research/corpus': typeof ResearchCorpusRoute
   '/research/grammar': typeof ResearchGrammarRoute
+  '/testing/activity': typeof TestingActivityRoute
+  '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar': typeof TestingAvatarRoute
+  '/testing/community': typeof TestingCommunityRoute
+  '/testing/companion': typeof TestingCompanionRoute
+  '/testing/conversation': typeof TestingConversationRoute
+  '/testing/dashboard': typeof TestingDashboardRoute
+  '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/history': typeof TestingHistoryRoute
+  '/testing/notifications': typeof TestingNotificationsRoute
+  '/testing/privacy': typeof TestingPrivacyRoute
+  '/testing/profile': typeof TestingProfileRoute
+  '/testing/reviews': typeof TestingReviewsRoute
+  '/testing/saved': typeof TestingSavedRoute
+  '/testing/settings': typeof TestingSettingsRoute
+  '/testing/sign-to-text': typeof TestingSignToTextRoute
+  '/testing/speech': typeof TestingSpeechRoute
+  '/testing/text-to-sign': typeof TestingTextToSignRoute
+  '/testing/translation': typeof TestingTranslationRoute
+  '/testing/video-studio': typeof TestingVideoStudioRoute
+  '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
 }
 export interface FileRouteTypes {
@@ -811,6 +1000,27 @@ export interface FileRouteTypes {
     | '/research/architecture'
     | '/research/corpus'
     | '/research/grammar'
+    | '/testing/activity'
+    | '/testing/ai'
+    | '/testing/avatar'
+    | '/testing/community'
+    | '/testing/companion'
+    | '/testing/conversation'
+    | '/testing/dashboard'
+    | '/testing/explorer'
+    | '/testing/history'
+    | '/testing/notifications'
+    | '/testing/privacy'
+    | '/testing/profile'
+    | '/testing/reviews'
+    | '/testing/saved'
+    | '/testing/settings'
+    | '/testing/sign-to-text'
+    | '/testing/speech'
+    | '/testing/text-to-sign'
+    | '/testing/translation'
+    | '/testing/video-studio'
+    | '/testing/xp'
     | '/community/invitations/$invitationId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -892,6 +1102,27 @@ export interface FileRouteTypes {
     | '/research/architecture'
     | '/research/corpus'
     | '/research/grammar'
+    | '/testing/activity'
+    | '/testing/ai'
+    | '/testing/avatar'
+    | '/testing/community'
+    | '/testing/companion'
+    | '/testing/conversation'
+    | '/testing/dashboard'
+    | '/testing/explorer'
+    | '/testing/history'
+    | '/testing/notifications'
+    | '/testing/privacy'
+    | '/testing/profile'
+    | '/testing/reviews'
+    | '/testing/saved'
+    | '/testing/settings'
+    | '/testing/sign-to-text'
+    | '/testing/speech'
+    | '/testing/text-to-sign'
+    | '/testing/translation'
+    | '/testing/video-studio'
+    | '/testing/xp'
     | '/community/invitations/$invitationId'
   id:
     | '__root__'
@@ -973,6 +1204,27 @@ export interface FileRouteTypes {
     | '/research/architecture'
     | '/research/corpus'
     | '/research/grammar'
+    | '/testing/activity'
+    | '/testing/ai'
+    | '/testing/avatar'
+    | '/testing/community'
+    | '/testing/companion'
+    | '/testing/conversation'
+    | '/testing/dashboard'
+    | '/testing/explorer'
+    | '/testing/history'
+    | '/testing/notifications'
+    | '/testing/privacy'
+    | '/testing/profile'
+    | '/testing/reviews'
+    | '/testing/saved'
+    | '/testing/settings'
+    | '/testing/sign-to-text'
+    | '/testing/speech'
+    | '/testing/text-to-sign'
+    | '/testing/translation'
+    | '/testing/video-studio'
+    | '/testing/xp'
     | '/community/invitations/$invitationId'
   fileRoutesById: FileRoutesById
 }
@@ -1055,6 +1307,27 @@ export interface RootRouteChildren {
   ResearchArchitectureRoute: typeof ResearchArchitectureRoute
   ResearchCorpusRoute: typeof ResearchCorpusRoute
   ResearchGrammarRoute: typeof ResearchGrammarRoute
+  TestingActivityRoute: typeof TestingActivityRoute
+  TestingAiRoute: typeof TestingAiRoute
+  TestingAvatarRoute: typeof TestingAvatarRoute
+  TestingCommunityRoute: typeof TestingCommunityRoute
+  TestingCompanionRoute: typeof TestingCompanionRoute
+  TestingConversationRoute: typeof TestingConversationRoute
+  TestingDashboardRoute: typeof TestingDashboardRoute
+  TestingExplorerRoute: typeof TestingExplorerRoute
+  TestingHistoryRoute: typeof TestingHistoryRoute
+  TestingNotificationsRoute: typeof TestingNotificationsRoute
+  TestingPrivacyRoute: typeof TestingPrivacyRoute
+  TestingProfileRoute: typeof TestingProfileRoute
+  TestingReviewsRoute: typeof TestingReviewsRoute
+  TestingSavedRoute: typeof TestingSavedRoute
+  TestingSettingsRoute: typeof TestingSettingsRoute
+  TestingSignToTextRoute: typeof TestingSignToTextRoute
+  TestingSpeechRoute: typeof TestingSpeechRoute
+  TestingTextToSignRoute: typeof TestingTextToSignRoute
+  TestingTranslationRoute: typeof TestingTranslationRoute
+  TestingVideoStudioRoute: typeof TestingVideoStudioRoute
+  TestingXpRoute: typeof TestingXpRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1605,6 +1878,153 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchGrammarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testing/activity': {
+      id: '/testing/activity'
+      path: '/testing/activity'
+      fullPath: '/testing/activity'
+      preLoaderRoute: typeof TestingActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/ai': {
+      id: '/testing/ai'
+      path: '/testing/ai'
+      fullPath: '/testing/ai'
+      preLoaderRoute: typeof TestingAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/avatar': {
+      id: '/testing/avatar'
+      path: '/testing/avatar'
+      fullPath: '/testing/avatar'
+      preLoaderRoute: typeof TestingAvatarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/community': {
+      id: '/testing/community'
+      path: '/testing/community'
+      fullPath: '/testing/community'
+      preLoaderRoute: typeof TestingCommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/companion': {
+      id: '/testing/companion'
+      path: '/testing/companion'
+      fullPath: '/testing/companion'
+      preLoaderRoute: typeof TestingCompanionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/conversation': {
+      id: '/testing/conversation'
+      path: '/testing/conversation'
+      fullPath: '/testing/conversation'
+      preLoaderRoute: typeof TestingConversationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/dashboard': {
+      id: '/testing/dashboard'
+      path: '/testing/dashboard'
+      fullPath: '/testing/dashboard'
+      preLoaderRoute: typeof TestingDashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/explorer': {
+      id: '/testing/explorer'
+      path: '/testing/explorer'
+      fullPath: '/testing/explorer'
+      preLoaderRoute: typeof TestingExplorerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/history': {
+      id: '/testing/history'
+      path: '/testing/history'
+      fullPath: '/testing/history'
+      preLoaderRoute: typeof TestingHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/notifications': {
+      id: '/testing/notifications'
+      path: '/testing/notifications'
+      fullPath: '/testing/notifications'
+      preLoaderRoute: typeof TestingNotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/privacy': {
+      id: '/testing/privacy'
+      path: '/testing/privacy'
+      fullPath: '/testing/privacy'
+      preLoaderRoute: typeof TestingPrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/profile': {
+      id: '/testing/profile'
+      path: '/testing/profile'
+      fullPath: '/testing/profile'
+      preLoaderRoute: typeof TestingProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/reviews': {
+      id: '/testing/reviews'
+      path: '/testing/reviews'
+      fullPath: '/testing/reviews'
+      preLoaderRoute: typeof TestingReviewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/saved': {
+      id: '/testing/saved'
+      path: '/testing/saved'
+      fullPath: '/testing/saved'
+      preLoaderRoute: typeof TestingSavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/settings': {
+      id: '/testing/settings'
+      path: '/testing/settings'
+      fullPath: '/testing/settings'
+      preLoaderRoute: typeof TestingSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/sign-to-text': {
+      id: '/testing/sign-to-text'
+      path: '/testing/sign-to-text'
+      fullPath: '/testing/sign-to-text'
+      preLoaderRoute: typeof TestingSignToTextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/speech': {
+      id: '/testing/speech'
+      path: '/testing/speech'
+      fullPath: '/testing/speech'
+      preLoaderRoute: typeof TestingSpeechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/text-to-sign': {
+      id: '/testing/text-to-sign'
+      path: '/testing/text-to-sign'
+      fullPath: '/testing/text-to-sign'
+      preLoaderRoute: typeof TestingTextToSignRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/translation': {
+      id: '/testing/translation'
+      path: '/testing/translation'
+      fullPath: '/testing/translation'
+      preLoaderRoute: typeof TestingTranslationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/video-studio': {
+      id: '/testing/video-studio'
+      path: '/testing/video-studio'
+      fullPath: '/testing/video-studio'
+      preLoaderRoute: typeof TestingVideoStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/xp': {
+      id: '/testing/xp'
+      path: '/testing/xp'
+      fullPath: '/testing/xp'
+      preLoaderRoute: typeof TestingXpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/community/invitations/$invitationId': {
       id: '/community/invitations/$invitationId'
       path: '/invitations/$invitationId'
@@ -1706,6 +2126,27 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchArchitectureRoute: ResearchArchitectureRoute,
   ResearchCorpusRoute: ResearchCorpusRoute,
   ResearchGrammarRoute: ResearchGrammarRoute,
+  TestingActivityRoute: TestingActivityRoute,
+  TestingAiRoute: TestingAiRoute,
+  TestingAvatarRoute: TestingAvatarRoute,
+  TestingCommunityRoute: TestingCommunityRoute,
+  TestingCompanionRoute: TestingCompanionRoute,
+  TestingConversationRoute: TestingConversationRoute,
+  TestingDashboardRoute: TestingDashboardRoute,
+  TestingExplorerRoute: TestingExplorerRoute,
+  TestingHistoryRoute: TestingHistoryRoute,
+  TestingNotificationsRoute: TestingNotificationsRoute,
+  TestingPrivacyRoute: TestingPrivacyRoute,
+  TestingProfileRoute: TestingProfileRoute,
+  TestingReviewsRoute: TestingReviewsRoute,
+  TestingSavedRoute: TestingSavedRoute,
+  TestingSettingsRoute: TestingSettingsRoute,
+  TestingSignToTextRoute: TestingSignToTextRoute,
+  TestingSpeechRoute: TestingSpeechRoute,
+  TestingTextToSignRoute: TestingTextToSignRoute,
+  TestingTranslationRoute: TestingTranslationRoute,
+  TestingVideoStudioRoute: TestingVideoStudioRoute,
+  TestingXpRoute: TestingXpRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

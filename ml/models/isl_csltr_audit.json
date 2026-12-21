@@ -1,0 +1,209 @@
+{
+  "dataset": "ISL-CSLTR",
+  "licence": "CC BY 4.0",
+  "total_samples": 687,
+  "num_classes": 101,
+  "samples_per_class": {
+    "min": 1,
+    "median": 7.0,
+    "mean": 6.8,
+    "max": 9,
+    "classes_lt_3": [
+      "i dont agree",
+      "No need to worry dont worry"
+    ],
+    "classes_lt_5": 3
+  },
+  "signer_distribution": {
+    "UNSPECIFIED": 687
+  },
+  "signer_independent_split_possible": false,
+  "sequence_frames_sampled_at_2": {
+    "min": 13,
+    "p25": 38.0,
+    "median": 48.0,
+    "p95": 75.0,
+    "max": 2250
+  },
+  "duration_sec_est": {
+    "min": 0.96,
+    "median": 3.76,
+    "p95": 5.92,
+    "max": 179.92
+  },
+  "landmark_quality": {
+    "mean_missing_hand_ratio": 0.2602,
+    "mean_missing_body_ratio": 0.0003,
+    "mean_valid_hand_confidence": 0.957,
+    "sequences_gt_50pct_missing_hand": 65
+  },
+  "corrupt_or_degenerate_count": 0,
+  "corrupt_or_degenerate": [],
+  "exact_duplicate_video_groups": 5,
+  "exact_duplicate_samples": [
+    [
+      "isl_csltr:MVI_6817",
+      "isl_csltr:something (2)"
+    ],
+    [
+      "isl_csltr:worry",
+      "isl_csltr:MVI_6496"
+    ],
+    [
+      "isl_csltr:agree",
+      "isl_csltr:MVI_6494"
+    ],
+    [
+      "isl_csltr:love",
+      "isl_csltr:MVI_6814"
+    ],
+    [
+      "isl_csltr:never hurt",
+      "isl_csltr:MVI_6499"
+    ]
+  ],
+  "near_duplicate_pairs_gt_0_995": 1530,
+  "near_duplicates_sample": [
+    {
+      "a": "isl_csltr:free (3)",
+      "b": "isl_csltr:free (4)",
+      "class_a": "are you free today",
+      "class_b": "are you free today",
+      "cosine_sim": 0.99608
+    },
+    {
+      "a": "isl_csltr:free (3)",
+      "b": "isl_csltr:free",
+      "class_a": "are you free today",
+      "class_b": "are you free today",
+      "cosine_sim": 0.99574
+    },
+    {
+      "a": "isl_csltr:free (3)",
+      "b": "isl_csltr:agree (3)",
+      "class_a": "are you free today",
+      "class_b": "i do not agree",
+      "cosine_sim": 0.99726
+    },
+    {
+      "a": "isl_csltr:free (3)",
+      "b": "isl_csltr:never hurt (3)",
+      "class_a": "are you free today",
+      "class_b": "now onwards he will never hurt you",
+      "cosine_sim": 0.99696
+    },
+    {
+      "a": "isl_csltr:free (3)",
+      "b": "isl_csltr:truth (3)",
+      "class_a": "are you free today",
+      "class_b": "tell me truth",
+      "cosine_sim": 0.99581
+    },
+    {
+      "a": "isl_csltr:free (4)",
+      "b": "isl_csltr:free",
+      "class_a": "are you free today",
+      "class_b": "are you free today",
+      "cosine_sim": 0.99584
+    },
+    {
+      "a": "isl_csltr:free (4)",
+      "b": "isl_csltr:truth (3)",
+      "class_a": "are you free today",
+      "class_b": "tell me truth",
+      "cosine_sim": 0.99625
+    },
+    {
+      "a": "isl_csltr:free (5)",
+      "b": "isl_csltr:mean (5)",
+      "class_a": "are you free today",
+      "class_b": "i do not mean it",
+      "cosine_sim": 0.99557
+    },
+    {
+      "a": "isl_csltr:free (5)",
+      "b": "isl_csltr:difference (5)",
+      "class_a": "are you free today",
+      "class_b": "it does not make any difference to me",
+      "cosine_sim": 0.99508
+    },
+    {
+      "a": "isl_csltr:free",
+      "b": "isl_csltr:difference",
+      "class_a": "are you free today",
+      "class_b": "it does not make any difference to me",
+      "cosine_sim": 0.99633
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:train (2)",
+      "class_a": "are you hiding something",
+      "class_b": "he came by train",
+      "cosine_sim": 0.99518
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:bored",
+      "class_a": "are you hiding something",
+      "class_b": "i am feeling bored",
+      "cosine_sim": 0.99554
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:agree",
+      "class_a": "are you hiding something",
+      "class_b": "i do not agree",
+      "cosine_sim": 0.99728
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:MVI_6494",
+      "class_a": "are you hiding something",
+      "class_b": "i dont agree",
+      "cosine_sim": 0.99728
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:MVI_6505",
+      "class_a": "are you hiding something",
+      "class_b": "i like you i love you",
+      "cosine_sim": 0.99627
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:truth",
+      "class_a": "are you hiding something",
+      "class_b": "tell me truth",
+      "cosine_sim": 0.99583
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:MVI_6495",
+      "class_a": "are you hiding something",
+      "class_b": "what happened",
+      "cosine_sim": 0.99577
+    },
+    {
+      "a": "isl_csltr:MVI_6507",
+      "b": "isl_csltr:donotcare",
+      "class_a": "are you hiding something",
+      "class_b": "you do anything, i do not care",
+      "cosine_sim": 0.99664
+    },
+    {
+      "a": "isl_csltr:MVI_6685",
+      "b": "isl_csltr:favour (2)",
+      "class_a": "are you hiding something",
+      "class_b": "do me a favour",
+      "cosine_sim": 0.99515
+    },
+    {
+      "a": "isl_csltr:MVI_6685",
+      "b": "isl_csltr:today (2)",
+      "class_a": "are you hiding something",
+      "class_b": "he would be coming today",
+      "cosine_sim": 0.99515
+    }
+  ],
+  "leakage_risk": "Found 5 exact duplicate video groups (MVI_* aliases) and signer_id is UNSPECIFIED in corpus metadata; deduplication by video SHA-256 is required before splitting."
+}

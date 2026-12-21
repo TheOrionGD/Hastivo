@@ -1,0 +1,142 @@
+{
+  "software": {
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5"
+  },
+  "checkpoint": {
+    "path": "images/app/models/continuous_fs_ctc.pt",
+    "sha256": "87fb568172f4fa84ce32e867a61b4e0510f473bf1f1961dd19a2353ca7593525",
+    "arch": "bilstm_ctc",
+    "inputDim": 258,
+    "vocabSize": 39,
+    "sizeMB": 4.141
+  },
+  "reproducedTestEvaluation": {
+    "cer": 0.7222,
+    "totalEdits": 130,
+    "totalChars": 180,
+    "samples": 15,
+    "meanBatchLatencyMs": 88.84,
+    "perSigner": {
+      "signer_02": {
+        "samples": 15,
+        "cer": 0.7222
+      }
+    },
+    "samplePredictions": [
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg000",
+        "signer": "signer_02",
+        "ref": "amit shah",
+        "hyp": "paddekha"
+      },
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg001",
+        "signer": "signer_02",
+        "ref": "satya pal malik",
+        "hyp": "satpadpad"
+      },
+      {
+        "sample_id": "isl_fs:0-OkQwU0Yl0_seg002",
+        "signer": "signer_02",
+        "ref": "al-badr",
+        "hyp": "depsaisa"
+      },
+      {
+        "sample_id": "isl_fs:08KXlG3cqsE_seg000",
+        "signer": "signer_02",
+        "ref": "vidisha baliyan",
+        "hyp": "dihadpr"
+      },
+      {
+        "sample_id": "isl_fs:08KXlG3cqsE_seg001",
+        "signer": "signer_02",
+        "ref": "deepa malik",
+        "hyp": "deiprapad"
+      },
+      {
+        "sample_id": "isl_fs:0QeGPMBwdwE_seg000",
+        "signer": "signer_02",
+        "ref": "harsh vardhan",
+        "hyp": "chahhaha"
+      },
+      {
+        "sample_id": "isl_fs:0pcBPGh4zRg_seg000",
+        "signer": "signer_02",
+        "ref": "manohar ajgaonkar",
+        "hyp": "sasa ha has"
+      },
+      {
+        "sample_id": "isl_fs:0pcBPGh4zRg_seg001",
+        "signer": "signer_02",
+        "ref": "savio messias",
+        "hyp": "sa has"
+      },
+      {
+        "sample_id": "isl_fs:0tAnNTbFYl4_seg000",
+        "signer": "signer_02",
+        "ref": "islamabad",
+        "hyp": "hana"
+      },
+      {
+        "sample_id": "isl_fs:0tAnNTbFYl4_seg001",
+        "signer": "signer_02",
+        "ref": "kyrgystan",
+        "hyp": "e a ha"
+      },
+      {
+        "sample_id": "isl_fs:1Iz-3J1C_7g_seg000",
+        "signer": "signer_02",
+        "ref": "nirav modi",
+        "hyp": "cha ai"
+      },
+      {
+        "sample_id": "isl_fs:1fwC-OTCSx8_seg000",
+        "signer": "signer_02",
+        "ref": "zafar farooqui",
+        "hyp": "dradaas"
+      },
+      {
+        "sample_id": "isl_fs:2KoaQCJSzuI_seg000",
+        "signer": "signer_02",
+        "ref": "m.g.gaikwad",
+        "hyp": "maaaka"
+      },
+      {
+        "sample_id": "isl_fs:2KoaQCJSzuI_seg001",
+        "signer": "signer_02",
+        "ref": "devendra fadnavis",
+        "hyp": "diaecaas"
+      },
+      {
+        "sample_id": "isl_fs:2PD6WQLA63s_seg000",
+        "signer": "signer_02",
+        "ref": "birju sala",
+        "hyp": "sai ha"
+      }
+    ]
+  },
+  "signerFeatureDistributions": {
+    "signer_00": {
+      "extractedSamples": 40,
+      "meanFrames": 36.1,
+      "meanMissingHandRatio": 0.0029,
+      "leftHandActiveRatio": 0.9339,
+      "rightHandActiveRatio": 0.9328
+    },
+    "signer_01": {
+      "extractedSamples": 29,
+      "meanFrames": 31.62,
+      "meanMissingHandRatio": 0.0037,
+      "leftHandActiveRatio": 0.9475,
+      "rightHandActiveRatio": 0.9499
+    },
+    "signer_02": {
+      "extractedSamples": 15,
+      "meanFrames": 38.07,
+      "meanMissingHandRatio": 0.0,
+      "leftHandActiveRatio": 0.9652,
+      "rightHandActiveRatio": 0.9531
+    }
+  }
+}

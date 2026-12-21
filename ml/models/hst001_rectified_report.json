@@ -1,0 +1,566 @@
+{
+  "phase": "Phase 2 Rectified",
+  "experiments": [
+    {
+      "name": "tcn_pyramid_310d_hand",
+      "param_count": 424194,
+      "model_memory_mb": 1.618,
+      "best_val_acc": 0.4941,
+      "test_top1_acc": 0.4471,
+      "test_top3_acc": 0.6,
+      "test_top5_acc": 0.6588,
+      "macro_precision": 0.3496,
+      "macro_recall": 0.3621,
+      "macro_f1": 0.3433,
+      "weighted_f1": 0.4353,
+      "temperature": 1.4,
+      "ece": 0.1114,
+      "ood_reject_rate_at_0_70": 1.0,
+      "latency_ms_per_seq": 0.838,
+      "train_duration_sec": 259.95
+    },
+    {
+      "name": "tcn_pyramid_512d",
+      "param_count": 450050,
+      "model_memory_mb": 1.717,
+      "best_val_acc": 0.5529,
+      "test_top1_acc": 0.4941,
+      "test_top3_acc": 0.6706,
+      "test_top5_acc": 0.6941,
+      "macro_precision": 0.3765,
+      "macro_recall": 0.4136,
+      "macro_f1": 0.3765,
+      "weighted_f1": 0.4647,
+      "temperature": 1.4,
+      "ece": 0.0585,
+      "ood_reject_rate_at_0_70": 0.975,
+      "latency_ms_per_seq": 0.662,
+      "train_duration_sec": 238.59
+    },
+    {
+      "name": "transformer_pyramid_512d",
+      "param_count": 423938,
+      "model_memory_mb": 1.617,
+      "best_val_acc": 0.5765,
+      "test_top1_acc": 0.4941,
+      "test_top3_acc": 0.6941,
+      "test_top5_acc": 0.7412,
+      "macro_precision": 0.372,
+      "macro_recall": 0.4107,
+      "macro_f1": 0.375,
+      "weighted_f1": 0.4667,
+      "temperature": 1.2,
+      "ece": 0.1108,
+      "ood_reject_rate_at_0_70": 1.0,
+      "latency_ms_per_seq": 0.557,
+      "train_duration_sec": 190.26
+    }
+  ],
+  "best_overall_512d": {
+    "name": "transformer_pyramid_512d",
+    "param_count": 423938,
+    "model_memory_mb": 1.617,
+    "best_val_acc": 0.5765,
+    "test_top1_acc": 0.4941,
+    "test_top3_acc": 0.6941,
+    "test_top5_acc": 0.7412,
+    "macro_precision": 0.372,
+    "macro_recall": 0.4107,
+    "macro_f1": 0.375,
+    "weighted_f1": 0.4667,
+    "temperature": 1.2,
+    "ece": 0.1108,
+    "ood_reject_rate_at_0_70": 1.0,
+    "latency_ms_per_seq": 0.557,
+    "train_duration_sec": 190.26
+  },
+  "best_deployable_hand_310d": {
+    "name": "tcn_pyramid_310d_hand",
+    "param_count": 424194,
+    "model_memory_mb": 1.618,
+    "best_val_acc": 0.4941,
+    "test_top1_acc": 0.4471,
+    "test_top3_acc": 0.6,
+    "test_top5_acc": 0.6588,
+    "macro_precision": 0.3496,
+    "macro_recall": 0.3621,
+    "macro_f1": 0.3433,
+    "weighted_f1": 0.4353,
+    "temperature": 1.4,
+    "ece": 0.1114,
+    "ood_reject_rate_at_0_70": 1.0,
+    "latency_ms_per_seq": 0.838,
+    "train_duration_sec": 259.95
+  },
+  "top_confused_pairs": [
+    {
+      "true": "congratulations",
+      "pred": "you can do it",
+      "count": 1
+    },
+    {
+      "true": "could you please talk slower",
+      "pred": "He is going into the room",
+      "count": 1
+    },
+    {
+      "true": "do me a favour",
+      "pred": "what are you doing",
+      "count": 1
+    },
+    {
+      "true": "do not hurt me",
+      "pred": "that is so kind of you",
+      "count": 1
+    },
+    {
+      "true": "do not worry",
+      "pred": "do not make me angry",
+      "count": 1
+    },
+    {
+      "true": "do you need something",
+      "pred": "are you hiding something",
+      "count": 1
+    },
+    {
+      "true": "he is on the way",
+      "pred": "you are welcome",
+      "count": 1
+    },
+    {
+      "true": "he she is my friend",
+      "pred": "we are all with you",
+      "count": 1
+    },
+    {
+      "true": "he would be coming today",
+      "pred": "i am sitting in the class",
+      "count": 1
+    },
+    {
+      "true": "help me",
+      "pred": "you are welcome",
+      "count": 1
+    },
+    {
+      "true": "how can i help you",
+      "pred": "can i help you",
+      "count": 1
+    },
+    {
+      "true": "how can i help you",
+      "pred": "i can not help you there",
+      "count": 1
+    },
+    {
+      "true": "i am crying",
+      "pred": "why are you crying",
+      "count": 1
+    },
+    {
+      "true": "i am feeling bored",
+      "pred": "i am tired",
+      "count": 1
+    },
+    {
+      "true": "i am feeling cold",
+      "pred": "why are you crying",
+      "count": 1
+    },
+    {
+      "true": "i am hungry",
+      "pred": "i am crying",
+      "count": 1
+    },
+    {
+      "true": "i am sitting in the class",
+      "pred": "This place is beautiful",
+      "count": 1
+    },
+    {
+      "true": "i do not agree",
+      "pred": "i am not really sure",
+      "count": 1
+    },
+    {
+      "true": "i do not like it",
+      "pred": "try to understand",
+      "count": 1
+    },
+    {
+      "true": "i enjoyed a lot",
+      "pred": "thank you so much",
+      "count": 1
+    }
+  ],
+  "per_class_metrics_test": {
+    "This place is beautiful": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "bring water for me": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "can i help you": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "congratulations": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "could you please talk slower": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "do me a favour": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "do not be stubborn": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "do not hurt me": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "do not make me angry": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "do not worry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "do you need something": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "go and sleep": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "had your food": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "he came by train": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "he is on the way": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "he she is my friend": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "he would be coming today": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "help me": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "hi how are you": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "how can i help you": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am afraid of that": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i am crying": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am feeling bored": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am feeling cold": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am fine. thank you sir": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i am hungry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am sitting in the class": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i am so sorry to hear that": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i am suffering from fever": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i am very happy": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i can not help you there": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "i do not agree": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "i do not like it": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i do not mean it": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i enjoyed a lot": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i got hurt": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i like you i love you": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "i need water": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "i promise": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "i really appreciate it": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "it does not make any difference to me": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "it was nice chatting with you": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "let him take time": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "nice to meet you": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "now onwards he will never hurt you": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "pour some more water into the glass": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "prepare the bed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "serve the food": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "shall we go outside": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6667
+    },
+    "speak softly": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "tell me truth": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "thank you so much": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "that is so kind of you": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "try to understand": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "turn on light turn off light": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "we are all with you": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "wear the shirt": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "what are you doing": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "what did you tell him": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "what do you want to become": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1": 0.3333
+    },
+    "what happened": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "what is your phone number": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "what you want": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "when will the train leave": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "where are you from": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "who are you": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "why are you angry": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "why are you disappointed": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "you are bad": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "you are good": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "you can do it": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1": 0.6667
+    },
+    "you need a medicine, take this one": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "confusion_matrix_shape": [
+    99,
+    99
+  ],
+  "production_threshold": 0.7,
+  "threshold_met": false,
+  "generated_at": "2026-12-20T05:23:51.449856+00:00"
+}

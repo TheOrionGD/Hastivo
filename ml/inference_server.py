@@ -44,7 +44,7 @@ metadata = json.loads(META_PATH.read_text(encoding="utf-8")) if META_PATH.exists
 
 
 class PredictRequest(BaseModel):
-    landmarks: Optional[List[List[float]]] = None  # 21 x 3 coordinates
+    landmarks: Optional[List[Any]] = None  # 21 x 3 coordinates or [{x, y, z}, ...]
     handedness: str = "Right"
     hands: Optional[List[Dict[str, Any]]] = None
 
@@ -62,6 +62,7 @@ def health():
 
 
 @app.post("/predict")
+@app.post("/api/v1/vision/classify-landmarks")
 def predict(req: PredictRequest):
     if model is None:
         raise HTTPException(
@@ -75,12 +76,18 @@ def predict(req: PredictRequest):
             raise HTTPException(status_code=400, detail="No valid hand landmarks provided.")
         features = features_126.reshape(1, -1)
     elif req.landmarks:
-        norm_63 = normalize_single_hand(req.landmarks)
+        raw_landmarks = [
+            [float(pt["x"]), float(pt["y"]), float(pt.get("z", 0.0))]
+            if isinstance(pt, dict)
+            else pt
+            for pt in req.landmarks
+        ]
+        norm_63 = normalize_single_hand(raw_landmarks)
         if norm_63 is None:
             raise HTTPException(status_code=400, detail="Expected valid 21x3 landmarks.")
         expected_dim = getattr(model, "n_features_in_", 126)
         if expected_dim == 126:
-            features_126, _ = extract_two_hand_features([{"handedness": req.handedness, "landmarks": req.landmarks}])
+            features_126, _ = extract_two_hand_features([{"handedness": req.handedness, "landmarks": raw_landmarks}])
             features = features_126.reshape(1, -1)
         else:
             features = norm_63.reshape(1, -1)
@@ -89,8 +96,11 @@ def predict(req: PredictRequest):
 
     probs = model.predict_proba(features)[0]
     best_idx = int(np.argmax(probs))
+    gloss = str(model.classes_[best_idx])
+    conf = round(float(probs[best_idx]), 4)
     return {
-        "gloss": str(model.classes_[best_idx]),
-        "confidence": round(float(probs[best_idx]), 4),
+        "gloss": gloss,
+        "confidence": conf,
+        "recognizedSigns": [{"label": gloss, "confidence": conf}],
         "modelVersion": metadata.get("modelVersion", "unknown"),
     }

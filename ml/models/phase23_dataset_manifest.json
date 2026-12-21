@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-12-20T06:31:05.441236+00:00",
+  "dataset_version": "2.3.0",
+  "primary_corpus": {
+    "name": "ISL-CSLTR",
+    "license": "CC BY 4.0",
+    "archive_bytes": 8905822924,
+    "archive_gib": 8.2942,
+    "sequences": 682,
+    "documented_signers": 0,
+    "isolated_from_signer_independent_eval": true
+  },
+  "newly_acquired_genuine": {
+    "total_valid": 0,
+    "signer_counts": {
+      "train": 0,
+      "validation": 0,
+      "test": 0,
+      "total_documented": 0
+    },
+    "leakage_audit": {
+      "passed": true,
+      "hash_leaks": 0,
+      "signer_leaks": 0,
+      "signer_disjoint_enforced": true
+    }
+  },
+  "retraining_authorized": false,
+  "offline_accuracy_gate": 0.7
+}

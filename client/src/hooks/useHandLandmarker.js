@@ -3,13 +3,16 @@ import { FilesetResolver, HandLandmarker } from "@mediapipe/tasks-vision";
 
 /**
  * Real-time MediaPipe HandLandmarker hook wired to a live <video> element.
- * Streams live 21-point landmarks to the backend ISL classifier endpoint
- * (/api/v1/recognize/landmarks) with no hardcoded client-side gesture rules.
+ * Streams live 21-point landmarks (both hands when present) to the backend ISL classifier
+ * endpoint (/api/v1/recognize/landmarks) with no hardcoded client-side gesture rules.
  */
 export function useHandLandmarker({ videoRef, active, onSignDetected }) {
   const [landmarks, setLandmarks] = useState(null);
+  const [allHands, setAllHands] = useState([]);
   const [status, setStatus] = useState("idle"); // idle | loading | ready | error
   const [error, setError] = useState(null);
+  const [backendError, setBackendError] = useState(null);
+  const [inferenceLatencyMs, setInferenceLatencyMs] = useState(null);
 
   const landmarkerRef = useRef(null);
   const rafRef = useRef(null);
@@ -21,8 +24,10 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
   useEffect(() => {
     if (!active) {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      setLandmarks([]);
+      setLandmarks(null);
+      setAllHands([]);
       setStatus("idle");
+      setBackendError(null);
       return;
     }
 
@@ -32,6 +37,7 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
       try {
         setStatus("loading");
         setError(null);
+        setBackendError(null);
         const vision = await FilesetResolver.forVisionTasks(
           "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm"
         );
@@ -44,9 +50,9 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
             },
             runningMode: "VIDEO",
             numHands: 2,
-            minHandDetectionConfidence: 0.6,
-            minHandPresenceConfidence: 0.6,
-            minTrackingConfidence: 0.6,
+            minHandDetectionConfidence: 0.55,
+            minHandPresenceConfidence: 0.55,
+            minTrackingConfidence: 0.55,
           });
 
         let handLandmarker;
@@ -82,39 +88,52 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
         lastVideoTimeRef.current = video.currentTime;
         const result = landmarker.detectForVideo(video, performance.now());
         const hands = result.landmarks || [];
-        // Flatten primary hand (21 {x, y, z} landmarks) for SpatialLandmarkCanvas
         setLandmarks(hands[0] || null);
+        setAllHands(hands);
 
         if (hands.length > 0 && hands[0]?.length >= 21) {
           const now = Date.now();
-          if (!stableRef.current.inFlight && now - stableRef.current.lastRequest > 900) {
+          if (!stableRef.current.inFlight && now - stableRef.current.lastRequest > 750) {
             stableRef.current.inFlight = true;
             stableRef.current.lastRequest = now;
+            const reqStart = performance.now();
+
+            const handsPayload = hands.map((lm, i) => ({
+              handedness: results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Right" : "Left"),
+              landmarks: lm.map((p) => [p.x, p.y, p.z]),
+            }));
 
             fetch("/api/v1/recognize/landmarks", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ landmarks: hands[0] }),
+              body: JSON.stringify({ landmarks: hands[0], hands: handsPayload }),
             })
-              .then((res) => (res.ok ? res.json() : null))
+              .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+              })
               .then((data) => {
                 if (cancelled || !data) return;
+                setBackendError(null);
+                setInferenceLatencyMs(Math.round(performance.now() - reqStart));
                 const signs = data.recognizedSigns || data.detectedSigns || data.tokens || [];
                 const top = Array.isArray(signs) ? signs[0] : null;
-                const label = top?.label || top?.gloss || null;
-                const score = top?.confidence ?? 0;
+                const label = top?.label || top?.gloss || data.detectedGloss || null;
+                const score = top?.confidence ?? data.confidence ?? 0;
 
                 if (label) {
                   const emitNow = Date.now();
-                  if (stableRef.current.sign !== label || emitNow - stableRef.current.lastEmit > 1800) {
+                  if (stableRef.current.sign !== label || emitNow - stableRef.current.lastEmit > 1500) {
                     stableRef.current.sign = label;
                     stableRef.current.lastEmit = emitNow;
                     if (onSignRef.current) onSignRef.current(label, score);
                   }
                 }
               })
-              .catch(() => {
-                // Backend CV service unreachable: emit nothing (zero mock fallback)
+              .catch((err) => {
+                if (!cancelled) {
+                  setBackendError(err?.message || "Recognition backend unreachable");
+                }
               })
               .finally(() => {
                 stableRef.current.inFlight = false;
@@ -140,5 +159,5 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
     };
   }, [active, videoRef]);
 
-  return { landmarks, status, error };
+  return { landmarks, allHands, status, error, backendError, inferenceLatencyMs };
 }

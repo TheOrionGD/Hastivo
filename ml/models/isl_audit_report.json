@@ -1,0 +1,12 @@
+{
+  "totalDatasetRows": 42745,
+  "hasSignerMetadata": false,
+  "minClassCount": 1200,
+  "maxClassCount": 1447,
+  "independentEvalSamples": 511,
+  "skippedNoHand": 14,
+  "independentAccuracy": 0.9941,
+  "independentMacroF1": 0.9936,
+  "meanMaxConfidence": 0.9342,
+  "misclassifications": 3
+}

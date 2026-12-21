@@ -52,7 +52,14 @@ export function AvatarFallback({ className = "" }) {
 export function AvatarStage({
   className = "",
   label = "Hastivo's uploaded 3D communication avatar",
-  modelType = "x-bot",
+  modelType = "mpfb-cc0",
+  sequence = null,
+  isPlaying = false,
+  activeToken = null,
+  currentTokenIndex = 0,
+  playbackSpeed = 1,
+  onTokenChange,
+  onSequenceComplete,
 }) {
   const ref = useRef(null);
   const [state, setState] = useState("idle"); // idle | webgl | fallback
@@ -73,7 +80,17 @@ export function AvatarStage({
       {state === "webgl" && visible && (
         <AvatarErrorBoundary>
           <Suspense fallback={<AvatarFallback className="h-full w-full opacity-40" />}>
-            <AvatarScene className="h-full w-full" modelType={modelType} />
+            <AvatarScene
+              className="h-full w-full"
+              modelType={modelType}
+              sequence={sequence}
+              isPlaying={isPlaying}
+              activeToken={activeToken}
+              currentTokenIndex={currentTokenIndex}
+              playbackSpeed={playbackSpeed}
+              onTokenChange={onTokenChange}
+              onSequenceComplete={onSequenceComplete}
+            />
           </Suspense>
         </AvatarErrorBoundary>
       )}

@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
+import { useHandLandmarker } from "@/hooks/useHandLandmarker";
 
 /**
  * 2. GUEST SIGN-TO-TEXT
@@ -42,6 +43,20 @@ export default function GuestSignToTextPage() {
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
+
+  const {
+    landmarks: liveLandmarks,
+    status: trackerStatus,
+    error: trackerError,
+    backendError,
+  } = useHandLandmarker({
+    videoRef,
+    active: useLiveWebcam && recognizing && cameraPermission === "granted",
+    onSignDetected: (signName, score) => {
+      setRecognizedText((prev) => (prev ? `${prev} ${signName}` : signName));
+      setConfidence(score);
+    },
+  });
 
   // FETCH: Recognition model configuration and 24h rolling guest limits
   useEffect(() => {
@@ -85,17 +100,33 @@ export default function GuestSignToTextPage() {
       streamRef.current.getTracks().forEach((track) => track.stop());
       streamRef.current = null;
     }
+    if (videoRef.current) {
+      videoRef.current.srcObject = null;
+    }
   };
 
   const requestCamera = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraPermission("denied");
+      setUseLiveWebcam(false);
+      return;
+    }
     try {
+      stopCameraStream();
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { width: 1280, height: 720, facingMode: "user" },
+        video: { width: { ideal: 1280 }, height: { ideal: 720 }, facingMode: "user" },
+      });
+      stream.getVideoTracks().forEach((track) => {
+        track.onended = () => {
+          setCameraPermission("denied");
+          setUseLiveWebcam(false);
+          setRecognizing(false);
+        };
       });
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
-        videoRef.current.play();
+        await videoRef.current.play();
       }
       setCameraPermission("granted");
       setUseLiveWebcam(true);
@@ -116,6 +147,8 @@ export default function GuestSignToTextPage() {
 
   const stopRecognition = () => {
     setRecognizing(false);
+    stopCameraStream();
+    setUseLiveWebcam(false);
   };
 
   // Perform raw camera frame recognition without Groq AI sentence restructuring
