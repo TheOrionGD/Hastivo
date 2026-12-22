@@ -23,9 +23,11 @@ export default function AvatarScene({
   onReady,
   activeToken = null,
   sequence = null,
+  sourceText = "",
   isPlaying = false,
   onTokenChange,
   onSequenceComplete,
+  onPlaybackStatus,
 }) {
   const stageRef = useRef(null);
   const engineRef = useRef(null);
@@ -63,15 +65,20 @@ export default function AvatarScene({
         onTokenChange?.(snapshot.sequenceIndex, snapshot.currentGestureId);
       }
 
-      if (
-        prevStateRef.current === AnimationState.PLAYING &&
-        snapshot.animationState === AnimationState.IDLE
-      ) {
+      const wasActive =
+        prevStateRef.current === AnimationState.Transitioning ||
+        prevStateRef.current === AnimationState.Holding;
+      if (wasActive && snapshot.animationState === AnimationState.Idle) {
         onSequenceComplete?.();
       }
       prevStateRef.current = snapshot.animationState;
+      onPlaybackStatus?.({
+        animationState: snapshot.animationState,
+        unavailableReason: snapshot.unavailableReason || null,
+        missingTokens: snapshot.missingTokens || [],
+      });
     },
-    [onTokenChange, onSequenceComplete],
+    [onTokenChange, onSequenceComplete, onPlaybackStatus],
   );
 
   useEffect(() => {
@@ -94,29 +101,31 @@ export default function AvatarScene({
     }
 
     if (Array.isArray(sequence) && sequence.length > 0) {
-      const text = sequence
-        .map((item) => (typeof item === "object" ? item?.gloss || item?.label || "" : String(item)))
-        .filter(Boolean)
-        .join(" ");
-      const key = `seq:${text}`;
-      if (text && lastPlayedKeyRef.current !== key) {
+      const hasBackendObjects = sequence.some(
+        (item) => typeof item === "object" && item !== null && (item.gloss || item.kinematicPose),
+      );
+      const key = `seq:${sourceText}:${JSON.stringify(sequence)}`;
+      if (lastPlayedKeyRef.current !== key) {
         lastPlayedKeyRef.current = key;
-        engine.translateAndPlayText(text);
+        if (hasBackendObjects && typeof engine.playBackendAnimationSequence === "function") {
+          engine.playBackendAnimationSequence(sequence, undefined, sourceText);
+        } else {
+          const text =
+            sourceText ||
+            sequence
+              .map((item) =>
+                typeof item === "object" ? item?.gloss || item?.label || "" : String(item),
+              )
+              .filter(Boolean)
+              .join(" ");
+          if (text) {
+            engine.translateAndPlayText(text);
+          }
+        }
       }
       return;
     }
-
-    if (activeToken) {
-      const key = `tok:${activeToken}`;
-      if (lastPlayedKeyRef.current !== key) {
-        lastPlayedKeyRef.current = key;
-        const ok = engine.playGestureById(String(activeToken).toLowerCase());
-        if (!ok) {
-          engine.translateAndPlayText(String(activeToken));
-        }
-      }
-    }
-  }, [isPlaying, sequence, activeToken]);
+  }, [isPlaying, sequence, sourceText, activeToken]);
 
   return (
     <div ref={stageRef} className={`relative h-full w-full ${className}`}>

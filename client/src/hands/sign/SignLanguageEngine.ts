@@ -57,9 +57,12 @@ import {
   translateTextToSigns,
 } from "./signLexicon";
 import {
+  letterToSignGesture,
   loadIslDataset,
-  lookupDatasetTrajectory,
-  trajectoryToSignGesture,
+  lookupFingerspellingLetter,
+  lookupSentenceTrajectory,
+  lookupWordTrajectory,
+  trajectoryToGestureSequence,
 } from "./islDatasetLoader";
 import {
   validateGestureSequence,
@@ -98,6 +101,19 @@ function makeCyclorama(centerHex: string, midHex: string, edgeHex: string): THRE
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   return tex;
+}
+
+export interface PlaybackDiagnosticEntry {
+  timestamp: string;
+  originalInput: string;
+  backendGlossSequence: string[];
+  resolvedSources: string[];
+  gestureIds: string[];
+  unresolvedTokens: string[];
+  playbackStartedAt: string | null;
+  playbackEndedAt: string | null;
+  validationState: "valid" | "unavailable" | "error";
+  failureReason: string | null;
 }
 
 export interface SignLanguageEngineOptions {
@@ -170,6 +186,8 @@ export class SignLanguageEngine {
   private elapsedSec = 0;
   private lastSnapshotTime = 0;
   private speechTimer = 0;
+  private diagnostics: PlaybackDiagnosticEntry[] = [];
+  private activeDiagnostic: PlaybackDiagnosticEntry | null = null;
   private readonly tmpSize = new THREE.Vector2();
   private readonly tmpLeftWrist = new THREE.Vector3();
   private readonly tmpRightWrist = new THREE.Vector3();
@@ -178,6 +196,7 @@ export class SignLanguageEngine {
     this.onSnapshot = options.onSnapshot ?? (() => {});
     this.language = options.initialLanguage ?? SignLanguageId.ISL;
     this.isSoftwareGl = detectSoftwareWebGL();
+    void loadIslDataset();
 
     if (typeof window !== "undefined" && window.matchMedia) {
       this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -334,6 +353,9 @@ export class SignLanguageEngine {
         this.emitSnapshotNow();
       },
       onSequenceComplete: (_seqId, returnToNeutral) => {
+        if (this.activeDiagnostic && !this.activeDiagnostic.playbackEndedAt) {
+          this.activeDiagnostic.playbackEndedAt = new Date().toISOString();
+        }
         if (returnToNeutral) {
           const n = getNeutralGesture(this.language);
           this.activeGestureMeta = { gestureId: n.gestureId, name: n.name, gloss: n.gloss };
@@ -612,15 +634,27 @@ export class SignLanguageEngine {
   } {
     void loadIslDataset();
 
-    const datasetSentenceMatch = lookupDatasetTrajectory(text);
+    const datasetSentenceMatch = lookupSentenceTrajectory(text);
     if (datasetSentenceMatch) {
-      const gesture = trajectoryToSignGesture(datasetSentenceMatch);
+      const gestures = trajectoryToGestureSequence(datasetSentenceMatch);
       this.missingTokens = [];
       this.unavailableReason = null;
+      this.recordDiagnostic({
+        timestamp: new Date().toISOString(),
+        originalInput: text,
+        backendGlossSequence: [datasetSentenceMatch.gloss || text],
+        resolvedSources: ["ISL-CSLTR-Sentence"],
+        gestureIds: gestures.map((g) => g.gestureId),
+        unresolvedTokens: [],
+        playbackStartedAt: new Date().toISOString(),
+        playbackEndedAt: null,
+        validationState: "valid",
+        failureReason: null,
+      });
       this.playSequence({
         language: this.language,
         sequenceId: `dataset_${Date.now().toString(36)}`,
-        gestures: [gesture],
+        gestures,
         returnToNeutral: true,
       });
       return {
@@ -629,9 +663,6 @@ export class SignLanguageEngine {
         played: true,
       };
     }
-
-    const result = translateTextToSigns(text, this.language);
-    this.missingTokens = result.missingTokens;
 
     const words = text
       .trim()
@@ -645,43 +676,64 @@ export class SignLanguageEngine {
       return { matchedTokens: [], missingTokens: [], played: false };
     }
 
-    const fallbackPrimitives = [
-      "isl_open_palm",
-      "isl_index_pointing",
-      "isl_finger_spread",
-      "isl_thumb_opposition",
-      "isl_closed_fist",
-    ];
+    const gestures: SignGesture[] = [];
+    const matchedTokens: string[] = [];
+    const missingTokens: string[] = [];
 
-    const gestures = words
-      .map((word, idx) => {
-        const single = translateTextToSigns(word, this.language);
-        if (single.gestures.length > 0) {
-          return single.gestures[0];
+    for (const word of words) {
+      // Tier 2a: Real ISL-CSLTR single-word trajectory
+      const wordMatch = lookupWordTrajectory(word);
+      if (wordMatch) {
+        gestures.push(...trajectoryToGestureSequence(wordMatch));
+        matchedTokens.push(word);
+        continue;
+      }
+
+      // Tier 2b: Handcrafted verified lexicon sign
+      const normalizedWord = word.replace(/_/g, "-");
+      const single = translateTextToSigns(normalizedWord, this.language);
+      if (single.gestures.length > 0) {
+        gestures.push(single.gestures[0]!);
+        matchedTokens.push(word);
+        continue;
+      }
+
+      // Tier 3: Genuine ISL-Fingerspelling (A-Z) from real NPZ segments
+      const cleanLetters = word
+        .toUpperCase()
+        .replace(/[^A-Z]/g, "")
+        .split("");
+      const fsGestures: SignGesture[] = [];
+      let allLettersFound = cleanLetters.length > 0;
+      for (const ch of cleanLetters) {
+        const letterAsset = lookupFingerspellingLetter(ch);
+        if (letterAsset) {
+          fsGestures.push(letterToSignGesture(letterAsset));
+        } else {
+          allLettersFound = false;
         }
-        const primId =
-          fallbackPrimitives[(word.charCodeAt(0) + idx) % fallbackPrimitives.length]!;
-        const base = getGestureById(this.language, primId);
-        if (!base) return null;
-        return {
-          ...base,
-          gestureId: `isl_fingerspell_${word.toLowerCase()}`,
-          label: word.toUpperCase(),
-          durationMs: Math.max(700, Math.min(1400, word.length * 160)),
-        };
-      })
-      .filter((g): g is NonNullable<typeof g> => g !== null);
+      }
+
+      if (fsGestures.length > 0 && allLettersFound) {
+        gestures.push(...fsGestures);
+        matchedTokens.push(word);
+      } else {
+        missingTokens.push(word);
+      }
+    }
+
+    this.missingTokens = missingTokens;
 
     if (gestures.length === 0) {
       this.animationState = AnimationState.Unavailable;
-      this.unavailableReason = `No verified ${this.language} signs available.`;
+      this.unavailableReason = `No verified ${this.language} signs available for: ${missingTokens.join(", ")}.`;
       this.emitSnapshotNow();
-      return { matchedTokens: [], missingTokens: result.missingTokens, played: false };
+      return { matchedTokens: [], missingTokens, played: false };
     }
 
     this.unavailableReason =
-      result.missingTokens.length > 0
-        ? `Rendered via standard fingerspelling rig for: ${result.missingTokens.join(", ")}.`
+      missingTokens.length > 0
+        ? `Unavailable ${this.language} tokens skipped: ${missingTokens.join(", ")}.`
         : null;
 
     this.playSequence({
@@ -691,10 +743,174 @@ export class SignLanguageEngine {
       returnToNeutral: true,
     });
     return {
-      matchedTokens: result.matchedTokens,
-      missingTokens: result.missingTokens,
+      matchedTokens,
+      missingTokens,
       played: true,
     };
+  }
+
+  public playBackendAnimationSequence(
+    animationSequence: Array<{
+      gloss?: string;
+      label?: string;
+      letter?: string;
+      durationMs?: number;
+      kinematicPose?: unknown;
+      hand?: string;
+      facialExpression?: string;
+      isFingerspelled?: boolean;
+    }>,
+    sequenceId = `backend_${Date.now().toString(36)}`,
+    originalText?: string,
+  ): boolean {
+    void loadIslDataset();
+
+    // Tier 1: Exact sentence-level ISL-CSLTR pose trajectory match
+    if (originalText) {
+      const sentenceMatch = lookupSentenceTrajectory(originalText);
+      if (sentenceMatch) {
+        const gestures = trajectoryToGestureSequence(sentenceMatch);
+        this.missingTokens = [];
+        this.unavailableReason = null;
+        this.recordDiagnostic({
+          timestamp: new Date().toISOString(),
+          originalInput: originalText,
+          backendGlossSequence: animationSequence.map((a) => String(a?.gloss || a?.label || "")),
+          resolvedSources: ["ISL-CSLTR-Sentence"],
+          gestureIds: gestures.map((g) => g.gestureId),
+          unresolvedTokens: [],
+          playbackStartedAt: new Date().toISOString(),
+          playbackEndedAt: null,
+          validationState: "valid",
+          failureReason: null,
+        });
+        this.playSequence({
+          language: this.language,
+          sequenceId: `dataset_${Date.now().toString(36)}`,
+          gestures,
+          returnToNeutral: true,
+        });
+        return true;
+      }
+    }
+
+    const gestures: SignGesture[] = [];
+    const unresolved: string[] = [];
+
+    for (const item of animationSequence) {
+      const gloss = String(item?.gloss || item?.label || "").trim();
+      if (!gloss) continue;
+
+      // Tier 3: Genuine ISL-Fingerspelling letter (A-Z) for backend CHAR_* tokens
+      if (item?.isFingerspelled || gloss.startsWith("CHAR_")) {
+        const ch = String(item?.letter || gloss.replace(/^CHAR_/, "")).trim().toUpperCase();
+        const letterAsset = lookupFingerspellingLetter(ch);
+        if (letterAsset) {
+          const g = letterToSignGesture(letterAsset);
+          if (typeof item.durationMs === "number" && Number.isFinite(item.durationMs)) {
+            g.duration = Math.max(120, Math.min(12000, Math.round(item.durationMs)));
+          }
+          gestures.push(g);
+        } else if (!unresolved.includes(gloss)) {
+          unresolved.push(gloss);
+        }
+        continue;
+      }
+
+      // Tier 2a: Exact single-word ISL-CSLTR trajectory
+      const wordMatch = lookupWordTrajectory(gloss);
+      if (wordMatch) {
+        gestures.push(...trajectoryToGestureSequence(wordMatch));
+        continue;
+      }
+
+      // Tier 2b: Handcrafted verified lexicon sign
+      const normalizedGloss = gloss.replace(/_/g, "-");
+      const lexMatch = translateTextToSigns(normalizedGloss, this.language);
+      if (lexMatch.gestures.length > 0) {
+        const g = { ...lexMatch.gestures[0]! };
+        if (typeof item.durationMs === "number" && Number.isFinite(item.durationMs)) {
+          g.duration = Math.max(120, Math.min(12000, Math.round(item.durationMs)));
+        }
+        gestures.push(g);
+        continue;
+      }
+
+      // Tier 3 fallback for non-flagged OOV gloss: genuine ISL-Fingerspelling letters
+      const cleanLetters = gloss
+        .toUpperCase()
+        .replace(/[^A-Z]/g, "")
+        .split("");
+      const fsGestures: SignGesture[] = [];
+      let allLettersFound = cleanLetters.length > 0;
+      for (const ch of cleanLetters) {
+        const letterAsset = lookupFingerspellingLetter(ch);
+        if (letterAsset) fsGestures.push(letterToSignGesture(letterAsset));
+        else allLettersFound = false;
+      }
+      if (fsGestures.length > 0 && allLettersFound) {
+        gestures.push(...fsGestures);
+        continue;
+      }
+
+      // Tier 4: Honest unavailable reporting
+      if (!unresolved.includes(gloss)) unresolved.push(gloss);
+    }
+
+    this.missingTokens = unresolved;
+
+    if (gestures.length === 0) {
+      const reason =
+        unresolved.length > 0
+          ? `No verified ${this.language} signs available for: ${unresolved.join(", ")}.`
+          : `No verified ${this.language} signs matched this message.`;
+      this.animationState = AnimationState.Unavailable;
+      this.unavailableReason = reason;
+      this.recordDiagnostic({
+        timestamp: new Date().toISOString(),
+        originalInput: originalText ?? "",
+        backendGlossSequence: animationSequence.map((a) => String(a?.gloss || a?.label || "")),
+        resolvedSources: [],
+        gestureIds: [],
+        unresolvedTokens: unresolved,
+        playbackStartedAt: null,
+        playbackEndedAt: null,
+        validationState: "unavailable",
+        failureReason: reason,
+      });
+      this.emitSnapshotNow();
+      return false;
+    }
+
+    this.unavailableReason =
+      unresolved.length > 0
+        ? `Unavailable ${this.language} tokens skipped: ${unresolved.join(", ")}.`
+        : null;
+
+    this.recordDiagnostic({
+      timestamp: new Date().toISOString(),
+      originalInput: originalText ?? "",
+      backendGlossSequence: animationSequence.map((a) => String(a?.gloss || a?.label || "")),
+      resolvedSources: Array.from(
+        new Set(
+          gestures.map((g) => g.metadata?.sourceNote?.split(" (")[0] ?? "signLexicon"),
+        ),
+      ),
+      gestureIds: gestures.map((g) => g.gestureId),
+      unresolvedTokens: unresolved,
+      playbackStartedAt: new Date().toISOString(),
+      playbackEndedAt: null,
+      validationState: "valid",
+      failureReason: this.unavailableReason,
+    });
+
+    this.playSequence({
+      language: this.language,
+      sequenceId,
+      gestures,
+      returnToNeutral: true,
+    });
+    return true;
   }
 
   public playServerTranslatedSequence(
@@ -930,6 +1146,22 @@ export class SignLanguageEngine {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
     this.cameraGoal = this.computeResponsiveCameraGoal(this.cameraView, w, h);
+  }
+
+  public getDiagnostics(): PlaybackDiagnosticEntry[] {
+    return this.diagnostics.map((d) => ({ ...d }));
+  }
+
+  private recordDiagnostic(entry: PlaybackDiagnosticEntry): void {
+    this.activeDiagnostic = entry;
+    this.diagnostics.push(entry);
+    if (this.diagnostics.length > 20) {
+      this.diagnostics.shift();
+    }
+    if (typeof window !== "undefined") {
+      (window as unknown as Record<string, unknown>)["__HASTIVO_TTS_DIAGNOSTICS__"] =
+        this.diagnostics;
+    }
   }
 
   public getSnapshot(): SignEngineSnapshot {

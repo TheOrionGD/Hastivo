@@ -38,9 +38,11 @@ export default function TextToSignStudioPage() {
   });
 
   const [sequence, setSequence] = useState([]);
+  const [submittedText, setSubmittedText] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
-  const [status, setStatus] = useState("idle"); // idle | translating | success | error
+  const [status, setStatus] = useState("idle"); // idle | translating | success | unavailable | error
   const [errorMessage, setErrorMessage] = useState("");
+  const [unavailableNote, setUnavailableNote] = useState("");
 
   const executeTranslation = useCallback(
     async (textToProcess) => {
@@ -53,7 +55,9 @@ export default function TextToSignStudioPage() {
 
       setStatus("translating");
       setErrorMessage("");
+      setUnavailableNote("");
       setIsPlaying(false);
+      setSubmittedText(trimmed);
 
       try {
         const res = await fetch("/api/v1/translation/text-to-sign", {
@@ -69,10 +73,14 @@ export default function TextToSignStudioPage() {
 
         const data = await res.json();
         if (res.ok && data?.success) {
-          const signList =
-            data.islGlossSequence ||
-            (data.tokens || []).map((t) => (typeof t === "object" ? t.gloss || t.label || t : t));
-          setSequence(signList.length > 0 ? signList : [trimmed]);
+          const backendSeq =
+            Array.isArray(data.animationSequence) && data.animationSequence.length > 0
+              ? data.animationSequence
+              : data.islGlossSequence ||
+                (data.tokens || []).map((t) =>
+                  typeof t === "object" ? t.gloss || t.label || t : t,
+                );
+          setSequence(backendSeq.length > 0 ? backendSeq : [trimmed]);
         } else {
           // Fallback to direct text sequence for the avatar engine's dataset/lexicon
           setSequence([trimmed]);
@@ -110,12 +118,28 @@ export default function TextToSignStudioPage() {
     setIsPlaying(false);
   }, []);
 
+  const handlePlaybackStatus = useCallback(({ animationState, unavailableReason }) => {
+    if (animationState === "unavailable" && unavailableReason) {
+      setIsPlaying(false);
+      setStatus("unavailable");
+      setUnavailableNote(unavailableReason);
+    } else if (animationState === "error" && unavailableReason) {
+      setIsPlaying(false);
+      setStatus("error");
+      setErrorMessage(unavailableReason);
+    } else if (unavailableReason) {
+      setUnavailableNote(unavailableReason);
+    }
+  }, []);
+
   const handleClear = () => {
     setInputText("");
+    setSubmittedText("");
     setSequence([]);
     setIsPlaying(false);
     setStatus("idle");
     setErrorMessage("");
+    setUnavailableNote("");
   };
 
   const statusLabel =
@@ -125,9 +149,11 @@ export default function TextToSignStudioPage() {
         ? "Listening"
         : isPlaying
           ? "Signing"
-          : status === "error"
-            ? "Error"
-            : "Ready";
+          : status === "unavailable"
+            ? "Unavailable"
+            : status === "error"
+              ? "Error"
+              : "Ready";
 
   return (
     <UniversalTutorialGate featureId="text-to-sign">
@@ -256,6 +282,16 @@ export default function TextToSignStudioPage() {
                 </div>
               )}
 
+              {status === "unavailable" && unavailableNote && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2 p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200"
+                >
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{unavailableNote}</span>
+                </div>
+              )}
+
               {status === "success" && !isPlaying && sequence.length > 0 && (
                 <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-xs text-emerald-300">
                   <div className="flex items-center gap-2">
@@ -305,8 +341,10 @@ export default function TextToSignStudioPage() {
             <AvatarScene
               className="h-full w-full"
               sequence={sequence}
+              sourceText={submittedText}
               isPlaying={isPlaying}
               onSequenceComplete={handleSequenceComplete}
+              onPlaybackStatus={handlePlaybackStatus}
             />
           </div>
         </div>

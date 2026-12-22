@@ -95,6 +95,7 @@ import { Route as TestingCompanionRouteImport } from './routes/testing/companion
 import { Route as TestingConversationRouteImport } from './routes/testing/conversation'
 import { Route as TestingDashboardRouteImport } from './routes/testing/dashboard'
 import { Route as TestingExplorerRouteImport } from './routes/testing/explorer'
+import { Route as TestingGestureReviewRouteImport } from './routes/testing/gesture-review'
 import { Route as TestingHistoryRouteImport } from './routes/testing/history'
 import { Route as TestingNotificationsRouteImport } from './routes/testing/notifications'
 import { Route as TestingPrivacyRouteImport } from './routes/testing/privacy'
@@ -540,6 +541,11 @@ const TestingExplorerRoute = TestingExplorerRouteImport.update({
   path: '/testing/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestingGestureReviewRoute = TestingGestureReviewRouteImport.update({
+  id: '/testing/gesture-review',
+  path: '/testing/gesture-review',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TestingHistoryRoute = TestingHistoryRouteImport.update({
   id: '/testing/history',
   path: '/testing/history',
@@ -699,6 +705,7 @@ export interface FileRoutesByFullPath {
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
@@ -801,6 +808,7 @@ export interface FileRoutesByTo {
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
@@ -904,6 +912,7 @@ export interface FileRoutesById {
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
+  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
@@ -1008,6 +1017,7 @@ export interface FileRouteTypes {
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
+    | '/testing/gesture-review'
     | '/testing/history'
     | '/testing/notifications'
     | '/testing/privacy'
@@ -1110,6 +1120,7 @@ export interface FileRouteTypes {
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
+    | '/testing/gesture-review'
     | '/testing/history'
     | '/testing/notifications'
     | '/testing/privacy'
@@ -1212,6 +1223,7 @@ export interface FileRouteTypes {
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
+    | '/testing/gesture-review'
     | '/testing/history'
     | '/testing/notifications'
     | '/testing/privacy'
@@ -1315,6 +1327,7 @@ export interface RootRouteChildren {
   TestingConversationRoute: typeof TestingConversationRoute
   TestingDashboardRoute: typeof TestingDashboardRoute
   TestingExplorerRoute: typeof TestingExplorerRoute
+  TestingGestureReviewRoute: typeof TestingGestureReviewRoute
   TestingHistoryRoute: typeof TestingHistoryRoute
   TestingNotificationsRoute: typeof TestingNotificationsRoute
   TestingPrivacyRoute: typeof TestingPrivacyRoute
@@ -1934,6 +1947,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestingExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testing/gesture-review': {
+      id: '/testing/gesture-review'
+      path: '/testing/gesture-review'
+      fullPath: '/testing/gesture-review'
+      preLoaderRoute: typeof TestingGestureReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/testing/history': {
       id: '/testing/history'
       path: '/testing/history'
@@ -2134,6 +2154,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestingConversationRoute: TestingConversationRoute,
   TestingDashboardRoute: TestingDashboardRoute,
   TestingExplorerRoute: TestingExplorerRoute,
+  TestingGestureReviewRoute: TestingGestureReviewRoute,
   TestingHistoryRoute: TestingHistoryRoute,
   TestingNotificationsRoute: TestingNotificationsRoute,
   TestingPrivacyRoute: TestingPrivacyRoute,

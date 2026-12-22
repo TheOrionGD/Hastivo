@@ -47,39 +47,36 @@ function lerp(a: number, b: number, t: number): number {
 }
 
 function lerpFinger(a: FingerJointAngles, b: FingerJointAngles, t: number): FingerJointAngles {
-  return {
+  const out: FingerJointAngles = {
     curl: lerp(a.curl, b.curl, t),
     spread: lerp(a.spread, b.spread, t),
-    mcpRad:
-      a.mcpRad !== undefined || b.mcpRad !== undefined
-        ? lerp(a.mcpRad ?? a.curl * 1.44, b.mcpRad ?? b.curl * 1.44, t)
-        : undefined,
-    pipRad:
-      a.pipRad !== undefined || b.pipRad !== undefined
-        ? lerp(a.pipRad ?? a.curl * 1.66, b.pipRad ?? b.curl * 1.66, t)
-        : undefined,
-    dipRad:
-      a.dipRad !== undefined || b.dipRad !== undefined
-        ? lerp(a.dipRad ?? a.curl * 1.18, b.dipRad ?? b.curl * 1.18, t)
-        : undefined,
   };
+  if (a.mcpRad !== undefined || b.mcpRad !== undefined) {
+    out.mcpRad = lerp(a.mcpRad ?? a.curl * 1.44, b.mcpRad ?? b.curl * 1.44, t);
+  }
+  if (a.pipRad !== undefined || b.pipRad !== undefined) {
+    out.pipRad = lerp(a.pipRad ?? a.curl * 1.66, b.pipRad ?? b.curl * 1.66, t);
+  }
+  if (a.dipRad !== undefined || b.dipRad !== undefined) {
+    out.dipRad = lerp(a.dipRad ?? a.curl * 1.18, b.dipRad ?? b.curl * 1.18, t);
+  }
+  return out;
 }
 
 function lerpThumb(a: ThumbJointAngles, b: ThumbJointAngles, t: number): ThumbJointAngles {
-  return {
+  const out: ThumbJointAngles = {
     opposition: lerp(a.opposition, b.opposition, t),
     curl: lerp(a.curl, b.curl, t),
     spread: lerp(a.spread, b.spread, t),
     rotation: lerp(a.rotation, b.rotation, t),
-    mcpRad:
-      a.mcpRad !== undefined || b.mcpRad !== undefined
-        ? lerp(a.mcpRad ?? a.curl * 0.94, b.mcpRad ?? b.curl * 0.94, t)
-        : undefined,
-    ipRad:
-      a.ipRad !== undefined || b.ipRad !== undefined
-        ? lerp(a.ipRad ?? a.curl * 1.12, b.ipRad ?? b.curl * 1.12, t)
-        : undefined,
   };
+  if (a.mcpRad !== undefined || b.mcpRad !== undefined) {
+    out.mcpRad = lerp(a.mcpRad ?? a.curl * 0.94, b.mcpRad ?? b.curl * 0.94, t);
+  }
+  if (a.ipRad !== undefined || b.ipRad !== undefined) {
+    out.ipRad = lerp(a.ipRad ?? a.curl * 1.12, b.ipRad ?? b.curl * 1.12, t);
+  }
+  return out;
 }
 
 function lerpWrist(a: WristRotation, b: WristRotation, t: number): WristRotation {
@@ -94,7 +91,7 @@ function clonePose(pose: HandPoseSpec): HandPoseSpec {
   return {
     palmOrientation: pose.palmOrientation,
     wristRotation: { ...pose.wristRotation },
-    positionOffset: pose.positionOffset ? { ...pose.positionOffset } : undefined,
+    ...(pose.positionOffset ? { positionOffset: { ...pose.positionOffset } } : {}),
     fingers: {
       thumb: { ...pose.fingers.thumb },
       index: { ...pose.fingers.index },
@@ -352,6 +349,15 @@ function computeGestureMotion(
       deviation: pointPulse * 0.06,
       twist: 0.05,
     };
+  }
+
+  // Preserve pure extracted biomechanics for dataset-derived gestures (no synthetic poise)
+  if (
+    id.startsWith("isl_csltr_pose:") ||
+    id.startsWith("isl_csltr_word:") ||
+    id.startsWith("isl_fs:")
+  ) {
+    return ZERO_DELTA;
   }
 
   // Calibration & general signs: present palm smoothly forward with expressive wrist poise
