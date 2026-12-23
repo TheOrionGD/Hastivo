@@ -61,8 +61,64 @@ export function AvatarCanvas({
     const grid = new THREE.GridHelper(6, 12, 0x1e293b, 0x111827);
     scene.add(grid);
 
-    // Left & Right Elbow-to-Fingertips Rigs
+    // Upper-body Torso, Shoulders, Neck & Head (cohesive interpreter silhouette)
     const materials = createRigMaterials();
+    const bodyGroup = new THREE.Group();
+    bodyGroup.name = "interpreterBody";
+
+    const torsoMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.36, 0.28, 0.85, 24),
+      materials.surface,
+    );
+    torsoMesh.position.set(0, 0.42, -0.08);
+    torsoMesh.castShadow = true;
+    torsoMesh.receiveShadow = true;
+    bodyGroup.add(torsoMesh);
+
+    const chestCollar = new THREE.Mesh(
+      new THREE.TorusGeometry(0.16, 0.022, 10, 24),
+      materials.accentDark,
+    );
+    chestCollar.rotation.x = Math.PI * 0.5;
+    chestCollar.position.set(0, 0.86, -0.08);
+    bodyGroup.add(chestCollar);
+
+    const neckMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.085, 0.1, 0.18, 16),
+      materials.joint,
+    );
+    neckMesh.position.set(0, 0.94, -0.08);
+    bodyGroup.add(neckMesh);
+
+    const headMesh = new THREE.Mesh(
+      new THREE.CapsuleGeometry(0.16, 0.12, 12, 20),
+      materials.surface,
+    );
+    headMesh.position.set(0, 1.18, -0.06);
+    headMesh.castShadow = true;
+    bodyGroup.add(headMesh);
+
+    const visorMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.24, 0.075, 0.06),
+      materials.accentDark,
+    );
+    visorMesh.position.set(0, 1.2, 0.08);
+    bodyGroup.add(visorMesh);
+
+    // Shoulder joints connecting torso to left/right arms
+    [-0.44, 0.44].forEach((sx) => {
+      const shoulder = new THREE.Mesh(
+        new THREE.SphereGeometry(0.11, 16, 16),
+        materials.joint,
+      );
+      shoulder.position.set(sx, 0.78, -0.06);
+      shoulder.castShadow = true;
+      bodyGroup.add(shoulder);
+    });
+
+    scene.add(bodyGroup);
+
+    // Left & Right Elbow-to-Fingertips Rigs
     const leftRig = createHandRig("left", materials);
     leftRig.root.position.set(-0.48, 0.1, 0);
     scene.add(leftRig.root);
@@ -97,10 +153,14 @@ export function AvatarCanvas({
       renderer.setSize(w, h);
     };
     window.addEventListener("resize", handleResize);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(handleResize) : null;
+    if (resizeObserver) resizeObserver.observe(container);
 
     return () => {
       if (rafId !== null) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
       controls.dispose();
 
       scene.traverse((obj) => {

@@ -31,6 +31,10 @@ import { GlassButton } from "@/components/glass/GlassControls";
 import { useLanguage } from "@/hooks/useLanguage";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
+import { AvatarCanvas } from "@/avatar/AvatarCanvas";
+import { loadSignDatasets } from "@/avatar/data/loadSignDatasets";
+import { mapSequenceToJoints } from "@/avatar/mapping/SignToJointMapper";
+import { buildTimeline } from "@/avatar/animation/TimelineBuilder";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import {
   AiContextMeter,
@@ -71,6 +75,20 @@ export default function RealTimeConversationPage() {
   const [isAvatarPlaying, setIsAvatarPlaying] = useState(false);
   const [avatarSignSequence, setAvatarSignSequence] = useState([]);
   const [currentSignIndex, setCurrentSignIndex] = useState(0);
+  const [signDatasets, setSignDatasets] = useState(null);
+
+  useEffect(() => {
+    loadSignDatasets().then(setSignDatasets).catch(() => {});
+  }, []);
+
+  const avatarTimeline = useMemo(() => {
+    if (!signDatasets || avatarSignSequence.length === 0) return null;
+    const mapped = mapSequenceToJoints(
+      avatarSignSequence.map((g) => ({ gloss: g })),
+      signDatasets,
+    );
+    return buildTimeline(mapped.items);
+  }, [signDatasets, avatarSignSequence]);
 
   const speechRecognitionRef = useRef(null);
   const avatarPlayIntervalRef = useRef(null);
@@ -524,9 +542,9 @@ export default function RealTimeConversationPage() {
         featureId="conversation"
         showFooter={false}
       >
-        <div className="w-full space-y-6">
-          {/* Presence & Status Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-surface/60 px-5 py-3 backdrop-blur-xl">
+        <div className="w-full space-y-6 pb-8">
+          {/* Presence, Session Controls & Duration Header */}
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-white/10 bg-black/40 px-5 py-3 backdrop-blur-2xl shadow-xl">
             <div className="flex items-center gap-3">
               <AiOrbFace size={28} />
               <Badge variant={sessionState === "active" ? "default" : "secondary"}>
@@ -537,8 +555,67 @@ export default function RealTimeConversationPage() {
                     : "Session Ready"}
               </Badge>
               {sessionState === "active" && <AiLoader />}
+              <span className="text-xs font-mono text-text-2 ml-2">
+                Duration:{" "}
+                <span className="font-bold text-foreground">
+                  {formatDuration(sessionDuration)}
+                </span>
+              </span>
             </div>
+
+            {/* Session Controls */}
+            <div className="flex flex-wrap items-center gap-2">
+              {sessionState === "idle" ? (
+                <GlassButton
+                  variant="primary"
+                  size="sm"
+                  icon={Play}
+                  onClick={handleSessionStart}
+                  className="bg-coral text-charcoal font-bold text-xs px-4 py-2 shadow-lg shadow-coral/25"
+                >
+                  Start Session
+                </GlassButton>
+              ) : (
+                <>
+                  <GlassButton
+                    variant="secondary"
+                    size="sm"
+                    icon={sessionState === "paused" ? Play : Pause}
+                    onClick={handleSessionPause}
+                    className="text-xs py-1.5 px-3"
+                  >
+                    {sessionState === "paused" ? "Resume" : "Pause"}
+                  </GlassButton>
+                  <GlassButton
+                    variant="secondary"
+                    size="sm"
+                    icon={RotateCcw}
+                    onClick={handleSessionContinue}
+                    className="text-xs py-1.5 px-3"
+                    title="Process pending input without ending session"
+                  >
+                    Continue
+                  </GlassButton>
+                  <GlassButton
+                    variant="danger"
+                    size="sm"
+                    icon={Square}
+                    onClick={handleSessionStop}
+                    className="bg-rose-500 text-white font-semibold text-xs py-1.5 px-3"
+                  >
+                    Stop
+                  </GlassButton>
+                </>
+              )}
+            </div>
+
             <div className="flex items-center gap-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-emerald-400">
+                <Activity
+                  className={`w-4 h-4 ${sessionState === "active" ? "animate-bounce" : "opacity-50"}`}
+                />
+                <span>{sessionState === "active" ? `${liveActivityRate}% Activity` : "Idle"}</span>
+              </div>
               <AnimatedAvatarGroup
                 size={30}
                 avatars={[
@@ -554,16 +631,16 @@ export default function RealTimeConversationPage() {
           {/* ══════════════════════════════════════════════════════════════ */}
           {/* TOP WORKSPACE: TWO COORDINATED VISIONOS SPATIAL COLUMNS       */}
           {/* ══════════════════════════════════════════════════════════════ */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-[calc(100vh-210px)]">
             {/* ──────────────────────────────────────────────────────────── */}
             {/* PARTICIPANT A: SPEECH → SIGN (LEFT COLUMN)                   */}
             {/* ──────────────────────────────────────────────────────────── */}
             <GlassPanel
               elevation="z2"
-              className="rounded-[32px] p-6 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-2xl space-y-5 relative overflow-hidden"
+              className="rounded-[32px] p-6 bg-black/40 border border-white/15 backdrop-blur-3xl shadow-2xl gap-5 relative overflow-hidden flex flex-col h-full"
             >
               {/* Header: Identity & Status */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-lg">
                     <Mic className="w-5 h-5" />
@@ -573,7 +650,7 @@ export default function RealTimeConversationPage() {
                       Participant A
                     </h3>
                     <span className="text-xs font-mono text-purple-400 font-medium">
-                      Speech → Sign (Zero-Click "Hastivo")
+                      Speech → Sign (Button Trigger)
                     </span>
                   </div>
                 </div>
@@ -595,7 +672,7 @@ export default function RealTimeConversationPage() {
               </div>
 
               {/* Main Content Area: Left Controls & Right 3D Avatar (Side-by-Side) */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch flex-1">
                 {/* Left Column (5 cols): Audio Visualizer & Transcript & Processing Steps */}
                 <div className="md:col-span-5 space-y-3 flex flex-col justify-between">
                   {/* 1. Listening Audio Waveform (Driven by Real Web Audio API) */}
@@ -615,17 +692,29 @@ export default function RealTimeConversationPage() {
                     <span className="text-[11px] font-mono text-text-3 block">
                       {sessionState === "active"
                         ? speechActive
-                          ? "Listening... Say 'convert' to sign"
+                          ? "Listening... Speak and click Convert to Sign"
                           : "Microphone Active"
                         : "Start session to activate audio"}
                     </span>
                   </div>
 
                   {/* 2. Live Transcript Card */}
-                  <div className="p-3.5 rounded-2xl bg-surface/50 border border-white/10 space-y-1">
-                    <div className="flex items-center gap-1.5 text-text-3 text-[11px] font-mono">
-                      <Activity className="w-3.5 h-3.5 text-purple-400" />
-                      <span>Live Transcript</span>
+                  <div className="p-3.5 rounded-2xl bg-surface/50 border border-white/10 space-y-2">
+                    <div className="flex items-center justify-between text-text-3 text-[11px] font-mono">
+                      <div className="flex items-center gap-1.5">
+                        <Activity className="w-3.5 h-3.5 text-purple-400" />
+                        <span>Live Transcript</span>
+                      </div>
+                      <GlassButton
+                        variant="primary"
+                        size="sm"
+                        icon={Sparkles}
+                        disabled={!liveTranscript?.trim()}
+                        onClick={() => handleParticipantATrigger(liveTranscript)}
+                        className="bg-purple-500 text-white font-semibold text-[11px] px-3 py-1 disabled:opacity-40"
+                      >
+                        Convert to Sign
+                      </GlassButton>
                     </div>
                     <p className="text-xs font-medium text-foreground italic min-h-[2.5rem] line-clamp-2">
                       {liveTranscript ? (
@@ -694,12 +783,17 @@ export default function RealTimeConversationPage() {
                   </div>
                 </div>
 
-                {/* Right Column (7 cols): Sign Gloss Display */}
+                {/* Right Column (7 cols): 3D Sign Avatar Display */}
                 <div className="md:col-span-7 flex flex-col justify-between">
-                  <div className="relative rounded-2xl aspect-[4/3] sm:aspect-square md:aspect-[4/3] bg-gradient-to-b from-charcoal/80 to-charcoal border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
-                    <span className="text-2xl font-mono font-bold text-foreground/80">
+                  <div className="relative rounded-2xl flex-1 min-h-[340px] lg:min-h-[400px] bg-gradient-to-b from-charcoal/80 to-charcoal border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
+                    <AvatarCanvas
+                      timeline={avatarTimeline}
+                      isPlaying={isAvatarPlaying}
+                      className="w-full h-full"
+                    />
+                    <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/60 border border-white/10 text-xs font-mono text-foreground/90 pointer-events-none">
                       {activeAvatarToken || "READY"}
-                    </span>
+                    </div>
                   </div>
 
                   {/* Avatar Playback Controls Dock */}
@@ -762,10 +856,10 @@ export default function RealTimeConversationPage() {
             {/* ──────────────────────────────────────────────────────────── */}
             <GlassPanel
               elevation="z2"
-              className="rounded-[32px] p-6 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-2xl space-y-5 relative overflow-hidden"
+              className="rounded-[32px] p-6 bg-black/40 border border-white/15 backdrop-blur-3xl shadow-2xl gap-5 relative overflow-hidden flex flex-col h-full"
             >
               {/* Header: Identity & Status */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg">
                     <Video className="w-5 h-5" />
@@ -775,7 +869,7 @@ export default function RealTimeConversationPage() {
                       Participant B
                     </h3>
                     <span className="text-xs font-mono text-emerald-400 font-medium">
-                      Sign → Text / Speech (Zero-Click "HASTIVO")
+                      Sign → Text / Speech (Button Trigger)
                     </span>
                   </div>
                 </div>
@@ -797,10 +891,10 @@ export default function RealTimeConversationPage() {
               </div>
 
               {/* Main Content Area: Left Camera Feed & Right Groq Recognition */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch flex-1">
                 {/* Left Column (7 cols): Camera Feed with Kinetic Mesh Overlay */}
                 <div className="md:col-span-7 flex flex-col justify-between">
-                  <div className="relative rounded-2xl aspect-[4/3] sm:aspect-square md:aspect-[4/3] bg-charcoal border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
+                  <div className="relative rounded-2xl flex-1 min-h-[340px] lg:min-h-[400px] bg-charcoal border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
                     <video
                       ref={videoRef}
                       autoPlay
@@ -842,13 +936,18 @@ export default function RealTimeConversationPage() {
                     </div>
                   </div>
 
-                  {/* Sub-label under camera */}
-                  <div className="pt-3 text-center">
-                    <span className="text-[11px] font-mono text-text-3">
-                      Form the sign{" "}
-                      <strong className="text-emerald-400 font-bold">"HASTIVO"</strong> to
-                      synthesize & dictate sentence
-                    </span>
+                  {/* Button Trigger under camera */}
+                  <div className="pt-3 flex justify-center">
+                    <GlassButton
+                      variant="primary"
+                      size="sm"
+                      icon={Sparkles}
+                      disabled={recognizedTokens.length === 0 || isSynthesizingGroq}
+                      onClick={() => handleParticipantBTrigger(recognizedTokens)}
+                      className="bg-emerald-500 text-charcoal font-bold text-xs px-4 py-2 shadow-lg shadow-emerald-500/20 disabled:opacity-40"
+                    >
+                      {isSynthesizingGroq ? "Synthesizing..." : "Synthesize & Dictate"}
+                    </GlassButton>
                   </div>
                 </div>
 
@@ -953,172 +1052,6 @@ export default function RealTimeConversationPage() {
           </div>
 
           {/* ══════════════════════════════════════════════════════════════ */}
-          {/* BOTTOM SYNCHRONIZED DOCK (CONTROLS, TIMELINE & REAL TELEMETRY) */}
-          {/* ══════════════════════════════════════════════════════════════ */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* 1. Left Dock (4 cols): Session State Machine Controls */}
-            <GlassPanel
-              elevation="z2"
-              className="lg:col-span-4 rounded-[28px] p-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between space-y-4"
-            >
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <Layers className="w-4 h-4 text-coral" />
-                  <h4 className="font-heading text-sm font-bold text-foreground">
-                    Session Controls
-                  </h4>
-                </div>
-                <p className="text-xs text-text-3">
-                  Manage your live simultaneous communication workspace
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                {sessionState === "idle" ? (
-                  <GlassButton
-                    variant="primary"
-                    size="sm"
-                    icon={Play}
-                    onClick={handleSessionStart}
-                    className="bg-coral text-charcoal font-bold text-xs px-5 py-2.5 shadow-lg shadow-coral/25"
-                  >
-                    Start Session
-                  </GlassButton>
-                ) : (
-                  <>
-                    <GlassButton
-                      variant="secondary"
-                      size="sm"
-                      icon={sessionState === "paused" ? Play : Pause}
-                      onClick={handleSessionPause}
-                      className="text-xs py-2 px-3.5"
-                    >
-                      {sessionState === "paused" ? "Resume" : "Pause"}
-                    </GlassButton>
-
-                    <GlassButton
-                      variant="secondary"
-                      size="sm"
-                      icon={RotateCcw}
-                      onClick={handleSessionContinue}
-                      className="text-xs py-2 px-3.5"
-                      title="Process pending input without ending session"
-                    >
-                      Continue
-                    </GlassButton>
-
-                    <GlassButton
-                      variant="danger"
-                      size="sm"
-                      icon={Square}
-                      onClick={handleSessionStop}
-                      className="bg-rose-500 text-white font-semibold text-xs py-2 px-3.5"
-                    >
-                      Stop
-                    </GlassButton>
-                  </>
-                )}
-              </div>
-            </GlassPanel>
-
-            {/* 2. Middle Dock (5 cols): Live Conversation Timeline */}
-            <GlassPanel
-              elevation="z2"
-              className="lg:col-span-5 rounded-[28px] p-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex flex-col justify-between space-y-3"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-coral" />
-                  <h4 className="font-heading text-sm font-bold text-foreground">
-                    Conversation Timeline
-                  </h4>
-                </div>
-                <span className="text-[10px] font-mono text-text-3">
-                  {timelineMessages.length} exchanges
-                </span>
-              </div>
-
-              {/* Scrollable Mini Timeline Records */}
-              <div className="space-y-2 max-h-24 overflow-y-auto pr-1">
-                {timelineMessages.length > 0 ? (
-                  timelineMessages.slice(-3).map((msg) => (
-                    <div
-                      key={msg.id}
-                      className="flex items-start gap-2.5 p-2 rounded-xl bg-surface/40 border border-white/5 text-xs"
-                    >
-                      <div
-                        className={`w-5 h-5 rounded-lg flex items-center justify-center shrink-0 text-white text-[10px] ${
-                          msg.senderType === "speech" ? "bg-purple-500" : "bg-emerald-500"
-                        }`}
-                      >
-                        {msg.senderType === "speech" ? (
-                          <Mic className="w-3 h-3" />
-                        ) : (
-                          <Video className="w-3 h-3" />
-                        )}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center justify-between text-[10px] text-text-3">
-                          <span className="font-semibold text-foreground">{msg.sender}</span>
-                          <span className="font-mono">{msg.timestamp}</span>
-                        </div>
-                        <p className="text-text-2 truncate text-[11px] mt-0.5">"{msg.text}"</p>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <div className="p-3 text-center text-xs text-text-3 italic">
-                    Timeline is empty. Start speaking or signing to log dialogues.
-                  </div>
-                )}
-              </div>
-            </GlassPanel>
-
-            {/* 3. Right Dock (3 cols): REAL Active Session Telemetry */}
-            <GlassPanel
-              elevation="z2"
-              className="lg:col-span-3 rounded-[28px] p-5 bg-white/[0.08] dark:bg-black/35 border border-white/15 backdrop-blur-3xl shadow-xl flex items-center justify-between"
-            >
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <div
-                    className={`w-2.5 h-2.5 rounded-full ${
-                      sessionState === "active"
-                        ? "bg-emerald-400 animate-pulse"
-                        : sessionState === "paused"
-                          ? "bg-amber-400"
-                          : "bg-text-3"
-                    }`}
-                  />
-                  <h4 className="font-heading text-sm font-bold text-foreground">
-                    {sessionState === "active"
-                      ? "Session Active"
-                      : sessionState === "paused"
-                        ? "Session Paused"
-                        : "Session Idle"}
-                  </h4>
-                </div>
-                <p className="text-xs font-mono text-text-2">
-                  Duration:{" "}
-                  <span className="font-bold text-foreground">
-                    {formatDuration(sessionDuration)}
-                  </span>
-                </p>
-              </div>
-
-              {/* Real Live Activity Metric Indicator */}
-              <div className="flex flex-col items-end gap-1">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                  <Activity
-                    className={`w-5 h-5 ${sessionState === "active" ? "animate-bounce" : "opacity-40"}`}
-                  />
-                </div>
-                <span className="text-[10px] font-mono text-emerald-400 font-semibold">
-                  {sessionState === "active" ? `${liveActivityRate}% Activity` : "Idle"}
-                </span>
-              </div>
-            </GlassPanel>
-          </div>
         </div>
       </HastivoUserLayout>
     </UniversalTutorialGate>

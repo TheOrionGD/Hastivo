@@ -30,7 +30,7 @@ const PopoverContent = React.forwardRef<
           animate={OVERLAY_ENTER}
           transition={shouldReduceMotion ? DURATION_INSTANT : OVERLAY_TRANSITION}
           className={cn(
-            "z-50 w-72 rounded-xl border border-border/60 bg-popover/90 backdrop-blur-xl p-4 text-popover-foreground shadow-xl outline-none origin-(--radix-popover-content-transform-origin)",
+            "vision-glass-elevated z-50 w-72 rounded-xl p-4 text-popover-foreground shadow-xl outline-none origin-(--radix-popover-content-transform-origin)",
             className,
           )}
         >

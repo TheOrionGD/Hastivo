@@ -1,7 +1,11 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { CountBadge, PerspectiveText3D, GravityLetters, TiltCard, Squircle } from "@/components/ui/smoothui";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { BookOpen, Search, Bookmark, BookmarkCheck } from "lucide-react";
+import { AvatarCanvas } from "@/avatar/AvatarCanvas";
+import { loadSignDatasets } from "@/avatar/data/loadSignDatasets";
+import { mapSequenceToJoints } from "@/avatar/mapping/SignToJointMapper";
+import { buildTimeline } from "@/avatar/animation/TimelineBuilder";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
@@ -220,10 +224,8 @@ export default function ISLExplorerPage() {
         description={selectedSign?.meaning}
         size="lg"
       >
-        <div className="h-48 rounded-2xl overflow-hidden bg-charcoal/90 border border-border/80 my-4 flex items-center justify-center">
-          <span className="text-xl font-mono font-bold text-foreground/80">
-            {selectedSign?.name || "ISL"}
-          </span>
+        <div className="h-64 rounded-2xl overflow-hidden bg-charcoal/90 border border-border/80 my-4 relative">
+          <AvatarCanvas timeline={selectedTimeline} isPlaying={true} className="w-full h-full" />
         </div>
       </GlassModal>
     </HastivoUserLayout>

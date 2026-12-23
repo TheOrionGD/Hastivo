@@ -93,20 +93,21 @@ export function applyHandPoseToRig(rig, pose) {
     _aimVec.set(pose.forearmAim[0], pose.forearmAim[1], pose.forearmAim[2]);
     if (_aimVec.lengthSq() > 1e-6) {
       _aimVec.normalize();
-      rig.elbowPivot.quaternion.setFromUnitVectors(_upVec, _aimVec);
+      _qOut.setFromUnitVectors(_upVec, _aimVec);
+      rig.elbowPivot.quaternion.slerp(_qOut, 0.35);
     }
   } else {
     rig.elbowPivot.rotation.set(pose.elbowFlex ?? 0, pose.forearmPronation ?? 0, 0);
   }
 
   if (pose.wristQuat) {
-    rig.wristPivot.quaternion.copy(pose.wristQuat);
+    rig.wristPivot.quaternion.slerp(pose.wristQuat, 0.35);
   } else {
     rig.wristPivot.rotation.set(pose.wrist.x, pose.wrist.y, pose.wrist.z);
   }
 
   if (pose.palmQuat) {
-    rig.palm.quaternion.copy(pose.palmQuat);
+    rig.palm.quaternion.slerp(pose.palmQuat, 0.35);
   } else {
     rig.palm.rotation.set(pose.palm.x * 0.25, pose.palm.y * 0.25, pose.palm.z * 0.25);
   }
@@ -116,7 +117,7 @@ export function applyHandPoseToRig(rig, pose) {
     const target = pose.fingers[name];
     if (!f || !target) continue;
     if (name === "thumb" && f.base) {
-      const mirrorSign = rig.side === "left" ? -1 : 1;
+      const mirrorSign = rig.side === "left" ? 1 : -1;
       f.base.rotation.y = (0.35 + (target.opposition ?? 0)) * mirrorSign;
     }
     f.proximal.rotation.set(target.proximal, 0, target.spread);
@@ -239,7 +240,8 @@ export class PlaybackController {
           kfA = kfs[i];
           kfB = kfs[i + 1];
           const span = Math.max(0.0001, kfB.t - kfA.t);
-          segT = (localT - kfA.t) / span;
+          const rawT = Math.min(1, Math.max(0, (localT - kfA.t) / span));
+          segT = rawT * rawT * (3 - 2 * rawT);
           break;
         }
       }

@@ -7,30 +7,27 @@ import { RIG_COLORS, FOREARM_DIMENSIONS, PALM_DIMENSIONS, FINGER_SPECS } from ".
  */
 export function createRigMaterials() {
   return {
-    surface: new THREE.MeshStandardMaterial({
+    surface: new THREE.MeshPhysicalMaterial({
       color: RIG_COLORS.surface,
-      roughness: 0.55,
-      metalness: 0.15,
+      roughness: 0.18,
+      metalness: 0.08,
+      clearcoat: 0.85,
+      clearcoatRoughness: 0.12,
     }),
     joint: new THREE.MeshStandardMaterial({
       color: RIG_COLORS.joint,
-      roughness: 0.35,
-      metalness: 0.3,
+      roughness: 0.28,
+      metalness: 0.78,
     }),
-    accentOrange: new THREE.MeshStandardMaterial({
-      color: RIG_COLORS.accentOrange,
-      roughness: 0.35,
-      metalness: 0.2,
+    accentDark: new THREE.MeshStandardMaterial({
+      color: RIG_COLORS.accentDark,
+      roughness: 0.42,
+      metalness: 0.6,
     }),
-    accentBlue: new THREE.MeshStandardMaterial({
-      color: RIG_COLORS.accentBlue,
-      roughness: 0.4,
-      metalness: 0.25,
-    }),
-    accentViolet: new THREE.MeshStandardMaterial({
-      color: RIG_COLORS.accentViolet,
-      roughness: 0.4,
-      metalness: 0.25,
+    accentChrome: new THREE.MeshStandardMaterial({
+      color: RIG_COLORS.accentChrome,
+      roughness: 0.22,
+      metalness: 0.9,
     }),
   };
 }
@@ -38,28 +35,41 @@ export function createRigMaterials() {
 function createPhalanxSegment(length, radius, materials, isTip = false) {
   const pivot = new THREE.Group();
 
-  const jointMesh = new THREE.Mesh(
-    new THREE.SphereGeometry(radius * 1.08, 12, 12),
+  // Dark gunmetal mechanical hinge cylinder + sphere
+  const hingeMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius * 0.92, radius * 0.92, radius * 1.85, 14),
     materials.joint,
   );
-  jointMesh.castShadow = true;
-  pivot.add(jointMesh);
+  hingeMesh.rotation.z = Math.PI * 0.5;
+  hingeMesh.castShadow = true;
+  pivot.add(hingeMesh);
 
-  const boneGeo = new THREE.CapsuleGeometry(radius * 0.85, Math.max(0.01, length - radius), 6, 10);
+  const jointCore = new THREE.Mesh(
+    new THREE.SphereGeometry(radius * 0.96, 12, 12),
+    materials.accentDark,
+  );
+  pivot.add(jointCore);
+
+  // Tapered glossy white robotic phalanx shell
+  const shellLen = Math.max(0.015, length - radius * 0.7);
+  const boneGeo = isTip
+    ? new THREE.CapsuleGeometry(radius * 0.88, shellLen * 0.72, 8, 12)
+    : new THREE.CylinderGeometry(radius * 0.88, radius * 0.98, shellLen, 14);
   const boneMesh = new THREE.Mesh(boneGeo, materials.surface);
-  boneMesh.position.y = length * 0.5;
+  boneMesh.position.y = length * 0.5 + radius * 0.15;
   boneMesh.castShadow = true;
   boneMesh.receiveShadow = true;
   pivot.add(boneMesh);
 
-  if (isTip) {
-    const tipMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(radius * 0.92, 12, 12),
-      materials.accentOrange,
+  // Subtle dark seam ring near the distal end of each phalanx
+  if (!isTip) {
+    const seamMesh = new THREE.Mesh(
+      new THREE.TorusGeometry(radius * 0.9, radius * 0.08, 8, 16),
+      materials.accentDark,
     );
-    tipMesh.position.y = length;
-    tipMesh.castShadow = true;
-    pivot.add(tipMesh);
+    seamMesh.rotation.x = Math.PI * 0.5;
+    seamMesh.position.y = length * 0.86;
+    pivot.add(seamMesh);
   }
 
   return pivot;
@@ -98,7 +108,7 @@ function createFingerChain(name, spec, mirrorSign, materials) {
  * HandRoot -> ElbowPivot -> Forearm -> WristPivot -> Palm -> [Thumb, Index, Middle, Ring, Little]
  */
 export function createHandRig(side = "right", materials) {
-  const mirrorSign = side === "left" ? -1 : 1;
+  const mirrorSign = side === "left" ? 1 : -1;
   const root = new THREE.Group();
   root.name = `${side}HandRoot`;
 
@@ -127,16 +137,25 @@ export function createHandRig(side = "right", materials) {
   forearmMesh.receiveShadow = true;
   elbowPivot.add(forearmMesh);
 
-  // Blue accent band on forearm
+  // Dark seam ring near wrist collar
   const bandGeo = new THREE.CylinderGeometry(
-    FOREARM_DIMENSIONS.wristRadius * 1.03,
-    FOREARM_DIMENSIONS.wristRadius * 1.06,
-    0.06,
-    16,
+    FOREARM_DIMENSIONS.wristRadius * 1.02,
+    FOREARM_DIMENSIONS.wristRadius * 1.04,
+    0.018,
+    20,
   );
-  const bandMesh = new THREE.Mesh(bandGeo, materials.accentBlue);
-  bandMesh.position.y = FOREARM_DIMENSIONS.length * 0.78;
+  const bandMesh = new THREE.Mesh(bandGeo, materials.accentDark);
+  bandMesh.position.y = FOREARM_DIMENSIONS.length * 0.88;
   elbowPivot.add(bandMesh);
+
+  // Small mechanical latch/port detail on forearm
+  const portMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.016, 0.016, 0.02, 12),
+    materials.accentChrome,
+  );
+  portMesh.rotation.x = Math.PI * 0.5;
+  portMesh.position.set(0, FOREARM_DIMENSIONS.length * 0.68, FOREARM_DIMENSIONS.wristRadius * 1.02);
+  elbowPivot.add(portMesh);
 
   // Wrist pivot
   const wristPivot = new THREE.Group();
@@ -167,15 +186,17 @@ export function createHandRig(side = "right", materials) {
   palmMesh.receiveShadow = true;
   palm.add(palmMesh);
 
-  // Violet knuckle trim
-  const trimGeo = new THREE.BoxGeometry(
-    PALM_DIMENSIONS.width * 0.92,
-    0.024,
-    PALM_DIMENSIONS.depth * 1.08,
+  // Dark recessed inner palm pad
+  const padGeo = new THREE.CylinderGeometry(
+    PALM_DIMENSIONS.width * 0.36,
+    PALM_DIMENSIONS.width * 0.32,
+    PALM_DIMENSIONS.depth * 0.25,
+    18,
   );
-  const trimMesh = new THREE.Mesh(trimGeo, materials.accentViolet);
-  trimMesh.position.y = PALM_DIMENSIONS.height * 0.92;
-  palm.add(trimMesh);
+  const padMesh = new THREE.Mesh(padGeo, materials.accentDark);
+  padMesh.rotation.x = Math.PI * 0.5;
+  padMesh.position.set(0, PALM_DIMENSIONS.height * 0.52, PALM_DIMENSIONS.depth * 0.45);
+  palm.add(padMesh);
 
   // Five individually articulated fingers
   const fingers = {

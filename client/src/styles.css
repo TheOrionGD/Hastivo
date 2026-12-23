@@ -155,6 +155,47 @@
   border: 1px solid var(--glass-border);
 }
 
+/* Frosted glass surfaces for cards, panels, and interactive controls */
+@utility vision-glass {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 8px 32px -12px color-mix(in oklab, var(--foreground) 12%, transparent),
+    inset 0 1px 0 0 color-mix(in oklab, #ffffff 22%, transparent);
+}
+
+@utility vision-glass-elevated {
+  background: color-mix(in oklab, var(--surface) 74%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    var(--shadow-ambient),
+    inset 0 1px 0 0 color-mix(in oklab, #ffffff 28%, transparent);
+}
+
+@utility vision-glass-interactive {
+  transition:
+    background-color 0.25s var(--ease-liquid),
+    border-color 0.25s var(--ease-liquid),
+    box-shadow 0.25s var(--ease-liquid),
+    transform 0.25s var(--ease-liquid);
+  &:hover {
+    border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+    background: color-mix(in oklab, var(--surface) 78%, transparent);
+  }
+}
+
+@utility vision-pill-btn {
+  border-radius: 9999px;
+  transition:
+    background-color 0.2s var(--ease-liquid),
+    border-color 0.2s var(--ease-liquid),
+    transform 0.2s var(--ease-liquid);
+}
+
 @utility hairline {
   height: 1px;
   background: var(--color-border);

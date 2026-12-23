@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { GlassCard } from "@/components/glass/GlassCard";
 import {
   Camera,
   Play,
@@ -434,12 +435,12 @@ export default function SignToTextStudioPage() {
                 </div>
               </div>
             </div>
-          </div>
 
           {/* ══════════════════════════════════════════════════════════════ */}
-          {/* SPATIAL CONTROLS & GROQ AI ORCHESTRATION DOCK                 */}
+          {/* SPATIAL CONTROLS & GROQ AI ORCHESTRATION DOCK (INSIDE FEED)   */}
           {/* ══════════════════════════════════════════════════════════════ */}
-          <div className="rounded-[32px] p-6 bg-surface/40 dark:bg-black/35 border border-white/10 backdrop-blur-3xl shadow-xl space-y-6">
+          <div className="absolute inset-x-0 bottom-0 z-20 p-4 sm:p-6 space-y-3">
+            <div className="rounded-2xl p-4 bg-black/60 border border-white/15 backdrop-blur-2xl shadow-xl">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
               {/* Camera Controls & Calibration */}
               <div className="flex flex-wrap items-center gap-3">
@@ -577,6 +578,8 @@ export default function SignToTextStudioPage() {
                 </button>
               </div>
             </GlassCard>
+          </div>
+          </div>
           </div>
         </div>
       </HastivoUserLayout>

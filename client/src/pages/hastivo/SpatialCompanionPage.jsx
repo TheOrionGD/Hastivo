@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import {
   ExternalLink,
@@ -25,17 +26,35 @@ export default function SpatialCompanionPage() {
   const { awardXP } = useXP();
   const [isDetached, setIsDetached] = useState(false);
   const [dpipSupported, setDpipSupported] = useState(false);
+  const [pipContainer, setPipContainer] = useState(null);
 
   useEffect(() => {
     setDpipSupported(companionManager.isSupported());
     return companionManager.subscribe((msg) => {
       if (msg.type === "COMPANION_OPENED") setIsDetached(true);
-      if (msg.type === "COMPANION_CLOSED") setIsDetached(false);
+      if (msg.type === "COMPANION_CLOSED") {
+        setIsDetached(false);
+        setPipContainer(null);
+      }
     });
   }, []);
 
   const handleLaunchDetached = async () => {
-    await companionManager.requestCompanionWindow({ width: 640, height: 440 });
+    const pipWin = await companionManager.requestCompanionWindow({ width: 640, height: 440 });
+    if (pipWin && pipWin.document) {
+      let mount = pipWin.document.getElementById("hastivo-pip-root");
+      if (!mount) {
+        mount = pipWin.document.createElement("div");
+        mount.id = "hastivo-pip-root";
+        mount.className = "w-full h-screen bg-neutral-950 text-foreground";
+        pipWin.document.body.appendChild(mount);
+      }
+      pipWin.addEventListener("pagehide", () => {
+        setPipContainer(null);
+        setIsDetached(false);
+      });
+      setPipContainer(mount);
+    }
     setIsDetached(true);
     awardXP?.("conversations", 15);
   };
@@ -90,9 +109,17 @@ export default function SpatialCompanionPage() {
               <span className="text-xs font-mono text-muted-foreground">Embedded Preview Mode</span>
             </div>
 
-            <div className="w-full max-w-6xl mx-auto aspect-[16/11] rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-neutral-950">
+            <div className="w-full max-w-3xl mx-auto h-[460px] rounded-3xl overflow-hidden border border-border/80 shadow-2xl bg-neutral-950">
               <SpatialCompanionHUD initialMode="full" />
             </div>
+            {pipContainer &&
+              createPortal(
+                <SpatialCompanionHUD
+                  initialMode="full"
+                  onClose={() => pipContainer.ownerDocument?.defaultView?.close()}
+                />,
+                pipContainer,
+              )}
           </div>
 
           {/* How It Works Across External Meetings Guide */}

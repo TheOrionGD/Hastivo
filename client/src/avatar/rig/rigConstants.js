@@ -4,11 +4,10 @@
  */
 
 export const RIG_COLORS = {
-  surface: 0x6b7280, // Grey overcoat-like forearm & hand surface
-  joint: 0x111827, // Black joint pivots
-  accentOrange: 0xf97316, // Orange accent (fingertips & wrist collar)
-  accentBlue: 0x3b82f6, // Blue accent (forearm stripe)
-  accentViolet: 0x8b5cf6, // Violet accent (palm & knuckle trim)
+  surface: 0xf1f5f9, // Glossy pearl-white bionic shell
+  joint: 0x1e293b, // Dark gunmetal mechanical joint
+  accentDark: 0x0f172a, // Deep carbon-black recessed pad & seam rings
+  accentChrome: 0x64748b, // Brushed titanium/steel hinge pins
 };
 
 export const FOREARM_DIMENSIONS = {

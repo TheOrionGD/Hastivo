@@ -118,4 +118,21 @@ describe("Phase 10: Complete ISL Dataset & Biomechanical Rig Audit", () => {
 
     Object.values(materials).forEach((m) => m.dispose());
   });
+
+  it("orients left thumb toward right (+X) and right thumb toward left (-X) with anatomical mirroring", () => {
+    const materials = createRigMaterials();
+    const leftRig = createHandRig("left", materials);
+    const rightRig = createHandRig("right", materials);
+
+    expect(leftRig.fingers.thumb.base.position.x).toBeGreaterThan(0);
+    expect(rightRig.fingers.thumb.base.position.x).toBeLessThan(0);
+    expect(leftRig.fingers.thumb.base.position.x).toBeCloseTo(
+      -rightRig.fingers.thumb.base.position.x,
+      5,
+    );
+    expect(leftRig.fingers.thumb.base.rotation.z).toBeLessThan(0);
+    expect(rightRig.fingers.thumb.base.rotation.z).toBeGreaterThan(0);
+
+    Object.values(materials).forEach((m) => m.dispose());
+  });
 });

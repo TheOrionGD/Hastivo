@@ -75,9 +75,7 @@ import { Route as HastivoReviewsRouteImport } from './routes/hastivo/reviews'
 import { Route as HastivoSavedRouteImport } from './routes/hastivo/saved'
 import { Route as HastivoSettingsRouteImport } from './routes/hastivo/settings'
 import { Route as HastivoSignToTextRouteImport } from './routes/hastivo/sign-to-text'
-import { Route as HastivoSpeechRouteImport } from './routes/hastivo/speech'
 import { Route as HastivoTextToSignRouteImport } from './routes/hastivo/text-to-sign'
-import { Route as HastivoTranslationRouteImport } from './routes/hastivo/translation'
 import { Route as HastivoVideoStudioRouteImport } from './routes/hastivo/video-studio'
 import { Route as HastivoXpRouteImport } from './routes/hastivo/xp'
 import { Route as LearnIslRouteImport } from './routes/learn.isl'
@@ -106,9 +104,7 @@ import { Route as TestingReviewsRouteImport } from './routes/testing/reviews'
 import { Route as TestingSavedRouteImport } from './routes/testing/saved'
 import { Route as TestingSettingsRouteImport } from './routes/testing/settings'
 import { Route as TestingSignToTextRouteImport } from './routes/testing/sign-to-text'
-import { Route as TestingSpeechRouteImport } from './routes/testing/speech'
 import { Route as TestingTextToSignRouteImport } from './routes/testing/text-to-sign'
-import { Route as TestingTranslationRouteImport } from './routes/testing/translation'
 import { Route as TestingVideoStudioRouteImport } from './routes/testing/video-studio'
 import { Route as TestingXpRouteImport } from './routes/testing/xp'
 import { Route as CommunityInvitationsInvitationIdRouteImport } from './routes/community/invitations/$invitationId'
@@ -443,19 +439,9 @@ const HastivoSignToTextRoute = HastivoSignToTextRouteImport.update({
   path: '/hastivo/sign-to-text',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HastivoSpeechRoute = HastivoSpeechRouteImport.update({
-  id: '/hastivo/speech',
-  path: '/hastivo/speech',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HastivoTextToSignRoute = HastivoTextToSignRouteImport.update({
   id: '/hastivo/text-to-sign',
   path: '/hastivo/text-to-sign',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HastivoTranslationRoute = HastivoTranslationRouteImport.update({
-  id: '/hastivo/translation',
-  path: '/hastivo/translation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HastivoVideoStudioRoute = HastivoVideoStudioRouteImport.update({
@@ -598,19 +584,9 @@ const TestingSignToTextRoute = TestingSignToTextRouteImport.update({
   path: '/testing/sign-to-text',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TestingSpeechRoute = TestingSpeechRouteImport.update({
-  id: '/testing/speech',
-  path: '/testing/speech',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TestingTextToSignRoute = TestingTextToSignRouteImport.update({
   id: '/testing/text-to-sign',
   path: '/testing/text-to-sign',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TestingTranslationRoute = TestingTranslationRouteImport.update({
-  id: '/testing/translation',
-  path: '/testing/translation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestingVideoStudioRoute = TestingVideoStudioRouteImport.update({
@@ -697,9 +673,7 @@ export interface FileRoutesByFullPath {
   '/hastivo/saved': typeof HastivoSavedRoute
   '/hastivo/settings': typeof HastivoSettingsRoute
   '/hastivo/sign-to-text': typeof HastivoSignToTextRoute
-  '/hastivo/speech': typeof HastivoSpeechRoute
   '/hastivo/text-to-sign': typeof HastivoTextToSignRoute
-  '/hastivo/translation': typeof HastivoTranslationRoute
   '/hastivo/video-studio': typeof HastivoVideoStudioRoute
   '/hastivo/xp': typeof HastivoXpRoute
   '/learn/isl': typeof LearnIslRoute
@@ -728,9 +702,7 @@ export interface FileRoutesByFullPath {
   '/testing/saved': typeof TestingSavedRoute
   '/testing/settings': typeof TestingSettingsRoute
   '/testing/sign-to-text': typeof TestingSignToTextRoute
-  '/testing/speech': typeof TestingSpeechRoute
   '/testing/text-to-sign': typeof TestingTextToSignRoute
-  '/testing/translation': typeof TestingTranslationRoute
   '/testing/video-studio': typeof TestingVideoStudioRoute
   '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
@@ -802,9 +774,7 @@ export interface FileRoutesByTo {
   '/hastivo/saved': typeof HastivoSavedRoute
   '/hastivo/settings': typeof HastivoSettingsRoute
   '/hastivo/sign-to-text': typeof HastivoSignToTextRoute
-  '/hastivo/speech': typeof HastivoSpeechRoute
   '/hastivo/text-to-sign': typeof HastivoTextToSignRoute
-  '/hastivo/translation': typeof HastivoTranslationRoute
   '/hastivo/video-studio': typeof HastivoVideoStudioRoute
   '/hastivo/xp': typeof HastivoXpRoute
   '/learn/isl': typeof LearnIslRoute
@@ -833,9 +803,7 @@ export interface FileRoutesByTo {
   '/testing/saved': typeof TestingSavedRoute
   '/testing/settings': typeof TestingSettingsRoute
   '/testing/sign-to-text': typeof TestingSignToTextRoute
-  '/testing/speech': typeof TestingSpeechRoute
   '/testing/text-to-sign': typeof TestingTextToSignRoute
-  '/testing/translation': typeof TestingTranslationRoute
   '/testing/video-studio': typeof TestingVideoStudioRoute
   '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
@@ -908,9 +876,7 @@ export interface FileRoutesById {
   '/hastivo/saved': typeof HastivoSavedRoute
   '/hastivo/settings': typeof HastivoSettingsRoute
   '/hastivo/sign-to-text': typeof HastivoSignToTextRoute
-  '/hastivo/speech': typeof HastivoSpeechRoute
   '/hastivo/text-to-sign': typeof HastivoTextToSignRoute
-  '/hastivo/translation': typeof HastivoTranslationRoute
   '/hastivo/video-studio': typeof HastivoVideoStudioRoute
   '/hastivo/xp': typeof HastivoXpRoute
   '/learn/isl': typeof LearnIslRoute
@@ -939,9 +905,7 @@ export interface FileRoutesById {
   '/testing/saved': typeof TestingSavedRoute
   '/testing/settings': typeof TestingSettingsRoute
   '/testing/sign-to-text': typeof TestingSignToTextRoute
-  '/testing/speech': typeof TestingSpeechRoute
   '/testing/text-to-sign': typeof TestingTextToSignRoute
-  '/testing/translation': typeof TestingTranslationRoute
   '/testing/video-studio': typeof TestingVideoStudioRoute
   '/testing/xp': typeof TestingXpRoute
   '/community/invitations/$invitationId': typeof CommunityInvitationsInvitationIdRoute
@@ -1015,9 +979,7 @@ export interface FileRouteTypes {
     | '/hastivo/saved'
     | '/hastivo/settings'
     | '/hastivo/sign-to-text'
-    | '/hastivo/speech'
     | '/hastivo/text-to-sign'
-    | '/hastivo/translation'
     | '/hastivo/video-studio'
     | '/hastivo/xp'
     | '/learn/isl'
@@ -1046,9 +1008,7 @@ export interface FileRouteTypes {
     | '/testing/saved'
     | '/testing/settings'
     | '/testing/sign-to-text'
-    | '/testing/speech'
     | '/testing/text-to-sign'
-    | '/testing/translation'
     | '/testing/video-studio'
     | '/testing/xp'
     | '/community/invitations/$invitationId'
@@ -1120,9 +1080,7 @@ export interface FileRouteTypes {
     | '/hastivo/saved'
     | '/hastivo/settings'
     | '/hastivo/sign-to-text'
-    | '/hastivo/speech'
     | '/hastivo/text-to-sign'
-    | '/hastivo/translation'
     | '/hastivo/video-studio'
     | '/hastivo/xp'
     | '/learn/isl'
@@ -1151,9 +1109,7 @@ export interface FileRouteTypes {
     | '/testing/saved'
     | '/testing/settings'
     | '/testing/sign-to-text'
-    | '/testing/speech'
     | '/testing/text-to-sign'
-    | '/testing/translation'
     | '/testing/video-studio'
     | '/testing/xp'
     | '/community/invitations/$invitationId'
@@ -1225,9 +1181,7 @@ export interface FileRouteTypes {
     | '/hastivo/saved'
     | '/hastivo/settings'
     | '/hastivo/sign-to-text'
-    | '/hastivo/speech'
     | '/hastivo/text-to-sign'
-    | '/hastivo/translation'
     | '/hastivo/video-studio'
     | '/hastivo/xp'
     | '/learn/isl'
@@ -1256,9 +1210,7 @@ export interface FileRouteTypes {
     | '/testing/saved'
     | '/testing/settings'
     | '/testing/sign-to-text'
-    | '/testing/speech'
     | '/testing/text-to-sign'
-    | '/testing/translation'
     | '/testing/video-studio'
     | '/testing/xp'
     | '/community/invitations/$invitationId'
@@ -1331,9 +1283,7 @@ export interface RootRouteChildren {
   HastivoSavedRoute: typeof HastivoSavedRoute
   HastivoSettingsRoute: typeof HastivoSettingsRoute
   HastivoSignToTextRoute: typeof HastivoSignToTextRoute
-  HastivoSpeechRoute: typeof HastivoSpeechRoute
   HastivoTextToSignRoute: typeof HastivoTextToSignRoute
-  HastivoTranslationRoute: typeof HastivoTranslationRoute
   HastivoVideoStudioRoute: typeof HastivoVideoStudioRoute
   HastivoXpRoute: typeof HastivoXpRoute
   LearnIslRoute: typeof LearnIslRoute
@@ -1362,9 +1312,7 @@ export interface RootRouteChildren {
   TestingSavedRoute: typeof TestingSavedRoute
   TestingSettingsRoute: typeof TestingSettingsRoute
   TestingSignToTextRoute: typeof TestingSignToTextRoute
-  TestingSpeechRoute: typeof TestingSpeechRoute
   TestingTextToSignRoute: typeof TestingTextToSignRoute
-  TestingTranslationRoute: typeof TestingTranslationRoute
   TestingVideoStudioRoute: typeof TestingVideoStudioRoute
   TestingXpRoute: typeof TestingXpRoute
 }
@@ -1833,25 +1781,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HastivoSignToTextRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hastivo/speech': {
-      id: '/hastivo/speech'
-      path: '/hastivo/speech'
-      fullPath: '/hastivo/speech'
-      preLoaderRoute: typeof HastivoSpeechRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/hastivo/text-to-sign': {
       id: '/hastivo/text-to-sign'
       path: '/hastivo/text-to-sign'
       fullPath: '/hastivo/text-to-sign'
       preLoaderRoute: typeof HastivoTextToSignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hastivo/translation': {
-      id: '/hastivo/translation'
-      path: '/hastivo/translation'
-      fullPath: '/hastivo/translation'
-      preLoaderRoute: typeof HastivoTranslationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hastivo/video-studio': {
@@ -2050,25 +1984,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestingSignToTextRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/testing/speech': {
-      id: '/testing/speech'
-      path: '/testing/speech'
-      fullPath: '/testing/speech'
-      preLoaderRoute: typeof TestingSpeechRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/testing/text-to-sign': {
       id: '/testing/text-to-sign'
       path: '/testing/text-to-sign'
       fullPath: '/testing/text-to-sign'
       preLoaderRoute: typeof TestingTextToSignRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/testing/translation': {
-      id: '/testing/translation'
-      path: '/testing/translation'
-      fullPath: '/testing/translation'
-      preLoaderRoute: typeof TestingTranslationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testing/video-studio': {
@@ -2174,9 +2094,7 @@ const rootRouteChildren: RootRouteChildren = {
   HastivoSavedRoute: HastivoSavedRoute,
   HastivoSettingsRoute: HastivoSettingsRoute,
   HastivoSignToTextRoute: HastivoSignToTextRoute,
-  HastivoSpeechRoute: HastivoSpeechRoute,
   HastivoTextToSignRoute: HastivoTextToSignRoute,
-  HastivoTranslationRoute: HastivoTranslationRoute,
   HastivoVideoStudioRoute: HastivoVideoStudioRoute,
   HastivoXpRoute: HastivoXpRoute,
   LearnIslRoute: LearnIslRoute,
@@ -2205,9 +2123,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestingSavedRoute: TestingSavedRoute,
   TestingSettingsRoute: TestingSettingsRoute,
   TestingSignToTextRoute: TestingSignToTextRoute,
-  TestingSpeechRoute: TestingSpeechRoute,
   TestingTextToSignRoute: TestingTextToSignRoute,
-  TestingTranslationRoute: TestingTranslationRoute,
   TestingVideoStudioRoute: TestingVideoStudioRoute,
   TestingXpRoute: TestingXpRoute,
 }

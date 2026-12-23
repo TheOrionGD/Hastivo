@@ -125,8 +125,6 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
       badge: "HUD",
       locked: isLocked("floating-companion"),
     },
-    { id: "translation", label: t.translation, path: "/hastivo/translation", icon: Languages },
-    { id: "speech", label: t.speech, path: "/hastivo/speech", icon: Mic },
     { id: "explorer", label: t.explorer, path: "/hastivo/explorer", icon: BookOpen },
     {
       id: "ai",

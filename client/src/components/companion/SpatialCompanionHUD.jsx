@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Mic,
@@ -26,6 +26,10 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { BorderBeam } from "@/components/ui/smoothui";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
+import { AvatarCanvas } from "@/avatar/AvatarCanvas";
+import { loadSignDatasets } from "@/avatar/data/loadSignDatasets";
+import { mapSequenceToJoints } from "@/avatar/mapping/SignToJointMapper";
+import { buildTimeline } from "@/avatar/animation/TimelineBuilder";
 import { companionManager } from "@/services/companion/companionWindowManager";
 import { useXP } from "@/context/XPContext";
 
@@ -40,8 +44,9 @@ import { useXP } from "@/context/XPContext";
 export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
   const { awardXP } = useXP();
 
-  // 'full' (640x440) or 'mini' (340x160)
+  // 'full' (640x440), 'compact' (340x180), or 'mini' (340x90)
   const [hudMode, setHudMode] = useState(initialMode);
+  const [commDirection, setCommDirection] = useState("BIDIRECTIONAL"); // RECEIVING | SENDING | BIDIRECTIONAL
 
   // Incoming Voice to Sign State
   const [isListening, setIsListening] = useState(false);
@@ -52,6 +57,27 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
   const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
   const [currentGlossIndex, setCurrentGlossIndex] = useState(0);
   const [isAvatarPlaying, setIsAvatarPlaying] = useState(false);
+  const [signDatasets, setSignDatasets] = useState(null);
+
+  useEffect(() => {
+    loadSignDatasets().then(setSignDatasets).catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (isCameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      videoRef.current.play().catch(() => {});
+    }
+  }, [isCameraActive]);
+
+  const avatarTimeline = useMemo(() => {
+    if (!signDatasets || parsedGlosses.length === 0) return null;
+    const mapped = mapSequenceToJoints(
+      parsedGlosses.map((g) => ({ gloss: g })),
+      signDatasets,
+    );
+    return buildTimeline(mapped.items);
+  }, [signDatasets, parsedGlosses]);
 
   // Outgoing Sign to Voice State
   const [isCameraActive, setIsCameraActive] = useState(false);
@@ -180,6 +206,19 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
     else startCamera();
   };
 
+  const stopAllCapture = () => {
+    if (isListening) {
+      try {
+        recognitionRef.current?.stop();
+      } catch {}
+      setIsListening(false);
+    }
+    if (isCameraActive) {
+      stopCamera();
+    }
+    setIsAvatarPlaying(false);
+  };
+
   // Trigger Sign-to-Voice dictation
   const simulateSignOutput = (sampleGlosses, naturalSentence) => {
     setActiveSign(sampleGlosses[sampleGlosses.length - 1]);
@@ -187,8 +226,11 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
     setSynthesizedSentence(naturalSentence);
 
     if (isTtsActive && typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(naturalSentence);
+      utter.lang = "en-IN";
       utter.rate = 1.0;
+      utter.volume = 1.0;
       window.speechSynthesis.speak(utter);
     }
   };
@@ -214,14 +256,47 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
         </div>
 
         <div className="flex items-center gap-1.5">
-          {/* Mode switch */}
+          {/* Direction Selector */}
+          <div className="hidden sm:flex items-center bg-charcoal/60 rounded-xl p-0.5 border border-border/50 text-[9px] font-mono">
+            {["RECEIVING", "SENDING", "BIDIRECTIONAL"].map((dir) => (
+              <button
+                key={dir}
+                type="button"
+                onClick={() => setCommDirection(dir)}
+                className={`px-2 py-0.5 rounded-lg transition-all ${
+                  commDirection === dir
+                    ? "bg-coral text-charcoal font-bold"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {dir === "BIDIRECTIONAL" ? "2-WAY" : dir}
+              </button>
+            ))}
+          </div>
+
+          {/* Stop All Capture (Privacy) */}
+          {(isListening || isCameraActive) && (
+            <button
+              type="button"
+              onClick={stopAllCapture}
+              className="px-2 py-1 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-400 text-[9px] font-mono font-bold hover:bg-rose-500/30 transition-all"
+              title="Stop all active microphone & camera capture"
+            >
+              Stop All
+            </button>
+          )}
+
+          {/* Mode switch: full -> compact -> mini */}
           <button
             type="button"
-            onClick={() => setHudMode(hudMode === "full" ? "mini" : "full")}
-            className="p-1.5 rounded-xl border border-border/80 hover:bg-foreground/10 text-muted-foreground hover:text-foreground transition-all"
-            title={hudMode === "full" ? "Switch to Mini Pill Mode" : "Switch to Full Studio Mode"}
+            onClick={() =>
+              setHudMode(hudMode === "full" ? "compact" : hudMode === "compact" ? "mini" : "full")
+            }
+            className="px-2 py-1 rounded-xl border border-border/80 hover:bg-foreground/10 text-muted-foreground hover:text-foreground text-[10px] font-mono transition-all flex items-center gap-1"
+            title="Cycle HUD Mode (Full / Compact / Mini)"
           >
-            {hudMode === "full" ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
+            {hudMode === "full" ? <Minimize2 size={12} /> : <Maximize2 size={12} />}
+            <span className="uppercase">{hudMode}</span>
           </button>
 
           {/* Close button */}
@@ -238,8 +313,40 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
         </div>
       </div>
 
-      {/* MINI PILL MODE */}
-      {hudMode === "mini" ? (
+      {/* COMPACT HUD MODE (~340x180) */}
+      {hudMode === "compact" ? (
+        <div className="flex-1 flex flex-col gap-2 min-h-0">
+          <div className="relative flex-1 rounded-2xl bg-black/60 border border-white/10 overflow-hidden min-h-[120px]">
+            <AvatarCanvas
+              timeline={avatarTimeline}
+              isPlaying={isAvatarPlaying}
+              playbackSpeed={playbackSpeed}
+              className="w-full h-full"
+            />
+            <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between pointer-events-none">
+              <span className="px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-coral font-bold">
+                {commDirection} · {parsedGlosses[currentGlossIndex] || "IDLE"}
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between gap-2 text-[10px] font-mono">
+            <button
+              type="button"
+              onClick={() => setIsAvatarPlaying(!isAvatarPlaying)}
+              className="px-2.5 py-1 rounded-lg bg-coral text-charcoal font-bold"
+            >
+              {isAvatarPlaying ? "Pause" : "Play"}
+            </button>
+            <button
+              type="button"
+              onClick={() => setHudMode("full")}
+              className="px-2.5 py-1 rounded-lg bg-surface border border-border/60 text-foreground"
+            >
+              Expand
+            </button>
+          </div>
+        </div>
+      ) : hudMode === "mini" ? (
         <div className="flex-1 flex items-center gap-3 px-2">
           <div className="flex-1 space-y-1 min-w-0">
             <span className="text-[10px] font-mono uppercase text-coral font-bold block truncate">
@@ -281,8 +388,16 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               </div>
 
               {/* WebGL 3D Canvas */}
-              <div className="flex-1 w-full h-full flex items-center justify-center text-xs font-mono text-muted-foreground">
-                <span>{parsedGlosses[currentGlossIndex] || "IDLE"}</span>
+              <div className="relative flex-1 w-full h-full min-h-[260px] flex items-center justify-center overflow-hidden">
+                <AvatarCanvas
+                  timeline={avatarTimeline}
+                  isPlaying={isAvatarPlaying}
+                  playbackSpeed={playbackSpeed}
+                  className="w-full h-full"
+                />
+                <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/60 text-[10px] font-mono text-foreground/90 pointer-events-none">
+                  {parsedGlosses[currentGlossIndex] || "IDLE"}
+                </span>
               </div>
 
               {/* Bottom Gloss Token Track */}
@@ -364,15 +479,15 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
             </div>
           </div>
 
-          {/* Lower Stage: Local Camera Signs -> Voice & Captions */}
-          <div className="rounded-2xl border border-border/80 bg-foreground/[0.02] p-3 space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <div className="flex items-center gap-1.5 font-semibold text-foreground">
-                <Camera size={13} className="text-blue" />
-                <span>Your Sign Language Feed & Voice Output</span>
-              </div>
-
-              <div className="flex items-center gap-2">
+          {/* Lower Stage: 2-Column Side-by-Side (Camera Sign Feed | Voice Output) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 shrink-0">
+            {/* Left: Camera Sign Feed */}
+            <div className="rounded-2xl border border-border/80 bg-charcoal/40 p-2.5 flex flex-col justify-between gap-2 min-h-[120px]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-foreground flex items-center gap-1.5">
+                  <Camera size={13} className="text-blue" />
+                  <span>Your Sign Language Feed</span>
+                </span>
                 <button
                   type="button"
                   onClick={toggleCamera}
@@ -384,35 +499,75 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
                 >
                   {isCameraActive ? "Camera Live" : "Enable Camera"}
                 </button>
+              </div>
 
-                <button
-                  type="button"
-                  onClick={() => setIsTtsActive(!isTtsActive)}
-                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground"
-                  title={isTtsActive ? "Voice Dictation Enabled" : "Voice Dictation Muted"}
-                >
-                  {isTtsActive ? (
-                    <Volume2 size={13} className="text-coral" />
-                  ) : (
-                    <VolumeX size={13} />
-                  )}
-                </button>
+              <div className="relative flex-1 rounded-xl overflow-hidden bg-charcoal border border-border/40 min-h-[84px] flex items-center justify-center">
+                {isCameraActive ? (
+                  <>
+                    <video
+                      ref={(el) => {
+                        videoRef.current = el;
+                        if (el && streamRef.current && el.srcObject !== streamRef.current) {
+                          el.srcObject = streamRef.current;
+                          el.play().catch(() => {});
+                        }
+                      }}
+                      autoPlay
+                      playsInline
+                      muted
+                      onLoadedMetadata={(e) => e.currentTarget.play().catch(() => {})}
+                      className="w-full h-full min-h-[120px] object-cover scale-x-[-1]"
+                    />
+                    <SpatialLandmarkCanvas activeSign={activeSign} confidence={signConfidence} />
+                  </>
+                ) : (
+                  <span className="text-[11px] font-mono text-muted-foreground">
+                    Enable Camera to sign
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* Video preview or simulation bar */}
-            {isCameraActive && (
-              <div className="relative aspect-video max-h-[90px] w-full rounded-xl overflow-hidden bg-charcoal border border-border">
-                <video
-                  ref={videoRef}
-                  autoPlay
-                  playsInline
-                  muted
-                  className="w-full h-full object-cover scale-x-[-1]"
-                />
-                <SpatialLandmarkCanvas activeSign={activeSign} confidence={signConfidence} />
+            {/* Right: Voice Output */}
+            <div className="rounded-2xl border border-border/80 bg-foreground/[0.02] p-2.5 flex flex-col justify-between gap-2 min-h-[120px]">
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-[10px] font-mono uppercase text-coral font-bold">
+                  Voice Output
+                </span>
+                <div className="flex items-center gap-1.5">
+                  {synthesizedSentence && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                          window.speechSynthesis.cancel();
+                          const utter = new SpeechSynthesisUtterance(synthesizedSentence);
+                          utter.lang = "en-IN";
+                          utter.rate = 1.0;
+                          utter.volume = 1.0;
+                          window.speechSynthesis.speak(utter);
+                        }
+                      }}
+                      className="px-2 py-0.5 rounded-lg bg-coral/20 text-coral text-[10px] font-mono font-semibold hover:bg-coral/30"
+                      title="Speak Sentence Aloud"
+                    >
+                      Speak
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setIsTtsActive(!isTtsActive)}
+                    className="p-1 rounded-lg text-muted-foreground hover:text-foreground"
+                    title={isTtsActive ? "Voice Dictation Enabled" : "Voice Dictation Muted"}
+                  >
+                    {isTtsActive ? (
+                      <Volume2 size={13} className="text-coral" />
+                    ) : (
+                      <VolumeX size={13} />
+                    )}
+                  </button>
+                </div>
               </div>
-            )}
 
             {/* Synthesized Voice & Output Bar */}
             <div className="flex items-center justify-between gap-2 p-2 rounded-xl bg-background/80 border border-border/70 text-xs">
@@ -456,6 +611,7 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               ))}
             </div>
           </div>
+        </div>
         </div>
       )}
     </div>
