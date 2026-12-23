@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { Onboarding } from "@/components/onboarding/Onboarding";
 import { nextChapter, onboardingChapters } from "@/components/onboarding/onboardingContent";
 
-vi.mock("@/components/three/AvatarStage", () => ({ AvatarStage: () => null }));
 vi.mock("@/components/common/BrandMark", () => ({ BrandMark: () => null }));
 afterEach(cleanup);
 

@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./styles/effects.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -125,8 +126,8 @@
 
 /* Oversized editorial display scale */
 @utility text-mega {
-  font-size: clamp(2.75rem, 8vw, 9.5rem);
-  line-height: 0.9;
+  font-size: clamp(3.75rem, 9.5vw, 11.5rem);
+  line-height: 0.92;
   letter-spacing: -0.045em;
 }
 @utility text-giant {
@@ -283,6 +284,9 @@
 .onboarding-shell {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 100dvh;
   z-index: 40;
   overflow-y: auto;
   display: flex;

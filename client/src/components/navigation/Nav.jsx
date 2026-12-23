@@ -67,17 +67,19 @@ export function Nav() {
         </div>
 
         <div
-          className={`hidden items-center gap-1 rounded-full px-2 md:flex ${scrolled ? "vision-glass" : ""}`}
+          className={`hidden items-center rounded-full px-2 md:flex ${scrolled ? "vision-glass" : ""}`}
         >
-          {LINKS.map((l) => (
-            <a
-              key={l.id}
-              href={`#${l.id}`}
-              onClick={go(l.id)}
-              className="rounded-full px-4 py-3 text-[0.95rem] text-text-2 transition-colors hover:text-foreground"
-            >
-              {l.label}
-            </a>
+          {LINKS.map((l, idx) => (
+            <div key={l.id} className="flex items-center">
+              {idx > 0 && <span aria-hidden="true" className="h-3.5 w-px bg-border/60" />}
+              <a
+                href={`#${l.id}`}
+                onClick={go(l.id)}
+                className="relative px-4 py-2.5 text-[0.85rem] font-medium tracking-[0.04em] text-text-2 transition-colors hover:text-foreground"
+              >
+                {l.label}
+              </a>
+            </div>
           ))}
         </div>
 

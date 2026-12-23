@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Moon, Sun, Check, Globe, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrandMark } from "@/components/common/BrandMark";
-import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { useTheme } from "@/context/ThemeContext";
 import { onboardingChapters, nextChapter } from "./onboardingContent";
 import { PendulumScene3D } from "./PendulumScene3D";
@@ -12,10 +11,10 @@ import { SUPPORTED_LANGUAGES, getStoredLanguage, setStoredLanguage } from "@/lib
 const accents = { coral: "text-coral", blue: "text-blue", yellow: "text-yellow" };
 const progressColors = { coral: "bg-coral", blue: "bg-blue", yellow: "bg-yellow" };
 const CHAPTER_IMAGES = [
-  "/assets/showcase-ai/avatar-kinematics.png",
+  "/assets/showcase-ai/spatial-locus.png",
   "/assets/showcase-ai/bilateral-conversation.png",
   "/assets/showcase-ai/dialect-matrix.png",
-  "/assets/showcase-ai/avatar-kinematics.png",
+  "/assets/showcase-ai/spatial-locus.png",
   "/assets/showcase-ai/prosodic-voice.png",
   "/assets/hero-editorial.jpg",
   "/assets/hastivo-icon.png",

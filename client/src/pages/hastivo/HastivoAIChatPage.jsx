@@ -37,7 +37,6 @@ import { AiContextMeter, AiLoader, AiOrbFace, Badge } from "@/components/ui/smoo
 import { GlassButton } from "@/components/glass/GlassControls";
 import { HastivoAIOrb } from "@/components/ai/HastivoAIOrb";
 import { SignInputCapture } from "@/components/ai/SignInputCapture";
-import { AIResponseSigningAvatar } from "@/components/ai/AIResponseSigningAvatar";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useHastivoSpeech } from "@/hooks/useHastivoSpeech";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
@@ -694,23 +693,6 @@ export default function HastivoAIChatPage() {
                 />
               )}
             </div>
-          </div>
-
-          {/* Right Pane: 3D Response Signing Avatar */}
-          <div className="hidden lg:flex w-80 xl:w-96 flex-col shrink-0 h-full">
-            <AIResponseSigningAvatar
-              text={activeAvatarResponse.text}
-              glossSequence={activeAvatarResponse.glossSequence}
-              targetSignLanguage={targetSignLanguage || "ISL"}
-              onSigningStateChange={(signing) => {
-                if (signing && orbState !== "speaking" && orbState !== "listening") {
-                  setOrbState("signing");
-                } else if (!signing && orbState === "signing") {
-                  setOrbState("idle");
-                }
-              }}
-              className="h-full"
-            />
           </div>
         </div>
       </HastivoUserLayout>

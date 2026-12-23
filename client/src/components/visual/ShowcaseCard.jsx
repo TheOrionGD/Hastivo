@@ -13,7 +13,7 @@ import { assetUrl } from "@/lib/localEndpointBridge";
  */
 
 export const SHOWCASE_ASSETS = {
-  avatar: assetUrl("assets/showcase-ai/avatar-kinematics.png"),
+  avatar: assetUrl("assets/showcase-ai/spatial-locus.png"),
   vision: assetUrl("assets/showcase-ai/vision-tracking.png"),
   spatial: assetUrl("assets/showcase-ai/spatial-locus.png"),
   duplex: assetUrl("assets/showcase-ai/bilateral-conversation.png"),

@@ -25,7 +25,6 @@ import {
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { BorderBeam } from "@/components/ui/smoothui";
-import AvatarScene from "@/components/three/AvatarScene";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
 import { companionManager } from "@/services/companion/companionWindowManager";
 import { useXP } from "@/context/XPContext";
@@ -242,12 +241,6 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
       {/* MINI PILL MODE */}
       {hudMode === "mini" ? (
         <div className="flex-1 flex items-center gap-3 px-2">
-          <div className="relative w-24 h-24 rounded-2xl overflow-hidden border border-border/80 bg-charcoal/60 shrink-0">
-            <AvatarScene
-              isPlaying={isAvatarPlaying}
-              currentGloss={parsedGlosses[currentGlossIndex] || ""}
-            />
-          </div>
           <div className="flex-1 space-y-1 min-w-0">
             <span className="text-[10px] font-mono uppercase text-coral font-bold block truncate">
               {parsedGlosses[currentGlossIndex] || "IDLE"}
@@ -288,11 +281,8 @@ export function SpatialCompanionHUD({ initialMode = "full", onClose }) {
               </div>
 
               {/* WebGL 3D Canvas */}
-              <div className="flex-1 w-full h-full">
-                <AvatarScene
-                  isPlaying={isAvatarPlaying}
-                  currentGloss={parsedGlosses[currentGlossIndex] || ""}
-                />
+              <div className="flex-1 w-full h-full flex items-center justify-center text-xs font-mono text-muted-foreground">
+                <span>{parsedGlosses[currentGlossIndex] || "IDLE"}</span>
               </div>
 
               {/* Bottom Gloss Token Track */}

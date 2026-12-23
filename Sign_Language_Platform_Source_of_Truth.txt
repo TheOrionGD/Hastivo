@@ -1,6 +1,6 @@
 SYSTEM SOURCE OF TRUTH
 
-Sign-Language Communication Platform
+Hastivo: Sign-Language Communication Platform
 
 Product Requirements • Functional Specification • Architecture •
 Engineering Rules

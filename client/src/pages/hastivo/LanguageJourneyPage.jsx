@@ -24,7 +24,6 @@ import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
-import AvatarScene from "@/components/three/AvatarScene";
 import { Badge, ContributionGraph } from "@/components/ui/smoothui";
 
 export default function LanguageJourneyPage() {
@@ -314,8 +313,8 @@ export default function LanguageJourneyPage() {
                   </button>
                 </div>
 
-                <div className="h-64 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40">
-                  <AvatarScene activeToken={replayToken} tokenProgress={0.5} cameraPreset="bust" />
+                <div className="h-64 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40 flex items-center justify-center">
+                  <span className="text-2xl font-mono font-bold text-foreground/80">{replayToken}</span>
                 </div>
 
                 <div className="flex items-center justify-end pt-2">

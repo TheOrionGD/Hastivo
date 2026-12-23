@@ -515,8 +515,11 @@ export default function SignToTextStudioPage() {
               </div>
             </div>
 
-            {/* Live Captured Tokens Ribbon (no simulated/predefined buttons) */}
-            <div className="space-y-2 pt-2 border-t border-white/10">
+            {/* Live Captured Tokens Card */}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <GlassCard className="p-5 space-y-3" hover={false}>
               <div className="flex items-center justify-between text-xs font-mono text-text-2">
                 <span>LIVE CAPTURED SIGN SEQUENCE</span>
                 <span className="text-text-3">Detected from camera</span>
@@ -538,15 +541,15 @@ export default function SignToTextStudioPage() {
                   ))}
                 </div>
               )}
-            </div>
+            </GlassCard>
 
-            {/* Actions & Readout */}
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 text-xs font-mono text-text-3">
+            {/* Calibration & Dictation Actions Card */}
+            <GlassCard className="p-5 flex flex-col justify-between gap-4 text-xs font-mono text-text-3" hover={false}>
               <div className="flex items-center gap-2">
                 <span>Calibration Reference: Standard capture window (0.8m – 2.5m)</span>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => dictateSentence(synthesizedSentence)}
@@ -573,7 +576,7 @@ export default function SignToTextStudioPage() {
                   <span>{copied ? "Copied" : "Copy Sentence"}</span>
                 </button>
               </div>
-            </div>
+            </GlassCard>
           </div>
         </div>
       </HastivoUserLayout>

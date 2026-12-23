@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Contrast, Languages, SlidersHorizontal, Type, Hand } from "lucide-react";
 import { motion } from "framer-motion";
 import { StoryHeading } from "./StoryHeading";
-import { AvatarStage } from "@/components/three/AvatarStage";
 
 const wrap = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
 
@@ -159,7 +158,7 @@ const RENDER_GRID_CARDS = [
   {
     title: "Hand Articulation",
     body: "21-point finger and wrist tracking for crisp, natural signs.",
-    img: "/assets/showcase-ai/avatar-kinematics.png",
+    img: "/assets/showcase-ai/spatial-locus.png",
   },
   {
     title: "Facial Grammar",
@@ -179,7 +178,7 @@ const RENDER_GRID_CARDS = [
   {
     title: "Natural Pacing",
     body: "Smooth transitions that match real conversational rhythm.",
-    img: "/assets/showcase-ai/avatar-kinematics.png",
+    img: "/assets/showcase-ai/spatial-locus.png",
   },
 ];
 

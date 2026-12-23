@@ -30,7 +30,6 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { useLanguage } from "@/hooks/useLanguage";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
-import AvatarScene from "@/components/three/AvatarScene";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import {
@@ -695,19 +694,12 @@ export default function RealTimeConversationPage() {
                   </div>
                 </div>
 
-                {/* Right Column (7 cols): 3D Kinematic Avatar Viewport */}
+                {/* Right Column (7 cols): Sign Gloss Display */}
                 <div className="md:col-span-7 flex flex-col justify-between">
                   <div className="relative rounded-2xl aspect-[4/3] sm:aspect-square md:aspect-[4/3] bg-gradient-to-b from-charcoal/80 to-charcoal border border-white/10 overflow-hidden shadow-inner flex items-center justify-center">
-                    <AvatarScene
-                      activeToken={activeAvatarToken}
-                      tokenProgress={avatarProgress}
-                      cameraPreset="bust"
-                    />
-
-                    {/* Watermark Logo */}
-                    <div className="absolute top-3 right-3 px-2.5 py-1 rounded-xl bg-black/50 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] font-bold">
-                      Hastivo ISL Rig
-                    </div>
+                    <span className="text-2xl font-mono font-bold text-foreground/80">
+                      {activeAvatarToken || "READY"}
+                    </span>
                   </div>
 
                   {/* Avatar Playback Controls Dock */}

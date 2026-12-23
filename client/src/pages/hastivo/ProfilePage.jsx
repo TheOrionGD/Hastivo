@@ -36,7 +36,6 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
 import { sessionManager } from "@/services/auth/sessionManager";
 import { useLanguage } from "@/hooks/useLanguage";
-import AvatarScene from "@/components/three/AvatarScene";
 
 // 10 Dedicated Architectural Profile Navigation Tabs
 const PROFILE_SECTIONS = [
@@ -848,13 +847,10 @@ export default function ProfilePage() {
                     </div>
                   </div>
 
-                  <div className="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-white/10 bg-black/40">
-                    <AvatarScene
-                      modelType={selectedAvatar}
-                      activeToken="HELLO"
-                      tokenProgress={0.5}
-                      cameraPreset="bust"
-                    />
+                  <div className="md:col-span-6 h-60 rounded-2xl overflow-hidden border border-white/10 bg-black/40 flex items-center justify-center">
+                    <span className="text-sm font-mono text-muted-foreground">
+                      Selected Style: {selectedAvatar}
+                    </span>
                   </div>
                 </div>
               </div>

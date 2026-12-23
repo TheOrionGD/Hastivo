@@ -4,11 +4,12 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useLocation,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
@@ -18,7 +19,9 @@ import { LanguageProvider } from "@/context/LanguageContext.jsx";
 import { XPProvider, useXP } from "@/context/XPContext.jsx";
 import { TutorialProvider } from "@/context/TutorialContext.jsx";
 import { GlobalFooter } from "@/components/layout/GlobalFooter.jsx";
+import { ONBOARDING_SEEN } from "@/components/onboarding/onboardingContent";
 import { ScrollProgress } from "@/components/ui/smoothui";
+import { RouteTransition } from "@/components/transitions/TransitionEffects.jsx";
 
 const XPMilestoneCelebrationModal = lazy(() =>
   import("@/components/xp/XPMilestoneCelebrationModal.jsx").then((m) => ({
@@ -133,12 +136,28 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootChild() {
   const { milestonePending, claimMilestone } = useXP();
+  const pathname = useLocation({ select: (l) => l.pathname });
+  const [onboardingSeen, setOnboardingSeen] = useState(false);
 
   useEffect(() => {
     installEndpointFetchBridge();
     // Automatically initialize mobile bridge & request native hardware permissions
     mobilePermissions.initMobileApp().catch(console.error);
+
+    try {
+      if (window.sessionStorage.getItem(ONBOARDING_SEEN)) {
+        setOnboardingSeen(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    const onOnboardingDone = () => setOnboardingSeen(true);
+    window.addEventListener("hastivo-onboarding-done", onOnboardingDone);
+    return () => window.removeEventListener("hastivo-onboarding-done", onOnboardingDone);
   }, []);
+
+  const showFooter = pathname !== "/" || onboardingSeen;
 
   return (
     <>
@@ -149,8 +168,10 @@ function RootChild() {
         <SereneBackgroundAudio />
       </Suspense>
       <LocalBackendConnector />
-      <Outlet />
-      <GlobalFooter />
+      <RouteTransition effect="scale-fade">
+        <Outlet />
+      </RouteTransition>
+      {showFooter && <GlobalFooter />}
       {milestonePending && (
         <Suspense fallback={null}>
           <XPMilestoneCelebrationModal

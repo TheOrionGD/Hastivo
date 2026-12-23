@@ -5077,49 +5077,91 @@ app.post(['/api/video/upload', '/api/v1/video/upload'], async (req, res) => {
         });
 
       } else {
-        // Mode B: Spoken Audio/Text -> Speech-to-Sign Avatar
-        job.stage = 'Analyzing audio track and OCR text overlays...';
-        job.progress = 55;
+        // Mode B: Spoken Audio/Text -> Speech-to-Sign Avatar (ffmpeg + Whisper ASR + ISL Gloss Converter)
+        const { convertToIslGloss } = await import('./src/utils/islGlossConverter.js');
+        const { extractAndTranscribeVideoAudio } = await import('./src/utils/videoAudioProcessor.js');
 
+        job.stage = 'Extracting audio track and transcribing speech...';
+        job.progress = 45;
+
+        const asrResult = await extractAndTranscribeVideoAudio(videoBase64);
         let ocrResult = null;
-        try {
-          const ocrRes = await fetch(`${CV_SERVICE_URL}/api/v1/vision/video/extract-text`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ videoBase64, sampleFps: 2 }),
-            signal: AbortSignal.timeout(10000),
-          });
-          if (ocrRes.ok) {
-            ocrResult = await ocrRes.json();
-          }
-        } catch {}
 
-        const extractedText = (ocrResult?.fullExtractedText || req.body?.speechTranscription || '').trim();
+        if (!asrResult.success || !asrResult.fullText) {
+          job.stage = 'Analyzing audio track and OCR text overlays...';
+          job.progress = 55;
+          try {
+            const ocrRes = await fetch(`${CV_SERVICE_URL}/api/v1/vision/video/extract-text`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ videoBase64, sampleFps: 2 }),
+              signal: AbortSignal.timeout(10000),
+            });
+            if (ocrRes.ok) {
+              ocrResult = await ocrRes.json();
+            }
+          } catch {}
+        }
 
-        job.stage = 'Mapping linguistic grammar to ISL avatar gestures...';
+        const extractedText = (
+          (asrResult.success && asrResult.fullText) ||
+          ocrResult?.fullExtractedText ||
+          req.body?.speechTranscription ||
+          ''
+        ).trim();
+
+        job.stage = 'Converting transcript to ISL grammar & glosses...';
         job.progress = 80;
 
-        let aiTranslation = null;
-        try {
-          const aiRes = await fetch(`${AI_SERVICE_URL}/api/v1/ai/text-to-sign`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: extractedText, dialect: 'standard' }),
-            signal: AbortSignal.timeout(3000),
-          });
-          if (aiRes.ok) {
-            aiTranslation = await aiRes.json();
+        let finalGlossObjects = [];
+        if (asrResult.success && Array.isArray(asrResult.segments) && asrResult.segments.length > 0) {
+          for (const seg of asrResult.segments) {
+            const glossStr = convertToIslGloss(seg.clean);
+            if (!glossStr) continue;
+            const tokens = glossStr.split(/\s+/).filter(Boolean);
+            const segDur = Math.max(0.5, (seg.end || 0) - (seg.start || 0));
+            const perToken = segDur / tokens.length;
+            tokens.forEach((tok, idx) => {
+              finalGlossObjects.push({
+                gloss: tok,
+                startTime: Math.round((seg.start + idx * perToken) * 10) / 10,
+                endTime: Math.round((seg.start + (idx + 1) * perToken) * 10) / 10,
+                confidence: 0.95,
+                manualOverride: false,
+              });
+            });
           }
-        } catch {}
+        }
 
-        const rawGlosses = aiTranslation?.islGlossSequence || ['WELCOME', 'HASTIVO', 'SIGN', 'LANGUAGE'];
-        const finalGlossObjects = rawGlosses.map((g, idx) => ({
-          gloss: g,
-          startTime: Math.round(idx * 1.5 * 10) / 10,
-          endTime: Math.round((idx + 1) * 1.5 * 10) / 10,
-          confidence: 0.96,
-          manualOverride: false,
-        }));
+        if (finalGlossObjects.length === 0) {
+          let aiTranslation = null;
+          if (extractedText) {
+            try {
+              const aiRes = await fetch(`${AI_SERVICE_URL}/api/v1/ai/text-to-sign`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: extractedText, dialect: 'standard' }),
+                signal: AbortSignal.timeout(3000),
+              });
+              if (aiRes.ok) {
+                aiTranslation = await aiRes.json();
+              }
+            } catch {}
+          }
+
+          const localGlossStr = extractedText ? convertToIslGloss(extractedText) : '';
+          const rawGlosses =
+            aiTranslation?.islGlossSequence ||
+            (localGlossStr ? localGlossStr.split(/\s+/).filter(Boolean) : ['WELCOME', 'HASTIVO', 'SIGN', 'LANGUAGE']);
+
+          finalGlossObjects = rawGlosses.map((g, idx) => ({
+            gloss: g,
+            startTime: Math.round(idx * 1.5 * 10) / 10,
+            endTime: Math.round((idx + 1) * 1.5 * 10) / 10,
+            confidence: 0.96,
+            manualOverride: false,
+          }));
+        }
 
         job.stage = 'Completed';
         job.progress = 100;
@@ -5133,9 +5175,10 @@ app.post(['/api/video/upload', '/api/v1/video/upload'], async (req, res) => {
           reconciledText: extractedText,
           videoUrl: job.videoUrl,
           glossSequence: finalGlossObjects,
-          animationSequence: aiTranslation?.animationSequence || finalGlossObjects.map(g => ({
+          asrSegments: asrResult.success ? asrResult.segments : [],
+          animationSequence: finalGlossObjects.map(g => ({
             gloss: g.gloss,
-            durationMs: 1400,
+            durationMs: Math.max(400, Math.round((g.endTime - g.startTime) * 1000)) || 1400,
             kinematicPose: `SIGN_${g.gloss}`
           })),
           ocrSegments: ocrResult?.segments || []

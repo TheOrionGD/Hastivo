@@ -42,7 +42,6 @@ import {
   deleteUserActivity,
   bulkDeleteUserActivity,
 } from "@/services/activity/ipActivityService";
-import AvatarScene from "@/components/three/AvatarScene";
 import { useLanguage } from "@/hooks/useLanguage";
 
 const FILTER_CATEGORIES = [
@@ -897,17 +896,10 @@ export default function TranslationHistoryPage() {
                       </GlassButton>
                     </div>
 
-                    <div className="h-64 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40 relative">
-                      <AvatarScene
-                        activeToken={replayToken}
-                        tokenProgress={replayProgress}
-                        cameraPreset="bust"
-                      />
-                      {replayToken && (
-                        <div className="absolute bottom-3 left-3 px-3 py-1.5 rounded-xl bg-black/70 backdrop-blur-md border border-white/20 text-white font-mono text-xs font-bold">
-                          Current Sign: <span className="text-teal-400">{replayToken}</span>
-                        </div>
-                      )}
+                    <div className="h-32 w-full rounded-2xl overflow-hidden border border-white/10 bg-black/40 relative flex items-center justify-center">
+                      <span className="text-lg font-mono font-bold text-teal-400">
+                        {replayToken || "READY"}
+                      </span>
                     </div>
                   </div>
                 )}

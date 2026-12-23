@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   LayoutDashboard,
   Camera,
@@ -78,6 +78,7 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
   const { t } = useLanguage();
   const { xp, isFeatureUnlocked } = useXP();
   const [mounted, setMounted] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -155,31 +156,78 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
     { id: "settings", label: t.settings, path: "/hastivo/settings", icon: Settings },
   ];
 
+  const midIndex = Math.ceil(dockItems.length / 2);
+  const leftItems = dockItems.slice(0, midIndex);
+  const rightItems = dockItems.slice(midIndex);
+
   return (
     <nav
       aria-label="Spatial navigation dock"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden lg:flex items-center"
-      onMouseMove={(e) => mouseX.set(e.pageX)}
-      onMouseLeave={() => mouseX.set(Infinity)}
+      className="fixed bottom-0 left-1/2 -translate-x-1/2 z-40 hidden lg:flex flex-col items-center justify-end pt-6 pb-4 px-8"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseMove={(e) => {
+        if (!isHovered) setIsHovered(true);
+        mouseX.set(e.pageX);
+      }}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        mouseX.set(Infinity);
+      }}
     >
-      <motion.div
-        initial={{ y: 40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="flex items-center gap-2 p-2.5 rounded-3xl bg-surface/85 backdrop-blur-2xl border border-border/80 shadow-2xl shadow-charcoal/20 ring-1 ring-border/50"
-      >
-        <Link
-          to="/hastivo/dashboard"
-          className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-tr from-coral to-coral/80 text-charcoal font-display font-bold text-lg shadow-md hover:scale-105 active:scale-95 transition-transform mr-1"
-          title="Hastivo Workspace"
-        >
-          H
-        </Link>
+      <AnimatePresence mode="wait">
+        {!isHovered ? (
+          <motion.div
+            key="dock-peek"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2 }}
+            className="flex items-center justify-center px-4 py-1.5 rounded-full bg-surface/60 backdrop-blur-md border border-border/50 shadow-lg cursor-pointer"
+            title="Hover to open Hastivo Dock"
+          >
+            <span className="w-10 h-1 rounded-full bg-coral/80" />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="dock-expanded"
+            initial={{ y: 24, opacity: 0, scale: 0.9 }}
+            animate={{ y: 0, opacity: 1, scale: 1 }}
+            exit={{ y: 24, opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="flex items-center p-2.5 rounded-3xl bg-surface/85 backdrop-blur-2xl border border-border/80 shadow-2xl shadow-charcoal/20 ring-1 ring-border/50"
+          >
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              transition={{ duration: 0.32, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-2 overflow-hidden origin-right"
+            >
+              {leftItems.map((item) => (
+                <DockIcon key={item.id} item={item} mouseX={mouseX} currentPath={currentPath} />
+              ))}
+            </motion.div>
 
-        {dockItems.map((item) => (
-          <DockIcon key={item.id} item={item} mouseX={mouseX} currentPath={currentPath} />
-        ))}
-      </motion.div>
+            <Link
+              to="/hastivo/dashboard"
+              className="flex items-center justify-center shrink-0 w-11 h-11 rounded-2xl bg-gradient-to-tr from-coral to-coral/80 text-charcoal font-display font-bold text-lg shadow-md hover:scale-105 active:scale-95 transition-transform mx-2"
+              title="Hastivo Workspace"
+            >
+              H
+            </Link>
+
+            <motion.div
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              transition={{ duration: 0.32, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-2 overflow-hidden origin-left"
+            >
+              {rightItems.map((item) => (
+                <DockIcon key={item.id} item={item} mouseX={mouseX} currentPath={currentPath} />
+              ))}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

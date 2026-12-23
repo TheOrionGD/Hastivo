@@ -62,7 +62,6 @@ import { Route as GuestTextToSignRouteImport } from './routes/guest/text-to-sign
 import { Route as GuestTranslateRouteImport } from './routes/guest/translate'
 import { Route as HastivoActivityRouteImport } from './routes/hastivo/activity'
 import { Route as HastivoAiRouteImport } from './routes/hastivo/ai'
-import { Route as HastivoAvatarRouteImport } from './routes/hastivo/avatar'
 import { Route as HastivoCommunityRouteImport } from './routes/hastivo/community'
 import { Route as HastivoCompanionRouteImport } from './routes/hastivo/companion'
 import { Route as HastivoConversationRouteImport } from './routes/hastivo/conversation'
@@ -89,14 +88,17 @@ import { Route as ResearchCorpusRouteImport } from './routes/research/corpus'
 import { Route as ResearchGrammarRouteImport } from './routes/research/grammar'
 import { Route as TestingActivityRouteImport } from './routes/testing/activity'
 import { Route as TestingAiRouteImport } from './routes/testing/ai'
-import { Route as TestingAvatarRouteImport } from './routes/testing/avatar'
 import { Route as TestingCommunityRouteImport } from './routes/testing/community'
+import { Route as TestingCommunityHubRouteImport } from './routes/testing/community-hub'
 import { Route as TestingCompanionRouteImport } from './routes/testing/companion'
 import { Route as TestingConversationRouteImport } from './routes/testing/conversation'
 import { Route as TestingDashboardRouteImport } from './routes/testing/dashboard'
 import { Route as TestingExplorerRouteImport } from './routes/testing/explorer'
 import { Route as TestingGestureReviewRouteImport } from './routes/testing/gesture-review'
+import { Route as TestingGroupInvitationRouteImport } from './routes/testing/group-invitation'
 import { Route as TestingHistoryRouteImport } from './routes/testing/history'
+import { Route as TestingLanguageJourneyRouteImport } from './routes/testing/language-journey'
+import { Route as TestingLearnIslRouteImport } from './routes/testing/learn-isl'
 import { Route as TestingNotificationsRouteImport } from './routes/testing/notifications'
 import { Route as TestingPrivacyRouteImport } from './routes/testing/privacy'
 import { Route as TestingProfileRouteImport } from './routes/testing/profile'
@@ -376,11 +378,6 @@ const HastivoAiRoute = HastivoAiRouteImport.update({
   path: '/hastivo/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HastivoAvatarRoute = HastivoAvatarRouteImport.update({
-  id: '/hastivo/avatar',
-  path: '/hastivo/avatar',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const HastivoCommunityRoute = HastivoCommunityRouteImport.update({
   id: '/hastivo/community',
   path: '/hastivo/community',
@@ -511,14 +508,14 @@ const TestingAiRoute = TestingAiRouteImport.update({
   path: '/testing/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TestingAvatarRoute = TestingAvatarRouteImport.update({
-  id: '/testing/avatar',
-  path: '/testing/avatar',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TestingCommunityRoute = TestingCommunityRouteImport.update({
   id: '/testing/community',
   path: '/testing/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingCommunityHubRoute = TestingCommunityHubRouteImport.update({
+  id: '/testing/community-hub',
+  path: '/testing/community-hub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestingCompanionRoute = TestingCompanionRouteImport.update({
@@ -546,9 +543,24 @@ const TestingGestureReviewRoute = TestingGestureReviewRouteImport.update({
   path: '/testing/gesture-review',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestingGroupInvitationRoute = TestingGroupInvitationRouteImport.update({
+  id: '/testing/group-invitation',
+  path: '/testing/group-invitation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TestingHistoryRoute = TestingHistoryRouteImport.update({
   id: '/testing/history',
   path: '/testing/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingLanguageJourneyRoute = TestingLanguageJourneyRouteImport.update({
+  id: '/testing/language-journey',
+  path: '/testing/language-journey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestingLearnIslRoute = TestingLearnIslRouteImport.update({
+  id: '/testing/learn-isl',
+  path: '/testing/learn-isl',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestingNotificationsRoute = TestingNotificationsRouteImport.update({
@@ -672,7 +684,6 @@ export interface FileRoutesByFullPath {
   '/guest/translate': typeof GuestTranslateRoute
   '/hastivo/activity': typeof HastivoActivityRoute
   '/hastivo/ai': typeof HastivoAiRoute
-  '/hastivo/avatar': typeof HastivoAvatarRoute
   '/hastivo/community': typeof HastivoCommunityRoute
   '/hastivo/companion': typeof HastivoCompanionRoute
   '/hastivo/conversation': typeof HastivoConversationRoute
@@ -699,14 +710,17 @@ export interface FileRoutesByFullPath {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
-  '/testing/avatar': typeof TestingAvatarRoute
   '/testing/community': typeof TestingCommunityRoute
+  '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
   '/testing/gesture-review': typeof TestingGestureReviewRoute
+  '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
+  '/testing/language-journey': typeof TestingLanguageJourneyRoute
+  '/testing/learn-isl': typeof TestingLearnIslRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
   '/testing/profile': typeof TestingProfileRoute
@@ -775,7 +789,6 @@ export interface FileRoutesByTo {
   '/guest/translate': typeof GuestTranslateRoute
   '/hastivo/activity': typeof HastivoActivityRoute
   '/hastivo/ai': typeof HastivoAiRoute
-  '/hastivo/avatar': typeof HastivoAvatarRoute
   '/hastivo/community': typeof HastivoCommunityRoute
   '/hastivo/companion': typeof HastivoCompanionRoute
   '/hastivo/conversation': typeof HastivoConversationRoute
@@ -802,14 +815,17 @@ export interface FileRoutesByTo {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
-  '/testing/avatar': typeof TestingAvatarRoute
   '/testing/community': typeof TestingCommunityRoute
+  '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
   '/testing/gesture-review': typeof TestingGestureReviewRoute
+  '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
+  '/testing/language-journey': typeof TestingLanguageJourneyRoute
+  '/testing/learn-isl': typeof TestingLearnIslRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
   '/testing/profile': typeof TestingProfileRoute
@@ -879,7 +895,6 @@ export interface FileRoutesById {
   '/guest/translate': typeof GuestTranslateRoute
   '/hastivo/activity': typeof HastivoActivityRoute
   '/hastivo/ai': typeof HastivoAiRoute
-  '/hastivo/avatar': typeof HastivoAvatarRoute
   '/hastivo/community': typeof HastivoCommunityRoute
   '/hastivo/companion': typeof HastivoCompanionRoute
   '/hastivo/conversation': typeof HastivoConversationRoute
@@ -906,14 +921,17 @@ export interface FileRoutesById {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
-  '/testing/avatar': typeof TestingAvatarRoute
   '/testing/community': typeof TestingCommunityRoute
+  '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
   '/testing/gesture-review': typeof TestingGestureReviewRoute
+  '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
+  '/testing/language-journey': typeof TestingLanguageJourneyRoute
+  '/testing/learn-isl': typeof TestingLearnIslRoute
   '/testing/notifications': typeof TestingNotificationsRoute
   '/testing/privacy': typeof TestingPrivacyRoute
   '/testing/profile': typeof TestingProfileRoute
@@ -984,7 +1002,6 @@ export interface FileRouteTypes {
     | '/guest/translate'
     | '/hastivo/activity'
     | '/hastivo/ai'
-    | '/hastivo/avatar'
     | '/hastivo/community'
     | '/hastivo/companion'
     | '/hastivo/conversation'
@@ -1011,14 +1028,17 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
-    | '/testing/avatar'
     | '/testing/community'
+    | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
     | '/testing/gesture-review'
+    | '/testing/group-invitation'
     | '/testing/history'
+    | '/testing/language-journey'
+    | '/testing/learn-isl'
     | '/testing/notifications'
     | '/testing/privacy'
     | '/testing/profile'
@@ -1087,7 +1107,6 @@ export interface FileRouteTypes {
     | '/guest/translate'
     | '/hastivo/activity'
     | '/hastivo/ai'
-    | '/hastivo/avatar'
     | '/hastivo/community'
     | '/hastivo/companion'
     | '/hastivo/conversation'
@@ -1114,14 +1133,17 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
-    | '/testing/avatar'
     | '/testing/community'
+    | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
     | '/testing/gesture-review'
+    | '/testing/group-invitation'
     | '/testing/history'
+    | '/testing/language-journey'
+    | '/testing/learn-isl'
     | '/testing/notifications'
     | '/testing/privacy'
     | '/testing/profile'
@@ -1190,7 +1212,6 @@ export interface FileRouteTypes {
     | '/guest/translate'
     | '/hastivo/activity'
     | '/hastivo/ai'
-    | '/hastivo/avatar'
     | '/hastivo/community'
     | '/hastivo/companion'
     | '/hastivo/conversation'
@@ -1217,14 +1238,17 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
-    | '/testing/avatar'
     | '/testing/community'
+    | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
     | '/testing/gesture-review'
+    | '/testing/group-invitation'
     | '/testing/history'
+    | '/testing/language-journey'
+    | '/testing/learn-isl'
     | '/testing/notifications'
     | '/testing/privacy'
     | '/testing/profile'
@@ -1294,7 +1318,6 @@ export interface RootRouteChildren {
   GuestTranslateRoute: typeof GuestTranslateRoute
   HastivoActivityRoute: typeof HastivoActivityRoute
   HastivoAiRoute: typeof HastivoAiRoute
-  HastivoAvatarRoute: typeof HastivoAvatarRoute
   HastivoCommunityRoute: typeof HastivoCommunityRoute
   HastivoCompanionRoute: typeof HastivoCompanionRoute
   HastivoConversationRoute: typeof HastivoConversationRoute
@@ -1321,14 +1344,17 @@ export interface RootRouteChildren {
   ResearchGrammarRoute: typeof ResearchGrammarRoute
   TestingActivityRoute: typeof TestingActivityRoute
   TestingAiRoute: typeof TestingAiRoute
-  TestingAvatarRoute: typeof TestingAvatarRoute
   TestingCommunityRoute: typeof TestingCommunityRoute
+  TestingCommunityHubRoute: typeof TestingCommunityHubRoute
   TestingCompanionRoute: typeof TestingCompanionRoute
   TestingConversationRoute: typeof TestingConversationRoute
   TestingDashboardRoute: typeof TestingDashboardRoute
   TestingExplorerRoute: typeof TestingExplorerRoute
   TestingGestureReviewRoute: typeof TestingGestureReviewRoute
+  TestingGroupInvitationRoute: typeof TestingGroupInvitationRoute
   TestingHistoryRoute: typeof TestingHistoryRoute
+  TestingLanguageJourneyRoute: typeof TestingLanguageJourneyRoute
+  TestingLearnIslRoute: typeof TestingLearnIslRoute
   TestingNotificationsRoute: typeof TestingNotificationsRoute
   TestingPrivacyRoute: typeof TestingPrivacyRoute
   TestingProfileRoute: typeof TestingProfileRoute
@@ -1716,13 +1742,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HastivoAiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hastivo/avatar': {
-      id: '/hastivo/avatar'
-      path: '/hastivo/avatar'
-      fullPath: '/hastivo/avatar'
-      preLoaderRoute: typeof HastivoAvatarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/hastivo/community': {
       id: '/hastivo/community'
       path: '/hastivo/community'
@@ -1905,18 +1924,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestingAiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/testing/avatar': {
-      id: '/testing/avatar'
-      path: '/testing/avatar'
-      fullPath: '/testing/avatar'
-      preLoaderRoute: typeof TestingAvatarRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/testing/community': {
       id: '/testing/community'
       path: '/testing/community'
       fullPath: '/testing/community'
       preLoaderRoute: typeof TestingCommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/community-hub': {
+      id: '/testing/community-hub'
+      path: '/testing/community-hub'
+      fullPath: '/testing/community-hub'
+      preLoaderRoute: typeof TestingCommunityHubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testing/companion': {
@@ -1954,11 +1973,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestingGestureReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testing/group-invitation': {
+      id: '/testing/group-invitation'
+      path: '/testing/group-invitation'
+      fullPath: '/testing/group-invitation'
+      preLoaderRoute: typeof TestingGroupInvitationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/testing/history': {
       id: '/testing/history'
       path: '/testing/history'
       fullPath: '/testing/history'
       preLoaderRoute: typeof TestingHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/language-journey': {
+      id: '/testing/language-journey'
+      path: '/testing/language-journey'
+      fullPath: '/testing/language-journey'
+      preLoaderRoute: typeof TestingLanguageJourneyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/testing/learn-isl': {
+      id: '/testing/learn-isl'
+      path: '/testing/learn-isl'
+      fullPath: '/testing/learn-isl'
+      preLoaderRoute: typeof TestingLearnIslRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testing/notifications': {
@@ -2121,7 +2161,6 @@ const rootRouteChildren: RootRouteChildren = {
   GuestTranslateRoute: GuestTranslateRoute,
   HastivoActivityRoute: HastivoActivityRoute,
   HastivoAiRoute: HastivoAiRoute,
-  HastivoAvatarRoute: HastivoAvatarRoute,
   HastivoCommunityRoute: HastivoCommunityRoute,
   HastivoCompanionRoute: HastivoCompanionRoute,
   HastivoConversationRoute: HastivoConversationRoute,
@@ -2148,14 +2187,17 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchGrammarRoute: ResearchGrammarRoute,
   TestingActivityRoute: TestingActivityRoute,
   TestingAiRoute: TestingAiRoute,
-  TestingAvatarRoute: TestingAvatarRoute,
   TestingCommunityRoute: TestingCommunityRoute,
+  TestingCommunityHubRoute: TestingCommunityHubRoute,
   TestingCompanionRoute: TestingCompanionRoute,
   TestingConversationRoute: TestingConversationRoute,
   TestingDashboardRoute: TestingDashboardRoute,
   TestingExplorerRoute: TestingExplorerRoute,
   TestingGestureReviewRoute: TestingGestureReviewRoute,
+  TestingGroupInvitationRoute: TestingGroupInvitationRoute,
   TestingHistoryRoute: TestingHistoryRoute,
+  TestingLanguageJourneyRoute: TestingLanguageJourneyRoute,
+  TestingLearnIslRoute: TestingLearnIslRoute,
   TestingNotificationsRoute: TestingNotificationsRoute,
   TestingPrivacyRoute: TestingPrivacyRoute,
   TestingProfileRoute: TestingProfileRoute,

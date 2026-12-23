@@ -12,10 +12,6 @@ import {
   Search,
 } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
-import AvatarScene from "@/components/three/AvatarScene";
-import { loadIslDataset } from "@/hands/sign/islDatasetLoader";
-import { SIGN_LEXICONS } from "@/hands/sign/signLexicon";
-import { SignLanguageId } from "@/hands/types";
 import { Badge } from "@/components/ui/smoothui";
 
 const STORAGE_KEY = "hastivo_gesture_reviews_v1";
@@ -557,15 +553,11 @@ export default function GestureReviewWorkstationPage() {
               </div>
             </div>
 
-            {/* RIGHT PANEL: Production 3D Avatar */}
-            <div className="lg:col-span-7 relative h-[68vh] min-h-[460px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-slate-950/90 via-black/80 to-slate-950/95">
-              <AvatarScene
-                className="h-full w-full"
-                sequence={selected.playbackSequence}
-                sourceText={selected.category === "sentence" ? selected.annotation : ""}
-                isPlaying={isPlaying}
-                onSequenceComplete={() => setIsPlaying(false)}
-              />
+            {/* RIGHT PANEL: Sign Gloss Sequence */}
+            <div className="lg:col-span-7 relative h-[68vh] min-h-[460px] rounded-2xl overflow-hidden border border-white/10 bg-gradient-to-b from-slate-950/90 via-black/80 to-slate-950/95 flex items-center justify-center">
+              <span className="text-2xl font-mono font-bold text-foreground/80">
+                {selected.playbackSequence?.join(" · ") || selected.annotation || "READY"}
+              </span>
             </div>
           </div>
         )}

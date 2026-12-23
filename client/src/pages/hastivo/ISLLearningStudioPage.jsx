@@ -26,7 +26,6 @@ import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
-import AvatarScene from "@/components/three/AvatarScene";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
 import { AnimatedStepper, Badge, CountBadge } from "@/components/ui/smoothui";
 
@@ -396,14 +395,12 @@ export default function ISLLearningStudioPage() {
                 {/* 3D Avatar Demonstration */}
                 <div className="space-y-2">
                   <span className="text-xs font-mono uppercase text-text-3 font-semibold">
-                    3D Kinematic Sign Demonstration
+                    Sign Gloss Sequence
                   </span>
-                  <div className="h-64 rounded-2xl overflow-hidden border border-white/10 bg-black/40">
-                    <AvatarScene
-                      activeToken={activeLesson.tokens?.[0] || "HELLO"}
-                      tokenProgress={0.5}
-                      cameraPreset="bust"
-                    />
+                  <div className="h-64 rounded-2xl overflow-hidden border border-white/10 bg-black/40 flex items-center justify-center">
+                    <span className="text-2xl font-mono font-bold text-foreground/80">
+                      {activeLesson.tokens?.[0] || "HELLO"}
+                    </span>
                   </div>
                 </div>
 

@@ -120,9 +120,10 @@ export function useXP() {
       percentile: 0,
       unlockedFeatures: ["text-to-sign"],
       thresholds: FEATURE_THRESHOLDS,
+      milestonePending: null,
       isFeatureUnlocked: () => true,
       awardXP: async () => {},
-      claimMilestone: async () => {},
+      claimMilestone: async (_milestone) => {},
     };
   }
   return context;

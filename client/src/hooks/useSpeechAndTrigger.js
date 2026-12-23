@@ -106,8 +106,17 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
 
       recognition.onend = () => {
         setIsListening(false);
-        if (finalTranscriptRef.current) {
-          setInterimTranscript(finalTranscriptRef.current);
+        const pending = finalTranscriptRef.current.trim();
+        if (pending && pending !== lastProcessedText.current) {
+          const cleaned = pending
+            .replace(/\bconvert\b/gi, "")
+            .replace(/\s+/g, " ")
+            .trim();
+          if (cleaned) {
+            lastProcessedText.current = cleaned;
+            onTriggerRef.current?.(cleaned);
+          }
+          finalTranscriptRef.current = "";
         }
       };
 
@@ -148,7 +157,22 @@ export function useSpeechAndTrigger({ currentText = "", onTrigger, language = "e
     if (isListening) {
       recognitionRef.current.stop();
       setIsListening(false);
+      const pending = (finalTranscriptRef.current || interimTranscript).trim();
+      if (pending && pending !== lastProcessedText.current) {
+        const cleaned = pending
+          .replace(/\bconvert\b/gi, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (cleaned) {
+          lastProcessedText.current = cleaned;
+          onTriggerRef.current?.(cleaned);
+        }
+        finalTranscriptRef.current = "";
+      }
     } else {
+      finalTranscriptRef.current = "";
+      setInterimTranscript("");
+      lastProcessedText.current = "";
       try {
         recognitionRef.current.start();
         setIsListening(true);

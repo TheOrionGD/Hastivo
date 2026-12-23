@@ -14,7 +14,6 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
-import { AvatarStage } from "@/components/three/AvatarStage";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 
 /**
@@ -174,16 +173,11 @@ export default function GuestTextToSignPage() {
                 }}
               />
 
-              {/* 3D WebGL Avatar Canvas */}
-              <div className="relative w-full h-full z-10">
-                <AvatarStage
-                  className="w-full h-full"
-                  modelType={selectedAvatar}
-                  sequence={glossSequence}
-                  isPlaying={isPlaying}
-                  currentTokenIndex={currentWordIndex}
-                  playbackSpeed={playbackSpeed}
-                />
+              {/* Sign Gloss Sequence Display */}
+              <div className="relative w-full h-full z-10 flex items-center justify-center">
+                <span className="text-2xl font-mono font-bold text-foreground/80">
+                  {glossSequence[currentWordIndex] || "READY"}
+                </span>
               </div>
 
               {/* Avatar Selector Switcher */}

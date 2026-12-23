@@ -13,6 +13,7 @@ Linguistic processing:
 import re
 from typing import List, Dict, Any
 from .language_detector import detect_language
+from .kinematics import resolve_sequence_kinematics
 
 # Standard ISL Supported Lexicon with Hand Shapes & Kinematics
 ISL_LEXICON = {
@@ -219,6 +220,8 @@ def translate_text_to_sign(text: str, dialect: str = "standard") -> Dict[str, An
                     })
                     total_duration_ms += duration + 80
 
+    kinematics_meta = resolve_sequence_kinematics(animation_sequence)
+
     return {
         "success": True,
         "sourceText": text,
@@ -230,4 +233,5 @@ def translate_text_to_sign(text: str, dialect: str = "standard") -> Dict[str, An
         "animationSequence": animation_sequence,
         "estimatedDurationMs": total_duration_ms,
         "lexiconCoverage": round(sum(1 for t in isl_tokens if t in ISL_LEXICON) / max(len(isl_tokens), 1), 2),
+        "kinematicsMeta": kinematics_meta,
     }

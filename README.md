@@ -603,3 +603,24 @@ This project is licensed under the **MIT License** — see the [LICENSE](file://
 - **Indian Sign Language Research and Training Centre (ISLRTC)** for linguistic syntax benchmarks and standard gloss guidelines.
 - **Google MediaPipe** for edge-accelerated 3D hand tracking models.
 - **Three.js Community** for rigged humanoid avatar skeletal kinematics tooling.
+
+---
+
+## 21. ISL Dataset & Resources Inventory
+
+### `p:\Hastivo\data` Summary (by file extension)
+- `.jpg`: 19,899 files (1,343.99 MB) — `ISL_CSLRT_Corpus` sentence-level video frames
+- `.mp4`: 1,995 files (9,011.44 MB) — `ISL_CSLRT_Corpus` raw sentence-level videos
+- `.metadata`: 1,323 files (0.16 MB) — dataset segment metadata
+- `.npz`: 1,281 files (34.44 MB) — `isl/processed/isl_fingerspelling/*.npz` containing `hand_features` `(N, 126)`, `pose_features` `(N, 132)`, `timestamps_ms`, `hand_confidence`, `missing_hand`, `fps`
+- `.db`: 483 files (43.42 MB)
+- `.json`: 26 files (1.50 MB) — manifests (`dataset_registry.json`, `isign_manifest.json`, `isl_fingerspelling_manifest.json`, `bridgeconn_isl/manifest.json`), splits, and reports
+- `.csv`: 14 files (5.56 MB) — `ISLTranslate.csv`, `ISL-signer_validation.csv`, `ISL Corpus sign glosses.csv`
+- `.jsonl`: 6 files (2.64 MB) — `isl_fingerspelling_normalized.jsonl`, `isign_metadata_normalized.jsonl` (0 bytes)
+- `.xlsx`: 3 files (0.45 MB) — `ISL_CSLRT_Corpus` details/frame_details/word_details
+- `.parquet`: 1 file (278.75 MB) — `isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet`
+
+### `p:\Hastivo\client\public\data` (Integrated Runtime Datasets)
+1. `isl_word_trajectories.json` (365,552 bytes) — 23 word-level assets (`schemaVersion: 1.0.0`, `category: EXPERIMENTAL_WORD_POSE`, `skippedFolders: ['WHEN']`)
+2. `isl_experimental_trajectories.json` (2,728,253 bytes) — 99 experimental sentence/phrase assets (`schemaVersion: 2.1.0`, `category: EXPERIMENTAL_POSE_TRAJECTORY`, 1,569 total keyframes)
+3. `isl_fingerspelling_letters.json` (58,334 bytes) — 26 static fingerspelling letter poses (`A`–`Z`, `schemaVersion: 1.0.0`, `missingLetters: []`)

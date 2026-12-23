@@ -12,6 +12,50 @@ export function useScrollStory(rootRef) {
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Coordinated Hero Entrance
+        const hero = document.querySelector("#top");
+        if (hero) {
+          const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+          intro
+            .from("[data-hero-eyebrow]", { y: 14, opacity: 0, duration: 0.7 }, 0.05)
+            .from(
+              "[data-hero-title-bg]",
+              { y: 36, opacity: 0, scale: 0.96, duration: 1.0, ease: "expo.out" },
+              0.12,
+            )
+            .from(
+              "[data-hero-media]",
+              { y: 28, opacity: 0, scale: 1.05, duration: 1.1, ease: "expo.out" },
+              0.2,
+            )
+            .from("[data-hero-copy]", { y: 24, opacity: 0, duration: 0.85 }, 0.32)
+            .from("[data-hero-rail]", { x: 20, opacity: 0, duration: 0.8 }, 0.4)
+            .from("[data-hero-stats]", { y: 16, opacity: 0, duration: 0.75 }, 0.48);
+
+          // Hero-to-next-section scroll transition
+          gsap
+            .timeline({
+              scrollTrigger: {
+                trigger: hero,
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            })
+            .to("[data-hero-title-bg]", { y: -60, scale: 1.06, opacity: 0.25 }, 0)
+            .to("[data-hero-media]", { y: -90, scale: 1.08, opacity: 0.35 }, 0)
+            .to("[data-hero-copy]", { y: -45, opacity: 0 }, 0)
+            .to("[data-hero-rail]", { y: -35, opacity: 0 }, 0)
+            .to("[data-hero-stats]", { y: -20, opacity: 0 }, 0)
+            .fromTo(
+              "[data-water-path]",
+              { strokeDashoffset: 260, opacity: 0.2 },
+              { strokeDashoffset: 0, opacity: 0.85 },
+              0,
+            )
+            .to("[data-hero-water-flow]", { y: 40 }, 0);
+        }
+
         // Headline line reveals (mask)
         gsap.utils.toArray("[data-line]").forEach((el) => {
           gsap.from(el, {

@@ -8,15 +8,20 @@ import {
   CheckCircle2,
   Loader2,
   X,
+  Play,
+  Pause,
 } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassButton } from "@/components/glass/GlassControls";
-import AvatarScene from "@/components/three/AvatarScene";
 import { UniversalTutorialGate } from "@/components/tutorial/UniversalTutorialGate";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useSpeechAndTrigger } from "@/hooks/useSpeechAndTrigger";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
 import { AiOrbFace, Badge } from "@/components/ui/smoothui";
+import { AvatarCanvas } from "@/avatar/AvatarCanvas";
+import { loadSignDatasets } from "@/avatar/data/loadSignDatasets";
+import { mapSequenceToJoints } from "@/avatar/mapping/SignToJointMapper";
+import { buildTimeline } from "@/avatar/animation/TimelineBuilder";
 
 export default function TextToSignStudioPage() {
   const {
@@ -38,6 +43,10 @@ export default function TextToSignStudioPage() {
   });
 
   const [sequence, setSequence] = useState([]);
+  const [timeline, setTimeline] = useState(null);
+  const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
+  const [replayTrigger, setReplayTrigger] = useState(0);
+  const [playbackInfo, setPlaybackInfo] = useState({ state: "idle", activeGloss: null });
   const [submittedText, setSubmittedText] = useState("");
   const [isPlaying, setIsPlaying] = useState(false);
   const [status, setStatus] = useState("idle"); // idle | translating | success | unavailable | error
@@ -72,6 +81,7 @@ export default function TextToSignStudioPage() {
         });
 
         const data = await res.json();
+        let resolvedSeq = [trimmed];
         if (res.ok && data?.success) {
           const backendSeq =
             Array.isArray(data.animationSequence) && data.animationSequence.length > 0
@@ -80,10 +90,20 @@ export default function TextToSignStudioPage() {
                 (data.tokens || []).map((t) =>
                   typeof t === "object" ? t.gloss || t.label || t : t,
                 );
-          setSequence(backendSeq.length > 0 ? backendSeq : [trimmed]);
-        } else {
-          // Fallback to direct text sequence for the avatar engine's dataset/lexicon
-          setSequence([trimmed]);
+          resolvedSeq = backendSeq.length > 0 ? backendSeq : [trimmed];
+        }
+        setSequence(resolvedSeq);
+
+        try {
+          const datasets = await loadSignDatasets();
+          const mapped = mapSequenceToJoints(resolvedSeq, datasets);
+          const built = buildTimeline(mapped.items);
+          setTimeline(built);
+          if (mapped.unsupportedGlosses.length > 0) {
+            setUnavailableNote(`Unsupported glosses: ${mapped.unsupportedGlosses.join(", ")}`);
+          }
+        } catch (mapErr) {
+          console.warn("Dataset mapping failed:", mapErr);
         }
 
         setIsPlaying(true);
@@ -222,7 +242,7 @@ export default function TextToSignStudioPage() {
                 )}
 
                 {interimTranscript && (
-                  <div className="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-coral font-mono truncate">
+                  <div className="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-coral font-mono whitespace-pre-wrap break-words max-h-28 overflow-y-auto select-text">
                     {interimTranscript}
                   </div>
                 )}
@@ -334,18 +354,68 @@ export default function TextToSignStudioPage() {
             </div>
           </div>
 
-          {/* ══════════════════════════════════════════════════════════════ */}
-          {/* RIGHT PANEL: Full-Height ISL Avatar Performance Environment    */}
+          {/* RIGHT PANEL: Three.js Two-Handed Articulated Avatar         */}
           {/* ══════════════════════════════════════════════════════════════ */}
           <div className="lg:col-span-8 relative h-[55vh] lg:h-full min-h-[460px] rounded-[28px] overflow-hidden bg-gradient-to-b from-slate-950/80 via-black/75 to-slate-950/90 border border-white/10">
-            <AvatarScene
-              className="h-full w-full"
-              sequence={sequence}
-              sourceText={submittedText}
+            <AvatarCanvas
+              timeline={timeline}
               isPlaying={isPlaying}
+              playbackSpeed={playbackSpeed}
+              replayTrigger={replayTrigger}
+              onPlaybackStateChange={setPlaybackInfo}
               onSequenceComplete={handleSequenceComplete}
-              onPlaybackStatus={handlePlaybackStatus}
             />
+
+            {/* Active Gloss Badge */}
+            <div className="absolute top-4 left-4 z-20 flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-xs font-mono font-bold text-white">
+                {playbackInfo.activeGloss || (sequence.length > 0 ? "READY" : "IDLE")}
+              </span>
+            </div>
+
+            {/* Playback Controls */}
+            <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-black/65 backdrop-blur-md border border-white/15">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  disabled={!timeline?.segments?.length}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold disabled:opacity-40"
+                >
+                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span>{isPlaying ? "Pause" : "Resume"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReplayTrigger((c) => c + 1);
+                    setIsPlaying(true);
+                  }}
+                  disabled={!timeline?.segments?.length}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold disabled:opacity-40"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Replay</span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-1 text-xs font-mono">
+                {[0.5, 1.0, 1.5, 2.0].map((spd) => (
+                  <button
+                    key={spd}
+                    type="button"
+                    onClick={() => setPlaybackSpeed(spd)}
+                    className={`px-2 py-1 rounded-lg ${
+                      playbackSpeed === spd
+                        ? "bg-coral text-charcoal font-bold"
+                        : "bg-white/10 text-white/80 hover:bg-white/20"
+                    }`}
+                  >
+                    {spd}x
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </HastivoUserLayout>

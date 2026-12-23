@@ -7,7 +7,6 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
 import { GlassModal } from "@/components/glass/GlassModal";
-import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 import { useLanguage } from "@/hooks/useLanguage";
 
 export default function ISLExplorerPage() {
@@ -221,8 +220,10 @@ export default function ISLExplorerPage() {
         description={selectedSign?.meaning}
         size="lg"
       >
-        <div className="h-72 rounded-2xl overflow-hidden bg-charcoal/90 border border-border/80 my-4">
-          <SignAvatarVisual className="h-full w-full" label="ISL Dictionary Visual Guide" />
+        <div className="h-48 rounded-2xl overflow-hidden bg-charcoal/90 border border-border/80 my-4 flex items-center justify-center">
+          <span className="text-xl font-mono font-bold text-foreground/80">
+            {selectedSign?.name || "ISL"}
+          </span>
         </div>
       </GlassModal>
     </HastivoUserLayout>

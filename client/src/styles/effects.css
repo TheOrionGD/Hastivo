@@ -1,0 +1,294 @@
+/*
+ * Hastivo Scoped CSS Effect Library (.hst-fx-*)
+ * All 21 effect families, isolated using transform & opacity only.
+ */
+
+@keyframes hst-scale-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hst-fade-cover-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hst-cover-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hst-cover-inverted-in {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hst-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hst-zoom-out-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hst-zoom-stack-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes hst-push-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hst-inertia-push-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes hst-stack-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hst-elastic-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hst-vortex-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hst-cube-3d-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-12deg) translateZ(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg) translateZ(0);
+  }
+}
+
+@keyframes hst-inner-cube-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(10deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes hst-door-in {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateY(-16deg);
+    transform-origin: left center;
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) rotateY(0deg);
+    transform-origin: left center;
+  }
+}
+
+/* Base & Entrance Classes */
+.hst-fx-scale-fade {
+  animation: hst-scale-fade-in 0.36s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-fade-cover {
+  animation: hst-fade-cover-in 0.45s ease-out both;
+}
+
+.hst-fx-cover {
+  animation: hst-cover-in 0.42s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-cover-inverted {
+  animation: hst-cover-inverted-in 0.42s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-zoom {
+  animation: hst-zoom-in 0.32s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-zoom-out-in {
+  animation: hst-zoom-out-in 0.38s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-zoom-stack {
+  animation: hst-zoom-stack-in 0.44s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-push,
+.hst-fx-carousel {
+  animation: hst-push-in 0.35s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-inertia-push {
+  animation: hst-inertia-push-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hst-fx-stack,
+.hst-fx-cover-stack,
+.hst-fx-fading-stack {
+  animation: hst-stack-in 0.44s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-elastic {
+  animation: hst-elastic-in 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hst-fx-vortex {
+  animation: hst-vortex-in 0.42s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-cube-3d {
+  animation: hst-cube-3d-in 0.48s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-inner-cube {
+  animation: hst-inner-cube-in 0.45s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-door {
+  animation: hst-door-in 0.48s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+.hst-fx-focus-stack {
+  transition:
+    transform 0.32s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.32s ease;
+}
+
+.hst-fx-focus-stack:hover,
+.hst-fx-focus-stack:focus-within {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.hst-fx-cover-zoom {
+  transition: transform 0.45s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.hst-fx-cover-zoom:hover {
+  transform: scale(1.03);
+}
+
+.hst-fx-cover-zoom-inverted {
+  transition: transform 0.45s var(--ease-liquid, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.hst-fx-cover-zoom-inverted:hover {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hst-fx-scale-fade,
+  .hst-fx-fade-cover,
+  .hst-fx-cover,
+  .hst-fx-cover-inverted,
+  .hst-fx-zoom,
+  .hst-fx-zoom-out-in,
+  .hst-fx-zoom-stack,
+  .hst-fx-push,
+  .hst-fx-carousel,
+  .hst-fx-inertia-push,
+  .hst-fx-stack,
+  .hst-fx-cover-stack,
+  .hst-fx-fading-stack,
+  .hst-fx-elastic,
+  .hst-fx-vortex,
+  .hst-fx-cube-3d,
+  .hst-fx-inner-cube,
+  .hst-fx-door {
+    animation: hst-fade-cover-in 0.15s ease-out both;
+  }
+
+  .hst-fx-focus-stack:hover,
+  .hst-fx-focus-stack:focus-within,
+  .hst-fx-cover-zoom:hover,
+  .hst-fx-cover-zoom-inverted:hover {
+    transform: none;
+  }
+}

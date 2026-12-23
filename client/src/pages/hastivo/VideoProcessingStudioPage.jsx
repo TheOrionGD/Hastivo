@@ -28,7 +28,6 @@ import StudioNavbar from "@/components/video-studio/StudioNavbar";
 import VideoUploadTrimmer from "@/components/video-studio/VideoUploadTrimmer";
 import AIAnalysisWorkspace from "@/components/video-studio/AIAnalysisWorkspace";
 import TranscriptEditor from "@/components/video-studio/TranscriptEditor";
-import AvatarMotionStudio from "@/components/video-studio/AvatarMotionStudio";
 import ExportCenter from "@/components/video-studio/ExportCenter";
 import VideoLibrary from "@/components/video-studio/VideoLibrary";
 
@@ -325,11 +324,6 @@ export default function VideoProcessingStudioPage() {
                 activeJob={activeJob}
                 onSaveTranscript={(updated) => setActiveJob(updated)}
               />
-            )}
-
-            {/* TAB 5: AVATAR MOTION STUDIO */}
-            {activeTab === "avatar" && (
-              <AvatarMotionStudio activeJob={activeJob} onSeekTime={(t) => {}} />
             )}
 
             {/* TAB 6: BATCH QUEUE */}

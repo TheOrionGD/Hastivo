@@ -31,6 +31,7 @@ export default function LandingPage() {
 
   function finishOnboarding() {
     try { window.sessionStorage.setItem(ONBOARDING_SEEN, "1"); } catch {}
+    window.dispatchEvent(new Event("hastivo-onboarding-done"));
     window.scrollTo({ top: 0, behavior: "instant" });
     setPhase("landing");
   }
@@ -46,11 +47,11 @@ function LandingExperience() {
 
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-background focus:px-4 focus:py-3">
+      <a href="#main" className="sr-only focus:not-sr-only focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-background focus:px-4 focus:py-3">
         Skip to content
       </a>
       <Nav />
-      <main id="main" ref={root}>
+      <main id="main" ref={root} className="relative z-10">
         <Hero />
         <Stories />
       </main>

@@ -3,9 +3,8 @@
   "productName": "Hastivo",
   "version": "2.3.4",
   "private": true,
-  "description": "Hastivo Assistive Indian Sign Language Platform — Production Windows Desktop Software",
+  "description": "Hastivo Assistive Indian Sign Language Platform",
   "author": "TheOrionGD",
-  "main": "desktop/main.js",
   "type": "module",
   "workspaces": [
     "backend",
@@ -25,70 +24,11 @@
     "test": "npm --prefix tests test",
     "test:system": "npm --prefix tests run test:system",
     "test:backend": "npm --prefix tests run test:backend",
-    "test:e2e": "npm --prefix tests run test:e2e",
-    "electron:dev": "electron .",
-    "electron:build": "npm run build:frontend && electron-builder --win",
-    "electron:build:win": "electron-builder --win nsis",
-    "electron:build:portable": "electron-builder --win portable",
-    "electron:release": "node scripts/build-release-packages.js"
-  },
-  "build": {
-    "appId": "com.hastivo.theoriongd",
-    "productName": "Hastivo",
-    "copyright": "Copyright © 2026 TheOrionGD Technologies",
-    "directories": {
-      "output": "release",
-      "buildResources": "desktop/assets"
-    },
-    "files": [
-      "desktop/**/*",
-      "server/**/*",
-      "services/**/*",
-      "database/**/*",
-      "client/.output/**/*",
-      "client/public/**/*",
-      "!**/*.map",
-      "!**/tests/**",
-      "!**/testing/**",
-      "!**/node_modules/*/{CHANGELOG.md,README.md,README,test,tests,example,examples}",
-      "!**/*.pyc",
-      "!**/.git/**"
-    ],
-    "win": {
-      "target": [
-        "nsis",
-        "portable"
-      ],
-      "icon": "desktop/assets/icon.ico",
-      "publisherName": "TheOrionGD Technologies",
-      "legalTrademarks": "Hastivo is a registered trademark of TheOrionGD Technologies",
-      "artifactName": "${productName}Setup-${version}-${arch}.${ext}"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "allowElevation": false,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "Hastivo",
-      "installerIcon": "desktop/assets/installerIcon.ico",
-      "uninstallerIcon": "desktop/assets/uninstallerIcon.ico",
-      "installerHeaderIcon": "desktop/assets/icon.ico",
-      "deleteAppDataOnUninstall": false,
-      "artifactName": "HastivoSetup-${version}-${arch}.${ext}"
-    },
-    "portable": {
-      "artifactName": "HastivoPortable-${version}-${arch}.exe"
-    }
+    "test:e2e": "npm --prefix tests run test:e2e"
   },
   "devDependencies": {
-    "electron": "^33.2.1",
-    "electron-builder": "^25.1.8",
     "tree-kill": "^1.2.2",
     "wait-on": "^9.5.1"
-  },
-  "allowScripts": {
-    "electron@33.2.1": true
   },
   "dependencies": {
     "playwright": "^1.65.1"

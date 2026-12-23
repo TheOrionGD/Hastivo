@@ -13,7 +13,6 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
-import { SignAvatarVisual } from "@/components/visual/SignAvatarVisual";
 
 const CATEGORIES = ["All", "Greetings", "Everyday", "Courtesy", "Academic", "Emergency"];
 
@@ -219,17 +218,11 @@ export default function GuestISLExplorerPage() {
               </span>
             </div>
 
-            {/* 3D WebGL Avatar Demonstration Stage */}
+            {/* Sign Gloss Display Stage */}
             <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-border/80 bg-neutral-900 shadow-inner flex items-center justify-center">
-              <SignAvatarVisual className="w-full h-full" label="Indian Sign Language Explorer" />
-
-              {/* Floating Gloss Overlay */}
-              <div className="absolute top-3 left-3 z-10">
-                <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-mono border border-white/10 flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-coral animate-ping" />
-                  Kinematic Sign Loop
-                </span>
-              </div>
+              <span className="text-2xl font-mono font-bold text-foreground/80">
+                {selectedSign?.gloss || "ISL"}
+              </span>
             </div>
 
             {/* Description & Kinematic Details */}
