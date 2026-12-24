@@ -4,8 +4,10 @@ import { Megaphone, Plus, Calendar, CheckCircle } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AnnouncementManagementPage() {
+  const { translate } = useLanguage();
   const [announcements, setAnnouncements] = useState([]);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");

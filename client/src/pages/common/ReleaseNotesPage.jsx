@@ -17,6 +17,7 @@ import { AnimatedList, Badge, SoftBlurIn } from "@/components/ui/smoothui";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const RELEASES = [
   {

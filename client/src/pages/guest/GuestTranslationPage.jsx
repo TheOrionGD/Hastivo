@@ -13,6 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SUPPORTED_LANGUAGES = [
   { code: "en", name: "English" },

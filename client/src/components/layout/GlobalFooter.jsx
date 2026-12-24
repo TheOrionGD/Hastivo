@@ -2,8 +2,10 @@ import React from "react";
 import { Link } from "@tanstack/react-router";
 import { ScrambleHover } from "@/components/ui/smoothui";
 import { footerConfig as cfg } from "./footerConfig";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export function GlobalFooter() {
+  const { translate } = useLanguage();
   return (
     <footer
       aria-label="Hastivo Footer"
@@ -35,27 +37,27 @@ export function GlobalFooter() {
           {/* Support & Status Column */}
           <div>
             <h3 className="border-b border-white/15 pb-3 mb-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-text-3">
-              Support &amp; Status
+              {translate("footer.supportAndStatus")}
             </h3>
             <ul className="space-y-2.5">
               <li>
                 <Link to="/help-faq" className="text-sm text-text-2 transition-colors hover:text-foreground">
-                  <ScrambleHover>Help &amp; FAQ</ScrambleHover>
+                  <ScrambleHover>{translate("footer.helpFaq")}</ScrambleHover>
                 </Link>
               </li>
               <li>
                 <Link to="/system-status" className="text-sm text-text-2 transition-colors hover:text-foreground">
-                  <ScrambleHover>System Status</ScrambleHover>
+                  <ScrambleHover>{translate("footer.systemStatus")}</ScrambleHover>
                 </Link>
               </li>
               <li>
                 <Link to="/release-notes" className="text-sm text-text-2 transition-colors hover:text-foreground">
-                  <ScrambleHover>Release Notes</ScrambleHover>
+                  <ScrambleHover>{translate("footer.releaseNotes")}</ScrambleHover>
                 </Link>
               </li>
               <li>
                 <Link to="/feedback" className="text-sm text-text-2 transition-colors hover:text-foreground">
-                  <ScrambleHover>Share Feedback</ScrambleHover>
+                  <ScrambleHover>{translate("footer.shareFeedback")}</ScrambleHover>
                 </Link>
               </li>
             </ul>
@@ -64,7 +66,7 @@ export function GlobalFooter() {
                 to="/hastivo/dashboard"
                 className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-white/10"
               >
-                Open Studio
+                {translate("footer.openStudio")}
               </Link>
             </div>
           </div>
@@ -72,8 +74,8 @@ export function GlobalFooter() {
 
         {/* Copyright Row */}
         <div className="mt-14 flex flex-wrap items-center gap-6 text-xs text-text-3">
-          <span>© 2026 Hastivo</span>
-          <span>Engineered with empathy for Deaf Accessibility</span>
+          <span>{translate("footer.copyright")}</span>
+          <span>{translate("footer.engineeredWith")}</span>
         </div>
       </div>
 

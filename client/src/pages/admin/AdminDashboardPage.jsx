@@ -14,8 +14,10 @@ import {
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AdminDashboardPage() {
+  const { translate } = useLanguage();
   const [telemetry, setTelemetry] = useState(null);
   const [usersCount, setUsersCount] = useState(0);
   const [moderationQueueCount, setModerationQueueCount] = useState(0);

@@ -4,8 +4,10 @@ import { ScrollText, Search, Download, ShieldCheck } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AuditLogsPage() {
+  const { translate } = useLanguage();
   const [logs, setLogs] = useState([]);
   const [search, setSearch] = useState("");
 

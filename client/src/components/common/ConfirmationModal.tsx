@@ -4,6 +4,7 @@ import { AlertTriangle, AlertCircle, Info, CheckCircle2, X } from "lucide-react"
 import { cn } from "@/lib/utils";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { smoothBackdropVariants, smoothModalVariants } from "@/lib/smoothui-transitions";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface ConfirmationModalProps {
   isOpen: boolean;
@@ -23,11 +24,14 @@ export function ConfirmationModal({
   onConfirm,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   variant = "warning",
   loading = false,
 }: ConfirmationModalProps) {
+  const { translate } = useLanguage();
+  const resolvedConfirmLabel = confirmLabel ?? translate("common.confirm");
+  const resolvedCancelLabel = cancelLabel ?? translate("common.cancel");
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isOpen) return;

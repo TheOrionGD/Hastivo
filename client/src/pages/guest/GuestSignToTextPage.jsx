@@ -1,5 +1,6 @@
 import { RollingText, TypewriterText, BorderBeam } from "@/components/ui/smoothui";
 import { useState, useEffect, useRef } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import {

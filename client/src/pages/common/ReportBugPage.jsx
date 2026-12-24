@@ -17,6 +17,7 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const ISSUE_AREAS = [
   { id: "vision", label: "Webcam & Hand Landmarks", icon: Video },

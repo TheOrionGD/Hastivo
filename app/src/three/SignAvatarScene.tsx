@@ -122,7 +122,7 @@ export const SignAvatarScene: React.FC<SignAvatarSceneProps> = ({
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     container.replaceChildren(renderer.domElement);
 
@@ -406,15 +406,16 @@ export const SignAvatarScene: React.FC<SignAvatarSceneProps> = ({
     const leftArm = createArticulatedArm('left');
 
     // 8. Animation & Damping Loop
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     let animTimer = 0;
     let animCycle = 0;
     let frameId: number;
 
     const tick = () => {
       frameId = requestAnimationFrame(tick);
+      timer.update();
 
-      const delta = Math.min(clock.getDelta(), 0.1);
+      const delta = Math.min(timer.getDelta(), 0.1);
       const effSpeed = speedRef.current;
 
       if (isPlayingRef.current) {

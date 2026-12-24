@@ -6,6 +6,7 @@ import { Splash } from "@/components/splash/Splash";
 import { useScrollStory } from "@/animations/useScrollStory";
 import { Onboarding } from "@/components/onboarding/Onboarding";
 import { ONBOARDING_SEEN } from "@/components/onboarding/onboardingContent";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SPLASH_SEEN = "hastivo-splash-seen";
 

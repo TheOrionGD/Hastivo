@@ -25,9 +25,11 @@ import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { Badge, ContributionGraph } from "@/components/ui/smoothui";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function LanguageJourneyPage() {
   const navigate = useNavigate();
+  const { translate } = useLanguage();
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [dateFilter, setDateFilter] = useState("all"); // '7days' | '30days' | '90days' | 'all'
@@ -62,6 +64,33 @@ export default function LanguageJourneyPage() {
   const vocabulary = profile?.practicedVocabulary || [];
   const completedLessons = profile?.completedLessons || [];
 
+  const contributionData = React.useMemo(() => {
+    const countsByDate = new Map();
+    const addActivity = (rawDate, amount = 1) => {
+      if (!rawDate) return;
+      const d = new Date(rawDate);
+      if (Number.isNaN(d.getTime())) return;
+      const key = d.toISOString().slice(0, 10);
+      countsByDate.set(key, (countsByDate.get(key) || 0) + amount);
+    };
+
+    vocabulary.forEach((v) => {
+      addActivity(v.lastPracticedAt || v.updatedAt || v.createdAt, v.attempts || v.count || 1);
+    });
+    completedLessons.forEach((l) => {
+      addActivity(l.completedAt || l.date || l.updatedAt, 1);
+    });
+    (profile?.dailyActivity || profile?.practiceHistory || []).forEach((entry) => {
+      addActivity(entry.date || entry.createdAt, entry.count || 1);
+    });
+
+    return Array.from(countsByDate.entries()).map(([date, count]) => ({
+      date,
+      count,
+      level: count >= 8 ? 4 : count >= 5 ? 3 : count >= 3 ? 2 : count >= 1 ? 1 : 0,
+    }));
+  }, [vocabulary, completedLessons, profile]);
+
   return (
     <HastivoUserLayout
       title="Language Journey"
@@ -69,7 +98,7 @@ export default function LanguageJourneyPage() {
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-surface/60 p-4 backdrop-blur-xl">
         <Badge variant="secondary">Daily Practice</Badge>
-        <ContributionGraph />
+        <ContributionGraph data={contributionData} year={new Date().getFullYear()} />
       </div>
       <div className="w-full space-y-8">
         {/* ══════════════════════════════════════════════════════════════ */}

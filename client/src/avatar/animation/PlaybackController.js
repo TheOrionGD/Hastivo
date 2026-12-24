@@ -143,6 +143,20 @@ export class PlaybackController {
     this.lastFrameTime = null;
     this.lastLeftPose = null;
     this.lastRightPose = null;
+    this.simaxMode = false;
+  }
+
+  setSimaxMode(enabled) {
+    this.simaxMode = Boolean(enabled);
+  }
+
+  getActivePose() {
+    if (this.state !== "playing") return null;
+    if (!this.lastLeftPose && !this.lastRightPose) return null;
+    return {
+      left: this.lastLeftPose,
+      right: this.lastRightPose,
+    };
   }
 
   loadTimeline(timeline) {
@@ -152,13 +166,15 @@ export class PlaybackController {
     this.lastFrameTime = null;
     this.lastLeftPose = null;
     this.lastRightPose = null;
-    applyHandPoseToRig(this.leftRig, null);
-    applyHandPoseToRig(this.rightRig, null);
+    if (!this.simaxMode) {
+      applyHandPoseToRig(this.leftRig, null);
+      applyHandPoseToRig(this.rightRig, null);
+    }
     this.emitState(null);
   }
 
   play() {
-    if (!this.timeline.segments.length) return;
+    if (!this.timeline?.segments?.length) return;
     if (this.state === "completed") {
       this.elapsedMs = 0;
     }
@@ -186,8 +202,10 @@ export class PlaybackController {
     this.elapsedMs = 0;
     this.state = "playing";
     this.lastFrameTime = performance.now();
-    applyHandPoseToRig(this.leftRig, null);
-    applyHandPoseToRig(this.rightRig, null);
+    if (!this.simaxMode) {
+      applyHandPoseToRig(this.leftRig, null);
+      applyHandPoseToRig(this.rightRig, null);
+    }
     this.emitState();
   }
 
@@ -253,13 +271,17 @@ export class PlaybackController {
 
       this.lastLeftPose = leftPose;
       this.lastRightPose = rightPose;
-      applyHandPoseToRig(this.leftRig, leftPose);
-      applyHandPoseToRig(this.rightRig, rightPose);
+      if (!this.simaxMode) {
+        applyHandPoseToRig(this.leftRig, leftPose);
+        applyHandPoseToRig(this.rightRig, rightPose);
+      }
     } else {
       this.lastLeftPose = null;
       this.lastRightPose = null;
-      applyHandPoseToRig(this.leftRig, null);
-      applyHandPoseToRig(this.rightRig, null);
+      if (!this.simaxMode) {
+        applyHandPoseToRig(this.leftRig, null);
+        applyHandPoseToRig(this.rightRig, null);
+      }
     }
 
     this.emitState(activeSeg);

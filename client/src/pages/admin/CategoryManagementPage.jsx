@@ -4,8 +4,10 @@ import { FolderTree, Plus, Trash2, Edit2 } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function CategoryManagementPage() {
+  const { translate } = useLanguage();
   const [categories, setCategories] = useState([
     { id: 1, name: "Greetings & Politeness", count: 28, status: "Active" },
     { id: 2, name: "Essential Daily Needs", count: 45, status: "Active" },

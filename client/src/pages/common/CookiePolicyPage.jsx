@@ -7,8 +7,10 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function CookiePolicyPage() {
+  const { translate, meta } = useLanguage();
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
   const [preferencesSaved, setPreferencesSaved] = useState(false);
 

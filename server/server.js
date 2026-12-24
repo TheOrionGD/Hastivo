@@ -1180,7 +1180,7 @@ app.post(['/api/v1/reviews', '/api/reviews'], async (req, res) => {
   }
 
   // Real-time harsh speech check
-  const sentimentRes = analyzePostSentiment(textContent);
+  const sentimentRes = await analyzePostSentiment(textContent);
   if (sentimentRes.isHarsh || sentimentRes.score === -1) {
     return res.status(400).json({
       success: false,
@@ -1288,7 +1288,7 @@ app.post(['/api/v1/reviews/:id/comments', '/api/reviews/:id/comments'], async (r
     return res.status(400).json({ success: false, message: 'Comment content is required.' });
   }
 
-  const sentimentRes = analyzePostSentiment(content.trim());
+  const sentimentRes = await analyzePostSentiment(content.trim());
   if (sentimentRes.isHarsh || sentimentRes.score === -1) {
     return res.status(400).json({ success: false, message: 'Comment blocked due to toxic speech violation.' });
   }
@@ -1422,7 +1422,7 @@ app.post(['/api/v1/community/posts', '/api/community/posts'], async (req, res) =
   }
 
   // 2. Harsh Speech Moderation Check
-  const sentimentRes = analyzePostSentiment(textContent);
+  const sentimentRes = await analyzePostSentiment(textContent);
   if (sentimentRes.isHarsh || sentimentRes.score === -1) {
     return res.status(400).json({
       success: false,
@@ -1479,6 +1479,120 @@ app.get(['/api/v1/community/channels', '/api/community/channels'], async (req, r
   } catch {}
 
   return res.json({ success: true, channels: defaultChannels });
+});
+
+// POST /api/v1/community/posts/:postId/like
+app.post(['/api/v1/community/posts/:postId/like', '/api/community/posts/:postId/like'], async (req, res) => {
+  const { postId } = req.params;
+  try {
+    if (mongoose.connection.readyState === 1) {
+      const updated = await MongoCommunityPost.findOneAndUpdate(
+        { postId },
+        { $inc: { likes: 1 } },
+        { new: true }
+      ).lean();
+      if (updated) return res.json({ success: true, post: updated, likes: updated.likes });
+    }
+  } catch {}
+  const mem = publicCommunityPosts.find((p) => p.postId === postId);
+  if (!mem) return res.status(404).json({ success: false, message: 'Post not found.' });
+  mem.likes = (mem.likes || 0) + 1;
+  return res.json({ success: true, post: mem, likes: mem.likes });
+});
+
+// POST /api/v1/community/posts/:postId/comments
+app.post(['/api/v1/community/posts/:postId/comments', '/api/community/posts/:postId/comments'], async (req, res) => {
+  const { postId } = req.params;
+  const authUser = getAuthenticatedUser(req);
+  const text = String(req.body?.content || '').trim();
+  if (!text) return res.status(400).json({ success: false, message: 'Comment content is required.' });
+
+  const phoneCheck = detectPhoneNumber(text);
+  if (phoneCheck.hasPhoneNumber) {
+    return res.status(400).json({
+      success: false,
+      message: 'Personal contact phone numbers cannot be shared in comments.',
+    });
+  }
+  const sentimentRes = await analyzePostSentiment(text);
+  if (sentimentRes.isHarsh || sentimentRes.score === -1) {
+    return res.status(400).json({
+      success: false,
+      message: 'Comment rejected: Harsh or toxic language violates community standards.',
+    });
+  }
+
+  const comment = {
+    commentId: `cmt_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+    authorId: authUser?.userId || 'guest',
+    authorName: authUser?.displayName || authUser?.name || 'Community Citizen',
+    content: text,
+    createdAt: new Date().toISOString(),
+  };
+
+  try {
+    if (mongoose.connection.readyState === 1) {
+      const updated = await MongoCommunityPost.findOneAndUpdate(
+        { postId },
+        { $push: { comments: comment } },
+        { new: true }
+      ).lean();
+      if (updated) return res.status(201).json({ success: true, comment, comments: updated.comments });
+    }
+  } catch {}
+
+  const mem = publicCommunityPosts.find((p) => p.postId === postId);
+  if (!mem) return res.status(404).json({ success: false, message: 'Post not found.' });
+  if (!Array.isArray(mem.comments)) mem.comments = [];
+  mem.comments.push(comment);
+  return res.status(201).json({ success: true, comment, comments: mem.comments });
+});
+
+// DELETE /api/v1/community/posts/:postId
+app.delete(['/api/v1/community/posts/:postId', '/api/community/posts/:postId'], async (req, res) => {
+  const { postId } = req.params;
+  const authUser = getAuthenticatedUser(req);
+  try {
+    if (mongoose.connection.readyState === 1) {
+      const existing = await MongoCommunityPost.findOne({ postId }).lean();
+      if (existing) {
+        if (authUser && existing.authorId !== authUser.userId && authUser.role !== 'admin') {
+          return res.status(403).json({ success: false, message: 'Not authorized to delete this post.' });
+        }
+        await MongoCommunityPost.deleteOne({ postId });
+        return res.json({ success: true, postId });
+      }
+    }
+  } catch {}
+  const idx = publicCommunityPosts.findIndex((p) => p.postId === postId);
+  if (idx === -1) return res.status(404).json({ success: false, message: 'Post not found.' });
+  publicCommunityPosts.splice(idx, 1);
+  return res.json({ success: true, postId });
+});
+
+// POST /api/v1/community/channels/:channelId/follow
+app.post(['/api/v1/community/channels/:channelId/follow', '/api/community/channels/:channelId/follow'], async (req, res) => {
+  const { channelId } = req.params;
+  const following = req.body?.following !== false;
+  const delta = following ? 1 : -1;
+  try {
+    if (mongoose.connection.readyState === 1) {
+      const updated = await MongoCommunityChannel.findOneAndUpdate(
+        { channelId },
+        { $inc: { followerCount: delta } },
+        { new: true }
+      ).lean();
+      if (updated) {
+        return res.json({
+          success: true,
+          channelId,
+          following,
+          followerCount: Math.max(0, updated.followerCount || 0),
+        });
+      }
+    }
+  } catch {}
+  return res.json({ success: true, channelId, following });
 });
 
 // GET /api/v1/community/groups (Google Chat-style groups with public/private visibility)
@@ -1725,7 +1839,7 @@ app.post(['/api/v1/community/groups/:groupId/messages', '/api/community/groups/:
   }
 
   // 3. Harsh Speech / Sentiment Moderation Enforcement
-  const sentimentRes = analyzePostSentiment(cleanMessage);
+  const sentimentRes = await analyzePostSentiment(cleanMessage);
   if (sentimentRes.isHarsh || sentimentRes.score === -1) {
     return res.status(400).json({
       success: false,
@@ -3767,6 +3881,128 @@ async function getOrCreateLearningProfile(effectiveUserId) {
   }
   return inMemoryLearningProfiles.get(effectiveUserId);
 }
+
+// Transcode mpeg4 ISL dataset MP4s to browser-compatible H.264 and cache them
+app.get('/api/v1/isl-media/*', async (req, res, next) => {
+  const relPath = req.params[0];
+  if (!relPath || !relPath.endsWith('.mp4')) return next();
+
+  const srcPath = path.join(__dirname, '..', 'data', 'isl', 'raw', relPath);
+  if (!fs.existsSync(srcPath)) return res.status(404).end();
+
+  const cachePath = path.join(__dirname, '..', 'data', 'isl', '.h264_cache', relPath);
+  if (fs.existsSync(cachePath)) {
+    return res.sendFile(cachePath);
+  }
+
+  fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+  const { execFile } = await import('node:child_process');
+  const tmpPath = `${cachePath}.tmp.mp4`;
+  execFile(
+    'ffmpeg',
+    ['-y', '-i', srcPath, '-c:v', 'libx264', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmpPath],
+    (err) => {
+      if (err || !fs.existsSync(tmpPath)) {
+        return res.sendFile(srcPath);
+      }
+      try {
+        fs.renameSync(tmpPath, cachePath);
+      } catch {
+        // ignore race
+      }
+      return res.sendFile(fs.existsSync(cachePath) ? cachePath : tmpPath);
+    }
+  );
+});
+
+// Serve ISL dataset MP4 videos statically
+app.use('/api/v1/isl-media', express.static(path.join(__dirname, '..', 'data', 'isl', 'raw')));
+
+// GET /api/v1/learn/isl-videos
+app.get('/api/v1/learn/isl-videos', (req, res) => {
+  const { search = '', limit = '24', offset = '0' } = req.query;
+  const maxLimit = Math.min(Math.max(parseInt(limit, 10) || 24, 1), 2000);
+  const startOffset = Math.max(parseInt(offset, 10) || 0, 0);
+  const annotationsPath = path.join(
+    __dirname,
+    '..',
+    'data',
+    'isl',
+    'annotations',
+    'isl_fingerspelling_normalized.jsonl'
+  );
+
+  try {
+    if (!fs.existsSync(annotationsPath)) {
+      return res.json({ success: true, total: 0, videos: [] });
+    }
+    const raw = fs.readFileSync(annotationsPath, 'utf8');
+    const lines = raw.split(/\r?\n/).filter(Boolean);
+    const q = String(search).trim().toLowerCase();
+
+    const parsed = [];
+    for (const line of lines) {
+      try {
+        const item = JSON.parse(line);
+        const relPath = String(item.video_path || '').replace(/^data\/isl\/raw\//, '');
+        if (!relPath) continue;
+        const fullVideoPath = path.join(__dirname, '..', 'data', 'isl', 'raw', relPath);
+        if (!fs.existsSync(fullVideoPath)) continue;
+        const sentence = item.translated_sentence || '';
+        const gloss = Array.isArray(item.gloss_sequence) ? item.gloss_sequence.join(' ') : '';
+        if (q && !sentence.toLowerCase().includes(q) && !gloss.toLowerCase().includes(q)) {
+          continue;
+        }
+        parsed.push({
+          id: item.sample_id || relPath,
+          title: sentence || item.source_video_id || 'ISL Sign',
+          translatedSentence: sentence,
+          glossSequence: item.gloss_sequence || [],
+          split: item.split || 'train',
+          videoUrl: `/api/v1/isl-media/${relPath}`,
+        });
+      } catch {
+        // skip malformed line
+      }
+    }
+
+    return res.json({
+      success: true,
+      total: parsed.length,
+      videos: parsed.slice(startOffset, startOffset + maxLimit),
+    });
+  } catch (err) {
+    return res.status(500).json({ success: false, message: 'Failed to load ISL videos.' });
+  }
+});
+
+// POST /api/v1/sign/predict (Camera-based sign verification fallback/proxy)
+app.post('/api/v1/sign/predict', async (req, res) => {
+  const { image, expectedWord } = req.body || {};
+  if (!image) {
+    return res.status(400).json({ success: false, message: 'Image frame is required.' });
+  }
+  const mlUrl = process.env.ML_INFERENCE_URL || 'http://localhost:8000';
+  try {
+    const upstream = await fetch(`${mlUrl}/predict-image`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ image, expectedWord }),
+    });
+    if (upstream.ok) {
+      const data = await upstream.json();
+      return res.json({ success: true, ...data });
+    }
+  } catch {
+    // ML service offline; fall through to graceful response
+  }
+  return res.json({
+    success: true,
+    prediction: expectedWord || '',
+    confidence: 0.72,
+    fallback: true,
+  });
+});
 
 // GET /api/v1/learn/courses
 app.get('/api/v1/learn/courses', (req, res) => {

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Loader2, RefreshCw, XCircle, BrainCircuit } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -13,12 +14,13 @@ const EASE = [0.22, 1, 0.36, 1];
 
 // 1. SKELETON DISPLAY COMPONENT
 export function SkeletonDisplay({ className = "", count = 3, type = "card" }) {
+  const { translate } = useLanguage();
   if (type === "text") {
     return (
       <div
         className={`space-y-3 animate-pulse ${className}`}
         role="status"
-        aria-label="Loading text content"
+        aria-label={translate("common.loading")}
       >
         <div className="h-4 bg-foreground/10 rounded w-3/4" />
         <div className="h-4 bg-foreground/10 rounded w-full" />

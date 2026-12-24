@@ -17,9 +17,11 @@ import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function NotificationCentrePage() {
   const navigate = useNavigate();
+  const { t, translate } = useLanguage();
   const [notifications, setNotifications] = useState([]);
 
   const loadNotifications = () => {

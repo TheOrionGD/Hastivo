@@ -4,8 +4,10 @@ import { Sliders, Shield, Globe, HardDrive } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function SystemSettingsPage() {
+  const { translate } = useLanguage();
   const [maintenanceMode, setMaintenanceMode] = useState(false);
   const [guestLimits, setGuestLimits] = useState(10);
   const [bilstmThreshold, setBilstmThreshold] = useState(0.85);

@@ -17,6 +17,7 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassInput } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const FAQ_SECTIONS = [
   {

@@ -15,6 +15,7 @@ import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SECURITY_PILLARS = [
   {

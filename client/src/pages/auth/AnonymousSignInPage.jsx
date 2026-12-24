@@ -1,8 +1,10 @@
 import { GlassCard, SmoothButton, ShineText } from "@/components/ui/smoothui";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AnonymousSignInForm } from "@/components/auth/AnonymousSignInForm";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AnonymousSignInPage() {
+  const { translate } = useLanguage();
   return (
     <AuthLayout
       contained

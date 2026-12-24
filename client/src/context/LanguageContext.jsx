@@ -4,6 +4,7 @@ import {
   setStoredLanguage,
   getLocalizedStrings,
   getLanguageMetadata,
+  createTranslator,
   SUPPORTED_LANGUAGES,
 } from "@/lib/multilingual";
 import {
@@ -68,6 +69,7 @@ export function LanguageProvider({ children }) {
   };
 
   const t = getLocalizedStrings(currentLang);
+  const translate = createTranslator(currentLang);
   const meta = getLanguageMetadata(currentLang);
 
   // Decoupled language parameters for modules
@@ -80,6 +82,7 @@ export function LanguageProvider({ children }) {
     currentLang,
     changeLanguage,
     t,
+    translate,
     meta,
     settings,
     supportedLanguages: SUPPORTED_LANGUAGES,
@@ -105,6 +108,7 @@ export function useLanguage() {
       currentLang: lang,
       changeLanguage: setStoredLanguage,
       t: getLocalizedStrings(lang),
+      translate: createTranslator(lang),
       meta: getLanguageMetadata(lang),
       settings: null,
       supportedLanguages: SUPPORTED_LANGUAGES,

@@ -4,8 +4,10 @@ import { Activity, RefreshCw, Server, Database, Cpu, Wifi } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function BackendHealthMonitorPage() {
+  const { translate } = useLanguage();
   const [health, setHealth] = useState({
     express: "checking",
     fastapiCv: "checking",

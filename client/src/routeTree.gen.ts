@@ -86,13 +86,13 @@ import { Route as ResearchCorpusRouteImport } from './routes/research/corpus'
 import { Route as ResearchGrammarRouteImport } from './routes/research/grammar'
 import { Route as TestingActivityRouteImport } from './routes/testing/activity'
 import { Route as TestingAiRouteImport } from './routes/testing/ai'
+import { Route as TestingAvatarTestingRouteImport } from './routes/testing/avatar-testing'
 import { Route as TestingCommunityRouteImport } from './routes/testing/community'
 import { Route as TestingCommunityHubRouteImport } from './routes/testing/community-hub'
 import { Route as TestingCompanionRouteImport } from './routes/testing/companion'
 import { Route as TestingConversationRouteImport } from './routes/testing/conversation'
 import { Route as TestingDashboardRouteImport } from './routes/testing/dashboard'
 import { Route as TestingExplorerRouteImport } from './routes/testing/explorer'
-import { Route as TestingGestureReviewRouteImport } from './routes/testing/gesture-review'
 import { Route as TestingGroupInvitationRouteImport } from './routes/testing/group-invitation'
 import { Route as TestingHistoryRouteImport } from './routes/testing/history'
 import { Route as TestingLanguageJourneyRouteImport } from './routes/testing/language-journey'
@@ -494,6 +494,11 @@ const TestingAiRoute = TestingAiRouteImport.update({
   path: '/testing/ai',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestingAvatarTestingRoute = TestingAvatarTestingRouteImport.update({
+  id: '/testing/avatar-testing',
+  path: '/testing/avatar-testing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TestingCommunityRoute = TestingCommunityRouteImport.update({
   id: '/testing/community',
   path: '/testing/community',
@@ -522,11 +527,6 @@ const TestingDashboardRoute = TestingDashboardRouteImport.update({
 const TestingExplorerRoute = TestingExplorerRouteImport.update({
   id: '/testing/explorer',
   path: '/testing/explorer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TestingGestureReviewRoute = TestingGestureReviewRouteImport.update({
-  id: '/testing/gesture-review',
-  path: '/testing/gesture-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TestingGroupInvitationRoute = TestingGroupInvitationRouteImport.update({
@@ -684,13 +684,13 @@ export interface FileRoutesByFullPath {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar-testing': typeof TestingAvatarTestingRoute
   '/testing/community': typeof TestingCommunityRoute
   '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
-  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/language-journey': typeof TestingLanguageJourneyRoute
@@ -785,13 +785,13 @@ export interface FileRoutesByTo {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar-testing': typeof TestingAvatarTestingRoute
   '/testing/community': typeof TestingCommunityRoute
   '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
-  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/language-journey': typeof TestingLanguageJourneyRoute
@@ -887,13 +887,13 @@ export interface FileRoutesById {
   '/research/grammar': typeof ResearchGrammarRoute
   '/testing/activity': typeof TestingActivityRoute
   '/testing/ai': typeof TestingAiRoute
+  '/testing/avatar-testing': typeof TestingAvatarTestingRoute
   '/testing/community': typeof TestingCommunityRoute
   '/testing/community-hub': typeof TestingCommunityHubRoute
   '/testing/companion': typeof TestingCompanionRoute
   '/testing/conversation': typeof TestingConversationRoute
   '/testing/dashboard': typeof TestingDashboardRoute
   '/testing/explorer': typeof TestingExplorerRoute
-  '/testing/gesture-review': typeof TestingGestureReviewRoute
   '/testing/group-invitation': typeof TestingGroupInvitationRoute
   '/testing/history': typeof TestingHistoryRoute
   '/testing/language-journey': typeof TestingLanguageJourneyRoute
@@ -990,13 +990,13 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
+    | '/testing/avatar-testing'
     | '/testing/community'
     | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
-    | '/testing/gesture-review'
     | '/testing/group-invitation'
     | '/testing/history'
     | '/testing/language-journey'
@@ -1091,13 +1091,13 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
+    | '/testing/avatar-testing'
     | '/testing/community'
     | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
-    | '/testing/gesture-review'
     | '/testing/group-invitation'
     | '/testing/history'
     | '/testing/language-journey'
@@ -1192,13 +1192,13 @@ export interface FileRouteTypes {
     | '/research/grammar'
     | '/testing/activity'
     | '/testing/ai'
+    | '/testing/avatar-testing'
     | '/testing/community'
     | '/testing/community-hub'
     | '/testing/companion'
     | '/testing/conversation'
     | '/testing/dashboard'
     | '/testing/explorer'
-    | '/testing/gesture-review'
     | '/testing/group-invitation'
     | '/testing/history'
     | '/testing/language-journey'
@@ -1294,13 +1294,13 @@ export interface RootRouteChildren {
   ResearchGrammarRoute: typeof ResearchGrammarRoute
   TestingActivityRoute: typeof TestingActivityRoute
   TestingAiRoute: typeof TestingAiRoute
+  TestingAvatarTestingRoute: typeof TestingAvatarTestingRoute
   TestingCommunityRoute: typeof TestingCommunityRoute
   TestingCommunityHubRoute: typeof TestingCommunityHubRoute
   TestingCompanionRoute: typeof TestingCompanionRoute
   TestingConversationRoute: typeof TestingConversationRoute
   TestingDashboardRoute: typeof TestingDashboardRoute
   TestingExplorerRoute: typeof TestingExplorerRoute
-  TestingGestureReviewRoute: typeof TestingGestureReviewRoute
   TestingGroupInvitationRoute: typeof TestingGroupInvitationRoute
   TestingHistoryRoute: typeof TestingHistoryRoute
   TestingLanguageJourneyRoute: typeof TestingLanguageJourneyRoute
@@ -1858,6 +1858,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestingAiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testing/avatar-testing': {
+      id: '/testing/avatar-testing'
+      path: '/testing/avatar-testing'
+      fullPath: '/testing/avatar-testing'
+      preLoaderRoute: typeof TestingAvatarTestingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/testing/community': {
       id: '/testing/community'
       path: '/testing/community'
@@ -1898,13 +1905,6 @@ declare module '@tanstack/react-router' {
       path: '/testing/explorer'
       fullPath: '/testing/explorer'
       preLoaderRoute: typeof TestingExplorerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/testing/gesture-review': {
-      id: '/testing/gesture-review'
-      path: '/testing/gesture-review'
-      fullPath: '/testing/gesture-review'
-      preLoaderRoute: typeof TestingGestureReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/testing/group-invitation': {
@@ -2105,13 +2105,13 @@ const rootRouteChildren: RootRouteChildren = {
   ResearchGrammarRoute: ResearchGrammarRoute,
   TestingActivityRoute: TestingActivityRoute,
   TestingAiRoute: TestingAiRoute,
+  TestingAvatarTestingRoute: TestingAvatarTestingRoute,
   TestingCommunityRoute: TestingCommunityRoute,
   TestingCommunityHubRoute: TestingCommunityHubRoute,
   TestingCompanionRoute: TestingCompanionRoute,
   TestingConversationRoute: TestingConversationRoute,
   TestingDashboardRoute: TestingDashboardRoute,
   TestingExplorerRoute: TestingExplorerRoute,
-  TestingGestureReviewRoute: TestingGestureReviewRoute,
   TestingGroupInvitationRoute: TestingGroupInvitationRoute,
   TestingHistoryRoute: TestingHistoryRoute,
   TestingLanguageJourneyRoute: TestingLanguageJourneyRoute,

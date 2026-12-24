@@ -16,6 +16,7 @@ import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { sessionManager } from "@/services/auth/sessionManager";
+import { useLanguage } from "@/hooks/useLanguage";
 
 /**
  * GroupInvitationPage
@@ -25,6 +26,7 @@ import { sessionManager } from "@/services/auth/sessionManager";
 export default function GroupInvitationPage() {
   const { invitationId } = useParams({ strict: false });
   const navigate = useNavigate();
+  const { translate } = useLanguage();
 
   const [invitation, setInvitation] = useState(null);
   const [group, setGroup] = useState(null);

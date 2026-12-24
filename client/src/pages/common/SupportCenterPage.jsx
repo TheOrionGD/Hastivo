@@ -18,6 +18,7 @@ import {
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 

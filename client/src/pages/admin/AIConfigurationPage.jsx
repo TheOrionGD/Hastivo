@@ -4,8 +4,10 @@ import { Sliders, Cpu, Save, ShieldCheck } from "lucide-react";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function AIConfigurationPage() {
+  const { translate } = useLanguage();
   const [activeModel, setActiveModel] = useState("groq-llama3-70b");
   const [temperature, setTemperature] = useState(0.3);
   const [maxTokens, setMaxTokens] = useState(1024);

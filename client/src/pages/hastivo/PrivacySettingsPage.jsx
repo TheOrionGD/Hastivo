@@ -5,12 +5,14 @@ import { ShieldCheck, EyeOff, Trash2, Download } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function PrivacySettingsPage() {
+  const { t } = useLanguage();
   const [defaultAnonymous, setDefaultAnonymous] = useState(false);
 
   return (
-    <HastivoUserLayout title="Privacy Controls" subtitle="Anonymity & Consent Management">
+    <HastivoUserLayout title={t.privacy || "Privacy Controls"} subtitle="Anonymity & Consent Management">
       <div className="w-full space-y-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
           Privacy & Data Protection

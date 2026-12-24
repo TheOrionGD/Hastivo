@@ -10,6 +10,8 @@
  * - ur: Urdu (اردو) [Arabic/Nastaliq: \u0600-\u06FF, RTL]
  */
 
+import { LOCALE_EXTENSIONS } from "./locales/extensions.js";
+
 export const SUPPORTED_LANGUAGES = [
   {
     code: "en",
@@ -711,5 +713,70 @@ export const MULTILINGUAL_DICTIONARY = {
 };
 
 export function getLocalizedStrings(langCode) {
-  return MULTILINGUAL_DICTIONARY[langCode] || MULTILINGUAL_DICTIONARY.en;
+  const base = MULTILINGUAL_DICTIONARY[langCode] || MULTILINGUAL_DICTIONARY.en;
+  const ext = LOCALE_EXTENSIONS[langCode] || LOCALE_EXTENSIONS.en;
+  return { ...base, ...ext };
+}
+
+function getNestedValue(obj, path) {
+  if (!obj || !path) return undefined;
+  if (Object.prototype.hasOwnProperty.call(obj, path)) {
+    return obj[path];
+  }
+  const parts = path.split(".");
+  let current = obj;
+  for (const part of parts) {
+    if (current == null || typeof current !== "object") return undefined;
+    current = current[part];
+  }
+  return current;
+}
+
+function interpolate(template, params) {
+  if (typeof template !== "string" || !params) return template;
+  return template.replace(/\{\{(\w+)\}\}|\{(\w+)\}/g, (match, k1, k2) => {
+    const key = k1 || k2;
+    return params[key] !== undefined && params[key] !== null ? String(params[key]) : match;
+  });
+}
+
+/**
+ * Create a translator function for a given language code.
+ * Supports nested keys ("navigation.dashboard"), flat keys ("dashboard"),
+ * interpolation ({ name }), pluralization ({ count }), and English fallbacks.
+ */
+export function createTranslator(langCode) {
+  const dict = getLocalizedStrings(langCode);
+  const fallbackDict = getLocalizedStrings("en");
+
+  return function translate(key, paramsOrDefault, maybeParams) {
+    let defaultValue;
+    let params;
+
+    if (typeof paramsOrDefault === "string") {
+      defaultValue = paramsOrDefault;
+      params = maybeParams;
+    } else {
+      params = paramsOrDefault;
+    }
+
+    let lookupKey = key;
+    if (params && typeof params.count === "number") {
+      const pluralKey = params.count === 1 ? `${key}_one` : `${key}_other`;
+      const pluralVal = getNestedValue(dict, pluralKey) ?? getNestedValue(fallbackDict, pluralKey);
+      if (pluralVal !== undefined) {
+        lookupKey = pluralKey;
+      }
+    }
+
+    let value = getNestedValue(dict, lookupKey);
+    if (value === undefined) {
+      value = getNestedValue(fallbackDict, lookupKey);
+    }
+    if (value === undefined) {
+      value = defaultValue !== undefined ? defaultValue : key;
+    }
+
+    return interpolate(value, params);
+  };
 }

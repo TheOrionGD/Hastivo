@@ -6,6 +6,7 @@ import { useSession } from "@/hooks/useSession";
 import { useFirebaseSession } from "@/hooks/useFirebaseSession";
 import { friendlyError, signOut, signOutFirebase } from "@/services/auth/authService";
 import { motion } from "framer-motion";
+import { useLanguage } from "@/hooks/useLanguage";
 
 function ChromeObject3D({ shape }) {
   return (
@@ -32,70 +33,48 @@ function ChromeObject3D({ shape }) {
   );
 }
 
-const BENTO_SERVICES = [
+const MODULE_SECTIONS = [
   {
-    title: "Sign-to-Text Studio",
-    description: "Point your camera and see your hand signs turn into clear, readable sentences in real time.",
-    to: "/hastivo/sign-to-text",
-    shape: "sphere",
-    span: "col-span-12 lg:col-span-4 lg:row-span-2",
-    layout: "tall",
+    heading: "Core Translation & Hastivo Studios",
+    items: [
+      { title: "Hastivo Dashboard", description: "Your central command hub for translations, studios, and quick actions.", to: "/hastivo/dashboard", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Text-to-Sign Studio", description: "Type or speak naturally and watch an expressive 3D signer perform every word.", to: "/hastivo/text-to-sign", shape: "torus", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Sign-to-Text Studio", description: "Point your camera and see your hand signs turn into clear, readable sentences in real time.", to: "/hastivo/sign-to-text", shape: "prism", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Live Two-Way Conversation", description: "Talk and sign together in the same room without waiting or switching apps.", to: "/hastivo/conversation", shape: "cube", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Spatial Companion", description: "Floating always-on-top sign companion for seamless multitasking.", to: "/hastivo/companion", shape: "pill", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Video Studio", description: "Record, review, and annotate sign language video clips.", to: "/hastivo/video-studio", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Hastivo AI", description: "Ask questions, get sign explanations, and practice conversations anytime.", to: "/hastivo/ai", shape: "torus", span: "col-span-12 lg:col-span-12" },
+    ],
   },
   {
-    title: "Speech & Text to Sign",
-    description: "Type or speak naturally and watch an expressive 3D signer perform every word.",
-    to: "/hastivo/text-to-sign",
-    shape: "torus",
-    span: "col-span-12 lg:col-span-8",
-    layout: "wide",
+    heading: "Learning & ISL Exploration",
+    items: [
+      { title: "ISL Learning Studio", description: "Practice everyday signs with guided lessons, dataset MP4s, and camera feedback.", to: "/hastivo/learn-isl", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+      { title: "ISL Explorer", description: "Browse 1,000+ Indian Sign Language words with MP4 video demonstrations.", to: "/hastivo/explorer", shape: "cube", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+      { title: "Language Journey", description: "Track your vocabulary mastery, daily practice heatmap, and learning goals.", to: "/hastivo/language-journey", shape: "prism", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+      { title: "XP & Milestones", description: "View your earned XP, streaks, and learning achievements.", to: "/hastivo/xp", shape: "pill", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+    ],
   },
   {
-    title: "Live Two-Way Conversation",
-    description: "Talk and sign together in the same room without waiting or switching apps.",
-    to: "/hastivo/conversation",
-    shape: "prism",
-    span: "col-span-12 md:col-span-6 lg:col-span-4",
-    layout: "compact",
+    heading: "Community & Collaboration",
+    items: [
+      { title: "Community & Collaboration", description: "Share moderated posts, follow broadcast channels, and collaborate in groups.", to: "/hastivo/community", shape: "torus", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Community Hub", description: "Explore trending discussions and peer-shared sign insights.", to: "/hastivo/community-hub", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Community Activity", description: "Monitor your recent posts, likes, and community interactions.", to: "/hastivo/activity", shape: "cube", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Group Invitations", description: "Review and respond to private interest group invitations.", to: "/hastivo/group-invitation", shape: "pill", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+      { title: "Peer Reviews", description: "Collaborate on sign accuracy reviews and technical feedback.", to: "/hastivo/reviews", shape: "prism", span: "col-span-12 md:col-span-6 lg:col-span-6" },
+    ],
   },
   {
-    title: "Sign Vocabulary Explorer",
-    description: "Browse everyday Indian Sign Language words, phrases, and regional variations.",
-    to: "/hastivo/explorer",
-    shape: "cube",
-    span: "col-span-12 md:col-span-6 lg:col-span-4",
-    layout: "compact",
-  },
-  {
-    title: "Guest & Quick Access",
-    description: "Try Hastivo right away without creating an account, or jump into your studio.",
-    to: "/guest/dashboard",
-    shape: "pill",
-    span: "col-span-12 lg:col-span-8",
-    layout: "wide",
-  },
-  {
-    title: "ISL Learning Studio",
-    description: "Practice everyday signs with guided lessons and instant feedback.",
-    to: "/hastivo/learn/isl",
-    shape: "sphere",
-    span: "col-span-12 md:col-span-6 lg:col-span-4",
-    layout: "compact",
-  },
-  {
-    title: "Hastivo AI Assistant",
-    description: "Ask questions, get sign explanations, and practice conversations anytime.",
-    to: "/hastivo/ai-chat",
-    shape: "prism",
-    span: "col-span-12 md:col-span-6 lg:col-span-6",
-    layout: "wide",
-  },
-  {
-    title: "Translation History",
-    description: "Review your past translations and saved sign phrases in one place.",
-    to: "/hastivo/history",
-    shape: "cube",
-    span: "col-span-12 lg:col-span-6",
-    layout: "wide",
+    heading: "User Account, History & Settings",
+    items: [
+      { title: "Profile", description: "Manage your personal details, accessibility preferences, and account.", to: "/hastivo/profile", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Translation History", description: "Review your past translations and sign sessions in one place.", to: "/hastivo/history", shape: "cube", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Saved Signs", description: "Access your bookmarked signs and favorite phrases quickly.", to: "/hastivo/saved", shape: "torus", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Notifications", description: "Stay updated on group invites, replies, and system alerts.", to: "/hastivo/notifications", shape: "pill", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Settings", description: "Customize camera, avatar, language, and interface preferences.", to: "/hastivo/settings", shape: "prism", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+      { title: "Privacy & Safety", description: "Control data sharing, visibility, and moderation safeguards.", to: "/hastivo/privacy", shape: "sphere", span: "col-span-12 md:col-span-6 lg:col-span-4" },
+    ],
   },
 ];
 
@@ -183,53 +162,39 @@ export default function GetStartedPlaceholder() {
             </div>
           </div>
 
-          <div className="grid grid-cols-12 gap-4">
-            {BENTO_SERVICES.map((service, i) => (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                className={service.span}
-              >
-                <Link
-                  to={service.to}
-                  className={`group flex h-full rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/[0.06] ${
-                    service.layout === "tall"
-                      ? "flex-col justify-between gap-8"
-                      : "flex-row items-center justify-between gap-6"
-                  }`}
-                >
-                  {service.layout === "tall" ? (
-                    <>
-                      <div className="flex items-start justify-between">
+          <div className="space-y-12">
+            {MODULE_SECTIONS.map((section) => (
+              <div key={section.heading} className="space-y-4">
+                <h2 className="font-display text-lg font-semibold tracking-tight text-zinc-200">
+                  {section.heading}
+                </h2>
+                <div className="grid grid-cols-12 gap-4">
+                  {section.items.map((service, i) => (
+                    <motion.div
+                      key={service.to}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.4, delay: i * 0.04 }}
+                      className={service.span}
+                    >
+                      <Link
+                        to={service.to}
+                        className="group flex h-full flex-row items-center justify-between gap-6 rounded-2xl border border-white/10 bg-white/[0.03] p-6 backdrop-blur-md transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                      >
+                        <div className="min-w-0">
+                          <h3 className="font-display text-xl font-semibold text-white">
+                            {service.title}
+                          </h3>
+                          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                            {service.description}
+                          </p>
+                        </div>
                         <ChromeObject3D shape={service.shape} />
-                        <ArrowRight className="h-4 w-4 text-zinc-500 transition-transform group-hover:translate-x-1 group-hover:text-white" />
-                      </div>
-                      <div>
-                        <h2 className="font-display text-xl font-semibold text-white">
-                          {service.title}
-                        </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                          {service.description}
-                        </p>
-                      </div>
-                    </>
-                  ) : (
-                    <>
-                      <div className="min-w-0">
-                        <h2 className="font-display text-xl font-semibold text-white">
-                          {service.title}
-                        </h2>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                          {service.description}
-                        </p>
-                      </div>
-                      <ChromeObject3D shape={service.shape} />
-                    </>
-                  )}
-                </Link>
-              </motion.div>
+                      </Link>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>

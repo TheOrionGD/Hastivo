@@ -7,6 +7,7 @@ import { useTheme } from "@/context/ThemeContext";
 import { onboardingChapters, nextChapter } from "./onboardingContent";
 import { PendulumScene3D } from "./PendulumScene3D";
 import { SUPPORTED_LANGUAGES, getStoredLanguage, setStoredLanguage } from "@/lib/multilingual";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const accents = { coral: "text-coral", blue: "text-blue", yellow: "text-yellow" };
 const progressColors = { coral: "bg-coral", blue: "bg-blue", yellow: "bg-yellow" };
@@ -21,14 +22,14 @@ const CHAPTER_IMAGES = [
   "/assets/hastivo-icon.jpg",
 ];
 
-function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage }) {
+function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage, translate }) {
   if (motif === "language_selection") {
     return (
       <div className="w-full max-w-3xl space-y-2 z-10">
         <div className="flex items-center justify-center gap-2 mb-3 px-1">
           <Globe className="w-4 h-4 text-charcoal" />
           <span className="text-xs font-semibold uppercase tracking-wider">
-            Available Languages & Scripts
+            {translate("onboarding.availableLanguages")}
           </span>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -106,6 +107,7 @@ function ChapterArtwork({ motif, accent, selectedLanguage, onSelectLanguage }) {
 /** Eight user-paced editorial chapters including stage 8 Multilingual Selection */
 export function Onboarding({ onDone }) {
   const [index, setIndex] = useState(0);
+  const { changeLanguage, translate } = useLanguage();
   const [selectedLanguage, setSelectedLanguage] = useState(() => getStoredLanguage());
   const [showCustomise, setShowCustomise] = useState(false);
   const [customisations, setCustomisations] = useState(() => {
@@ -209,6 +211,7 @@ export function Onboarding({ onDone }) {
   function handleLanguageSelect(code) {
     setSelectedLanguage(code);
     setStoredLanguage(code);
+    changeLanguage(code);
   }
 
   useEffect(() => {
@@ -330,6 +333,7 @@ export function Onboarding({ onDone }) {
                         accent={chapter.accent}
                         selectedLanguage={selectedLanguage}
                         onSelectLanguage={handleLanguageSelect}
+                        translate={translate}
                       />
                     </div>
                   )}

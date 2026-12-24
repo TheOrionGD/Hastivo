@@ -6,6 +6,7 @@ import { FileText, ArrowLeft, Check, History } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import ScrollProgress from "@/components/ui/smoothui/scroll-progress";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const FALLBACK_TERMS = {
   version: "2026.2.1",

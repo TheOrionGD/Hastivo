@@ -8,8 +8,10 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassInput } from "@/components/glass/GlassControls";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function FeedbackPage() {
+  const { translate, meta } = useLanguage();
   const [rating, setRating] = useState(5);
   const [category, setCategory] = useState("avatar");
   const [feedback, setFeedback] = useState("");

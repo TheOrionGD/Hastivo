@@ -11,8 +11,10 @@ import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function CommunityHubPage() {
+  const { translate } = useLanguage();
   const [posts, setPosts] = useState([]);
   const [newPostText, setNewPostText] = useState("");
   const [isAnonymous, setIsAnonymous] = useState(false);
@@ -124,7 +126,8 @@ export default function CommunityHubPage() {
                     <ThumbsUp className="w-3.5 h-3.5" /> {post.likes || 0} Likes
                   </button>
                   <button className="flex items-center gap-1.5 hover:text-blue transition-colors">
-                    <MessageSquare className="w-3.5 h-3.5" /> {post.comments || 0} Comments
+                    <MessageSquare className="w-3.5 h-3.5" />{" "}
+                    {Array.isArray(post.comments) ? post.comments.length : post.comments || 0} Comments
                   </button>
                 </div>
               </GlassCard>

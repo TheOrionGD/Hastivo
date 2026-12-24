@@ -5,18 +5,20 @@ import { Bookmark, Trash2, ExternalLink } from "lucide-react";
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function SavedContentPage() {
+  const { t } = useLanguage();
   const [savedItems, setSavedItems] = useState([
     { id: 1, title: "Namaste — ISL Sign", type: "Vocabulary", date: "Yesterday" },
     { id: 2, title: "Hospital Emergency Signs", type: "Category", date: "3 days ago" },
   ]);
 
   return (
-    <HastivoUserLayout title="Saved Content" subtitle="Bookmarked Signs & Translations">
+    <HastivoUserLayout title={t.saved || "Saved Content"} subtitle="Bookmarked Signs & Translations">
       <div className="w-full space-y-6">
         <AnimatedHeading as="h1" className="font-heading text-3xl font-bold text-foreground">
-          Saved Content
+          {t.saved || "Saved Content"}
         </AnimatedHeading>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

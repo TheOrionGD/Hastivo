@@ -1,5 +1,6 @@
 import { ShineText, DigitRoll, TiltCard, BorderBeam } from "@/components/ui/smoothui";
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import {

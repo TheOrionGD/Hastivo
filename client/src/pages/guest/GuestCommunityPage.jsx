@@ -13,6 +13,7 @@ import {
   Filter,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
+import { useLanguage } from "@/hooks/useLanguage";
 import TiltCard from "@/components/ui/smoothui/tilt-card";
 
 /**

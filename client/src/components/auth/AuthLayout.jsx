@@ -1,12 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowLeft, Globe, MessageCircle } from "lucide-react";
+import { ArrowLeft, Globe, MessageCircle, Sparkles } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import { assetUrl } from "@/lib/localEndpointBridge";
 import { SMOOTHUI_EASE } from "@/lib/smoothui-transitions";
 
 const EASE = SMOOTHUI_EASE;
+
+const SERVICES = [
+  "Real-Time Sign Translation",
+  "3D Sign Avatar",
+  "Speech-to-Sign Synthesis",
+  "Sign-to-Text Recognition",
+  "Live Video Conferencing",
+  "Multilingual Captions",
+  "Gesture & Pose AI",
+  "Accessible Communication",
+];
 
 /**
  * Split-screen layout shared by sign in, registration and recovery:
@@ -17,7 +28,7 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative h-[100svh] w-full grid grid-cols-1 lg:grid-cols-12 text-foreground overflow-hidden">
+    <div className="relative h-[100svh] w-full grid grid-cols-1 lg:grid-cols-12 bg-surface/45 dark:bg-background/45 backdrop-blur-2xl backdrop-saturate-150 text-foreground overflow-hidden">
       {/* Clip-path definition for organic S-curve edge (no white overlay layer) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
@@ -74,7 +85,7 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
       </motion.section>
 
       {/* RIGHT PANEL: Centered form + brand header + support footer */}
-      <section className="lg:col-span-6 flex flex-col justify-between h-[100svh] px-6 py-4 sm:px-10 md:px-14 overflow-y-auto no-scrollbar bg-surface/90 dark:bg-background/90 text-foreground">
+      <section className="lg:col-span-6 flex flex-col justify-between h-[100svh] px-6 pt-4 pb-12 sm:px-10 md:px-14 overflow-y-auto no-scrollbar text-foreground">
         {/* Top utility bar */}
         <div className="flex items-center justify-between w-full">
           <Link
@@ -120,6 +131,32 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
           </div>
         </footer>
       </section>
+
+      {/* Flowing Services Marquee */}
+      <div
+        aria-label="Hastivo services"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 overflow-hidden border-t border-white/10 bg-surface/35 dark:bg-background/35 backdrop-blur-md py-2"
+      >
+        <motion.div
+          className="flex w-max items-center gap-6 whitespace-nowrap"
+          animate={reduce ? undefined : { x: ["0%", "-50%"] }}
+          transition={
+            reduce
+              ? undefined
+              : { repeat: Infinity, ease: "linear", duration: 30 }
+          }
+        >
+          {[...SERVICES, ...SERVICES].map((service, idx) => (
+            <span
+              key={`${service}-${idx}`}
+              className="inline-flex items-center gap-2 text-[11px] font-medium tracking-wide text-text-2"
+            >
+              <Sparkles size={11} className="text-primary/80 shrink-0" />
+              <span>{service}</span>
+            </span>
+          ))}
+        </motion.div>
+      </div>
     </div>
   );
 }

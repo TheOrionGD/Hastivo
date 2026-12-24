@@ -25,9 +25,11 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton, GlassBadge } from "@/components/glass/GlassControls";
 import { TiltCard, NumberFlow, ShineText, BorderBeam } from "@/components/ui/smoothui";
 import { useXP, FEATURE_THRESHOLDS } from "@/context/XPContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function XPProgressionPage() {
   const { xp, percentile, unlockedFeatures, claimMilestone, milestonePending } = useXP();
+  const { translate } = useLanguage();
   const [activeTab, setActiveTab] = useState("overview");
 
   const TIERS = [

@@ -5,8 +5,10 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function ModerationQueuePage() {
+  const { translate } = useLanguage();
   const [queue, setQueue] = useState([]);
   const [selectedItem, setSelectedItem] = useState(null);
 

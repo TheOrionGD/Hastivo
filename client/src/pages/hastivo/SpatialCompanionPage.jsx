@@ -21,9 +21,11 @@ import { GlassButton } from "@/components/glass/GlassControls";
 import { SpatialCompanionHUD } from "@/components/companion/SpatialCompanionHUD";
 import { companionManager } from "@/services/companion/companionWindowManager";
 import { useXP } from "@/context/XPContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function SpatialCompanionPage() {
   const { awardXP } = useXP();
+  const { translate } = useLanguage();
   const [isDetached, setIsDetached] = useState(false);
   const [dpipSupported, setDpipSupported] = useState(false);
   const [pipContainer, setPipContainer] = useState(null);

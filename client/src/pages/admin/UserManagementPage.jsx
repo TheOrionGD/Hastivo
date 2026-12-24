@@ -5,8 +5,10 @@ import { AdminLayout } from "@/components/layout/AdminLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
 import { GlassModal } from "@/components/glass/GlassModal";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function UserManagementPage() {
+  const { translate } = useLanguage();
   const [users, setUsers] = useState([]);
   const [search, setSearch] = useState("");
   const [selectedUser, setSelectedUser] = useState(null);

@@ -28,6 +28,7 @@ import {
 import { HastivoUserLayout } from "@/components/layout/HastivoUserLayout";
 import { GlassPanel } from "@/components/glass/GlassPanel";
 import { GlassCard } from "@/components/glass/GlassCard";
+import { useLanguage } from "@/hooks/useLanguage";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { GroupWorkspace } from "@/components/community/GroupWorkspace";
 import { GroupInviteModal } from "@/components/community/GroupInviteModal";
@@ -49,6 +50,10 @@ export default function CommunityPage() {
   const [groups, setGroups] = useState([]);
   const [selectedGroup, setSelectedGroup] = useState(null);
   const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
+  const [followedChannels, setFollowedChannels] = useState({});
+  const [openCommentsPostId, setOpenCommentsPostId] = useState(null);
+  const [commentDraft, setCommentDraft] = useState("");
+  const [commentError, setCommentError] = useState("");
 
   // Post Composer State
   const [postTemplate, setPostTemplate] = useState("general");
@@ -57,6 +62,17 @@ export default function CommunityPage() {
   const [isAnonymous, setIsAnonymous] = useState(false);
   const [phoneWarning, setPhoneWarning] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const {
+    setText: setModerationText,
+    score: sentimentScore,
+    allowPost,
+    isChecking: isCheckingSentiment,
+    reason: sentimentReason,
+  } = useSentimentModeration("");
+
+  const isSentimentBlocked = Boolean(postContent.trim()) && !isCheckingSentiment && (sentimentScore === -1 || !allowPost);
+  const isPostBlocked = Boolean(phoneWarning) || isSentimentBlocked;
 
   // Load Feed, Channels, Groups
   useEffect(() => {
@@ -91,12 +107,13 @@ export default function CommunityPage() {
   const handleContentChange = (e) => {
     const val = e.target.value;
     setPostContent(val);
+    setModerationText(val);
     const check = detectPhoneNumber(val);
     setPhoneWarning(check.hasPhoneNumber ? check.reason : null);
   };
 
   const handleCreatePost = async () => {
-    if (!postContent.trim() || phoneWarning || isSubmitting) return;
+    if (!postContent.trim() || isPostBlocked || isCheckingSentiment || isSubmitting) return;
     setIsSubmitting(true);
 
     try {
@@ -116,6 +133,7 @@ export default function CommunityPage() {
         setPosts([data.post, ...posts]);
         setPostTitle("");
         setPostContent("");
+        setModerationText("");
       } else {
         alert(data?.message || "Failed to publish post.");
       }
@@ -124,6 +142,72 @@ export default function CommunityPage() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  const handleLikePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/like`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) => (p.postId === postId ? { ...p, likes: data.likes ?? (p.likes || 0) + 1 } : p))
+        );
+      }
+    } catch {}
+  };
+
+  const handleDeletePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}`, { method: "DELETE" });
+      if (res.ok) {
+        setPosts((prev) => prev.filter((p) => p.postId !== postId));
+      }
+    } catch {}
+  };
+
+  const handleAddComment = async (postId) => {
+    if (!commentDraft.trim()) return;
+    setCommentError("");
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: commentDraft.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.postId === postId
+              ? { ...p, comments: data.comments || [...(p.comments || []), data.comment] }
+              : p
+          )
+        );
+        setCommentDraft("");
+      } else {
+        setCommentError(data?.message || "Failed to post comment.");
+      }
+    } catch {
+      setCommentError("Network error posting comment.");
+    }
+  };
+
+  const handleToggleFollowChannel = async (channelId) => {
+    const nextFollowing = !followedChannels[channelId];
+    setFollowedChannels((prev) => ({ ...prev, [channelId]: nextFollowing }));
+    try {
+      const res = await fetch(`/api/v1/community/channels/${channelId}/follow`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ following: nextFollowing }),
+      });
+      const data = await res.json();
+      if (res.ok && typeof data?.followerCount === "number") {
+        setChannels((prev) =>
+          prev.map((c) => (c.channelId === channelId ? { ...c, followerCount: data.followerCount } : c))
+        );
+      }
+    } catch {}
   };
 
   return (
@@ -159,7 +243,73 @@ export default function CommunityPage() {
             { id: "groups", label: "Interest Groups", icon: Users },
           ].map((tab) => {
             const Icon = tab.icon;
-            return (
+            const handleLikePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/like`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) => (p.postId === postId ? { ...p, likes: data.likes ?? (p.likes || 0) + 1 } : p))
+        );
+      }
+    } catch {}
+  };
+
+  const handleDeletePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}`, { method: "DELETE" });
+      if (res.ok) {
+        setPosts((prev) => prev.filter((p) => p.postId !== postId));
+      }
+    } catch {}
+  };
+
+  const handleAddComment = async (postId) => {
+    if (!commentDraft.trim()) return;
+    setCommentError("");
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: commentDraft.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.postId === postId
+              ? { ...p, comments: data.comments || [...(p.comments || []), data.comment] }
+              : p
+          )
+        );
+        setCommentDraft("");
+      } else {
+        setCommentError(data?.message || "Failed to post comment.");
+      }
+    } catch {
+      setCommentError("Network error posting comment.");
+    }
+  };
+
+  const handleToggleFollowChannel = async (channelId) => {
+    const nextFollowing = !followedChannels[channelId];
+    setFollowedChannels((prev) => ({ ...prev, [channelId]: nextFollowing }));
+    try {
+      const res = await fetch(`/api/v1/community/channels/${channelId}/follow`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ following: nextFollowing }),
+      });
+      const data = await res.json();
+      if (res.ok && typeof data?.followerCount === "number") {
+        setChannels((prev) =>
+          prev.map((c) => (c.channelId === channelId ? { ...c, followerCount: data.followerCount } : c))
+        );
+      }
+    } catch {}
+  };
+
+  return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
@@ -204,7 +354,73 @@ export default function CommunityPage() {
               <div className="flex flex-wrap gap-2">
                 {COMMUNITY_TEMPLATES.map((tmpl) => {
                   const Icon = tmpl.icon;
-                  return (
+                  const handleLikePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/like`, { method: "POST" });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) => (p.postId === postId ? { ...p, likes: data.likes ?? (p.likes || 0) + 1 } : p))
+        );
+      }
+    } catch {}
+  };
+
+  const handleDeletePost = async (postId) => {
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}`, { method: "DELETE" });
+      if (res.ok) {
+        setPosts((prev) => prev.filter((p) => p.postId !== postId));
+      }
+    } catch {}
+  };
+
+  const handleAddComment = async (postId) => {
+    if (!commentDraft.trim()) return;
+    setCommentError("");
+    try {
+      const res = await fetch(`/api/v1/community/posts/${postId}/comments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: commentDraft.trim() }),
+      });
+      const data = await res.json();
+      if (res.ok && data?.success) {
+        setPosts((prev) =>
+          prev.map((p) =>
+            p.postId === postId
+              ? { ...p, comments: data.comments || [...(p.comments || []), data.comment] }
+              : p
+          )
+        );
+        setCommentDraft("");
+      } else {
+        setCommentError(data?.message || "Failed to post comment.");
+      }
+    } catch {
+      setCommentError("Network error posting comment.");
+    }
+  };
+
+  const handleToggleFollowChannel = async (channelId) => {
+    const nextFollowing = !followedChannels[channelId];
+    setFollowedChannels((prev) => ({ ...prev, [channelId]: nextFollowing }));
+    try {
+      const res = await fetch(`/api/v1/community/channels/${channelId}/follow`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ following: nextFollowing }),
+      });
+      const data = await res.json();
+      if (res.ok && typeof data?.followerCount === "number") {
+        setChannels((prev) =>
+          prev.map((c) => (c.channelId === channelId ? { ...c, followerCount: data.followerCount } : c))
+        );
+      }
+    } catch {}
+  };
+
+  return (
                     <button
                       key={tmpl.id}
                       onClick={() => setPostTemplate(tmpl.id)}
@@ -237,7 +453,7 @@ export default function CommunityPage() {
                 onChange={handleContentChange}
                 placeholder="Share learning insights, tips, or discuss sign language concepts..."
                 className={`w-full rounded-2xl bg-surface/50 border p-4 text-sm font-sans text-foreground outline-none transition-colors ${
-                  phoneWarning
+                  isPostBlocked
                     ? "border-red-500/80 focus:border-red-500"
                     : "border-white/10 focus:border-coral"
                 }`}
@@ -250,18 +466,33 @@ export default function CommunityPage() {
                 </div>
               )}
 
+              {isSentimentBlocked && (
+                <div className="p-2.5 rounded-xl bg-red-500/15 border border-red-500/40 text-xs text-red-300 flex items-center gap-2">
+                  <AlertTriangle className="w-4 h-4 text-red-400 shrink-0" />
+                  <span>
+                    {sentimentReason || "Post blocked: Harsh or toxic language violates community standards."}
+                  </span>
+                </div>
+              )}
+
               <div className="flex items-center justify-between pt-1">
                 <span className="text-[11px] text-text-3">
                   🔒 Text-first discussions • Contact numbers prohibited
                 </span>
 
                 <GlassButton
-                  variant={phoneWarning ? "danger" : "primary"}
+                  variant={isPostBlocked ? "danger" : "primary"}
                   icon={Send}
-                  disabled={!postContent.trim() || Boolean(phoneWarning) || isSubmitting}
+                  disabled={!postContent.trim() || isPostBlocked || isCheckingSentiment || isSubmitting}
                   onClick={handleCreatePost}
                 >
-                  {phoneWarning ? "Blocked" : isSubmitting ? "Publishing..." : "Publish Post"}
+                  {isPostBlocked
+                    ? "Blocked"
+                    : isCheckingSentiment
+                      ? "Checking..."
+                      : isSubmitting
+                        ? "Publishing..."
+                        : "Publish Post"}
                 </GlassButton>
               </div>
             </GlassPanel>
@@ -305,18 +536,65 @@ export default function CommunityPage() {
                   </p>
 
                   <div className="flex items-center gap-4 pt-2 border-t border-white/10 text-xs text-text-3">
-                    <button className="flex items-center gap-1.5 hover:text-coral transition-colors">
+                    <button
+                      type="button"
+                      onClick={() => handleLikePost(post.postId)}
+                      className="flex items-center gap-1.5 hover:text-coral transition-colors cursor-pointer"
+                    >
                       <Heart className="w-3.5 h-3.5" />
-                      <span>{post.reactions?.appreciate?.length || 0}</span>
+                      <span>{post.likes ?? post.reactions?.appreciate?.length ?? 0}</span>
                     </button>
-                    <button className="flex items-center gap-1.5 hover:text-blue transition-colors">
-                      <ThumbsUp className="w-3.5 h-3.5" />
-                      <span>{post.reactions?.like?.length || 0}</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setOpenCommentsPostId(openCommentsPostId === post.postId ? null : post.postId);
+                        setCommentError("");
+                      }}
+                      className="ml-auto font-mono text-[11px] hover:text-foreground transition-colors cursor-pointer"
+                    >
+                      {(post.comments?.length ?? post.commentsCount ?? 0)} comments
                     </button>
-                    <span className="ml-auto font-mono text-[11px]">
-                      {post.commentsCount || 0} comments
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleDeletePost(post.postId)}
+                      className="text-[11px] text-red-400/80 hover:text-red-300 transition-colors cursor-pointer"
+                    >
+                      Delete
+                    </button>
                   </div>
+
+                  {openCommentsPostId === post.postId && (
+                    <div className="pt-3 border-t border-white/10 space-y-2.5">
+                      {(post.comments || []).map((cmt, idx) => (
+                        <div key={cmt.commentId || cmt.id || idx} className="p-2.5 rounded-xl bg-surface/40 border border-white/5 text-xs">
+                          <span className="font-semibold text-foreground">
+                            {typeof (cmt.authorName || cmt.author) === "string"
+                              ? cmt.authorName || cmt.author
+                              : "Member"}
+                            :{" "}
+                          </span>
+                          <span className="text-text-2">
+                            {typeof (cmt.content || cmt.text) === "string" ? cmt.content || cmt.text : ""}
+                          </span>
+                        </div>
+                      ))}
+                      {commentError && (
+                        <p className="text-[11px] text-red-400">{commentError}</p>
+                      )}
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={commentDraft}
+                          onChange={(e) => setCommentDraft(e.target.value)}
+                          placeholder="Write a moderated comment..."
+                          className="flex-1 px-3 py-1.5 rounded-xl bg-surface/60 border border-white/10 text-xs text-foreground outline-none focus:border-coral"
+                        />
+                        <GlassButton size="sm" variant="primary" onClick={() => handleAddComment(post.postId)}>
+                          Reply
+                        </GlassButton>
+                      </div>
+                    </div>
+                  )}
                 </GlassCard>
               ))}
             </div>
@@ -369,8 +647,12 @@ export default function CommunityPage() {
 
               <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                 <span className="text-xs text-text-3 font-mono">{c.followerCount} followers</span>
-                <GlassButton variant="primary" size="sm">
-                  Follow Channel
+                <GlassButton
+                  variant={followedChannels[c.channelId] ? "secondary" : "primary"}
+                  size="sm"
+                  onClick={() => handleToggleFollowChannel(c.channelId)}
+                >
+                  {followedChannels[c.channelId] ? "Following" : "Follow"}
                 </GlassButton>
               </div>
             </GlassCard>

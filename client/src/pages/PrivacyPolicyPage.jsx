@@ -6,6 +6,7 @@ import { Shield, ArrowLeft, Check, Globe } from "lucide-react";
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import ScrollProgress from "@/components/ui/smoothui/scroll-progress";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const EASE = [0.22, 1, 0.36, 1];
 

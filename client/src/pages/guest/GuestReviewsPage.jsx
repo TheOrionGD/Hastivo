@@ -13,6 +13,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
+import { useLanguage } from "@/hooks/useLanguage";
 
 /**
  * 8. GUEST REVIEW & COLLABORATION

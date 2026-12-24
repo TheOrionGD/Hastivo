@@ -1,5 +1,6 @@
 import { AnimatedHeading } from "@/components/common/AnimatedHeading";
 import { useState, useEffect } from "react";
+import { useLanguage } from "@/hooks/useLanguage";
 import { Link, useRouter } from "@tanstack/react-router";
 import { motion, useReducedMotion } from "framer-motion";
 import {

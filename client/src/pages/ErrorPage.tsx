@@ -16,6 +16,7 @@ import {
 import { BrandMark } from "@/components/common/BrandMark";
 import { ThemeSwitch } from "@/components/navigation/Nav";
 import { signOut, signOutFirebase } from "@/services/auth/authService";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export interface ErrorPageProps {
   code?: string;

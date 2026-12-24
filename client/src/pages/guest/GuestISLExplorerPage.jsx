@@ -13,6 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { GuestLayout } from "@/components/guest/GuestLayout";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const CATEGORIES = ["All", "Greetings", "Everyday", "Courtesy", "Academic", "Emergency"];
 

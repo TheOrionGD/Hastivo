@@ -1,8 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { createHandRig, createRigMaterials } from "./rig/createHandRig";
 import { PlaybackController } from "./animation/PlaybackController";
+import { createSimaxBoneAnimator } from "../../../avatar-3d/simaxBoneAnimator";
 
 export function AvatarCanvas({
   timeline,
@@ -34,6 +37,12 @@ export function AvatarCanvas({
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmremGenerator.dispose();
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -135,10 +144,52 @@ export function AvatarCanvas({
     });
     controllerRef.current = controller;
 
+    let glbMixer = null;
+    let boneAnimator = null;
+    let lastTime = performance.now();
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.load(
+      "/models/simax_interpreter.glb",
+      (gltf) => {
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 1.65 / maxDim;
+        model.scale.setScalar(scale);
+        model.position.set(-center.x * scale, -box.min.y * scale + 0.15, -center.z * scale);
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+        bodyGroup.visible = false;
+        leftRig.root.visible = false;
+        rightRig.root.visible = false;
+        scene.add(model);
+        controller.setSimaxMode(true);
+        boneAnimator = createSimaxBoneAnimator(model);
+        if (gltf.animations?.length) {
+          glbMixer = new THREE.AnimationMixer(model);
+          glbMixer.clipAction(gltf.animations[0]).play();
+        }
+      },
+      undefined,
+      () => {}
+    );
+
     let rafId = null;
     const animate = (now) => {
       rafId = requestAnimationFrame(animate);
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      if (glbMixer) glbMixer.update(dt);
       controller.update(now);
+      if (boneAnimator) {
+        boneAnimator.update(dt, controller.state === "playing", controller.getActivePose());
+      }
       controls.update();
       renderer.render(scene, camera);
     };

@@ -23,8 +23,10 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassInput, GlassButton } from "@/components/glass/GlassControls";
 import { useSentimentModeration } from "@/hooks/useSentimentModeration";
 import { logStudioActivity } from "@/services/activity/ipActivityService";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function ReviewCollaborationPage() {
+  const { translate } = useLanguage();
   const [reviews, setReviews] = useState([]);
   const [category, setCategory] = useState("feature"); // "bug" | "feature" | "review"
   const [title, setTitle] = useState("");

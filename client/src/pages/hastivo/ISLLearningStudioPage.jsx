@@ -28,16 +28,25 @@ import { GlassCard } from "@/components/glass/GlassCard";
 import { GlassButton } from "@/components/glass/GlassControls";
 import { SpatialLandmarkCanvas } from "@/components/common/SpatialLandmarkCanvas";
 import { AnimatedStepper, Badge, CountBadge } from "@/components/ui/smoothui";
+import { AvatarScene } from "../../../../avatar-3d/AvatarScene.jsx";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function ISLLearningStudioPage() {
   const navigate = useNavigate();
+  const { translate } = useLanguage();
 
   // Courses & Lexicon State
   const [courses, setCourses] = useState([]);
   const [vocabulary, setVocabulary] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [activeTab, setActiveTab] = useState("courses"); // 'courses' | 'vocabulary' | 'practice'
+  const [activeTab, setActiveTab] = useState("courses"); // 'courses' | 'vocabulary' | 'videos'
+
+  // ISL Dataset MP4 Videos State
+  const [islVideos, setIslVideos] = useState([]);
+  const [videoSearch, setVideoSearch] = useState("");
+  const [videosLoading, setVideosLoading] = useState(false);
+  const [activeVideo, setActiveVideo] = useState(null);
 
   // Active Lesson State
   const [activeLesson, setActiveLesson] = useState(null);
@@ -53,6 +62,28 @@ export default function ISLLearningStudioPage() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
 
+  useEffect(() => {
+    if (activeTab !== "videos") return;
+    let cancelled = false;
+    setVideosLoading(true);
+    const params = new URLSearchParams({ limit: "24" });
+    if (videoSearch.trim()) params.set("search", videoSearch.trim());
+    fetch(`/api/v1/learn/isl-videos?${params.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (!cancelled && data?.success) {
+          setIslVideos(data.videos || []);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setVideosLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, videoSearch]);
+
   // Fetch Courses & Vocabulary Lexicon
   useEffect(() => {
     fetch("/api/v1/learn/courses")
@@ -65,7 +96,9 @@ export default function ISLLearningStudioPage() {
     fetch("/api/v1/learn/vocabulary")
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
-        if (d?.vocabulary) setVocabulary(d.vocabulary);
+        if (d?.vocabulary?.length) {
+          setVocabulary(d.vocabulary);
+        }
       })
       .catch(() => {});
   }, []);
@@ -107,26 +140,79 @@ export default function ISLLearningStudioPage() {
       }
       setCameraActive(true);
 
-      // Simulate real-time kinematic evaluation loop
-      setTimeout(() => {
-        setPracticeConfidence(0.96);
-        setPracticeStatus("success");
-        setRecognitionFeedback(
-          `Excellent! Verified handshape matches the standard ISL gesture for "${wordObj.word}".`,
-        );
+      // Capture real frame from webcam and verify against sign recognition API
+      const verifyCapturedFrame = async () => {
+        if (!videoRef.current || !streamRef.current) return;
+        const video = videoRef.current;
+        if (video.readyState < 2) {
+          setPracticeStatus("retry");
+          setRecognitionFeedback("Camera stream not ready. Please try again.");
+          return;
+        }
 
-        // Log verified attempt to backend to update user's language journey
-        fetch("/api/v1/learn/practice-record", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            word: wordObj.word,
-            category: wordObj.category,
-            confidence: 0.96,
-            passed: true,
-          }),
-        }).catch(() => {});
-      }, 4000);
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth || 640;
+        canvas.height = video.videoHeight || 480;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const frameDataUrl = canvas.toDataURL("image/jpeg", 0.8);
+
+        try {
+          const res = await fetch("/api/v1/sign/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              image: frameDataUrl,
+              expectedWord: wordObj.word,
+            }),
+          });
+
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+          }
+
+          const result = await res.json();
+          const predicted = (result?.prediction || result?.word || "").trim();
+          const confidence = Number(result?.confidence ?? 0);
+          setPracticeConfidence(confidence);
+
+          const isMatch =
+            predicted.toLowerCase() === wordObj.word.toLowerCase() &&
+            confidence >= 0.65;
+
+          if (isMatch) {
+            setPracticeStatus("success");
+            setRecognitionFeedback(
+              `Verified! "${predicted}" matched with ${Math.round(confidence * 100)}% confidence.`,
+            );
+            fetch("/api/v1/learn/practice-record", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                word: wordObj.word,
+                category: wordObj.category,
+                confidence,
+                passed: true,
+              }),
+            }).catch(() => {});
+          } else {
+            setPracticeStatus("retry");
+            setRecognitionFeedback(
+              predicted
+                ? `Detected "${predicted}" (${Math.round(confidence * 100)}%). Try forming "${wordObj.word}" clearly.`
+                : `Could not verify "${wordObj.word}". Adjust lighting/hand position and retry.`,
+            );
+          }
+        } catch {
+          setPracticeStatus("retry");
+          setPracticeConfidence(0);
+          setRecognitionFeedback(
+            "Sign recognition service unavailable. Ensure the backend API is running to verify gestures.",
+          );
+        }
+      };
+
+      setTimeout(verifyCapturedFrame, 1800);
     } catch (e) {
       console.warn("Camera practice error:", e);
       setCameraActive(false);
@@ -210,6 +296,16 @@ export default function ISLLearningStudioPage() {
                 }`}
               >
                 Vocabulary Explorer
+              </button>
+              <button
+                onClick={() => setActiveTab("videos")}
+                className={`px-4 py-2 rounded-xl transition-all ${
+                  activeTab === "videos"
+                    ? "bg-coral text-charcoal font-bold shadow-md"
+                    : "text-text-2 hover:text-foreground"
+                }`}
+              >
+                Dataset Videos (MP4)
               </button>
             </div>
           </div>
@@ -364,6 +460,123 @@ export default function ISLLearningStudioPage() {
         )}
 
         {/* ══════════════════════════════════════════════════════════════ */}
+        {/* TAB 3: ISL DATASET MP4 VIDEOS                                  */}
+        {/* ══════════════════════════════════════════════════════════════ */}
+        {activeTab === "videos" && (
+          <div className="space-y-6">
+            <GlassPanel
+              elevation="z1"
+              className="rounded-3xl p-4 sm:p-6 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="relative flex-1 max-w-md">
+                <Search className="w-4 h-4 text-text-3 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={videoSearch}
+                  onChange={(e) => setVideoSearch(e.target.value)}
+                  placeholder="Search ISL dataset MP4 videos by word or gloss..."
+                  className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-surface/60 border border-white/10 text-xs sm:text-sm text-foreground placeholder:text-text-3 focus:outline-none focus:border-coral/50"
+                />
+              </div>
+              <span className="text-xs font-mono text-text-3">
+                {videosLoading ? "Loading dataset..." : `${islVideos.length} MP4 clips shown`}
+              </span>
+            </GlassPanel>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {islVideos.map((vid) => (
+                <GlassCard
+                  key={vid.id}
+                  elevation="z2"
+                  className="rounded-[28px] p-5 border border-white/10 space-y-3 hover:border-coral/40 transition-all flex flex-col justify-between"
+                >
+                  <div className="space-y-2">
+                    <div className="aspect-video rounded-2xl overflow-hidden bg-black/70 border border-white/10">
+                      <video
+                        src={vid.videoUrl}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="flex items-center justify-between pt-1">
+                      <h3 className="font-heading text-base font-bold text-foreground capitalize truncate">
+                        {vid.title}
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-300 font-mono text-[10px]">
+                        {vid.split}
+                      </span>
+                    </div>
+                    {vid.glossSequence?.length > 0 && (
+                      <p className="text-[11px] font-mono text-text-3 truncate">
+                        Gloss: {vid.glossSequence.join(" ")}
+                      </p>
+                    )}
+                  </div>
+                  <GlassButton
+                    variant="primary"
+                    size="sm"
+                    icon={Play}
+                    onClick={() => setActiveVideo(vid)}
+                    className="w-full bg-coral text-charcoal font-bold text-xs py-2"
+                  >
+                    Open in Studio Player
+                  </GlassButton>
+                </GlassCard>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* MP4 STUDIO PLAYER MODAL */}
+        <AnimatePresence>
+          {activeVideo && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                className="w-full max-w-3xl bg-charcoal/95 border border-white/20 rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-4"
+              >
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <div>
+                    <span className="text-xs font-mono uppercase text-teal-400 font-bold block">
+                      ISL Dataset MP4 Reference
+                    </span>
+                    <h3 className="font-heading text-xl font-bold text-foreground capitalize">
+                      {activeVideo.title}
+                    </h3>
+                  </div>
+                  <button
+                    onClick={() => setActiveVideo(null)}
+                    className="p-1 rounded-full text-text-3 hover:text-foreground"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className="aspect-video rounded-2xl overflow-hidden bg-black border border-white/10">
+                  <video
+                    src={activeVideo.videoUrl}
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                {activeVideo.glossSequence?.length > 0 && (
+                  <p className="text-xs font-mono text-text-2">
+                    Gloss Sequence: {activeVideo.glossSequence.join(" ")}
+                  </p>
+                )}
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>
+
+        {/* ══════════════════════════════════════════════════════════════ */}
         {/* INTERACTIVE LESSON MODAL PLAYER                               */}
         {/* ══════════════════════════════════════════════════════════════ */}
         <AnimatePresence>
@@ -395,12 +608,14 @@ export default function ISLLearningStudioPage() {
                 {/* 3D Avatar Demonstration */}
                 <div className="space-y-2">
                   <span className="text-xs font-mono uppercase text-text-3 font-semibold">
-                    Sign Gloss Sequence
+                    3D Avatar Demonstration
                   </span>
-                  <div className="h-64 rounded-2xl overflow-hidden border border-white/10 bg-black/40 flex items-center justify-center">
-                    <span className="text-2xl font-mono font-bold text-foreground/80">
-                      {activeLesson.tokens?.[0] || "HELLO"}
-                    </span>
+                  <div className="h-64 rounded-2xl overflow-hidden border border-white/10 bg-slate-50">
+                    <AvatarScene
+                      key={activeLesson.id}
+                      text={(activeLesson.tokens || ["hello"]).join(" ")}
+                      isPlaying={true}
+                    />
                   </div>
                 </div>
 

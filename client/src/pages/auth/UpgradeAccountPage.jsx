@@ -1,8 +1,10 @@
 import { UnlockFaceId, BorderBeam, SmoothButton, CountBadge } from "@/components/ui/smoothui";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { UpgradeAccountForm } from "@/components/auth/UpgradeAccountForm";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export default function UpgradeAccountPage() {
+  const { translate } = useLanguage();
   return (
     <AuthLayout
       contained
