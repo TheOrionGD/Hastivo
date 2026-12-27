@@ -57,6 +57,61 @@ export function createSimaxBoneAnimator(model) {
     }
   }
 
+  // Collect morph target meshes for blinking and mouth movement
+  const morphMeshes = [];
+  model?.traverse((child) => {
+    if (child.isMesh && child.morphTargetDictionary && child.morphTargetInfluences) {
+      morphMeshes.push(child);
+    }
+  });
+
+  let elapsed = 0;
+  let nextBlinkTime = 2.5;
+  let blinkProgress = -1;
+
+  const setMorphByPattern = (patterns, value) => {
+    for (const mesh of morphMeshes) {
+      const dict = mesh.morphTargetDictionary;
+      for (const [name, idx] of Object.entries(dict)) {
+        const lower = name.toLowerCase();
+        if (patterns.some((p) => lower.includes(p))) {
+          mesh.morphTargetInfluences[idx] = value;
+        }
+      }
+    }
+  };
+
+  const applyIdleAndFacial = (dt, isPlaying) => {
+    elapsed += dt;
+    // Subtle chest breathing
+    const breath = Math.sin(elapsed * 1.6) * 0.015;
+    if (bones.spine1 && restQuats.spine1) {
+      _targetEuler.set(breath, 0, 0, "XYZ");
+      _targetQuat.setFromEuler(_targetEuler).normalize();
+      _restQuat.copy(restQuats.spine1).multiply(_targetQuat).normalize();
+      bones.spine1.quaternion.slerp(_restQuat, 0.15);
+    }
+
+    // Periodic eye blinking
+    if (blinkProgress < 0 && elapsed >= nextBlinkTime) {
+      blinkProgress = 0;
+      nextBlinkTime = elapsed + 2.8 + Math.random() * 2.5;
+    }
+    if (blinkProgress >= 0) {
+      blinkProgress += dt * 7.5;
+      const blinkVal = blinkProgress <= 1 ? Math.sin(blinkProgress * Math.PI) : 0;
+      setMorphByPattern(["blink", "eyeclose", "eyelid"], Math.max(0, blinkVal));
+      if (blinkProgress >= 1) {
+        blinkProgress = -1;
+        setMorphByPattern(["blink", "eyeclose", "eyelid"], 0);
+      }
+    }
+
+    // Subtle mouth movement while signing
+    const mouthVal = isPlaying ? (Math.sin(elapsed * 9.0) * 0.5 + 0.5) * 0.25 : 0;
+    setMorphByPattern(["mouthopen", "jawopen", "viseme_aa"], mouthVal);
+  };
+
   const slerpBoneOffset = (key, offsetEuler, alpha) => {
     const bone = bones[key];
     const rest = restQuats[key];
@@ -91,6 +146,7 @@ export function createSimaxBoneAnimator(model) {
 
       if (!isPlaying || !poseInput) {
         resetAllToRest(alpha);
+        applyIdleAndFacial(dt, false);
         return;
       }
 
@@ -102,12 +158,14 @@ export function createSimaxBoneAnimator(model) {
 
       if (!targets) {
         resetAllToRest(alpha);
+        applyIdleAndFacial(dt, false);
         return;
       }
 
       for (const [key, offset] of Object.entries(targets)) {
         slerpBoneOffset(key, offset, alpha);
       }
+      applyIdleAndFacial(dt, true);
     },
   };
 }

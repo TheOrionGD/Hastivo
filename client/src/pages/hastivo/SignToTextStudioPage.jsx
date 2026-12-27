@@ -98,8 +98,10 @@ export default function SignToTextStudioPage() {
     videoRef,
     active: cameraActive,
     onSignDetected: (signName, realScore) => {
-      setActiveSign(formatSignLabel(signName));
+      const formatted = formatSignLabel(signName);
+      setActiveSign(formatted);
       setConfidence(realScore);
+      dictateSentence(formatted);
       setRecognizedTokens((prev) => {
         const updated = [...prev, signName];
         if (signName === "HASTIVO") {

@@ -4,11 +4,11 @@
   "datasetSource": "data/isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet",
   "featureDim": 126,
   "numClasses": 35,
-  "totalExtractedSamples": 1372,
-  "skippedNoHand": 28,
-  "trainSamples": 1097,
-  "testSamples": 275,
-  "heldOutAccuracy": 0.9927,
-  "heldOutMacroF1": 0.9928,
-  "trainedAt": "2026-12-19T07:14:20.899901+00:00"
+  "totalExtractedSamples": 4114,
+  "skippedNoHand": 86,
+  "trainSamples": 3291,
+  "testSamples": 823,
+  "heldOutAccuracy": 0.9976,
+  "heldOutMacroF1": 0.9971,
+  "trainedAt": "2026-12-27T10:32:30.313062+00:00"
 }

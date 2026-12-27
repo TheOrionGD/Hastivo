@@ -105,7 +105,7 @@ export function useHandLandmarker({ videoRef, active, onSignDetected }) {
 
             const handsPayload = hands.map((lm, i) => ({
               handedness:
-                results.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Right" : "Left"),
+                result.handednesses?.[i]?.[0]?.categoryName || (i === 0 ? "Right" : "Left"),
               landmarks: lm.map((p) => [p.x, p.y, p.z]),
             }));
 

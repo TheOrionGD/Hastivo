@@ -83,6 +83,125 @@ const WORD_POSES = {
       indexExtended: true,
     },
   },
+  please: {
+    left: REST_POSE.left,
+    right: {
+      shoulder: [-0.32, 0.18, -0.12],
+      elbow: [-1.45, 0.0, 0.18],
+      wrist: [0.1, 0.0, 0.0],
+      curl: 0.08,
+    },
+  },
+  sorry: {
+    left: REST_POSE.left,
+    right: {
+      shoulder: [-0.3, 0.2, -0.1],
+      elbow: [-1.5, 0.0, 0.2],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.9,
+    },
+  },
+  help: {
+    left: {
+      shoulder: [-0.15, 0.15, 0.2],
+      elbow: [-1.05, 0.0, -0.1],
+      wrist: [0.15, 0.0, 0.0],
+      curl: 0.12,
+    },
+    right: {
+      shoulder: [-0.25, -0.1, -0.18],
+      elbow: [-1.25, 0.0, 0.15],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.92,
+    },
+  },
+  good: {
+    left: REST_POSE.left,
+    right: {
+      shoulder: [-0.38, -0.05, -0.15],
+      elbow: [-1.55, 0.0, 0.2],
+      wrist: [0.2, 0.0, 0.0],
+      curl: 0.05,
+    },
+  },
+  morning: {
+    left: {
+      shoulder: [-0.18, 0.12, 0.25],
+      elbow: [-1.1, 0.0, -0.15],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.1,
+    },
+    right: {
+      shoulder: [-0.4, -0.12, -0.25],
+      elbow: [-1.4, 0.0, 0.22],
+      wrist: [0.15, 0.0, 0.0],
+      curl: 0.08,
+    },
+  },
+  water: {
+    left: REST_POSE.left,
+    right: {
+      shoulder: [-0.42, -0.06, -0.14],
+      elbow: [-1.6, 0.0, 0.22],
+      wrist: [0.0, 0.15, 0.0],
+      curl: 0.25,
+    },
+  },
+  food: {
+    left: REST_POSE.left,
+    right: {
+      shoulder: [-0.44, -0.08, -0.12],
+      elbow: [-1.65, 0.0, 0.25],
+      wrist: [0.25, 0.0, 0.0],
+      curl: 0.72,
+    },
+  },
+  friend: {
+    left: {
+      shoulder: [-0.22, 0.12, 0.22],
+      elbow: [-1.2, 0.0, -0.15],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.65,
+      indexExtended: true,
+    },
+    right: {
+      shoulder: [-0.22, -0.12, -0.22],
+      elbow: [-1.2, 0.0, 0.15],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.65,
+      indexExtended: true,
+    },
+  },
+  name: {
+    left: {
+      shoulder: [-0.2, 0.1, 0.2],
+      elbow: [-1.15, 0.0, -0.12],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.75,
+      indexExtended: true,
+    },
+    right: {
+      shoulder: [-0.24, -0.1, -0.2],
+      elbow: [-1.25, 0.0, 0.12],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.75,
+      indexExtended: true,
+    },
+  },
+  stop: {
+    left: {
+      shoulder: [-0.18, 0.1, 0.25],
+      elbow: [-1.1, 0.0, -0.1],
+      wrist: [0.2, 0.0, 0.0],
+      curl: 0.05,
+    },
+    right: {
+      shoulder: [-0.3, -0.1, -0.25],
+      elbow: [-1.35, 0.0, 0.18],
+      wrist: [0.0, 0.0, 0.0],
+      curl: 0.05,
+    },
+  },
 };
 
 function hashWordPose(word) {

@@ -608,6 +608,12 @@ This project is licensed under the **MIT License** — see the [LICENSE](file://
 
 ## 21. ISL Dataset & Resources Inventory
 
+### `p:\Hastivo\data` Source Download URLs
+- **ISL_CSLRT_Corpus** (`.mp4`, `.jpg`, `.xlsx`, `.csv` — sentence-level videos, frames, and glosses): https://data.mendeley.com/datasets/kcmpdxky7p/1
+- **ISL Alphabet & Digits Parquet (`isl_dataset/data/train-00000-of-00001-a1731e778755d263.parquet`)**: https://huggingface.co/datasets/Hemg/Indian_sign_language_dataset/resolve/main/data/train-00000-of-00001-a1731e778755d263.parquet
+- **INCLUDE-50 (Indian Sign Language)**: https://zenodo.org/records/4010759
+- **WLASL v0.3 Metadata (`ml/datasets/wlasl_v0.3.json`)**: https://raw.githubusercontent.com/dxli94/WLASL/master/start_kit/WLASL_v0.3.json
+
 ### `p:\Hastivo\data` Summary (by file extension)
 - `.jpg`: 19,899 files (1,343.99 MB) — `ISL_CSLRT_Corpus` sentence-level video frames
 - `.mp4`: 1,995 files (9,011.44 MB) — `ISL_CSLRT_Corpus` raw sentence-level videos
