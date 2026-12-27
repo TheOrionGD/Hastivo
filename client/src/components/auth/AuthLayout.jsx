@@ -28,7 +28,8 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative h-[100svh] w-full grid grid-cols-1 lg:grid-cols-12 bg-surface/45 dark:bg-background/45 backdrop-blur-2xl backdrop-saturate-150 text-foreground overflow-hidden">
+    <div className="vision-backdrop min-h-[100svh] w-full p-2 sm:p-4 lg:p-6 flex items-center justify-center">
+    <div className="vision-window relative h-[calc(100svh-1rem)] sm:h-[calc(100svh-2rem)] lg:h-[calc(100svh-3rem)] w-full max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 text-foreground overflow-hidden">
       {/* Clip-path definition for organic S-curve edge (no white overlay layer) */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
         <defs>
@@ -157,6 +158,7 @@ export function AuthLayout({ headline, support, topLabel = "Welcome Back", child
           ))}
         </motion.div>
       </div>
+    </div>
     </div>
   );
 }

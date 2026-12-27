@@ -268,9 +268,9 @@ export default function AccessibilityPage() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-background text-foreground flex flex-col justify-between selection:bg-coral selection:text-charcoal">
+    <div className="min-h-[100svh] vision-backdrop text-foreground flex flex-col justify-between selection:bg-coral selection:text-charcoal p-2 sm:p-4 lg:p-6">
       {/* Top Header */}
-      <header className="border-b border-border/80 px-5 py-4 sm:px-10 flex items-center justify-between sticky top-0 bg-background/85 backdrop-blur-md z-30">
+      <header className="vision-ornament mx-auto w-full max-w-6xl px-5 py-3 sm:px-8 flex items-center justify-between sticky top-4 z-30 mb-4">
         <div className="flex items-center gap-4">
           <Link
             to="/"

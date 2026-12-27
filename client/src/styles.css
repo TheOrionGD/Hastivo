@@ -74,6 +74,10 @@
   --glass: color-mix(in oklab, #FFFFFF 62%, transparent);
   --glass-border: color-mix(in oklab, #2E2E2E 10%, transparent);
   --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #2E2E2E 35%, transparent);
+  --shadow-spatial-sm: 0 4px 14px -4px color-mix(in oklab, #2E2E2E 10%, transparent), 0 1px 3px 0 color-mix(in oklab, #2E2E2E 6%, transparent);
+  --shadow-spatial-md: 0 12px 32px -10px color-mix(in oklab, #2E2E2E 16%, transparent), 0 2px 8px -2px color-mix(in oklab, #2E2E2E 8%, transparent);
+  --shadow-spatial-lg: 0 24px 60px -18px color-mix(in oklab, #2E2E2E 22%, transparent), 0 4px 16px -4px color-mix(in oklab, #2E2E2E 10%, transparent);
+  --rim-light: inset 0 1px 0 0 color-mix(in oklab, #FFFFFF 80%, transparent);
   --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -91,6 +95,10 @@
   --glass: color-mix(in oklab, #1e2229 55%, transparent);
   --glass-border: color-mix(in oklab, #ffffff 10%, transparent);
   --shadow-ambient: 0 30px 80px -40px color-mix(in oklab, #000000 70%, transparent);
+  --shadow-spatial-sm: 0 4px 14px -4px color-mix(in oklab, #000000 45%, transparent), 0 1px 3px 0 color-mix(in oklab, #000000 30%, transparent);
+  --shadow-spatial-md: 0 14px 36px -10px color-mix(in oklab, #000000 60%, transparent), 0 2px 8px -2px color-mix(in oklab, #000000 35%, transparent);
+  --shadow-spatial-lg: 0 26px 64px -18px color-mix(in oklab, #000000 75%, transparent), 0 4px 16px -4px color-mix(in oklab, #000000 45%, transparent);
+  --rim-light: inset 0 1px 0 0 color-mix(in oklab, #FFFFFF 14%, transparent);
 }
 
 @layer base {
@@ -484,4 +492,161 @@
   &:disabled {
     opacity: 0.6;
   }
+}
+
+/* Spatial 3D Material Design utilities */
+.hst-glass-surface {
+  background: var(--glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-spatial-md), var(--rim-light);
+}
+
+.hst-card-3d {
+  background: var(--color-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-spatial-sm), var(--rim-light);
+  transition: transform 0.35s var(--ease-liquid), box-shadow 0.35s var(--ease-liquid), border-color 0.35s var(--ease-liquid);
+}
+
+.hst-card-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-spatial-md), var(--rim-light);
+  border-color: color-mix(in oklab, var(--brand-blue) 30%, var(--glass-border));
+}
+
+.hst-spatial-stage {
+  position: relative;
+  perspective: 1200px;
+  background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--brand-blue) 12%, transparent), transparent 70%), var(--color-surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-spatial-lg), var(--rim-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hst-card-3d,
+  .hst-card-3d:hover,
+  .vision-card,
+  .vision-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   visionOS Spatial Design System (matching P:\Hastivo\ref' references)
+   ========================================================================== */
+.vision-backdrop {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, color-mix(in oklab, var(--brand-blue) 18%, transparent), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 85%, color-mix(in oklab, var(--brand-coral) 12%, transparent), transparent 65%),
+    linear-gradient(160deg, var(--background) 0%, var(--background-2) 100%);
+}
+
+.dark .vision-backdrop {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(45, 110, 165, 0.28), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 85% 85%, rgba(255, 111, 97, 0.14), transparent 65%),
+    linear-gradient(160deg, #0d131d 0%, #151b26 55%, #10151f 100%);
+}
+
+.vision-window {
+  background: color-mix(in oklab, var(--surface) 72%, transparent);
+  backdrop-filter: blur(36px) saturate(160%);
+  -webkit-backdrop-filter: blur(36px) saturate(160%);
+  border: 1px solid color-mix(in oklab, #ffffff 28%, var(--border));
+  border-radius: 2rem;
+  box-shadow:
+    0 32px 80px -24px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark .vision-window {
+  background: rgba(34, 40, 52, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 36px 90px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.vision-pill-rail {
+  background: color-mix(in oklab, var(--surface) 68%, transparent);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid color-mix(in oklab, #ffffff 30%, var(--border));
+  border-radius: 9999px;
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.dark .vision-pill-rail {
+  background: rgba(38, 45, 58, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
+
+.vision-ornament {
+  background: color-mix(in oklab, var(--surface) 76%, transparent);
+  backdrop-filter: blur(32px) saturate(170%);
+  -webkit-backdrop-filter: blur(32px) saturate(170%);
+  border: 1px solid color-mix(in oklab, #ffffff 32%, var(--border));
+  border-radius: 9999px;
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+.dark .vision-ornament {
+  background: rgba(42, 49, 64, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 24px 56px -14px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+}
+
+.vision-card {
+  background: color-mix(in oklab, var(--surface) 64%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, #ffffff 22%, var(--border));
+  border-radius: 1.5rem;
+  box-shadow:
+    0 12px 32px -12px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.35s var(--ease-liquid), box-shadow 0.35s var(--ease-liquid), border-color 0.35s var(--ease-liquid);
+}
+
+.dark .vision-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 16px 40px -14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+}
+
+.vision-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in oklab, var(--brand-blue) 40%, rgba(255, 255, 255, 0.28));
+  box-shadow:
+    0 20px 44px -14px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.vision-search-pill {
+  background: color-mix(in oklab, var(--background-2) 70%, transparent);
+  border: 1px solid color-mix(in oklab, #ffffff 20%, var(--border));
+  border-radius: 9999px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .vision-search-pill {
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }

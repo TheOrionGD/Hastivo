@@ -42,10 +42,10 @@ function DockIcon({ item, mouseX, currentPath }) {
         style={{ width, height: width }}
         whileTap={{ scale: 0.9 }}
         className={cn(
-          "relative rounded-2xl flex items-center justify-center transition-colors cursor-pointer select-none",
+          "relative rounded-full flex items-center justify-center transition-colors cursor-pointer select-none",
           isActive
             ? "bg-coral text-charcoal shadow-lg shadow-coral/30"
-            : "bg-surface/60 text-foreground hover:bg-surface hover:text-coral border border-border/60",
+            : "bg-white/15 dark:bg-white/10 text-foreground hover:bg-white/25 hover:text-coral border border-white/20",
         )}
         title={item.label}
       >
@@ -180,7 +180,7 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2 }}
-            className="flex items-center justify-center px-4 py-1.5 rounded-full bg-surface/60 backdrop-blur-md border border-border/50 shadow-lg cursor-pointer"
+            className="vision-ornament flex items-center justify-center px-5 py-2 cursor-pointer"
             title="Hover to open Hastivo Dock"
           >
             <span className="w-10 h-1 rounded-full bg-coral/80" />
@@ -192,7 +192,7 @@ export function GlassDock({ onOpenCommandPalette, unreadCount = 0 }) {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 24, opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-center p-2.5 rounded-3xl bg-surface/85 backdrop-blur-2xl border border-border/80 shadow-2xl shadow-charcoal/20 ring-1 ring-border/50"
+            className="vision-ornament flex items-center p-2.5"
           >
             <motion.div
               initial={{ width: 0, opacity: 0 }}

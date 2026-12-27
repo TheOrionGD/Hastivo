@@ -156,7 +156,7 @@ export default function ErrorPage({
   };
 
   return (
-    <div className="min-h-[100svh] bg-background text-foreground flex flex-col justify-between selection:bg-coral selection:text-charcoal relative overflow-hidden">
+    <div className="min-h-[100svh] vision-backdrop text-foreground flex flex-col justify-between selection:bg-coral selection:text-charcoal relative overflow-hidden p-2 sm:p-4 lg:p-6">
       {/* Background ambient glow */}
       <div
         aria-hidden="true"

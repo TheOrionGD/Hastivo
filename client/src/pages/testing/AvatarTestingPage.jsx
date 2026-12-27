@@ -20,18 +20,18 @@ export default function AvatarTestingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 text-slate-900">
-      <div className="mx-auto max-w-5xl space-y-6">
-        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div className="min-h-screen vision-backdrop p-4 sm:p-6 lg:p-8 text-foreground">
+      <div className="vision-window mx-auto max-w-5xl p-6 sm:p-8 space-y-6">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">
+            <h1 className="text-2xl font-display font-semibold tracking-tight">
               3D Avatar Testing Preview
             </h1>
-            <p className="text-sm text-slate-600">
+            <p className="text-sm text-text-2">
               Pure Three.js interpreter — hand/arm signing, procedural eye blink, and word-dictated mouth movement.
             </p>
           </div>
-          <div className="rounded-full bg-white px-4 py-1.5 text-sm font-medium shadow-sm ring-1 ring-slate-200">
+          <div className="vision-ornament px-4 py-1.5 text-sm font-medium">
             Active Word:{" "}
             <span className="font-semibold text-emerald-700">
               {activeWord || "Idle (blinking)"}

@@ -30,11 +30,15 @@ import { useTutorial } from "@/context/TutorialContext";
 import { FeatureTutorialModal } from "@/components/tutorial/FeatureTutorialModal";
 import { FeatureDocumentationModal } from "@/components/tutorial/FeatureDocumentationModal";
 
-// Strictly limited to the 4 enabled guest modules + profile upgrade view
+// Permitted guest routes matching src/routes/guest/*
 export const GUEST_NAV_ITEMS = [
   { id: "dashboard", label: "Dashboard", path: "/guest/dashboard", icon: Gauge },
+  { id: "translate", label: "Translation", path: "/guest/translate", icon: Languages },
   { id: "text-to-sign", label: "Text-to-Sign", path: "/guest/text-to-sign", icon: Layers },
   { id: "sign-to-text", label: "Sign-to-Text", path: "/guest/sign-to-text", icon: Camera },
+  { id: "explorer", label: "ISL Explorer", path: "/guest/explorer", icon: BookOpen },
+  { id: "ai-assistant", label: "AI Assistant", path: "/guest/ai-assistant", icon: Bot },
+  { id: "community", label: "Community", path: "/guest/community", icon: Users },
   { id: "reviews", label: "Reviews & Feedback", path: "/guest/reviews", icon: MessageSquare },
   { id: "profile", label: "Profile & Upgrade", path: "/guest/profile", icon: UserCheck },
 ];
@@ -70,13 +74,14 @@ export function GuestLayout({
   };
 
   return (
-    <div className="min-h-[100svh] bg-background text-foreground flex flex-col md:flex-row relative overflow-x-hidden font-body selection:bg-coral selection:text-charcoal">
+    <div className="min-h-[100svh] vision-backdrop text-foreground p-2 sm:p-4 lg:p-6 flex flex-col relative overflow-x-hidden font-body selection:bg-coral selection:text-charcoal">
       {/* Ambient Aurora Transmission Effect */}
-      <div className="aurora-glow pointer-events-none absolute -top-32 -left-32 w-[600px] h-[600px]" />
-      <div className="aurora-glow pointer-events-none absolute -bottom-40 -right-40 w-[650px] h-[650px] animation-delay-4000" />
+      <div className="aurora-glow pointer-events-none absolute -top-32 -left-32 w-[600px] h-[600px] opacity-50" />
+      <div className="aurora-glow pointer-events-none absolute -bottom-40 -right-40 w-[650px] h-[650px] animation-delay-4000 opacity-40" />
 
+      <div className="vision-window flex-1 flex flex-col md:flex-row overflow-hidden min-h-[calc(100vh-3rem)] z-10">
       {/* Cinematic Logo-to-Sidebar Morphing Container */}
-      <aside className="hidden md:flex flex-col w-72 border-r border-border/80 bg-background/80 backdrop-blur-xl z-30 shrink-0 select-none">
+      <aside className="hidden md:flex flex-col w-72 border-r border-white/15 bg-white/5 dark:bg-black/15 backdrop-blur-2xl z-30 shrink-0 select-none">
         {/* Brand & Entrance Morph Anchor */}
         <div className="p-6 border-b border-border/60">
           <Link to="/" className="flex items-center gap-3 group">
@@ -143,12 +148,12 @@ export function GuestLayout({
         </nav>
 
         {/* Footer controls inside sidebar */}
-        <div className="p-4 border-t border-border/60 flex items-center justify-between text-xs font-mono">
+        <div className="p-4 border-t border-white/15 flex items-center justify-between text-xs font-mono">
           <ThemeSwitch />
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex items-center gap-1.5 text-muted-foreground hover:text-coral transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-coral/20 text-muted-foreground hover:text-coral transition-colors"
             title="End guest session"
           >
             <LogOut size={15} />
@@ -158,7 +163,7 @@ export function GuestLayout({
       </aside>
 
       {/* Mobile Header */}
-      <header className="md:hidden flex items-center justify-between px-5 py-4 border-b border-border/80 bg-background/90 backdrop-blur-md sticky top-0 z-40">
+      <header className="md:hidden flex items-center justify-between px-5 py-4 border-b border-white/15 bg-white/10 dark:bg-black/20 backdrop-blur-2xl sticky top-0 z-40">
         <Link to="/" className="flex items-center gap-2.5">
           <BrandMark size={26} />
           <span className="font-display text-xl font-bold">Hastivo</span>
@@ -271,6 +276,7 @@ export function GuestLayout({
           }}
         />
       )}
+      </div>
     </div>
   );
 }

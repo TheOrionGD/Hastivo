@@ -9,7 +9,7 @@ export function GlobalFooter() {
   return (
     <footer
       aria-label="Hastivo Footer"
-      className="relative mt-20 overflow-hidden border-t border-border/40 bg-background/92 dark:bg-background-2/95 backdrop-blur-md text-foreground"
+      className="relative mt-20 overflow-hidden border-t border-white/15 bg-surface/45 dark:bg-black/25 backdrop-blur-2xl text-foreground rounded-t-[2rem]"
     >
       <div className="mx-auto w-full max-w-[1440px] px-6 pt-16 pb-6 md:px-10">
         {/* Minimalist Navigation Columns with Thin Hairline Dividers */}

@@ -81,9 +81,9 @@ export default function TermsAndConditionsPage() {
   }, []);
 
   return (
-    <div className="min-h-[100svh] bg-background text-foreground flex flex-col justify-between">
+    <div className="min-h-[100svh] vision-backdrop text-foreground flex flex-col justify-between p-2 sm:p-4 lg:p-6">
       {/* Top Header */}
-      <header className="border-b border-border px-5 py-4 sm:px-10 flex items-center justify-between">
+      <header className="vision-ornament mx-auto w-full max-w-5xl px-5 py-3 sm:px-8 flex items-center justify-between mb-4">
         <Link to="/" className="flex items-center gap-3">
           <BrandMark size={28} />
           <span className="font-display text-lg font-medium tracking-tight">Hastivo</span>

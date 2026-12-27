@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import BorderBeam from "@/components/ui/smoothui/border-beam";
 import { SMOOTHUI_SPRING } from "@/lib/smoothui-transitions";
@@ -20,13 +20,14 @@ export function GlassCard({
 }) {
   const cardRef = useRef(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
+  const shouldReduceMotion = useReducedMotion();
 
   const handleMouseMove = (e) => {
-    if (!hoverTilt || !cardRef.current) return;
+    if (!hoverTilt || shouldReduceMotion || !cardRef.current) return;
     const { left, top, width, height } = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - (left + width / 2)) / (width / 2);
     const y = (e.clientY - (top + height / 2)) / (height / 2);
-    setRotate({ x: -y * 6, y: x * 6 });
+    setRotate({ x: -y * 4, y: x * 4 });
   };
 
   const handleMouseLeave = () => {
@@ -44,14 +45,14 @@ export function GlassCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      animate={{ rotateX: rotate.x, rotateY: rotate.y }}
-      whileHover={{ y: -4, scale: 1.01 }}
-      whileTap={onClick ? { scale: 0.99 } : {}}
+      animate={shouldReduceMotion ? undefined : { rotateX: rotate.x, rotateY: rotate.y }}
+      whileHover={shouldReduceMotion ? undefined : { y: -3, scale: 1.008 }}
+      whileTap={onClick && !shouldReduceMotion ? { scale: 0.99 } : {}}
       transition={SMOOTHUI_SPRING}
-      style={{ transformStyle: "preserve-3d" }}
+      style={{ transformStyle: "preserve-3d", boxShadow: "var(--shadow-spatial-md), var(--rim-light)" }}
       onClick={onClick}
       className={cn(
-        "relative rounded-2xl vision-glass vision-glass-interactive p-6 shadow-md transition-colors overflow-hidden",
+        "group relative rounded-2xl vision-glass vision-glass-interactive p-6 transition-colors overflow-hidden",
         accent && accentStyles[accent],
         onClick && "cursor-pointer",
         className,

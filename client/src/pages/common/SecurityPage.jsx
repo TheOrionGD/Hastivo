@@ -43,7 +43,7 @@ const SECURITY_PILLARS = [
 export default function SecurityPage() {
   return (
     <div className="min-h-[100svh] bg-background text-foreground flex flex-col justify-between selection:bg-coral selection:text-charcoal">
-      <header className="border-b border-border/80 px-5 py-4 sm:px-10 flex items-center justify-between sticky top-0 bg-background/85 backdrop-blur-md z-30">
+      <header className="vision-ornament mx-auto w-full max-w-6xl px-5 py-3 sm:px-8 flex items-center justify-between mb-4 sticky top-0 bg-background/85 backdrop-blur-md z-30">
         <div className="flex items-center gap-4">
           <Link to="/" className="flex items-center gap-3">
             <BrandMark size={28} />

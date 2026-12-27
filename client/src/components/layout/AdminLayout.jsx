@@ -49,166 +49,26 @@ export const ADMIN_NAV_SECTIONS = [
   {
     title: "A. Administration Overview",
     items: [
-      {
-        id: "dashboard",
-        label: "Admin Dashboard",
-        path: "/admin/dashboard",
-        icon: LayoutDashboard,
-      },
-      { id: "analytics", label: "System Analytics", path: "/admin/analytics", icon: BarChart3 },
+      { id: "dashboard", label: "Admin Dashboard", path: "/admin/dashboard", icon: LayoutDashboard },
       { id: "users", label: "User Management", path: "/admin/users", icon: Users },
-      { id: "roles", label: "Roles & Permissions", path: "/admin/roles", icon: KeyRound },
-      { id: "notifications", label: "Admin Alerts", path: "/admin/notifications", icon: Bell },
       { id: "audit", label: "Audit Logs", path: "/admin/audit", icon: ScrollText },
     ],
   },
   {
-    title: "B. Community Management",
+    title: "B. Community & Moderation",
     items: [
-      {
-        id: "community-overview",
-        label: "Community Overview",
-        path: "/admin/community-overview",
-        icon: MessageSquare,
-      },
-      {
-        id: "moderation-queue",
-        label: "Moderation Queue",
-        path: "/admin/moderation-queue",
-        icon: AlertTriangle,
-      },
-      {
-        id: "anonymous-lookup",
-        label: "Anonymous Identity Lookup",
-        path: "/admin/anonymous-lookup",
-        icon: KeyRound,
-      },
-      {
-        id: "categories",
-        label: "Category Management",
-        path: "/admin/categories",
-        icon: FolderTree,
-      },
-      {
-        id: "announcements",
-        label: "Announcements",
-        path: "/admin/announcements",
-        icon: Megaphone,
-      },
-      {
-        id: "restrictions",
-        label: "Community Restrictions",
-        path: "/admin/restrictions",
-        icon: Ban,
-      },
+      { id: "moderation-queue", label: "Moderation Queue", path: "/admin/moderation-queue", icon: AlertTriangle },
+      { id: "anonymous-lookup", label: "Anonymous Identity Lookup", path: "/admin/anonymous-lookup", icon: KeyRound },
+      { id: "categories", label: "Category Management", path: "/admin/categories", icon: FolderTree },
+      { id: "announcements", label: "Announcements", path: "/admin/announcements", icon: Megaphone },
     ],
   },
   {
-    title: "C. Review & Feedback",
+    title: "C. AI & System",
     items: [
-      {
-        id: "feedback-overview",
-        label: "Feedback Overview",
-        path: "/admin/feedback-overview",
-        icon: FileQuestion,
-      },
-      {
-        id: "feedback-management",
-        label: "Feedback Submissions",
-        path: "/admin/feedback-management",
-        icon: HelpCircle,
-      },
-      { id: "bug-reports", label: "Bug Report Details", path: "/admin/bug-reports", icon: Bug },
-      {
-        id: "feature-requests",
-        label: "Feature Requests",
-        path: "/admin/feature-requests",
-        icon: Sparkles,
-      },
-    ],
-  },
-  {
-    title: "D. Hastivo AI Management",
-    items: [
-      {
-        id: "ai-overview",
-        label: "AI Operational Overview",
-        path: "/admin/ai-overview",
-        icon: Cpu,
-      },
-      {
-        id: "ai-monitoring",
-        label: "Conversation Monitoring",
-        path: "/admin/ai-monitoring",
-        icon: Bot,
-      },
-      {
-        id: "ai-config",
-        label: "AI Configuration & Models",
-        path: "/admin/ai-config",
-        icon: Sliders,
-      },
-      { id: "ai-prompts", label: "Prompt Management", path: "/admin/ai-prompts", icon: FileCode },
-      {
-        id: "ai-knowledge",
-        label: "Knowledge Management",
-        path: "/admin/ai-knowledge",
-        icon: BookOpen,
-      },
-      { id: "ai-safety", label: "AI Safety & Rules", path: "/admin/ai-safety", icon: Lock },
-    ],
-  },
-  {
-    title: "E. System & Infrastructure",
-    items: [
-      {
-        id: "service-config",
-        label: "Service Configuration",
-        path: "/admin/service-config",
-        icon: Server,
-      },
-      {
-        id: "backend-health",
-        label: "Backend Health Monitor",
-        path: "/admin/backend-health",
-        icon: Activity,
-      },
-      {
-        id: "websocket-monitor",
-        label: "WebSocket Real-Time",
-        path: "/admin/websocket-monitor",
-        icon: Radio,
-      },
-      {
-        id: "media-management",
-        label: "Media & Cloudinary Assets",
-        path: "/admin/media-management",
-        icon: Image,
-      },
-      {
-        id: "system-logs",
-        label: "Application System Logs",
-        path: "/admin/system-logs",
-        icon: Terminal,
-      },
-      {
-        id: "security-logs",
-        label: "Security & Access Logs",
-        path: "/admin/security-logs",
-        icon: ShieldCheck,
-      },
-      {
-        id: "email-config",
-        label: "Email (Brevo) Service",
-        path: "/admin/email-config",
-        icon: Mail,
-      },
-      {
-        id: "system-settings",
-        label: "Global System Settings",
-        path: "/admin/system-settings",
-        icon: Cog,
-      },
+      { id: "ai-config", label: "AI Configuration", path: "/admin/ai-config", icon: Cpu },
+      { id: "backend-health", label: "Backend Health Monitor", path: "/admin/backend-health", icon: Server },
+      { id: "system-settings", label: "System Settings", path: "/admin/system-settings", icon: Cog },
     ],
   },
 ];
@@ -238,13 +98,14 @@ export function AdminLayout({ children, title, subtitle, actions }) {
   return (
     <div
       dir={meta.dir}
-      className="min-h-screen bg-background text-foreground flex flex-col md:flex-row relative selection:bg-coral selection:text-charcoal font-sans"
+      className="vision-backdrop text-foreground p-2 sm:p-4 lg:p-6 flex flex-col relative selection:bg-coral selection:text-charcoal font-sans"
     >
       {/* Ambient Spatial Lighting */}
       <div className="aurora-glow absolute -top-32 -left-32 w-[550px] h-[550px] pointer-events-none opacity-40" />
 
+      <div className="vision-window flex-1 flex flex-col md:flex-row overflow-hidden min-h-[calc(100vh-3rem)] z-10">
       {/* Admin Sidebar Navigation */}
-      <aside className="w-full md:w-72 bg-surface/85 backdrop-blur-2xl border-r border-border/80 flex flex-col shrink-0 z-30 select-none">
+      <aside className="w-full md:w-72 bg-white/5 dark:bg-black/15 backdrop-blur-2xl border-b md:border-b-0 md:border-r border-white/15 flex flex-col shrink-0 z-30 select-none">
         {/* Admin Header */}
         <div className="p-5 border-b border-border/60 flex items-center justify-between">
           <Link to="/admin/dashboard" className="flex items-center gap-3 group">
@@ -344,7 +205,7 @@ export function AdminLayout({ children, title, subtitle, actions }) {
 
       {/* Main Admin Content Body */}
       <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-        <header className="sticky top-0 z-20 w-full bg-surface/75 backdrop-blur-xl border-b border-border/70 px-6 py-4 flex items-center justify-between">
+        <header className="sticky top-0 z-20 w-full bg-white/10 dark:bg-black/20 backdrop-blur-2xl border-b border-white/15 px-6 py-4 flex items-center justify-between">
           <div>
             <AnimatedHeading as="h1" className="font-heading text-xl font-bold text-foreground">
               <ShineText text={title || "Admin Workspace"} />
@@ -354,13 +215,13 @@ export function AdminLayout({ children, title, subtitle, actions }) {
 
           <div className="flex items-center gap-3">
             {actions}
-            <Badge variant="secondary">Admin Console</Badge>
+            <Badge variant="secondary" className="rounded-full">Admin Console</Badge>
             <div className="hidden md:block w-32">
               <AiContextMeter used={18} max={100} />
             </div>
             <Link
               to="/hastivo/dashboard"
-              className="text-xs text-blue hover:underline font-medium px-3 py-1.5 rounded-xl border border-blue/30 bg-blue/10"
+              className="text-xs text-blue hover:bg-blue/20 font-medium px-4 py-1.5 rounded-full border border-blue/30 bg-blue/10 transition-colors"
             >
               Exit to User Workspace →
             </Link>
@@ -368,6 +229,7 @@ export function AdminLayout({ children, title, subtitle, actions }) {
         </header>
 
         <main className="flex-1 p-6 lg:p-8 w-full space-y-6">{children}</main>
+      </div>
       </div>
     </div>
   );
