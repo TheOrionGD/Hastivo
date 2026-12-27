@@ -27,6 +27,7 @@ const connectionOptions = {
   serverSelectionTimeoutMS: parseInt(process.env.MONGODB_SERVER_SELECTION_TIMEOUT_MS || '5000', 10),
   socketTimeoutMS: parseInt(process.env.MONGODB_SOCKET_TIMEOUT_MS || '45000', 10),
   autoIndex: process.env.NODE_ENV !== 'production',
+  family: 4,
 };
 
 /**

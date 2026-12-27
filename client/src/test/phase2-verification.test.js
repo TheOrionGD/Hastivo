@@ -11,17 +11,28 @@ function loadRealDatasets() {
   const dataDir = path.resolve(process.cwd(), "public/data");
   return {
     words: JSON.parse(fs.readFileSync(path.join(dataDir, "isl_word_trajectories.json"), "utf8")),
-    experimental: JSON.parse(fs.readFileSync(path.join(dataDir, "isl_experimental_trajectories.json"), "utf8")),
-    fingerspelling: JSON.parse(fs.readFileSync(path.join(dataDir, "isl_fingerspelling_letters.json"), "utf8")),
+    experimental: JSON.parse(
+      fs.readFileSync(path.join(dataDir, "isl_experimental_trajectories.json"), "utf8"),
+    ),
+    fingerspelling: JSON.parse(
+      fs.readFileSync(path.join(dataDir, "isl_fingerspelling_letters.json"), "utf8"),
+    ),
   };
 }
 
 function createMockMixamoModel() {
   const root = new THREE.Group();
   const boneNames = [
-    "mixamorigSpine", "mixamorigSpine1", "mixamorigSpine2", "mixamorigHead",
-    "mixamorigLeftArm", "mixamorigLeftForeArm", "mixamorigLeftHand",
-    "mixamorigRightArm", "mixamorigRightForeArm", "mixamorigRightHand",
+    "mixamorigSpine",
+    "mixamorigSpine1",
+    "mixamorigSpine2",
+    "mixamorigHead",
+    "mixamorigLeftArm",
+    "mixamorigLeftForeArm",
+    "mixamorigLeftHand",
+    "mixamorigRightArm",
+    "mixamorigRightForeArm",
+    "mixamorigRightHand",
   ];
   for (const side of ["Left", "Right"]) {
     for (const f of ["Thumb", "Index", "Middle", "Ring", "Pinky"]) {
@@ -65,7 +76,10 @@ describe("Phase 2 Scripted Cross-Verification: Joint Alignment & Playback Sync",
           rightIndex1: mixamo.rightIndex1.map((v) => Number(v.toFixed(4))),
         };
       } else {
-        results[word] = { status: mapped.items[0].resolutionStatus, tier: mapped.items[0].sourceTier };
+        results[word] = {
+          status: mapped.items[0].resolutionStatus,
+          tier: mapped.items[0].sourceTier,
+        };
       }
     }
 

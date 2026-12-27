@@ -50,11 +50,7 @@ function mapSideToMixamo(handPose, side, targets) {
       ax * 0.35 * mirror,
       (isLeft ? 0.55 : -0.55) + az * 0.25 * mirror,
     ];
-    targets[`${prefix}ForeArm`] = [
-      -0.95 - elbowFlex * 0.55,
-      pronation * 0.5 * mirror,
-      ax * 0.2,
-    ];
+    targets[`${prefix}ForeArm`] = [-0.95 - elbowFlex * 0.55, pronation * 0.5 * mirror, ax * 0.2];
   } else {
     targets[`${prefix}Arm`] = [-0.45, -0.15 * mirror, isLeft ? 0.55 : -0.55];
     targets[`${prefix}ForeArm`] = [-0.95 - elbowFlex * 0.55, pronation * 0.5 * mirror, 0];

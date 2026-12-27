@@ -35,19 +35,20 @@ describe("Hero, SereneBackgroundAudio, and GlobalFooter upgrades", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders Hero with expanded content, capability highlights, and compact mobile visual", () => {
+  it("renders the hero headline, capability highlights, and responsive media", () => {
     const { container } = render(<Hero />);
 
-    expect(screen.getByLabelText("Communication")).toBeInTheDocument();
-    expect(screen.getByLabelText("Without")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /communication without boundaries\./i }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/turning speech into fluid 3D sign avatars/i)).toBeInTheDocument();
     expect(screen.getByText("Speech → 3D Sign")).toBeInTheDocument();
-    expect(screen.getByText("21-Point Tracking")).toBeInTheDocument();
+    expect(screen.getByText("21-Pt Tracking")).toBeInTheDocument();
     expect(screen.getByText("7 Languages")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Explore the Experience/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Explore Experience/i })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Get Started/i })).toBeInTheDocument();
 
-    const visualWrapper = container.querySelector(".h-\\[220px\\]");
+    const visualWrapper = container.querySelector("[data-hero-media]");
     expect(visualWrapper).not.toBeNull();
   });
 
@@ -107,14 +108,16 @@ describe("Hero, SereneBackgroundAudio, and GlobalFooter upgrades", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders GlobalFooter using system palette classes without separate blue/cyan styling", () => {
+  it("renders GlobalFooter with its spatial glass surface and without hardcoded accent colors", () => {
     const { container } = render(<GlobalFooter />);
     const footer = container.querySelector("footer");
     expect(footer).not.toBeNull();
-    expect(footer.className).toContain("bg-background/92");
-    expect(footer.className).toContain("dark:bg-background-2/95");
+    expect(footer.className).toContain("bg-surface/45");
+    expect(footer.className).toContain("dark:bg-black/25");
+    expect(footer.className).toContain("backdrop-blur-2xl");
     expect(footer.className).toContain("text-foreground");
-    expect(footer.className).toContain("border-border");
+    expect(footer.className).toContain("border-white/15");
+    expect(footer.className).toContain("rounded-t-[2rem]");
     expect(footer.className).not.toContain("site-footer");
 
     const html = container.innerHTML;
@@ -124,7 +127,7 @@ describe("Hero, SereneBackgroundAudio, and GlobalFooter upgrades", () => {
     expect(html).not.toContain("cyan-400");
   });
 
-  it("renders AuthLayout using landing page system palette and theme tokens", () => {
+  it("renders AuthLayout with the shared spatial frame and theme tokens", () => {
     const { container } = render(
       <AuthLayout headline="Every Voice Deserves to Be Understood." support="Connect cleanly.">
         <div>Form Content</div>
@@ -133,8 +136,10 @@ describe("Hero, SereneBackgroundAudio, and GlobalFooter upgrades", () => {
 
     const html = container.innerHTML;
     expect(html).toContain("Every Voice Deserves to Be Understood.");
-    expect(html).toContain("bg-surface/90");
-    expect(html).toContain("dark:bg-background/90");
+    expect(html).toContain("vision-backdrop");
+    expect(html).toContain("vision-window");
+    expect(html).toContain("bg-surface/35");
+    expect(html).toContain("dark:bg-background/35");
     expect(html).toContain("text-foreground");
     expect(html).not.toContain("#060913");
     expect(html).not.toContain("#0a0f1d");

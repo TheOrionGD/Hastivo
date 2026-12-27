@@ -45,7 +45,6 @@ const SereneBackgroundAudio = lazy(() =>
 );
 import { LocalBackendConnector } from "@/components/common/LocalBackendConnector";
 import { assetUrl, installEndpointFetchBridge } from "@/lib/localEndpointBridge";
-import { mobilePermissions } from "@/services/mobile/mobilePermissions";
 
 if (typeof window !== "undefined") {
   installEndpointFetchBridge();
@@ -141,9 +140,6 @@ function RootChild() {
 
   useEffect(() => {
     installEndpointFetchBridge();
-    // Automatically initialize mobile bridge & request native hardware permissions
-    mobilePermissions.initMobileApp().catch(console.error);
-
     try {
       if (window.sessionStorage.getItem(ONBOARDING_SEEN)) {
         setOnboardingSeen(true);

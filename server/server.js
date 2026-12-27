@@ -139,27 +139,6 @@ app.use(requestCorrelationMiddleware);
 // Trust proxy configuration for accurate client IP extraction behind reverse proxies / CDN
 app.set('trust proxy', true);
 
-app.get('/api/v1/admin/announcements', (req, res) => {
-  return res.json({ success: true, announcements: livePlatformAnnouncements });
-});
-
-app.post('/api/v1/admin/announcements', (req, res) => {
-  const { title, content, audience } = req.body || {};
-  if (!title || !title.trim()) {
-    return res.status(400).json({ success: false, message: 'Title is required' });
-  }
-  const newAnnouncement = {
-    id: `ann_${Date.now()}`,
-    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
-    title: title.trim(),
-    message: (content || '').trim() || title.trim(),
-    status: 'Published',
-    audience: audience || 'All Users'
-  };
-  livePlatformAnnouncements.unshift(newAnnouncement);
-  return res.json({ success: true, announcement: newAnnouncement, announcements: livePlatformAnnouncements });
-});
-
 // Simple cookie parser helper middleware to read cookies without requiring external package
 app.use((req, res, next) => {
   const cookieHeader = req.headers.cookie;
@@ -181,7 +160,6 @@ const ALLOWED_ORIGIN_PATTERNS = [
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
   /^https:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i,
   /^http:\/\/(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[0-1])\.\d+\.\d+)(:\d+)?$/i,
-  /^capacitor:\/\/localhost$/i,
 ];
 
 function isAllowedOrigin(origin) {
@@ -381,6 +359,44 @@ function getAuthenticatedUser(req) {
   }
   return null;
 }
+
+function requireAdmin(req, res) {
+  const user = getAuthenticatedUser(req);
+  if (!user) {
+    res.status(401).json({ success: false, message: 'Authentication required.' });
+    return null;
+  }
+  if (user.role !== 'admin') {
+    res.status(403).json({ success: false, message: 'Administrator access required.' });
+    return null;
+  }
+  return user;
+}
+
+app.get('/api/v1/admin/announcements', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
+  return res.json({ success: true, announcements: livePlatformAnnouncements });
+});
+
+app.post('/api/v1/admin/announcements', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
+  const { title, content, audience } = req.body || {};
+  if (!title || !title.trim()) {
+    return res.status(400).json({ success: false, message: 'Title is required' });
+  }
+  const newAnnouncement = {
+    id: `ann_${Date.now()}`,
+    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    title: title.trim(),
+    message: (content || '').trim() || title.trim(),
+    status: 'Published',
+    audience: audience || 'All Users'
+  };
+  livePlatformAnnouncements.unshift(newAnnouncement);
+  return res.json({ success: true, announcement: newAnnouncement, announcements: livePlatformAnnouncements });
+});
 
 // ══════════════════════════════════════════════════════════════════
 // 1. SYSTEM HEALTH & MONITORING ENDPOINTS
@@ -5943,10 +5959,14 @@ app.post(['/api/v1/moderation/sentiment-check', '/api/v1/content/analyze-sentime
 
 // 5A. AI Moderation Alerts & Flagged Content
 app.get(['/api/v1/admin/moderation/queue', '/api/v1/admin/moderation/alerts', '/api/v1/admin/flags', '/api/admin/flags'], (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   return res.json(moderationQueueDatabase);
 });
 
 app.patch(['/api/v1/admin/flags/:id', '/api/admin/flags/:id'], (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const { id } = req.params;
   const { action, notes } = req.body || {};
 
@@ -5964,6 +5984,8 @@ app.patch(['/api/v1/admin/flags/:id', '/api/admin/flags/:id'], (req, res) => {
 
 // SRS Section 15.6 & 19: Direct Account Restrictions
 app.post(['/api/v1/admin/restrictions', '/api/admin/restrictions'], (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const { userId, type, reason } = req.body || {};
   let targetUser = null;
   for (const u of usersDatabase.values()) {
@@ -6004,7 +6026,6 @@ app.post(['/api/v1/admin/restrictions', '/api/admin/restrictions'], (req, res) =
     } catch { }
   }
 
-  const adminUser = getAuthenticatedUser(req);
   recordAuditLog({
     actor: adminUser?.email || 'System Administrator',
     role: 'admin',
@@ -6022,6 +6043,8 @@ app.post(['/api/v1/admin/restrictions', '/api/admin/restrictions'], (req, res) =
 });
 
 app.post('/api/v1/admin/moderation/action', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const { alertId, action, notes } = req.body || {};
   // action: 'approve' | 'remove' | 'escalate'
 
@@ -6041,7 +6064,6 @@ app.post('/api/v1/admin/moderation/action', (req, res) => {
   alert.resolvedAt = new Date().toISOString();
   alert.adminNotes = notes || '';
 
-  const adminUser = getAuthenticatedUser(req);
   recordAuditLog({
     actor: adminUser?.email || 'System Administrator',
     role: 'admin',
@@ -6060,6 +6082,8 @@ app.post('/api/v1/admin/moderation/action', (req, res) => {
 
 // 5B. User Restrictions Management
 app.get('/api/v1/admin/users', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const usersList = Array.from(usersDatabase.values()).map((u) => ({
     id: u.id,
     email: u.email,
@@ -6077,6 +6101,8 @@ app.get('/api/v1/admin/users', (req, res) => {
 });
 
 app.post('/api/v1/admin/users/:id/restriction', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const { id } = req.params;
   const { status, restriction, reason, incrementWarning } = req.body || {};
 
@@ -6143,7 +6169,6 @@ app.post('/api/v1/admin/users/:id/restriction', (req, res) => {
     }).catch(() => { });
   } catch { }
 
-  const adminUser = getAuthenticatedUser(req);
   recordAuditLog({
     actor: adminUser?.email || 'System Administrator',
     role: 'admin',
@@ -6162,6 +6187,8 @@ app.post('/api/v1/admin/users/:id/restriction', (req, res) => {
 
 // 5C. Administrator Audit Records & Signed Cryptographic Export
 app.get('/api/v1/admin/audit', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   return res.json({
     success: true,
     count: auditRecordsDatabase.length,
@@ -6170,6 +6197,8 @@ app.get('/api/v1/admin/audit', (req, res) => {
 });
 
 app.get('/api/v1/admin/audit/export', (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const format = (req.query.format || 'csv').toLowerCase();
   const serialized = JSON.stringify(auditRecordsDatabase);
   const signature = crypto.createHash('sha256').update(serialized).digest('hex');
@@ -6229,6 +6258,8 @@ app.get(['/api/v1/admin/ip-intelligence', '/api/admin/ip-intelligence'], async (
 });
 
 app.get('/api/v1/admin/telemetry', async (req, res) => {
+  const adminUser = requireAdmin(req, res);
+  if (!adminUser) return;
   const mem = process.memoryUsage();
   const uptime = Math.round(process.uptime());
 

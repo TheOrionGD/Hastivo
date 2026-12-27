@@ -21,10 +21,7 @@
     "build:frontend": "npm --prefix client run build",
     "build:app": "npm --prefix app run build",
     "build": "npm run build:frontend",
-    "test": "npm --prefix tests test",
-    "test:system": "npm --prefix tests run test:system",
-    "test:backend": "npm --prefix tests run test:backend",
-    "test:e2e": "npm --prefix tests run test:e2e"
+    "test": "npm --prefix client test"
   },
   "devDependencies": {
     "tree-kill": "^1.2.2",

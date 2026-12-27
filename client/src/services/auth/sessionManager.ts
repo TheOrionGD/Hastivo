@@ -4,6 +4,8 @@
  * backed by localStorage for standard local/MongoDB backend architecture.
  */
 
+import { getConfiguredApiBase } from "@/lib/localEndpointBridge";
+
 const TOKEN_KEY = "hastivo_auth_token";
 const USER_KEY = "hastivo_auth_user";
 
@@ -56,7 +58,24 @@ export const sessionManager = {
   },
 };
 
-// Automatically attach Bearer token to all same-origin /api/v1/ requests
+function isApiV1Request(url: string): boolean {
+  if (!url) return false;
+  if (url.startsWith("/api/v1/")) return true;
+  try {
+    const parsed = new URL(url, window.location.origin);
+    if (!parsed.pathname.startsWith("/api/v1/")) return false;
+    if (parsed.origin === window.location.origin) return true;
+    const configuredBase = getConfiguredApiBase();
+    if (configuredBase) {
+      return parsed.origin === new URL(configuredBase).origin;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+// Automatically attach Bearer token to all same-origin or configured-API /api/v1/ requests
 if (typeof window !== "undefined" && typeof window.fetch === "function") {
   const originalFetch = window.fetch.bind(window);
   const patchedKey = "__hastivo_fetch_patched__";
@@ -64,12 +83,15 @@ if (typeof window !== "undefined" && typeof window.fetch === "function") {
     (window as any)[patchedKey] = true;
     window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
-      if (url && url.startsWith("/api/v1/")) {
+      if (isApiV1Request(url)) {
         const token = sessionManager.getToken();
         if (token) {
-          const headers = new Headers(
-            init?.headers || (input instanceof Request ? input.headers : undefined),
-          );
+          const headers = new Headers(input instanceof Request ? input.headers : undefined);
+          if (init?.headers) {
+            new Headers(init.headers).forEach((value, key) => {
+              headers.set(key, value);
+            });
+          }
           if (!headers.has("Authorization")) {
             headers.set("Authorization", `Bearer ${token}`);
           }

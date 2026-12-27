@@ -186,6 +186,24 @@ export function installEndpointFetchBridge() {
           credentials: init?.credentials ?? "include",
         });
       }
+      if (input instanceof Request) {
+        try {
+          const reqUrl = new URL(input.url, window.location.origin);
+          if (reqUrl.origin === window.location.origin) {
+            const path = reqUrl.pathname + reqUrl.search;
+            const resolved = resolveApiRequestUrl(path);
+            if (resolved !== path) {
+              const rewrittenRequest = new Request(resolved, input);
+              return rawFetch(rewrittenRequest, {
+                ...init,
+                mode: init?.mode ?? "cors",
+                credentials: init?.credentials ?? "include",
+              });
+            }
+          }
+        } catch {}
+      }
+
       return rawFetch(input, init);
     }
 
@@ -201,6 +219,24 @@ export function installEndpointFetchBridge() {
           });
         }
       }
+    }
+
+    if (input instanceof Request) {
+      try {
+        const reqUrl = new URL(input.url, window.location.origin);
+        if (reqUrl.origin === window.location.origin) {
+          const path = reqUrl.pathname + reqUrl.search;
+          const resolved = resolveApiRequestUrl(path);
+          if (resolved !== path) {
+            const rewrittenRequest = new Request(resolved, input);
+            return rawFetch(rewrittenRequest, {
+              ...init,
+              mode: init?.mode ?? "cors",
+              credentials: init?.credentials ?? "include",
+            });
+          }
+        }
+      } catch {}
     }
 
     return rawFetch(input, init);

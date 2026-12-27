@@ -135,7 +135,7 @@ app.post(['/api/gemini/text-to-gloss', '/api/v1/gemini/text-to-gloss'], async (r
   };
 
   const words = text.toLowerCase().replace(/[^a-zA-Z0-9\s]/g, '').split(/\s+/).filter(Boolean);
-  const glosses = words.map(w => {
+  const glosses = words.map((w: string) => {
     const match = lexiconMap[w] || { gesture: 'COMMUNICATE', duration: 800 };
     return {
       token: w.toUpperCase(),

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Download,
   Monitor,
-  Smartphone,
   ShieldCheck,
   Cpu,
   Sparkles,
@@ -25,7 +24,6 @@ const GITHUB_REPO_URL = 'https://github.com/TheOrionGD/Hastivo';
 const DIRECT_DOWNLOADS = {
   windowsExe: `https://github.com/TheOrionGD/Hastivo/releases/download/${RELEASE_TAG}/HastivoSetup-2.3.4-x64.exe`,
   windowsBlockmap: `https://github.com/TheOrionGD/Hastivo/releases/download/${RELEASE_TAG}/HastivoSetup-2.3.4-x64.exe.blockmap`,
-  androidZip: `https://github.com/TheOrionGD/Hastivo/releases/download/${RELEASE_TAG}/HastivoMobile-Capacitor-Android-v2.3.4.zip`,
   releasePage: `https://github.com/TheOrionGD/Hastivo/releases/tag/${RELEASE_TAG}`,
 };
 
@@ -34,7 +32,7 @@ interface DownloadAssetItem {
   number: string;
   title: string;
   subtitle: string;
-  platform: 'windows' | 'android';
+  platform: 'windows';
   badge: string;
   fileSize: string;
   version: string;
@@ -81,37 +79,6 @@ const DOWNLOAD_ASSETS: DownloadAssetItem[] = [
     secondaryActionLabel: 'Update Package',
     secondaryActionUrl: DIRECT_DOWNLOADS.windowsBlockmap
   },
-  {
-    id: 'android-mobile',
-    number: '02',
-    title: 'Android Mobile App',
-    subtitle: 'For Android Smartphones & Tablets',
-    platform: 'android',
-    badge: 'Mobile Edition',
-    fileSize: '17.0 MB',
-    version: 'v2.3.4 Native',
-    architecture: 'Android 9.0+',
-    image: './assets/showcase-ai/bilateral-conversation.png',
-    summary:
-      'Pocket-sized sign language translator for anywhere on the go. Designed with big, easy-to-tap buttons, gentle vibration confirmation when signs are detected, and clear spoken voice playback.',
-    impact:
-      'Instant camera setup • Hand-held two-way conversation • Lightweight battery-efficient package',
-    keyHighlights: [
-      'One-tap setup for camera and microphone',
-      'Mobile-first responsive design for comfortable one-hand use',
-      'Instant voice output with volume controls',
-      'Low memory footprint that runs well on budget phones'
-    ],
-    specs: [
-      { label: 'File Size', value: '17.0 MB' },
-      { label: 'System', value: 'Android 9.0+' },
-      { label: 'Format', value: 'Mobile Package' },
-      { label: 'Feedback', value: 'Gentle Haptics' }
-    ],
-    primaryDownloadUrl: DIRECT_DOWNLOADS.androidZip,
-    secondaryActionLabel: "What's New",
-    secondaryActionUrl: DIRECT_DOWNLOADS.releasePage
-  }
 ];
 
 export const DownloadSection: React.FC = () => {
@@ -192,7 +159,7 @@ export const DownloadSection: React.FC = () => {
               type="words"
               className="font-exo text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed mb-6 max-w-xl"
             >
-              Download Hastivo natively for your Windows computer or Android smartphone. Clean, fast, and completely free of charge—with zero hardware requirements and full on-device privacy protection.
+              Download Hastivo for your Windows computer. Clean, fast, and completely free of charge—with zero extra hardware requirements and full on-device privacy protection.
             </ScrollScrubText>
 
             {/* Dynamic Step Index Points-Level Pills (Matching Section 4 Pills) */}
@@ -207,12 +174,8 @@ export const DownloadSection: React.FC = () => {
                       : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-muted)] hover:border-[var(--primary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
-                  {asset.platform === 'windows' ? (
-                    <Monitor className="w-3.5 h-3.5 shrink-0" />
-                  ) : (
-                    <Smartphone className="w-3.5 h-3.5 shrink-0" />
-                  )}
-                  <span>{asset.number} • {asset.platform === 'windows' ? 'Windows (x64)' : 'Android (APK)'}</span>
+                  <Monitor className="w-3.5 h-3.5 shrink-0" />
+                  <span>{asset.number} • Windows (x64)</span>
                 </button>
               ))}
             </div>
