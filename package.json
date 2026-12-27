@@ -7,11 +7,11 @@
   "author": "TheOrionGD",
   "type": "module",
   "workspaces": [
-    "backend",
-    "frontend",
+    "server",
+    "client",
     "services",
     "app",
-    "tests"
+    "database"
   ],
   "scripts": {
     "dev:frontend": "npm --prefix client run dev",

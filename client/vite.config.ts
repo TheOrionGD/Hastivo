@@ -27,10 +27,15 @@ export default defineConfig({
       : {}),
   },
   vite: {
+    build: {
+      rolldownOptions: {
+        external: [/^@capacitor\//],
+      },
+    },
     resolve: {
       alias: {
-        "three/addons": path.resolve(__dirname, "./node_modules/three/examples/jsm"),
-        three: path.resolve(__dirname, "./node_modules/three"),
+        "three/addons": path.resolve(__dirname, "../node_modules/three/examples/jsm"),
+        three: path.resolve(__dirname, "../node_modules/three"),
       },
     },
     ...(isPages ? { base: pagesBase } : {}),
